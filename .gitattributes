@@ -1,0 +1,23 @@
+# 统一换行符（2026-10-21 S0 整理）
+# 仓库内一律存 LF；Windows 上编辑时 Git 会自动处理，避免"内容没改却显示修改"。
+* text=auto eol=lf
+
+# Windows 脚本必须保持 CRLF，否则在 cmd / PowerShell 里可能运行异常
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+*.ps1  text eol=crlf
+
+# 二进制文件：不做任何换行处理
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.ico  binary
+*.mp4  binary
+*.mov  binary
+*.zip  binary
+*.pdf  binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary

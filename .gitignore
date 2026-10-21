@@ -5,6 +5,7 @@
 
 # Tencent Cloud production secrets (see infra/tencent/.env.prod.example)
 infra/tencent/.env.prod
+infra/tencent/.env.prod.bak*
 infra/tencent/runtime/
 
 # next
@@ -44,3 +45,16 @@ apps/web/.video-private/
 apps/web/.video-work/
 apps/web/.video-runtime/
 apps/web/.local-runtime/
+
+# 执行者临时产物与本机记录（2026-10-21 S0 整理）
+.codex-tmp/
+output/
+outputs/
+.playwright-cli/
+AI_AGENT_HUB/
+__pycache__/
+*.pyc
+*.bak.*
+
+# 桌面端独立项目（另有私有仓库 lampstage-desktop-handoff-2026-10-20）
+apps/desktop-harness/
