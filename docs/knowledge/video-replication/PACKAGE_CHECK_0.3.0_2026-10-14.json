@@ -1,0 +1,94 @@
+{
+  "checked_at": "2026-10-14T15:41:31.836354+08:00",
+  "version": "0.3.0",
+  "archive": "workbuddy-expert/releases/lampstage-creative-expert-0.3.0.zip",
+  "bytes": 35893,
+  "sha256": "E1041B755D23C3733B3BDE9BDF998A6F79AA9DCBCFF5E8F9242692A4E7868143",
+  "file_count": 16,
+  "zip_crc_ok": true,
+  "all_entries_match_current_source": true,
+  "source_entry_set_matches": true,
+  "boundary_scan": "No internal absolute paths, specified provider workflow/app IDs, server address, raw per-user key pattern, or archived sources/cases. This is not a full confidentiality audit.",
+  "files": [
+    {
+      "path": ".codebuddy-plugin/plugin.json",
+      "bytes": 2127,
+      "sha256": "c7963b50cabf6890ee0cd11e7a22423a670d2cbec7353b5850627773731c1a73"
+    },
+    {
+      "path": ".mcp.json",
+      "bytes": 1642,
+      "sha256": "cc473cd538a3736104af3fef42ffa7c7ffb0cc38f4cceba915c8db202ba1c60f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4175,
+      "sha256": "4a36ce3c9b136a30409d7a4c7568abf1d27ee5382680809a965711c59d81d963"
+    },
+    {
+      "path": "agents/lampstage-creative-expert.md",
+      "bytes": 3734,
+      "sha256": "97a578ab29f391a2aaefbc40829df11d370bcf758692ab80f6bab961d7de81ed"
+    },
+    {
+      "path": "avatars/expert.png",
+      "bytes": 14090,
+      "sha256": "40994ff546f6f9e4175c4dfc4f03b85e802f710c41a9bf0b07f6b8adfdbadb87"
+    },
+    {
+      "path": "avatars/expert.svg",
+      "bytes": 468,
+      "sha256": "d3231e2eea0154e966ce096d34c99668ad1050ebd77aeb77d1e90aedf022d4cc"
+    },
+    {
+      "path": "references/connector-setup.md",
+      "bytes": 1522,
+      "sha256": "596728cd3e5a75d9601fb897dc83ff8994b2d1dd00eebb66cbc5f2774ad54ce5"
+    },
+    {
+      "path": "references/mcp-contract.md",
+      "bytes": 2082,
+      "sha256": "9f057f84107cda455201923c0e259ada785bb323fd59e1f124a0b30b025b91b6"
+    },
+    {
+      "path": "scripts/lampstage-http.mjs",
+      "bytes": 11430,
+      "sha256": "da639dfaa51b011f3262f95d0c21d239f1398f11ac5a1003657deef08cbb40f9"
+    },
+    {
+      "path": "skills/ecommerce-keyword-optimizer/SKILL.md",
+      "bytes": 656,
+      "sha256": "854661c8fb7c696dbff0b813e6227a2c2eb831f36df9578630b7b06c2271c274"
+    },
+    {
+      "path": "skills/image-generation/SKILL.md",
+      "bytes": 580,
+      "sha256": "b1d8eebc73e140606710edbe3e6cae36a19eba1e6a9a86766ad2ba77a6754960"
+    },
+    {
+      "path": "skills/jobs-and-assets/SKILL.md",
+      "bytes": 556,
+      "sha256": "636d7849431b09246628e2db4724ca8b1dd80a93b5b62e86e454769c8e68d2c7"
+    },
+    {
+      "path": "skills/product-understanding/SKILL.md",
+      "bytes": 658,
+      "sha256": "de6e5e22c45034ff8f754b82d1bcf5f420b32ca25c790d7fea162218d6114a80"
+    },
+    {
+      "path": "skills/video-generation/SKILL.md",
+      "bytes": 3576,
+      "sha256": "2b2b3df63a86cfeeb0e88c13df850fa144422a5b12c3db43363f081e78e02036"
+    },
+    {
+      "path": "skills/video-generation/references/infant-clothing.md",
+      "bytes": 11168,
+      "sha256": "397820459148f8c1a1b38d03e51c7be4be85ad7a7a4c30e2bab7297474a945eb"
+    },
+    {
+      "path": "skills/video-generation/references/replication-review-template.md",
+      "bytes": 2775,
+      "sha256": "7d05580af35093875a767bb6596c2c4e1ee60d61ce48d931bed8a97ef0920acb"
+    }
+  ]
+}

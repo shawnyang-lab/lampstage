@@ -1,0 +1,342 @@
+{
+  "generated_at": "2026-10-16T01:17:17.153054+00:00",
+  "job_id": "cmva7frba0048rv0j1b80ttii",
+  "comparison_job_id": "cmv9iaeou003ops0jbjlbpmgc",
+  "source_and_clip_hashes": [
+    {
+      "job_id": "cmv9iaeou003ops0jbjlbpmgc",
+      "source": {
+        "asset_id": "cmv8vp926001lpo0jzpoe8cuo",
+        "sha256": "2bd2501c941d849cc22d4c339ad166372f06a58e8e1fd36388cc549ecbd19702",
+        "bytes": 5873730,
+        "recorded_sha256": null
+      },
+      "clips": [
+        {
+          "index": 0,
+          "sha256": "655b3150d8783d18c364e2e0d432670be9400d751a29ad8fd95967d4f3fd5812",
+          "bytes": 2872525,
+          "job_key": true
+        },
+        {
+          "index": 1,
+          "sha256": "52cdc725c3534ca6a2610b5ac791281899f88b2a50ff21d6b9e7cc11584353dc",
+          "bytes": 3642342,
+          "job_key": true
+        },
+        {
+          "index": 2,
+          "sha256": "19800363d5c5246a315e87b1669f03ef9c2ccc23fa86b037118a4a9f0f04b1c5",
+          "bytes": 2964402,
+          "job_key": true
+        }
+      ]
+    },
+    {
+      "job_id": "cmva7frba0048rv0j1b80ttii",
+      "source": {
+        "asset_id": "cmv9q71gi001rrv0jws1ktrm4",
+        "sha256": "fb985a2aabc6e7eb4338f5304975fff5c9bec10a91da043a31794809f618f75c",
+        "bytes": 3371894,
+        "recorded_sha256": "fb985a2aabc6e7eb4338f5304975fff5c9bec10a91da043a31794809f618f75c"
+      },
+      "clips": [
+        {
+          "index": 0,
+          "sha256": "980732be93cd6eed1968c7b993d88cdb167a8e30d82e1ac06cbd9b105577a203",
+          "bytes": 1842360,
+          "job_key": true
+        },
+        {
+          "index": 1,
+          "sha256": "15159d2086759e1ffca38cc932815793dec186b0bda53fddf4a2b964520b0c53",
+          "bytes": 1973764,
+          "job_key": true
+        },
+        {
+          "index": 2,
+          "sha256": "ef9391d169472e4784994ead6de53795071363b2302fd0a90b5a75022e4578f1",
+          "bytes": 2255775,
+          "job_key": true
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "assetId": "cmv6p9pqd000jpg0jafhd3ho0",
+      "role": "product",
+      "label": "New product flat lay: cream floral two-piece set",
+      "sha256": "a63a8e7f7bd7d31f5e403406a1cd6af9d2cf6c59f7cee67747bb87349c1c20e6"
+    },
+    {
+      "assetId": "cmva7eya10041rv0jamq3w8kj",
+      "role": "character",
+      "label": "Baby identity A03: Chinese baby girl, short black hair, no headband",
+      "sha256": "4d607351c63fe88f59acdba23d279b95abd4b6f29ca7e411a50adbd7ddaead25"
+    },
+    {
+      "assetId": "cmv6r986k0013n70jkonfaujm",
+      "role": "character",
+      "label": "Mother identity BB-A01: Chinese young woman, black hair up",
+      "sha256": "ec56b2ba4a2bc6cad97b7ecff3213c396f9bb1524e5353c69dbddec4fc8799cd"
+    }
+  ],
+  "segments": [
+    {
+      "index": 0,
+      "provider_task_id": "2110884854978801666",
+      "motion_clip": {
+        "sha256": "980732be93cd6eed1968c7b993d88cdb167a8e30d82e1ac06cbd9b105577a203",
+        "bytes": 1842360
+      },
+      "candidate": {
+        "sha256": "a981a8774c2da28bccdbfff077b85cff1485940f4070f97a101a18db11253400",
+        "bytes": 3320971
+      },
+      "upstream_214_sha256_matches": true,
+      "prompt_sha256": "e98ee427e003287b1aa6a1d3a6a4438a12e7d07cd722c2613c1800263d85fd96",
+      "prompt_matches_deployed_reconstruction": true,
+      "pixel_samples": [
+        {
+          "aux_frame": 0,
+          "new_source_best_frame": 1,
+          "right_source_rmse_255": 2.26158,
+          "right_source_correlation": 0.9994702,
+          "left_214_sameframe_rmse_255": 0.62383,
+          "left_right_sameframe_rmse_255": 9.95466
+        },
+        {
+          "aux_frame": 12,
+          "new_source_best_frame": 14,
+          "right_source_rmse_255": 2.25268,
+          "right_source_correlation": 0.999291,
+          "left_214_sameframe_rmse_255": 0.85692,
+          "left_right_sameframe_rmse_255": 9.41082
+        },
+        {
+          "aux_frame": 24,
+          "new_source_best_frame": 28,
+          "right_source_rmse_255": 2.33265,
+          "right_source_correlation": 0.9991091,
+          "left_214_sameframe_rmse_255": 0.90902,
+          "left_right_sameframe_rmse_255": 16.46367
+        },
+        {
+          "aux_frame": 48,
+          "new_source_best_frame": 56,
+          "right_source_rmse_255": 3.08912,
+          "right_source_correlation": 0.998283,
+          "left_214_sameframe_rmse_255": 0.82895,
+          "left_right_sameframe_rmse_255": 46.25178
+        },
+        {
+          "aux_frame": 72,
+          "new_source_best_frame": 83,
+          "right_source_rmse_255": 3.03116,
+          "right_source_correlation": 0.9972559,
+          "left_214_sameframe_rmse_255": 0.87146,
+          "left_right_sameframe_rmse_255": 41.94051
+        },
+        {
+          "aux_frame": 96,
+          "new_source_best_frame": 110,
+          "right_source_rmse_255": 3.13129,
+          "right_source_correlation": 0.9979145,
+          "left_214_sameframe_rmse_255": 0.8746,
+          "left_right_sameframe_rmse_255": 38.04864
+        },
+        {
+          "aux_frame": 106,
+          "new_source_best_frame": 110,
+          "right_source_rmse_255": 3.1333,
+          "right_source_correlation": 0.9979177,
+          "left_214_sameframe_rmse_255": 0.97054,
+          "left_right_sameframe_rmse_255": 44.07433
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "provider_task_id": "2110884852567072770",
+      "motion_clip": {
+        "sha256": "15159d2086759e1ffca38cc932815793dec186b0bda53fddf4a2b964520b0c53",
+        "bytes": 1973764
+      },
+      "candidate": {
+        "sha256": "77a04b0da776df55c34aad0ada014e35ed7b98672f6970de899d5dcd026ce912",
+        "bytes": 1995608
+      },
+      "upstream_214_sha256_matches": true,
+      "prompt_sha256": "d9bf0e7c356d699bb4bfa43548f509016dc67d92ae88e5e7165ef11fd689ca8e",
+      "prompt_matches_deployed_reconstruction": true,
+      "pixel_samples": [
+        {
+          "aux_frame": 0,
+          "new_source_best_frame": 112,
+          "right_source_rmse_255": 3.12719,
+          "right_source_correlation": 0.9978827,
+          "left_214_sameframe_rmse_255": 0.62954,
+          "left_right_sameframe_rmse_255": 51.7335
+        },
+        {
+          "aux_frame": 12,
+          "new_source_best_frame": 126,
+          "right_source_rmse_255": 4.08595,
+          "right_source_correlation": 0.9987733,
+          "left_214_sameframe_rmse_255": 0.71063,
+          "left_right_sameframe_rmse_255": 55.74841
+        },
+        {
+          "aux_frame": 24,
+          "new_source_best_frame": 140,
+          "right_source_rmse_255": 3.71025,
+          "right_source_correlation": 0.9986676,
+          "left_214_sameframe_rmse_255": 0.79748,
+          "left_right_sameframe_rmse_255": 64.23541
+        },
+        {
+          "aux_frame": 48,
+          "new_source_best_frame": 168,
+          "right_source_rmse_255": 3.40565,
+          "right_source_correlation": 0.9987824,
+          "left_214_sameframe_rmse_255": 0.7331,
+          "left_right_sameframe_rmse_255": 63.23001
+        },
+        {
+          "aux_frame": 72,
+          "new_source_best_frame": 195,
+          "right_source_rmse_255": 3.08569,
+          "right_source_correlation": 0.9980461,
+          "left_214_sameframe_rmse_255": 0.83629,
+          "left_right_sameframe_rmse_255": 65.06669
+        },
+        {
+          "aux_frame": 96,
+          "new_source_best_frame": 222,
+          "right_source_rmse_255": 2.11696,
+          "right_source_correlation": 0.9971121,
+          "left_214_sameframe_rmse_255": 0.80043,
+          "left_right_sameframe_rmse_255": 55.25112
+        },
+        {
+          "aux_frame": 106,
+          "new_source_best_frame": 222,
+          "right_source_rmse_255": 2.11708,
+          "right_source_correlation": 0.9971051,
+          "left_214_sameframe_rmse_255": 0.89582,
+          "left_right_sameframe_rmse_255": 55.47513
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "provider_task_id": "2110884856606195714",
+      "motion_clip": {
+        "sha256": "ef9391d169472e4784994ead6de53795071363b2302fd0a90b5a75022e4578f1",
+        "bytes": 2255775
+      },
+      "candidate": {
+        "sha256": "c8b1b9ee2975f713be45897f72ba6f3afa928e34a72f492eafd3446de5673867",
+        "bytes": 2164046
+      },
+      "upstream_214_sha256_matches": true,
+      "prompt_sha256": "98e9acc6bc186741cbe599d48e1fa2f6760aee7eff8a49b0265f53396233c6fc",
+      "prompt_matches_deployed_reconstruction": true,
+      "pixel_samples": [
+        {
+          "aux_frame": 0,
+          "new_source_best_frame": 223,
+          "right_source_rmse_255": 2.01108,
+          "right_source_correlation": 0.9971655,
+          "left_214_sameframe_rmse_255": 0.61401,
+          "left_right_sameframe_rmse_255": 39.58656
+        },
+        {
+          "aux_frame": 12,
+          "new_source_best_frame": 237,
+          "right_source_rmse_255": 2.41327,
+          "right_source_correlation": 0.9977627,
+          "left_214_sameframe_rmse_255": 0.7239,
+          "left_right_sameframe_rmse_255": 51.39294
+        },
+        {
+          "aux_frame": 24,
+          "new_source_best_frame": 251,
+          "right_source_rmse_255": 2.44252,
+          "right_source_correlation": 0.9971472,
+          "left_214_sameframe_rmse_255": 0.85098,
+          "left_right_sameframe_rmse_255": 46.21303
+        },
+        {
+          "aux_frame": 48,
+          "new_source_best_frame": 279,
+          "right_source_rmse_255": 2.88619,
+          "right_source_correlation": 0.998649,
+          "left_214_sameframe_rmse_255": 0.8801,
+          "left_right_sameframe_rmse_255": 54.96649
+        },
+        {
+          "aux_frame": 72,
+          "new_source_best_frame": 306,
+          "right_source_rmse_255": 2.92417,
+          "right_source_correlation": 0.9984233,
+          "left_214_sameframe_rmse_255": 0.85942,
+          "left_right_sameframe_rmse_255": 52.75253
+        },
+        {
+          "aux_frame": 96,
+          "new_source_best_frame": 333,
+          "right_source_rmse_255": 2.05773,
+          "right_source_correlation": 0.9980013,
+          "left_214_sameframe_rmse_255": 0.88156,
+          "left_right_sameframe_rmse_255": 43.92835
+        },
+        {
+          "aux_frame": 106,
+          "new_source_best_frame": 333,
+          "right_source_rmse_255": 2.06125,
+          "right_source_correlation": 0.9979918,
+          "left_214_sameframe_rmse_255": 0.92293,
+          "left_right_sameframe_rmse_255": 43.59765
+        }
+      ]
+    }
+  ],
+  "schema_evidence": {
+    "captured_at": "2026-10-16T01:11:58.923Z",
+    "http_status": 200,
+    "application_id": "2104148114306322433",
+    "api": "GET https://www.runninghub.cn/api/webapp/apiCallDemo (webappId scoped; credential omitted)",
+    "node_id": "263",
+    "field_name": "text",
+    "description": "prompt（提示词，动作迁移需要制作首帧图）",
+    "historical_graph_available": false,
+    "captured_after_target_submission": true,
+    "task_time_schema_version_verified": false
+  },
+  "scope": {
+    "production_read_only": true,
+    "new_paid_generation": false,
+    "render_review_assemble_called": false,
+    "deployed_code_changed": false
+  },
+  "pixel_comparison_method": "Decoded grayscale frames resized to 90x160 with area filter; integer-frame full-search luma RMSE. Composite crops x=0 width=704 and x=704 width=720; pairing established by comparison, not filename.",
+  "old_candidate_hashes": [
+    {
+      "index": 0,
+      "sha256": "aa204a103b0021b95036690b9cf5d2cf99d917a9e139fe68cdc6d74a867892ed",
+      "bytes": 4439952
+    },
+    {
+      "index": 1,
+      "sha256": "4fa6f25ab9bc6605ea36ab1da479ef9cf910bf1c81857f08377e5a6435207201",
+      "bytes": 4806381
+    },
+    {
+      "index": 2,
+      "sha256": "fe4e2aa92f0136460284b5098541b479a2cfdb634e5c39eaf310760f0287bb2f",
+      "bytes": 4232138
+    }
+  ]
+}

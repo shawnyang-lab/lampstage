@@ -1,0 +1,24 @@
+{
+  "release": "20261016-header-session-01",
+  "status": "prepared_not_approved_not_deployed",
+  "package": "20261016-header-session-01.tar.gz",
+  "package_bytes": 33935,
+  "package_sha256": "319b48e0bbd570136401bf2697aaf64dd9f163ccd6672837745f1fe307c8950f",
+  "manifest_sha256": "0a7409cc2e3172b2fa198c8554159762fa1cce2d922ec4faf73f9b106e23d55a",
+  "archive_members": 8,
+  "application_files": 7,
+  "updates": 5,
+  "creates": 2,
+  "deletes": 0,
+  "preserved_baseline_paths": 324,
+  "baseline_exact_matches": 3,
+  "baseline_crlf_only_differences": [
+    "apps/web/components/site/SiteHeader.tsx",
+    "apps/web/components/auth/LoginModal.tsx"
+  ],
+  "all_baseline_files_normalized_equal": true,
+  "all_payload_hashes_verified": true,
+  "working_files_match_frozen_payload": true,
+  "production_build_performed": false,
+  "deployment_performed": false
+}

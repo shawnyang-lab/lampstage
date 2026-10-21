@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灯境 · 定价与毛利计算器</title>
+<style>
+:root{
+  --bg:#0b0d12; --panel:#14171f; --panel2:#1a1e28; --line:#272c3a;
+  --txt:#e8ebf2; --dim:#8b93a7; --dim2:#646c80;
+  --amber:#f5a524; --coral:#ff6b5e; --teal:#2dd4bf; --indigo:#818cf8; --magenta:#e879c8;
+  --ok:#2dd4bf; --bad:#ff6b5e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px; line-height:1.6; padding:28px 20px 80px;
+  min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(ellipse 120% 80% at 50% -10%, rgba(245,165,36,.10), transparent 60%),
+             radial-gradient(ellipse 90% 70% at 90% 110%, rgba(232,121,200,.08), transparent 60%),
+             radial-gradient(ellipse 120% 120% at 50% 50%, transparent 45%, rgba(0,0,0,.55) 100%);
+}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:.02em}
+h1 .tag{font-size:12px;color:var(--dim);font-weight:400;margin-left:8px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 22px}
+.num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+.grid{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 18px;margin-bottom:18px}
+.panel h2{font-size:14px;margin:0 0 14px;color:var(--amber);font-weight:600;letter-spacing:.03em;display:flex;align-items:center;gap:8px}
+.panel h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+.row{margin-bottom:12px}
+.row>label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--dim);margin-bottom:5px;gap:8px}
+.row .val{color:var(--txt);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+input[type=number],select{
+  width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+  border-radius:7px;padding:6px 9px;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;
+}
+input[type=number]:focus,select:focus{outline:none;border-color:var(--amber)}
+input[type=range]{width:100%;-webkit-appearance:none;height:22px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--amber);margin-top:-5px;box-shadow:0 0 0 3px rgba(245,165,36,.18)}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--amber)}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}
+.presets button{
+  background:var(--panel2);border:1px solid var(--line);color:var(--dim);
+  border-radius:999px;padding:3px 9px;font-size:11.5px;cursor:pointer;font-family:inherit;
+}
+.presets button:hover{border-color:var(--amber);color:var(--txt)}
+.presets button.on{background:rgba(245,165,36,.14);border-color:var(--amber);color:var(--amber)}
+
+.seg{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px}
+.seg button{flex:1;background:transparent;border:0;color:var(--dim);padding:5px 6px;border-radius:6px;cursor:pointer;font-size:12.5px;font-family:inherit}
+.seg button.on{background:rgba(129,140,248,.18);color:var(--indigo)}
+
+.note{font-size:11.5px;color:var(--dim2);line-height:1.55;margin:6px 0 0}
+.note b{color:var(--dim);font-weight:600}
+.readout{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:12.5px;margin-top:10px}
+.readout div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.readout span:last-child{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{color:var(--dim);font-weight:500;font-size:11.5px;letter-spacing:.02em;border-bottom-color:#333a4b}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+td.n{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+td.act{color:var(--txt)}
+td.act small{display:block;color:var(--dim2);font-size:11px;line-height:1.4}
+.price-in{width:64px;text-align:center;padding:4px 5px;font-size:12.5px}
+
+.badge{display:inline-block;min-width:58px;padding:2px 7px;border-radius:999px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.badge.ok{background:rgba(45,212,191,.14);color:var(--ok);border:1px solid rgba(45,212,191,.3)}
+.badge.bad{background:rgba(255,107,94,.14);color:var(--bad);border:1px solid rgba(255,107,94,.32)}
+.badge.na{background:var(--panel2);color:var(--dim2);border:1px solid var(--line)}
+
+.verdict{border-radius:12px;padding:14px 16px;margin-bottom:18px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(45,212,191,.07),rgba(20,23,31,.9))}
+.verdict.warn{background:linear-gradient(135deg,rgba(255,107,94,.09),rgba(20,23,31,.9));border-color:rgba(255,107,94,.3)}
+.verdict .head{font-size:13px;font-weight:600;letter-spacing:.02em;margin-bottom:8px}
+.verdict .head.ok{color:var(--ok)}
+.verdict .head.bad{color:var(--bad)}
+.verdict ul{margin:0;padding-left:18px}
+.verdict li{margin:3px 0;color:var(--dim);font-size:12.5px}
+.verdict li b{color:var(--txt);font-family:ui-monospace,Menlo,Consolas,monospace}
+
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.kpi .k{font-size:11.5px;color:var(--dim);margin-bottom:4px}
+.kpi .v{font-size:18px;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.01em}
+.kpi .v small{font-size:11px;color:var(--dim2);margin-left:3px}
+
+.foot{color:var(--dim2);font-size:11.5px;line-height:1.75;margin-top:6px}
+.foot code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:11px}
+.pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;border:1px solid var(--line);color:var(--dim);margin-right:5px}
+h3{font-size:13px;color:var(--dim);margin:18px 0 8px;font-weight:600;letter-spacing:.03em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>灯境 · 定价与毛利计算器<span class="tag">Lampstage Unit Economics</span></h1>
+  <p class="sub">拖参数 → 实时算出<b>每个动作的成本</b>与<b>三档套餐的毛利</b>。价格按「最坏成本 ÷ (1 − 目标毛利)」向上取整倒推。<b>全部为公开标价口径，不含"网关折扣会一直在"的假设。</b></p>
+
+  <div class="verdict" id="verdict"></div>
+  <div class="kpi" id="kpi"></div>
+
+  <div class="grid">
+    <!-- 左：参数 -->
+    <div>
+      <div class="panel">
+        <h2>① 成本参数</h2>
+
+        <div class="row">
+          <label>汇率 USD → CNY</label>
+          <input type="number" id="usdCny" step="0.01" min="1" value="7.20">
+        </div>
+
+        <div class="row">
+          <label>图片成本系数 <span class="val" id="coefVal">×1.000</span></label>
+          <input type="range" id="imgCoef" min="0.15" max="4" step="0.005" value="1">
+        </div>
+        <div class="presets" id="coefPresets">
+          <button data-coef="1">官方标价 ×1.00</button>
+          <button data-coef="0.396">OpenLux 折扣档 ×0.40</button>
+          <button data-coef="1.923">OpenLux κ=0.50 ×1.92</button>
+          <button data-coef="3.675">OpenLux 最贵档 ×3.68</button>
+        </div>
+        <p class="note">系数 = 实付 ÷ 官方标价。换算成 OpenLux 分组倍率 κ：<code>系数 = 3.846 × κ</code>（nano banana 2.1，κ 区间 0.10295 ~ 0.95589）。</p>
+        <div class="readout" id="imgReadout"></div>
+
+        <div class="row" style="margin-top:14px">
+          <label>DeepSeek 计费时段</label>
+          <div class="seg" id="dsMode">
+            <button data-mode="peak" class="on">peak ×2</button>
+            <button data-mode="off">off-peak</button>
+          </div>
+        </div>
+        <p class="note">peak = 北京时间 09:00–12:00 与 14:00–18:00（周一至周五）。<b>国内营业时段全在 peak 里。</b></p>
+      </div>
+
+      <div class="panel">
+        <h2>② 视频（RunningHub H3）</h2>
+        <div class="row">
+          <label>成片时长（4–15 秒）<span class="val" id="cpsVal">3 段（5+5+5s）</span></label>
+          <input type="range" id="coinsPerSeg" min="4" max="15" step="1" value="15">
+        </div>
+        <div class="row">
+          <label>H3 币费率（实测 ≈50 币/秒）</label>
+          <input type="number" id="coinPerSecond" step="1" value="50">
+        </div>
+        <div class="row">
+          <label>RH 币单价 ¥/币</label>
+          <input type="number" id="rhCoinCny" step="0.000001" value="0.002778">
+        </div>
+        <div class="row">
+          <label>重试/超支缓冲 <span class="val" id="bufVal">+0%</span></label>
+          <input type="range" id="videoBuf" min="0" max="61" step="1" value="0">
+        </div>
+        <p class="note">分段规则照 <code>media.ts:51</code>：每段 <b>4–5 秒</b>、源片 <b>4–15 秒</b> ⇒ 一段成片最多 <b>3 段</b>。
+        每段 2 张参考图（首/尾帧各一）。<br>
+        <b>计费按段落时长线性（≈50 币/秒），不是每段固定价</b> —— 所以 11s 和 15s 都只有 3 段，成本只差 6%。</p>
+      </div>
+
+      <div class="panel">
+        <h2>③ 目标毛利</h2>
+        <div class="row">
+          <label>要求毛利 ≥ <span class="val" id="tmVal">30%</span></label>
+          <input type="range" id="targetMargin" min="10" max="70" step="1" value="30">
+        </div>
+        <div class="row">
+          <label>1 灯币面值 ¥</label>
+          <input type="number" id="coinValue" step="0.01" value="0.10">
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：结果 -->
+    <div>
+      <div class="panel">
+        <h2>④ 成本口径（每个动作）</h2>
+        <table id="costTable"></table>
+        <p class="note">「当前系数成本」随左侧滑块变化；「官方标价成本」固定在系数 ×1.00。<b>毛利一律按两者的较大值算（保守）。</b></p>
+      </div>
+
+      <div class="panel">
+        <h2>⑤ 价卡与三档套餐毛利</h2>
+        <table id="priceTable"></table>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button id="recalc" style="background:rgba(245,165,36,.14);border:1px solid var(--amber);color:var(--amber);border-radius:8px;padding:7px 14px;cursor:pointer;font-size:12.5px;font-family:inherit">价卡贴地板（三档全达标）</button>
+          <button id="reset" style="background:var(--panel2);border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:7px 14px;cursor:pointer;font-size:12.5px;font-family:inherit">恢复报告默认</button>
+        </div>
+        <p class="note">「最低灯币」= ceil( 保守成本 ÷ (1 − 目标毛利) ÷ <b>最便宜那一档的 ¥/币</b> )。<br>
+        <b>注意分母不是面值 ¥0.10，而是当前三档里最低的 ¥/币</b>——否则贴地板的价卡会在「大包」下掉到目标毛利以下。
+        价卡可以填得比它高（留重试余量），但不能低。想看含重试余量的地板，把左侧「重试/超支缓冲」调上去。</p>
+      </div>
+
+      <div class="panel">
+        <h2>⑥ 压力测试：OpenLux 分组倍率</h2>
+        <table id="stressTable"></table>
+        <p class="note">分组倍率是<b>唯一能把毛利打穿</b>的变量（跨度接近 10 倍）。这一列必须在你的 OpenLux 控制台确认。</p>
+      </div>
+
+      <div class="panel">
+        <h2>⑦ 套餐参数（可改）</h2>
+        <table id="packTable"></table>
+        <p class="note">约束：折扣不能深到让任何动作跌破目标毛利。当前最紧的是<b>视频</b>——它决定「每灯币最低收入」。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>口径与出处</h3>
+  <p class="foot">
+    <span class="pill">DeepSeek 官方定价页</span>flash peak in $0.30 / out $1.20 per 1M；off-peak in $0.15 / out $0.60。<br>
+    <span class="pill">token 计量</span>本人用生产密钥实测：英文 4.91 字符/token、中文 1.79、一张 361KB 商品图 ≈ 670 input tokens。<br>
+    <span class="pill">图片官方标价</span>nano banana 2.1 1K $0.0336；gpt-image-2 1K $0.025（Google / OpenAI 公开定价页）。<br>
+    <span class="pill">OpenLux 实价</span>公开端点 <code>/api/pricing</code> + <code>/api/ratio_config</code>：nano 标价 $0.12923/次 × 分组倍率，gpt-image-2-c $0.12/次 × 分组倍率。<br>
+    <span class="pill">RH 币</span>50 元 → 18,000 币 ⇒ <b>1 币 = ¥0.002778</b>（360 币/元）。<b>受控对照</b>：同天同工作流同分辨率下 <code>duration="4"</code> → 200 币、<code>duration="5"</code> → 248 币 ⇒ <b>≈50 币/秒</b>。<br>
+    <span class="pill">分段与参考图</span><code>media.ts:51</code> 每段 4–5 秒、上限 3 段；<code>processor.ts:94</code> 每段循环 opening/ending ⇒ <b>2 张/段</b>。<br>
+    <span class="pill">交付分辨率</span>H3 按 <code>resolution="768P"</code> 提交（<code>hypit-runner.ts:134</code>），但最终导出按 <b>720×1280</b> 校验（<code>media.ts:105</code>）。<br>
+    <span class="pill">待复核</span>早期<b>裸 API</b> 的 <code>submit_plus_1mp*</code> 报 420 / 478 币，是 svml 实测（200/248）的约 2 倍——但<b>提交路径不同、时长未知，不能直接比</b>。若真实是 ~450 币/段，把「H3 币费率」改成 <b>100</b> 即可看到后果（地板 57 → 83 币）。<br>
+    <span class="pill">报价 ≠ 成本</span><code>VIDEO_H3_SEGMENT_QUOTE_COINS=650</code> 是防超支的保守报价，<b>不能拿来算毛利</b>。<br>
+    <br>配套报告：<code>docs/research/2026-10-13-pricing-and-unit-economics.md</code>。金额按未舍入值累加后再显示。
+  </p>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- 常量（全部可追溯到出处，见页脚） ---------- */
+const K = {
+  coinValue: 0.10,
+  ds: {
+    peak:    { in: 0.30, out: 1.20 },   // $ / 1M tokens
+    offpeak: { in: 0.15, out: 0.60 },
+  },
+  llm: {                                 // tokens，实测口径
+    detect:  { in: 670,  out: 10   },   // 识别灯具（1 图）
+    profile: { in: 2000, out: 800  },   // 产品档案（纯文本）
+    planner: { in: 4500, out: 2000 },   // 提示词规划（2 图 + 文本）
+    quality: { in: 1500, out: 500  },   // 场景质检（1 图）
+    suggest: { in: 500,  out: 1500 },   // 场景推荐（纯文本）
+  },
+  imgOfficial: {                        // $ / 张，1K
+    nano: 0.0336,
+    gpt2: 0.025,
+  },
+  openluxList: {                        // $ / 次（公开端点）
+    nano: 0.12923,
+    gpt2c: 0.12,
+  },
+  ratioRange: { nano: [0.10295, 0.95589], gpt2c: [0.07353, 0.13787] },
+  // 视频：H3 按「段落时长」线性计费，不是每段固定价。
+  // 实测受控对照：duration=4 → 200 币；duration=5 → 248 币 ⇒ ≈50 币/秒。
+  video: { minSeconds: 4, maxSeconds: 15, coinPerSecond: 50, refPerSegment: 2 },
+};
+
+/** 复刻 apps/web/lib/video/media.ts:51 的 segmentTimeline()。
+ *  每段 4–5 秒，源片 4–15 秒 ⇒ 一段成片最多 3 段。 */
+function segmentTimeline(seconds) {
+  const out = [];
+  let covered = 0;
+  while (covered < seconds - 1e-6) {
+    const remaining = seconds - covered;
+    const duration = remaining <= 4 ? 4 : 5;
+    const start = Math.max(0, Math.min(covered, seconds - duration));
+    out.push({ duration, start, trimStart: Math.max(0, covered - start) });
+    covered = Math.min(seconds, start + duration);
+  }
+  return out;
+}
+
+/* ---------- 默认价卡（报告 §3.2） ---------- */
+const DEFAULT_CARD = { text: 1, nano: 4, gpt2: 3, video: 70 };
+const DEFAULT_PACKS = [
+  { id: "basic",    name: "体验包",  price: 30,  coins: 300  },
+  { id: "business", name: "标准包",  price: 99,  coins: 1050 },
+  { id: "factory",  name: "大包",    price: 299, coins: 3300 },
+];
+
+/* ---------- 状态 ---------- */
+const S = {
+  usdCny: 7.20,
+  imgCoef: 1.0,
+  dsMode: "peak",
+  videoSeconds: 15,
+  coinPerSecond: 50,
+  rhCoinCny: 0.002778,
+  videoBuf: 0,
+  targetMargin: 0.30,
+  coinValue: 0.10,
+  card: { ...DEFAULT_CARD },
+  packs: DEFAULT_PACKS.map(p => ({ ...p })),
+};
+
+/* ---------- 工具 ---------- */
+const y = v => v < 1 ? "¥" + v.toFixed(4) : "¥" + v.toFixed(2);
+const pct = v => (v * 100).toFixed(1) + "%";
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+function llmCost(key, mode, usdCny) {
+  const p = K.ds[mode === "peak" ? "peak" : "offpeak"];
+  const u = K.llm[key];
+  return (u.in * p.in + u.out * p.out) / 1e6 * usdCny;
+}
+
+/** 每个动作的成本（不随价卡变化） */
+function costs(coef, mode, usdCny, s) {
+  const img = m => K.imgOfficial[m] * coef * usdCny;
+
+  const textKeys = ["detect", "profile", "planner", "quality", "suggest"];
+  const textByKey = {};
+  textKeys.forEach(k => textByKey[k] = llmCost(k, mode, usdCny));
+  const textCost = Math.max(...textKeys.map(k => textByKey[k]));  // 最贵的文本动作 = planner
+
+  const imgActionLLM = llmCost("detect", mode, usdCny) + llmCost("quality", mode, usdCny);
+
+  const nano = img("nano") + imgActionLLM;
+  const gpt2 = img("gpt2") + imgActionLLM;
+
+  const segs = segmentTimeline(s.videoSeconds);
+  const segCoins = segs.reduce((a, x) => a + x.duration * s.coinPerSecond, 0) * (1 + s.videoBuf);
+  const refImages = segs.length * K.video.refPerSegment;
+  const videoLLM = llmCost("planner", mode, usdCny) + llmCost("detect", mode, usdCny);
+  const video = segCoins * s.rhCoinCny + refImages * img("nano") + videoLLM;
+
+  return {
+    text: { cost: textCost, detail: "识别 / 规划 / 推荐中最贵的一次", breakdown: { llm: textCost } },
+    nano: { cost: nano, detail: "1 张（含识别 + 质检的 LLM）", breakdown: { img: img("nano"), llm: imgActionLLM } },
+    gpt2: { cost: gpt2, detail: "1 张（含识别 + 质检的 LLM）", breakdown: { img: img("gpt2"), llm: imgActionLLM } },
+    video: {
+      cost: video, detail: `${s.videoSeconds}s = ${segs.length} 段 + ${refImages} 张参考图 + LLM`,
+      breakdown: { h3: segCoins * s.rhCoinCny, ref: refImages * img("nano"), llm: videoLLM },
+      segCoins, segHours: segs, refImages,
+    },
+  };
+}
+
+const ACTION_META = [
+  { key: "text",  label: "文本动作", sub: "识别 / 规划 / 推荐" },
+  { key: "nano",  label: "图片 nano banana 2.1", sub: "1K，默认模型" },
+  { key: "gpt2",  label: "图片 gpt-image-2", sub: "1K，备用模型" },
+  { key: "video", label: () => `视频 ${S.videoSeconds}s 成片`, sub: () => {
+    const segs = segmentTimeline(S.videoSeconds);
+    return `${segs.length} 段（${segs.map(x => x.duration).join("+")}s） + ${segs.length * 2} 张参考图`;
+  } },
+];
+const metaLabel = a => typeof a.label === "function" ? a.label() : a.label;
+const metaSub   = a => typeof a.sub === "function" ? a.sub() : a.sub;
+
+/* ---------- 渲染 ---------- */
+function render() {
+  const cur = costs(S.imgCoef, S.dsMode, S.usdCny, S);
+  const off = costs(1.0,      S.dsMode, S.usdCny, S);   // 官方标价口径
+  const cons = {};                                       // 保守成本 = 两者较大
+  ACTION_META.forEach(a => cons[a.key] = Math.max(cur[a.key].cost, off[a.key].cost));
+
+  /* —— 参数读数 —— */
+  document.getElementById("coefVal").textContent = "×" + S.imgCoef.toFixed(3);
+  const segPlan = segmentTimeline(S.videoSeconds);
+  document.getElementById("cpsVal").textContent = `${segPlan.length} 段（${segPlan.map(x => x.duration).join("+")}s）`;
+  document.getElementById("bufVal").textContent = "+" + S.videoBuf * 100 + "%";
+  document.getElementById("tmVal").textContent = (S.targetMargin * 100).toFixed(0) + "%";
+
+  const nanoPerImg = K.imgOfficial.nano * S.imgCoef * S.usdCny;
+  const gpt2PerImg = K.imgOfficial.gpt2 * S.imgCoef * S.usdCny;
+  const kappa = S.imgCoef * K.imgOfficial.nano / K.openluxList.nano;  // 反推 κ
+  document.getElementById("imgReadout").innerHTML =
+    `<div><span>nano banana 2.1 / 张</span><span>${y(nanoPerImg)}</span></div>` +
+    `<div><span>gpt-image-2 / 张</span><span>${y(gpt2PerImg)}</span></div>` +
+    `<div><span>等价 OpenLux 分组倍率 κ</span><span>${kappa.toFixed(5)}</span></div>` +
+    `<div><span>官方标价（对照）</span><span>${y(K.imgOfficial.nano * S.usdCny)} / ${y(K.imgOfficial.gpt2 * S.usdCny)}</span></div>`;
+
+  /* —— 成本表 —— */
+  let ch = `<thead><tr><th>动作</th><th>当前系数成本</th><th>官方标价成本</th><th>保守成本</th><th>构成</th></tr></thead><tbody>`;
+  ACTION_META.forEach(a => {
+    const c = cur[a.key], o = off[a.key];
+    let comp = "";
+    if (a.key === "video") {
+      comp = `H3 ${y(c.breakdown.h3)} · 参考图 ${y(c.breakdown.ref)} · LLM ${y(c.breakdown.llm)}`;
+    } else if (a.key === "text") {
+      comp = `LLM ${y(c.breakdown.llm)}`;
+    } else {
+      comp = `图 ${y(c.breakdown.img)} · LLM ${y(c.breakdown.llm)}`;
+    }
+    ch += `<tr><td class="act">${metaLabel(a)}<small>${metaSub(a)}</small></td>` +
+          `<td class="n">${y(c.cost)}</td>` +
+          `<td class="n">${y(o.cost)}</td>` +
+          `<td class="n" style="color:var(--amber)">${y(cons[a.key])}</td>` +
+          `<td class="n" style="color:var(--dim2);font-size:11px">${comp}</td></tr>`;
+  });
+  // 视频一行补充"每段币数"信息
+  ch += `</tbody>`;
+  document.getElementById("costTable").innerHTML = ch;
+
+  /* —— 价卡与套餐毛利 —— */
+  let ph = `<thead><tr><th>动作</th><th>灯币</th><th>面值售价</th><th>最低灯币</th>`;
+  S.packs.forEach(p => ph += `<th>${p.name}<br><span style="color:var(--dim2);font-weight:400">¥${(p.price / p.coins).toFixed(4)}/币</span></th>`);
+  ph += `</tr></thead><tbody>`;
+
+  /* 关键：整张价卡要同时满足三档套餐，所以要按「最便宜的那一档」（大包）来定地板，
+     而不是按 1 灯币 = ¥0.10 的面值。否则贴地板的价卡在大包下会掉到 30% 以下。 */
+  const minPerCoin = Math.min(...S.packs.map(p => p.price / p.coins));
+
+  let minPerCoinNeed = 0;   // 给定当前价卡，满足目标毛利所需的每币最低收入
+  ACTION_META.forEach(a => {
+    const c = cons[a.key];
+    const floor = Math.ceil(c / (1 - S.targetMargin) / minPerCoin);
+    const need = c / (1 - S.targetMargin) / S.card[a.key];
+    minPerCoinNeed = Math.max(minPerCoinNeed, need);
+
+    const face = S.card[a.key] * S.coinValue;
+    ph += `<tr><td class="act">${metaLabel(a)}<small>${metaSub(a)}</small></td>` +
+          `<td><input class="price-in n" type="number" min="1" step="1" value="${S.card[a.key]}" data-card="${a.key}"></td>` +
+          `<td class="n">${y(face)}</td>` +
+          `<td class="n" style="color:${S.card[a.key] >= floor ? "var(--ok)" : "var(--bad)"}">${floor}${S.card[a.key] >= floor ? "" : " ⚠"}</td>`;
+    S.packs.forEach(p => {
+      const perCoin = p.price / p.coins;
+      const revenue = S.card[a.key] * perCoin;
+      const m = 1 - c / revenue;
+      ph += `<td><span class="badge ${m >= S.targetMargin ? "ok" : "bad"}">${pct(m)}</span></td>`;
+    });
+    ph += `</tr>`;
+  });
+  ph += `</tbody>`;
+  document.getElementById("priceTable").innerHTML = ph;
+
+  /* —— 压力测试 —— */
+  const rows = [
+    { name: "OpenLux 最低档", kappa: 0.10295 },
+    { name: "OpenLux κ=0.30", kappa: 0.30 },
+    { name: "OpenLux κ=0.50", kappa: 0.50 },
+    { name: "官方标价（≈κ0.26）", kappa: K.imgOfficial.nano / K.openluxList.nano },
+    { name: "OpenLux κ=0.80", kappa: 0.80 },
+    { name: "OpenLux 最高档", kappa: 0.95589 },
+  ];
+  let sh = `<thead><tr><th>场景</th><th>图片系数</th><th>nano ¥/张</th><th>视频 ${S.videoSeconds}s 成本</th><th>视频毛利@大包</th><th>图片毛利@大包</th></tr></thead><tbody>`;
+  rows.forEach(r => {
+    const coef = r.kappa * K.openluxList.nano / K.imgOfficial.nano;
+    const cc = costs(coef, S.dsMode, S.usdCny, S);
+    const mVideo = 1 - cc.video.cost / (S.card.video * (S.packs[2].price / S.packs[2].coins));
+    const mImg = 1 - cc.nano.cost / (S.card.nano * (S.packs[2].price / S.packs[2].coins));
+    const hl = Math.abs(coef - S.imgCoef) < 1e-9;
+    sh += `<tr style="${hl ? "background:rgba(245,165,36,.07)" : ""}">` +
+          `<td class="act">${r.name}${hl ? " <span style='color:var(--amber)'>← 当前</span>" : ""}</td>` +
+          `<td class="n">×${coef.toFixed(3)}</td>` +
+          `<td class="n">${y(K.imgOfficial.nano * coef * S.usdCny)}</td>` +
+          `<td class="n">${y(cc.video.cost)}</td>` +
+          `<td><span class="badge ${mVideo >= S.targetMargin ? "ok" : "bad"}">${pct(mVideo)}</span></td>` +
+          `<td><span class="badge ${mImg >= S.targetMargin ? "ok" : "bad"}">${pct(mImg)}</span></td></tr>`;
+  });
+  sh += `</tbody>`;
+  document.getElementById("stressTable").innerHTML = sh;
+
+  /* —— 套餐参数 —— */
+  let kh = `<thead><tr><th>套餐</th><th>价格 ¥</th><th>灯币</th><th>¥/灯币</th><th>折扣</th></tr></thead><tbody>`;
+  S.packs.forEach((p, i) => {
+    const perCoin = p.price / p.coins;
+    const disc = 1 - perCoin / S.coinValue;
+    kh += `<tr><td class="act">${p.name}</td>` +
+          `<td><input class="price-in n" type="number" step="1" min="1" value="${p.price}" data-pack="${i}" data-f="price"></td>` +
+          `<td><input class="price-in n" type="number" step="10" min="1" value="${p.coins}" data-pack="${i}" data-f="coins"></td>` +
+          `<td class="n" style="color:${perCoin >= minPerCoinNeed ? "var(--ok)" : "var(--bad)"}">${perCoin.toFixed(4)}</td>` +
+          `<td class="n">${(disc * 100).toFixed(1)}%</td></tr>`;
+  });
+  kh += `</tbody>`;
+  document.getElementById("packTable").innerHTML = kh;
+
+  /* —— KPI —— */
+  const best = S.packs[2];
+  const perCoinBest = best.price / best.coins;
+  const allMargins = [];
+  ACTION_META.forEach(a => S.packs.forEach(p => allMargins.push(1 - cons[a.key] / (S.card[a.key] * (p.price / p.coins)))));
+  const worst = Math.min(...allMargins);
+  const imgPer30 = Math.floor(S.packs[0].coins / S.card.nano);
+  const vidPer30 = Math.floor(S.packs[0].coins / S.card.video);
+
+  document.getElementById("kpi").innerHTML = `
+    <div class="box"><div class="k">最低每币收入（约束）</div><div class="v">${"¥" + minPerCoinNeed.toFixed(4)}<small>/币</small></div></div>
+    <div class="box"><div class="k">大包实际每币收入</div><div class="v" style="color:${perCoinBest >= minPerCoinNeed ? "var(--ok)" : "var(--bad)"}">${"¥" + perCoinBest.toFixed(4)}<small>/币</small></div></div>
+    <div class="box"><div class="k">全组合最低毛利</div><div class="v" style="color:${worst >= S.targetMargin ? "var(--ok)" : "var(--bad)"}">${pct(worst)}</div></div>
+    <div class="box"><div class="k">¥30 体验包能出</div><div class="v">${vidPer30}<small>条视频 / ${imgPer30} 张图</small></div></div>
+    <div class="box"><div class="k">视频 H3 币数（含缓冲）</div><div class="v">${Math.round(cur.video.segCoins)}<small>币 ≈ ${y(cur.video.breakdown.h3)}</small></div></div>
+  `;
+
+  /* —— 结论 —— */
+  const pass = worst >= S.targetMargin;
+  const vd = document.getElementById("verdict");
+  vd.className = "verdict" + (pass ? "" : " warn");
+  const tight = ACTION_META.slice().sort((a, b) => {
+    const ma = 1 - cons[a.key] / (S.card[a.key] * perCoinBest);
+    const mb = 1 - cons[b.key] / (S.card[b.key] * perCoinBest);
+    return ma - mb;
+  })[0];
+  const tightM = 1 - cons[tight.key] / (S.card[tight.key] * perCoinBest);
+  vd.innerHTML =
+    `<div class="head ${pass ? "ok" : "bad"}">${pass ? "✓ 达标" : "✗ 未达标"}：4 个动作 × 3 档套餐共 12 组，最低毛利 ${pct(worst)}（要求 ≥${(S.targetMargin * 100).toFixed(0)}%）</div>
+     <ul>
+       <li>最紧的是 <b>${metaLabel(tight)}</b>：在大包价（<b>¥${perCoinBest.toFixed(4)}/币</b>）下毛利 <b>${pct(tightM)}</b>。</li>
+       <li>它决定了「每灯币最低收入 ≥ <b>¥${minPerCoinNeed.toFixed(4)}</b>」。当前大包是 <b>¥${perCoinBest.toFixed(4)}</b>，${perCoinBest >= minPerCoinNeed ? "有安全垫" : "<b>不够，必须提价或减小折扣</b>"}。</li>
+       <li>成本口径：图片 <b>${y(K.imgOfficial.nano * S.imgCoef * S.usdCny)}</b>/张（系数 ×${S.imgCoef.toFixed(3)}，等价 κ=${kappa.toFixed(5)}）；${S.videoSeconds}s 视频 <b>${y(cons.video)}</b>/条（${segPlan.length} 段 + ${segPlan.length * 2} 张参考图）。</li>
+       <li>${S.imgCoef > 1.5 ? "<b>警告：当前图片系数已超出官方标价很多</b>——若这是 OpenLux 实际分组，价卡必须上调，否则亏。" : "当前价格建立在「图片成本 ≤ 官方标价」上，无需依赖任何网关折扣。"}</li>
+     </ul>`;
+
+  /* —— 回填价卡输入事件（渲染后重绑） —— */
+  document.querySelectorAll("[data-card]").forEach(inp => {
+    inp.addEventListener("input", e => {
+      const k = e.target.dataset.card;
+      const v = clamp(parseInt(e.target.value || "0", 10) || 0, 0, 99999);
+      S.card[k] = v;
+      render();
+    });
+  });
+  document.querySelectorAll("[data-pack]").forEach(inp => {
+    inp.addEventListener("input", e => {
+      const i = +e.target.dataset.pack, f = e.target.dataset.f;
+      const v = parseFloat(e.target.value || "0") || 0;
+      S.packs[i][f] = Math.max(f === "coins" ? 1 : 0, v);
+      render();
+    });
+  });
+  syncPresets();
+}
+
+function syncPresets() {
+  document.querySelectorAll("#coefPresets button").forEach(b => {
+    b.classList.toggle("on", Math.abs(parseFloat(b.dataset.coef) - S.imgCoef) < 1e-6);
+  });
+  document.querySelectorAll("#dsMode button").forEach(b => {
+    b.classList.toggle("on", b.dataset.mode === S.dsMode);
+  });
+}
+
+/* ---------- 绑定 ---------- */
+function bind(id, fn) { document.getElementById(id).addEventListener("input", fn); }
+
+bind("usdCny", e => { S.usdCny = clamp(parseFloat(e.target.value) || 7.2, 1, 20); render(); });
+bind("imgCoef", e => { S.imgCoef = parseFloat(e.target.value); render(); });
+bind("coinsPerSeg", e => { S.videoSeconds = clamp(parseInt(e.target.value, 10) || 15, K.video.minSeconds, K.video.maxSeconds); render(); });
+bind("coinPerSecond", e => { S.coinPerSecond = clamp(parseFloat(e.target.value) || 50, 10, 500); render(); });
+bind("rhCoinCny", e => { S.rhCoinCny = clamp(parseFloat(e.target.value) || 0.002778, 0.0001, 0.1); render(); });
+bind("videoBuf", e => { S.videoBuf = parseFloat(e.target.value) / 100; render(); });
+bind("targetMargin", e => { S.targetMargin = parseFloat(e.target.value) / 100; render(); });
+bind("coinValue", e => { S.coinValue = clamp(parseFloat(e.target.value) || 0.1, 0.01, 10); render(); });
+
+document.querySelectorAll("#coefPresets button").forEach(b => {
+  b.addEventListener("click", () => {
+    S.imgCoef = parseFloat(b.dataset.coef);
+    document.getElementById("imgCoef").value = S.imgCoef;
+    render();
+  });
+});
+document.querySelectorAll("#dsMode button").forEach(b => {
+  b.addEventListener("click", () => { S.dsMode = b.dataset.mode; render(); });
+});
+
+document.getElementById("recalc").addEventListener("click", () => {
+  const cur = costs(S.imgCoef, S.dsMode, S.usdCny, S);
+  const off = costs(1.0, S.dsMode, S.usdCny, S);
+  // 地板按「最便宜那一档」定，这样三档套餐同时达标。
+  const minPerCoin = Math.min(...S.packs.map(p => p.price / p.coins));
+  ACTION_META.forEach(a => {
+    const c = Math.max(cur[a.key].cost, off[a.key].cost);
+    S.card[a.key] = Math.max(1, Math.ceil(c / (1 - S.targetMargin) / minPerCoin));
+  });
+  render();
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  S.usdCny = 7.20; S.imgCoef = 1.0; S.dsMode = "peak";
+  S.videoSeconds = 15; S.coinPerSecond = 50; S.rhCoinCny = 0.002778; S.videoBuf = 0;
+  S.targetMargin = 0.30; S.coinValue = 0.10;
+  S.card = { ...DEFAULT_CARD };
+  S.packs = DEFAULT_PACKS.map(p => ({ ...p }));
+  document.getElementById("usdCny").value = 7.20;
+  document.getElementById("imgCoef").value = 1;
+  document.getElementById("coinsPerSeg").value = 15;
+  document.getElementById("coinPerSecond").value = 50;
+  document.getElementById("rhCoinCny").value = 0.002778;
+  document.getElementById("videoBuf").value = 0;
+  document.getElementById("targetMargin").value = 30;
+  document.getElementById("coinValue").value = 0.10;
+  render();
+});
+
+syncPresets();
+render();
+</script>
+</body>
+</html>

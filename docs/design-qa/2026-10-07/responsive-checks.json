@@ -1,0 +1,239 @@
+[
+  {
+    "route": "home",
+    "width": 1440,
+    "height": 1024,
+    "images": [
+      {
+        "alt": "客厅",
+        "loaded": true
+      },
+      {
+        "alt": "餐厅",
+        "loaded": true
+      },
+      {
+        "alt": "阅读角",
+        "loaded": true
+      }
+    ],
+    "scrollWidth": 1425,
+    "title": "给你的产品，一个有氛围的场景。",
+    "viewport": 1440
+  },
+  {
+    "route": "cases",
+    "width": 1440,
+    "height": 1024,
+    "images": [
+      {
+        "alt": "客厅",
+        "loaded": false
+      },
+      {
+        "alt": "餐厅",
+        "loaded": false
+      },
+      {
+        "alt": "阅读角",
+        "loaded": false
+      },
+      {
+        "alt": "卧室",
+        "loaded": false
+      },
+      {
+        "alt": "酒店",
+        "loaded": false
+      }
+    ],
+    "scrollWidth": 1425,
+    "title": "场景示例",
+    "viewport": 1440
+  },
+  {
+    "route": "help",
+    "width": 1440,
+    "height": 1024,
+    "images": [],
+    "scrollWidth": 1425,
+    "title": "从商品图，到合适的场景",
+    "viewport": 1440
+  },
+  {
+    "route": "credits",
+    "width": 1440,
+    "height": 1024,
+    "images": [],
+    "scrollWidth": 1425,
+    "title": "额度与套餐",
+    "viewport": 1440
+  },
+  {
+    "route": "my",
+    "width": 1440,
+    "height": 1024,
+    "images": [],
+    "scrollWidth": 1440,
+    "title": "我的作品",
+    "viewport": 1440
+  },
+  {
+    "route": "home",
+    "width": 778,
+    "height": 1024,
+    "images": [
+      {
+        "alt": "客厅",
+        "loaded": true
+      },
+      {
+        "alt": "餐厅",
+        "loaded": false
+      },
+      {
+        "alt": "阅读角",
+        "loaded": false
+      }
+    ],
+    "scrollWidth": 763,
+    "title": "给你的产品，一个有氛围的场景。",
+    "viewport": 778
+  },
+  {
+    "route": "cases",
+    "width": 778,
+    "height": 1024,
+    "images": [
+      {
+        "alt": "客厅",
+        "loaded": true
+      },
+      {
+        "alt": "餐厅",
+        "loaded": true
+      },
+      {
+        "alt": "阅读角",
+        "loaded": true
+      },
+      {
+        "alt": "卧室",
+        "loaded": false
+      },
+      {
+        "alt": "酒店",
+        "loaded": false
+      }
+    ],
+    "scrollWidth": 763,
+    "title": "场景示例",
+    "viewport": 778
+  },
+  {
+    "route": "help",
+    "width": 778,
+    "height": 1024,
+    "images": [],
+    "scrollWidth": 763,
+    "title": "从商品图，到合适的场景",
+    "viewport": 778
+  },
+  {
+    "route": "credits",
+    "width": 778,
+    "height": 1024,
+    "images": [],
+    "scrollWidth": 763,
+    "title": "额度与套餐",
+    "viewport": 778
+  },
+  {
+    "route": "my",
+    "width": 778,
+    "height": 1024,
+    "images": [],
+    "scrollWidth": 778,
+    "title": "我的作品",
+    "viewport": 778
+  },
+  {
+    "route": "home",
+    "width": 390,
+    "height": 844,
+    "images": [
+      {
+        "alt": "客厅",
+        "loaded": true
+      },
+      {
+        "alt": "餐厅",
+        "loaded": false
+      },
+      {
+        "alt": "阅读角",
+        "loaded": false
+      }
+    ],
+    "scrollWidth": 375,
+    "title": "给你的产品，一个有氛围的场景。",
+    "viewport": 390
+  },
+  {
+    "route": "cases",
+    "width": 390,
+    "height": 844,
+    "images": [
+      {
+        "alt": "客厅",
+        "loaded": true
+      },
+      {
+        "alt": "餐厅",
+        "loaded": true
+      },
+      {
+        "alt": "阅读角",
+        "loaded": true
+      },
+      {
+        "alt": "卧室",
+        "loaded": false
+      },
+      {
+        "alt": "酒店",
+        "loaded": false
+      }
+    ],
+    "scrollWidth": 375,
+    "title": "场景示例",
+    "viewport": 390
+  },
+  {
+    "route": "help",
+    "width": 390,
+    "height": 844,
+    "images": [],
+    "scrollWidth": 375,
+    "title": "从商品图，到合适的场景",
+    "viewport": 390
+  },
+  {
+    "route": "credits",
+    "width": 390,
+    "height": 844,
+    "images": [],
+    "scrollWidth": 375,
+    "title": "额度与套餐",
+    "viewport": 390
+  },
+  {
+    "route": "my",
+    "width": 390,
+    "height": 844,
+    "images": [],
+    "scrollWidth": 390,
+    "title": "我的作品",
+    "viewport": 390
+  }
+]

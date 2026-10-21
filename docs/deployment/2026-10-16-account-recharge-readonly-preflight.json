@@ -1,0 +1,163 @@
+{
+  "captured_at": "2026-10-16T06:28:52.279114+00:00",
+  "scope": "readonly_preflight_only",
+  "baseline_release": "20261016-image-multi-reference-01",
+  "containers": {
+    "web": {
+      "id": "4e665525d9920f23d8146860349a72483b4f4fabd7ae82cecbfeb48ee97a3674",
+      "image": "sha256:b005929dfad6bcadb70421f192016d82738de800e9949f7993f52f349bd45824",
+      "state": "running",
+      "restart_count": 0,
+      "unchanged_since_release": true
+    },
+    "worker": {
+      "id": "cc903ebe432c892b06d3d6ebecce4cbbf50aaa28d13ac9878acd49c8850fc962",
+      "image": "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643",
+      "state": "running",
+      "restart_count": 0,
+      "unchanged_since_release": true
+    },
+    "db": {
+      "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+      "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+      "state": "running",
+      "restart_count": 0,
+      "unchanged_since_release": true
+    },
+    "edge": {
+      "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+      "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+      "state": "running",
+      "restart_count": 0,
+      "unchanged_since_release": true
+    }
+  },
+  "source": {
+    "checked_paths": 333,
+    "mismatches": []
+  },
+  "running_web_source": {
+    "checked_paths": 331,
+    "mismatches": []
+  },
+  "configuration": {
+    "matches_last_release": true,
+    "changed_paths": []
+  },
+  "payment_environment": {
+    "source": "running_web_container_Config.Env",
+    "configured": {
+      "XUNHUPAY_APPID": false,
+      "XUNHUPAY_APPSECRET": false,
+      "PUBLIC_BASE_URL": true,
+      "XUNHUPAY_GATEWAY": false
+    },
+    "PUBLIC_BASE_URL_equals_https_lampstage_com": true,
+    "gateway_hostname": null,
+    "gateway_matches_official_documented_allowlist": null,
+    "gateway_equals_repository_fixed_endpoint": null,
+    "official_gateway_source": "https://www.xunhupay.com/doc/api/pay.html",
+    "current_source_uses_gateway_env_override": false,
+    "fixed_gateway_hostname": "api.xunhupay.com",
+    "credentials_authenticated": false,
+    "authenticated_endpoint_called": false,
+    "credential_verification_status": "not_tested"
+  },
+  "database": {
+    "video": [
+      {
+        "status": "attention",
+        "n": 3
+      },
+      {
+        "status": "cancelled",
+        "n": 6
+      },
+      {
+        "status": "completed",
+        "n": 2
+      },
+      {
+        "status": "review",
+        "n": 6
+      }
+    ],
+    "images": [
+      {
+        "status": "completed",
+        "n": 5
+      }
+    ],
+    "leases": 0,
+    "permits": [
+      {
+        "status": "released",
+        "n": 9
+      }
+    ],
+    "worker": {
+      "heartbeat_at": "2026-10-16T06:28:51.576",
+      "image_ready": true,
+      "video_ready": true,
+      "sixref_ready": true,
+      "age_seconds": 1
+    },
+    "recharge_orders": [],
+    "recharge_order_total": 0,
+    "recharge_credit_transactions": 0,
+    "recharge_credit_transactions_filter": "type='grant' AND note LIKE 'recharge:%'"
+  },
+  "activity": {
+    "inflight_images": 0,
+    "active_or_queued_videos": 0,
+    "video_leases": 0,
+    "active_permits": 0,
+    "idle": true,
+    "worker_fresh_and_ready": true
+  },
+  "resources": {
+    "df_percent": 85,
+    "disk_available_bytes": 9553043456,
+    "memory": {
+      "MemTotal": 3833405440,
+      "MemAvailable": 2306502656,
+      "SwapTotal": 0
+    },
+    "warning_at_80_percent": true,
+    "stop_at_90_percent_or_under_5GiB": false
+  },
+  "public_health": {
+    "checked": true,
+    "http_status": 200,
+    "ready": true
+  },
+  "actions": {
+    "production_files_written": false,
+    "configuration_changed": false,
+    "services_restarted": false,
+    "build_or_release": false,
+    "database_write_commands": false,
+    "order_created": false,
+    "payment_provider_called": false,
+    "paid_upstream_called": false
+  },
+  "payment_contract_source_verification": {
+    "source": "production_repository_verified_against_current_release",
+    "hashes_match": {
+      "apps/web/lib/xunhupay.ts": true,
+      "apps/web/prisma/schema.prisma": true,
+      "apps/web/app/api/recharge/notify/route.ts": true
+    },
+    "uses_fixed_gateway": true,
+    "uses_gateway_env": false,
+    "recharge_grant_type": true,
+    "recharge_note_prefix": true
+  },
+  "delegation": {
+    "task": "audit_recharge_preflight_contract",
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "evidence": "actual collaboration.spawn_agent parameters",
+    "scope": "read-only local schema and payment contract audit"
+  }
+}

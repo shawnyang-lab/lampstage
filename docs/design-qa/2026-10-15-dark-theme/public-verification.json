@@ -1,0 +1,69 @@
+{
+  "verified_at": "2026-10-15T06:31:15.624817+00:00",
+  "results": [
+    {
+      "domain": "lampstage.com",
+      "status": 200,
+      "dark_css": true,
+      "white_wordmark": true
+    },
+    {
+      "domain": "www.lampstage.com",
+      "status": 200,
+      "dark_css": true,
+      "white_wordmark": true
+    },
+    {
+      "asset": "lampstage-white.svg",
+      "status": 200,
+      "bytes": 1688,
+      "sha256": "09258dbb86c662c45eeb9a1ea43c852784f94de696588df81369e0c17bc0c067",
+      "content_type": "image/svg+xml"
+    },
+    {
+      "asset": "lampstage-white.webm",
+      "status": 200,
+      "bytes": 1312192,
+      "sha256": "24745510461f6a4dbb22287265cbdd983c403f641768e541c4488ce805a02fee",
+      "content_type": "video/webm"
+    },
+    {
+      "asset": "lampstage-white.webm",
+      "range_status": 206,
+      "content_range": "bytes 0-127/1312192"
+    },
+    {
+      "route": "/api/v1/health",
+      "status": 200,
+      "checks": {
+        "database": "ready",
+        "api_keys": "ready"
+      }
+    },
+    {
+      "route": "/api/v1/capabilities",
+      "status": 200,
+      "six_reference_capability_present": true
+    },
+    {
+      "route": "/developers",
+      "status": 200
+    },
+    {
+      "route": "/help",
+      "status": 200
+    },
+    {
+      "route": "/account",
+      "status": 200
+    },
+    {
+      "route": "/privacy",
+      "status": 200
+    },
+    {
+      "route": "/terms",
+      "status": 200
+    }
+  ]
+}

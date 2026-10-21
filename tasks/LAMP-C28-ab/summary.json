@@ -1,0 +1,259 @@
+{
+  "createdAt": "2026-06-30T03:21:25.912Z",
+  "products": [
+    {
+      "id": "crystal_chandelier",
+      "name": "90cm crystal chandelier",
+      "size": "large",
+      "sourceFile": ".codex-tmp/lamp-c9-ab/source-prod_crystal_chandelier.png",
+      "source": "/c28-products/source-prod_crystal_chandelier.png",
+      "material": "crystal and polished metal multi-arm chandelier",
+      "targetAudience": "modern_luxury"
+    },
+    {
+      "id": "table_classic",
+      "name": "45cm classic fabric shade lamp",
+      "size": "medium",
+      "sourceFile": ".codex-tmp/lamp-c9-ab/source-prod_table_classic.png",
+      "source": "/c28-products/source-prod_table_classic.png",
+      "material": "cream fabric shade and classic warm metal base",
+      "targetAudience": "french"
+    }
+  ],
+  "shots": [
+    {
+      "id": "dining_day",
+      "sceneType": "dining_room",
+      "timeOfDay": "daylight",
+      "room": "/scene-refs-v2/dining_offcenter_no_lamp.jpg"
+    },
+    {
+      "id": "living_dusk",
+      "sceneType": "living_room",
+      "timeOfDay": "dusk",
+      "room": "/scene-refs-v2/living_offcenter_no_lamp.jpg"
+    },
+    {
+      "id": "bedroom_day",
+      "sceneType": "bedroom",
+      "timeOfDay": "daylight",
+      "room": "/scene-refs-v2/bedroom_offcenter_no_lamp.jpg"
+    },
+    {
+      "id": "entry_dusk",
+      "sceneType": "entryway",
+      "timeOfDay": "dusk",
+      "room": "/scene-refs-v2/entryway_offcenter_no_lamp.jpg"
+    }
+  ],
+  "records": [
+    {
+      "product": "crystal_chandelier",
+      "productName": "90cm crystal chandelier",
+      "productSize": "large",
+      "shot": "dining_day",
+      "sceneType": "dining_room",
+      "timeOfDay": "daylight",
+      "mode": "single",
+      "file": "tasks/LAMP-C28-ab/single/crystal_chandelier-dining_day-single.jpg",
+      "durationMs": 12252,
+      "prompt": "Photoreal dining room interior photograph, soft natural daylight from large windows, bright but realistic shadows. Create a complete furnished room from text: sofa or main furniture, rug, side table, plants, wall art and realistic ceiling geometry. Install the reference product as a crystal and polished metal multi-arm chandelier; preserve its silhouette, material, color, number of arms/shades and proportions. The lamp must be a natural installed fixture, not a hero product render; keep it smaller than nearby furniture and placed where the room logic requires. Real camera, 35mm lens, eye-level oblique view, no text, no watermark.",
+      "roomReference": ""
+    },
+    {
+      "product": "crystal_chandelier",
+      "productName": "90cm crystal chandelier",
+      "productSize": "large",
+      "shot": "dining_day",
+      "sceneType": "dining_room",
+      "timeOfDay": "daylight",
+      "mode": "dual",
+      "file": "tasks/LAMP-C28-ab/dual/crystal_chandelier-dining_day-dual.jpg",
+      "durationMs": 11351,
+      "prompt": "Image 1 is the locked room reference. Keep its room layout, camera angle, furniture, wall color, flooring, ceiling geometry and daylight lighting. Image 2 is only the product reference. Add the crystal and polished metal multi-arm chandelier exactly as shown, preserving silhouette, material, color, number of arms/shades and proportions. Place it naturally in the room as an installed fixture with realistic scale, contact shadows and ambient tint; it should not become an oversized centered hero object. Blend edges, grain, depth of field and shadows so it looks photographed in the room. No text, no watermark.",
+      "roomReference": "/scene-refs-v2/dining_offcenter_no_lamp.jpg"
+    },
+    {
+      "product": "crystal_chandelier",
+      "productName": "90cm crystal chandelier",
+      "productSize": "large",
+      "shot": "living_dusk",
+      "sceneType": "living_room",
+      "timeOfDay": "dusk",
+      "mode": "single",
+      "file": "tasks/LAMP-C28-ab/single/crystal_chandelier-living_dusk-single.jpg",
+      "durationMs": 7597,
+      "prompt": "Photoreal living room interior photograph, warm ambient dusk light, blue-grey sky outside the windows, soft interior shadows. Create a complete furnished room from text: sofa or main furniture, rug, side table, plants, wall art and realistic ceiling geometry. Install the reference product as a crystal and polished metal multi-arm chandelier; preserve its silhouette, material, color, number of arms/shades and proportions. The lamp must be a natural installed fixture, not a hero product render; keep it smaller than nearby furniture and placed where the room logic requires. Real camera, 35mm lens, eye-level oblique view, no text, no watermark.",
+      "roomReference": ""
+    },
+    {
+      "product": "crystal_chandelier",
+      "productName": "90cm crystal chandelier",
+      "productSize": "large",
+      "shot": "living_dusk",
+      "sceneType": "living_room",
+      "timeOfDay": "dusk",
+      "mode": "dual",
+      "file": "tasks/LAMP-C28-ab/dual/crystal_chandelier-living_dusk-dual.jpg",
+      "durationMs": 11780,
+      "prompt": "Image 1 is the locked room reference. Keep its room layout, camera angle, furniture, wall color, flooring, ceiling geometry and dusk lighting. Image 2 is only the product reference. Add the crystal and polished metal multi-arm chandelier exactly as shown, preserving silhouette, material, color, number of arms/shades and proportions. Place it naturally in the room as an installed fixture with realistic scale, contact shadows and ambient tint; it should not become an oversized centered hero object. Blend edges, grain, depth of field and shadows so it looks photographed in the room. No text, no watermark.",
+      "roomReference": "/scene-refs-v2/living_offcenter_no_lamp.jpg"
+    },
+    {
+      "product": "crystal_chandelier",
+      "productName": "90cm crystal chandelier",
+      "productSize": "large",
+      "shot": "bedroom_day",
+      "sceneType": "bedroom",
+      "timeOfDay": "daylight",
+      "mode": "single",
+      "file": "tasks/LAMP-C28-ab/single/crystal_chandelier-bedroom_day-single.png",
+      "durationMs": 23411,
+      "prompt": "Photoreal bedroom interior photograph, soft natural daylight from large windows, bright but realistic shadows. Create a complete furnished room from text: sofa or main furniture, rug, side table, plants, wall art and realistic ceiling geometry. Install the reference product as a crystal and polished metal multi-arm chandelier; preserve its silhouette, material, color, number of arms/shades and proportions. The lamp must be a natural installed fixture, not a hero product render; keep it smaller than nearby furniture and placed where the room logic requires. Real camera, 35mm lens, eye-level oblique view, no text, no watermark.",
+      "roomReference": ""
+    },
+    {
+      "product": "crystal_chandelier",
+      "productName": "90cm crystal chandelier",
+      "productSize": "large",
+      "shot": "bedroom_day",
+      "sceneType": "bedroom",
+      "timeOfDay": "daylight",
+      "mode": "dual",
+      "file": "tasks/LAMP-C28-ab/dual/crystal_chandelier-bedroom_day-dual.jpg",
+      "durationMs": 13460,
+      "prompt": "Image 1 is the locked room reference. Keep its room layout, camera angle, furniture, wall color, flooring, ceiling geometry and daylight lighting. Image 2 is only the product reference. Add the crystal and polished metal multi-arm chandelier exactly as shown, preserving silhouette, material, color, number of arms/shades and proportions. Place it naturally in the room as an installed fixture with realistic scale, contact shadows and ambient tint; it should not become an oversized centered hero object. Blend edges, grain, depth of field and shadows so it looks photographed in the room. No text, no watermark.",
+      "roomReference": "/scene-refs-v2/bedroom_offcenter_no_lamp.jpg"
+    },
+    {
+      "product": "crystal_chandelier",
+      "productName": "90cm crystal chandelier",
+      "productSize": "large",
+      "shot": "entry_dusk",
+      "sceneType": "entryway",
+      "timeOfDay": "dusk",
+      "mode": "single",
+      "file": "tasks/LAMP-C28-ab/single/crystal_chandelier-entry_dusk-single.jpg",
+      "durationMs": 9171,
+      "prompt": "Photoreal entryway interior photograph, warm ambient dusk light, blue-grey sky outside the windows, soft interior shadows. Create a complete furnished room from text: sofa or main furniture, rug, side table, plants, wall art and realistic ceiling geometry. Install the reference product as a crystal and polished metal multi-arm chandelier; preserve its silhouette, material, color, number of arms/shades and proportions. The lamp must be a natural installed fixture, not a hero product render; keep it smaller than nearby furniture and placed where the room logic requires. Real camera, 35mm lens, eye-level oblique view, no text, no watermark.",
+      "roomReference": ""
+    },
+    {
+      "product": "crystal_chandelier",
+      "productName": "90cm crystal chandelier",
+      "productSize": "large",
+      "shot": "entry_dusk",
+      "sceneType": "entryway",
+      "timeOfDay": "dusk",
+      "mode": "dual",
+      "file": "tasks/LAMP-C28-ab/dual/crystal_chandelier-entry_dusk-dual.jpg",
+      "durationMs": 8684,
+      "prompt": "Image 1 is the locked room reference. Keep its room layout, camera angle, furniture, wall color, flooring, ceiling geometry and dusk lighting. Image 2 is only the product reference. Add the crystal and polished metal multi-arm chandelier exactly as shown, preserving silhouette, material, color, number of arms/shades and proportions. Place it naturally in the room as an installed fixture with realistic scale, contact shadows and ambient tint; it should not become an oversized centered hero object. Blend edges, grain, depth of field and shadows so it looks photographed in the room. No text, no watermark.",
+      "roomReference": "/scene-refs-v2/entryway_offcenter_no_lamp.jpg"
+    },
+    {
+      "product": "table_classic",
+      "productName": "45cm classic fabric shade lamp",
+      "productSize": "medium",
+      "shot": "dining_day",
+      "sceneType": "dining_room",
+      "timeOfDay": "daylight",
+      "mode": "single",
+      "file": "tasks/LAMP-C28-ab/single/table_classic-dining_day-single.jpg",
+      "durationMs": 9279,
+      "prompt": "Photoreal dining room interior photograph, soft natural daylight from large windows, bright but realistic shadows. Create a complete furnished room from text: sofa or main furniture, rug, side table, plants, wall art and realistic ceiling geometry. Install the reference product as a cream fabric shade and classic warm metal base; preserve its silhouette, material, color, number of arms/shades and proportions. The lamp must be a natural installed fixture, not a hero product render; keep it smaller than nearby furniture and placed where the room logic requires. Real camera, 35mm lens, eye-level oblique view, no text, no watermark.",
+      "roomReference": ""
+    },
+    {
+      "product": "table_classic",
+      "productName": "45cm classic fabric shade lamp",
+      "productSize": "medium",
+      "shot": "dining_day",
+      "sceneType": "dining_room",
+      "timeOfDay": "daylight",
+      "mode": "dual",
+      "file": "tasks/LAMP-C28-ab/dual/table_classic-dining_day-dual.jpg",
+      "durationMs": 11903,
+      "prompt": "Image 1 is the locked room reference. Keep its room layout, camera angle, furniture, wall color, flooring, ceiling geometry and daylight lighting. Image 2 is only the product reference. Add the cream fabric shade and classic warm metal base exactly as shown, preserving silhouette, material, color, number of arms/shades and proportions. Place it naturally in the room as an installed fixture with realistic scale, contact shadows and ambient tint; it should not become an oversized centered hero object. Blend edges, grain, depth of field and shadows so it looks photographed in the room. No text, no watermark.",
+      "roomReference": "/scene-refs-v2/dining_offcenter_no_lamp.jpg"
+    },
+    {
+      "product": "table_classic",
+      "productName": "45cm classic fabric shade lamp",
+      "productSize": "medium",
+      "shot": "living_dusk",
+      "sceneType": "living_room",
+      "timeOfDay": "dusk",
+      "mode": "single",
+      "file": "tasks/LAMP-C28-ab/single/table_classic-living_dusk-single.jpg",
+      "durationMs": 6492,
+      "prompt": "Photoreal living room interior photograph, warm ambient dusk light, blue-grey sky outside the windows, soft interior shadows. Create a complete furnished room from text: sofa or main furniture, rug, side table, plants, wall art and realistic ceiling geometry. Install the reference product as a cream fabric shade and classic warm metal base; preserve its silhouette, material, color, number of arms/shades and proportions. The lamp must be a natural installed fixture, not a hero product render; keep it smaller than nearby furniture and placed where the room logic requires. Real camera, 35mm lens, eye-level oblique view, no text, no watermark.",
+      "roomReference": ""
+    },
+    {
+      "product": "table_classic",
+      "productName": "45cm classic fabric shade lamp",
+      "productSize": "medium",
+      "shot": "living_dusk",
+      "sceneType": "living_room",
+      "timeOfDay": "dusk",
+      "mode": "dual",
+      "file": "tasks/LAMP-C28-ab/dual/table_classic-living_dusk-dual.jpg",
+      "durationMs": 9050,
+      "prompt": "Image 1 is the locked room reference. Keep its room layout, camera angle, furniture, wall color, flooring, ceiling geometry and dusk lighting. Image 2 is only the product reference. Add the cream fabric shade and classic warm metal base exactly as shown, preserving silhouette, material, color, number of arms/shades and proportions. Place it naturally in the room as an installed fixture with realistic scale, contact shadows and ambient tint; it should not become an oversized centered hero object. Blend edges, grain, depth of field and shadows so it looks photographed in the room. No text, no watermark.",
+      "roomReference": "/scene-refs-v2/living_offcenter_no_lamp.jpg"
+    },
+    {
+      "product": "table_classic",
+      "productName": "45cm classic fabric shade lamp",
+      "productSize": "medium",
+      "shot": "bedroom_day",
+      "sceneType": "bedroom",
+      "timeOfDay": "daylight",
+      "mode": "single",
+      "file": "tasks/LAMP-C28-ab/single/table_classic-bedroom_day-single.jpg",
+      "durationMs": 9163,
+      "prompt": "Photoreal bedroom interior photograph, soft natural daylight from large windows, bright but realistic shadows. Create a complete furnished room from text: sofa or main furniture, rug, side table, plants, wall art and realistic ceiling geometry. Install the reference product as a cream fabric shade and classic warm metal base; preserve its silhouette, material, color, number of arms/shades and proportions. The lamp must be a natural installed fixture, not a hero product render; keep it smaller than nearby furniture and placed where the room logic requires. Real camera, 35mm lens, eye-level oblique view, no text, no watermark.",
+      "roomReference": ""
+    },
+    {
+      "product": "table_classic",
+      "productName": "45cm classic fabric shade lamp",
+      "productSize": "medium",
+      "shot": "bedroom_day",
+      "sceneType": "bedroom",
+      "timeOfDay": "daylight",
+      "mode": "dual",
+      "file": "tasks/LAMP-C28-ab/dual/table_classic-bedroom_day-dual.jpg",
+      "durationMs": 7863,
+      "prompt": "Image 1 is the locked room reference. Keep its room layout, camera angle, furniture, wall color, flooring, ceiling geometry and daylight lighting. Image 2 is only the product reference. Add the cream fabric shade and classic warm metal base exactly as shown, preserving silhouette, material, color, number of arms/shades and proportions. Place it naturally in the room as an installed fixture with realistic scale, contact shadows and ambient tint; it should not become an oversized centered hero object. Blend edges, grain, depth of field and shadows so it looks photographed in the room. No text, no watermark.",
+      "roomReference": "/scene-refs-v2/bedroom_offcenter_no_lamp.jpg"
+    },
+    {
+      "product": "table_classic",
+      "productName": "45cm classic fabric shade lamp",
+      "productSize": "medium",
+      "shot": "entry_dusk",
+      "sceneType": "entryway",
+      "timeOfDay": "dusk",
+      "mode": "single",
+      "file": "tasks/LAMP-C28-ab/single/table_classic-entry_dusk-single.jpg",
+      "durationMs": 7655,
+      "prompt": "Photoreal entryway interior photograph, warm ambient dusk light, blue-grey sky outside the windows, soft interior shadows. Create a complete furnished room from text: sofa or main furniture, rug, side table, plants, wall art and realistic ceiling geometry. Install the reference product as a cream fabric shade and classic warm metal base; preserve its silhouette, material, color, number of arms/shades and proportions. The lamp must be a natural installed fixture, not a hero product render; keep it smaller than nearby furniture and placed where the room logic requires. Real camera, 35mm lens, eye-level oblique view, no text, no watermark.",
+      "roomReference": ""
+    },
+    {
+      "product": "table_classic",
+      "productName": "45cm classic fabric shade lamp",
+      "productSize": "medium",
+      "shot": "entry_dusk",
+      "sceneType": "entryway",
+      "timeOfDay": "dusk",
+      "mode": "dual",
+      "file": "tasks/LAMP-C28-ab/dual/table_classic-entry_dusk-dual.jpg",
+      "durationMs": 27745,
+      "prompt": "Image 1 is the locked room reference. Keep its room layout, camera angle, furniture, wall color, flooring, ceiling geometry and dusk lighting. Image 2 is only the product reference. Add the cream fabric shade and classic warm metal base exactly as shown, preserving silhouette, material, color, number of arms/shades and proportions. Place it naturally in the room as an installed fixture with realistic scale, contact shadows and ambient tint; it should not become an oversized centered hero object. Blend edges, grain, depth of field and shadows so it looks photographed in the room. No text, no watermark.",
+      "roomReference": "/scene-refs-v2/entryway_offcenter_no_lamp.jpg"
+    }
+  ]
+}

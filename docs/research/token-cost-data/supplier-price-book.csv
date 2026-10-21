@@ -1,0 +1,10 @@
+price_version,checked_date,provider,account_alias,model,billing_unit,unit_price,currency,price_condition,evidence_level,source,notes
+deepseek-public-20261014,2026-10-14,DeepSeek,,deepseek-flash,1M_input_cache_hit,0.003,USD,off_peak,official_public_price,https://api-docs.deepseek.com/quick_start/pricing/,Not an account invoice
+deepseek-public-20261014,2026-10-14,DeepSeek,,deepseek-flash,1M_input_cache_hit,0.006,USD,peak,official_public_price,https://api-docs.deepseek.com/quick_start/pricing/,Not an account invoice
+deepseek-public-20261014,2026-10-14,DeepSeek,,deepseek-flash,1M_input_cache_miss,0.15,USD,off_peak,official_public_price,https://api-docs.deepseek.com/quick_start/pricing/,Not an account invoice
+deepseek-public-20261014,2026-10-14,DeepSeek,,deepseek-flash,1M_input_cache_miss,0.30,USD,peak,official_public_price,https://api-docs.deepseek.com/quick_start/pricing/,Not an account invoice
+deepseek-public-20261014,2026-10-14,DeepSeek,,deepseek-flash,1M_output,0.60,USD,off_peak,official_public_price,https://api-docs.deepseek.com/quick_start/pricing/,Not an account invoice
+deepseek-public-20261014,2026-10-14,DeepSeek,,deepseek-flash,1M_output,1.20,USD,peak,official_public_price,https://api-docs.deepseek.com/quick_start/pricing/,Not an account invoice
+openlux-account-pending,2026-10-14,OpenLux,production,gemini-nano-banana-2.1,per_call,,,account_group_and_topup_conversion,unknown,,Confirm actual account group and invoice; do not use direct provider list price as ceiling
+openlux-account-pending,2026-10-14,OpenLux,production,gpt-image-2-c,per_call,,,account_group_and_topup_conversion,unknown,,Confirm actual account group and invoice
+runninghub-account-pending,2026-10-14,RunningHub,account_01,minimax_h3_ref2va_pruned_int8_convrot.safetensors,workflow_task,,,workflow_version_and_account_billing,unknown,,Collect final usage plus current paid/bonus credit conversion; quote is not actual cost

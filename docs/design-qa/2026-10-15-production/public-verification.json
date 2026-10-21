@@ -1,0 +1,83 @@
+[
+  {
+    "url": "https://lampstage.com/",
+    "status": 200,
+    "new_gallery": true
+  },
+  {
+    "url": "https://www.lampstage.com/",
+    "status": 200,
+    "new_gallery": true
+  },
+  {
+    "asset": "campaign-bottle.webp",
+    "status": 200,
+    "bytes": 120704,
+    "sha256": "98cdc236df29932d3a5d82fe0d511b4bdcb7c68a3f765003724e3febf3906680",
+    "content_type": "image/webp"
+  },
+  {
+    "asset": "sculptural-lamp.webp",
+    "status": 200,
+    "bytes": 124580,
+    "sha256": "1fe11b26dc957eb353d49287b2b553824729996ef63db72c98bb51491890e11f",
+    "content_type": "image/webp"
+  },
+  {
+    "asset": "lamp-film-poster.webp",
+    "status": 200,
+    "bytes": 69822,
+    "sha256": "576550b1c19b818ab6eb52e37fe2e9677b5fc9a645aee569aa51297b034b5cab",
+    "content_type": "image/webp"
+  },
+  {
+    "asset": "lamp-day-to-light.mp4",
+    "status": 200,
+    "bytes": 2589018,
+    "sha256": "95af7d074b4eb798c598270670c6cccd6667fe3b60b73f8cab0e2f1137754ad8",
+    "content_type": "video/mp4"
+  },
+  {
+    "asset": "lampstage-static.svg",
+    "status": 200,
+    "bytes": 1688,
+    "sha256": "158ba5a56d75d96e3cf04cdd1b39b2e04c6fbc9280417471755df1df783d70b9",
+    "content_type": "image/svg+xml"
+  },
+  {
+    "asset": "lampstage-warm.webm",
+    "status": 200,
+    "bytes": 2933607,
+    "sha256": "9ed86629cf1c96f3faa34a9973571a0d838e89e0d1cf4fefd4852e67043bd917",
+    "content_type": "video/webm"
+  },
+  {
+    "range_status": 206,
+    "content_range": "bytes 0-127/2589018",
+    "bytes": 128
+  },
+  {
+    "route": "/api/v1/health",
+    "status": 200
+  },
+  {
+    "route": "/developers",
+    "status": 200
+  },
+  {
+    "route": "/help",
+    "status": 200
+  },
+  {
+    "route": "/account",
+    "status": 200
+  },
+  {
+    "route": "/privacy",
+    "status": 200
+  },
+  {
+    "route": "/terms",
+    "status": 200
+  }
+]

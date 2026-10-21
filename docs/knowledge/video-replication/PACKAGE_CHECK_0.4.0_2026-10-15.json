@@ -1,0 +1,113 @@
+{
+  "validated_at": "2026-10-15T07:21:25+08:00",
+  "archive": "workbuddy-expert/releases/lampstage-creative-expert-0.4.0.zip",
+  "archive_bytes": 39922,
+  "archive_sha256": "95CFEB0E1C450EC018A175B6ECAC7942821B2A2D591985E977E8D592F7A80D59",
+  "sha256_sidecar_matches": true,
+  "crc_ok": true,
+  "crc_bad_entry": null,
+  "entry_count": 16,
+  "entry_set_matches_source": true,
+  "all_entries_match_source": true,
+  "required_hidden_files_present": true,
+  "internal_sources_excluded": true,
+  "sensitive_source_scan_clear": true,
+  "entries": [
+    {
+      "entry": "lampstage-creative-expert/.codebuddy-plugin/plugin.json",
+      "bytes": 2162,
+      "sha256": "A43E70A8047508BDDF635995C16DF54EF2EA2336D0352DE57B41F6711D7AB01A",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/.mcp.json",
+      "bytes": 1676,
+      "sha256": "8F4C3A5335F32B634563E9AB1C984BD82328168FCE1F20EE49014CE85E73A385",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/README.md",
+      "bytes": 2578,
+      "sha256": "BFBC11A364A8D80B248A6703F598FF95641F7EBC1A23A1FBA5A81AD7BB0F3548",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/agents/lampstage-creative-expert.md",
+      "bytes": 3674,
+      "sha256": "A179FEADFFEBA3CEECBC7FD21A0D98639D18BB0E2950C5316790B4F10B7A2476",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/avatars/expert.png",
+      "bytes": 14090,
+      "sha256": "40994FF546F6F9E4175C4DFC4F03B85E802F710C41A9BF0B07F6B8ADFDBADB87",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/avatars/expert.svg",
+      "bytes": 476,
+      "sha256": "3D49F0D7DB0D1467B6DA96D97FEC65BDFEE9354A12A4E5748209EF7F093D6882",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/references/connector-setup.md",
+      "bytes": 1686,
+      "sha256": "7C46EF9DB4858337254E85E60C39FC47C8E85EB3EFA62F3DA1DF15031E5040F4",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/references/mcp-contract.md",
+      "bytes": 3902,
+      "sha256": "2355D398075717A805B346B0E67CA7668CB841CDA6DB70B09A1D5096CF7764B7",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/scripts/lampstage-http.mjs",
+      "bytes": 23273,
+      "sha256": "76AACDF8C518CA207F5CAE326CCB92D06496A40D9DF9D6F54D1AB94E67130D54",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/skills/ecommerce-keyword-optimizer/SKILL.md",
+      "bytes": 672,
+      "sha256": "55A4B4EEAFAF4F91C6A13801DCEF572290E931DB72670ACF3143FCF69FC75CB6",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/skills/image-generation/SKILL.md",
+      "bytes": 589,
+      "sha256": "7728993B0E7E939556F1626D65E1A3124D972041E470772BD8CF373DA45766B3",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/skills/jobs-and-assets/SKILL.md",
+      "bytes": 939,
+      "sha256": "B2E6D2D1E40B2B67C87FA6C4C780A16B850C298616E120072251194C4F4B48C6",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/skills/product-understanding/SKILL.md",
+      "bytes": 673,
+      "sha256": "0AD59F5AA3E2E0E4E28FE2A2D5C47BA6C0EB988E018459BE00AD5E343B5F4D6E",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/skills/video-generation/SKILL.md",
+      "bytes": 5370,
+      "sha256": "5965F01B11AEF414D85B1E3E352ACADD59708C68FA3584841403E147F0547D4E",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/skills/video-generation/references/infant-clothing.md",
+      "bytes": 11419,
+      "sha256": "0CCC37B3E2A7B469B4EF427210D0BF07679A175ACB92E8BC25372D71F8034C90",
+      "matches_source": true
+    },
+    {
+      "entry": "lampstage-creative-expert/skills/video-generation/references/replication-review-template.md",
+      "bytes": 3022,
+      "sha256": "298960E042B49557600FD75A6B6DAC8CB38D7BF3496F754E3B5145A770B8BDB9",
+      "matches_source": true
+    }
+  ]
+}

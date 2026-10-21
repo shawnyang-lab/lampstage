@@ -1,0 +1,274 @@
+{
+  "release": "20261015-video-templates-delivery-01",
+  "status": "frozen-pending-coordinator-acceptance",
+  "frozen_at": "2026-10-15T15:09:22.732Z",
+  "server_baseline_at": "2026-10-15T15:02:07.057722+00:00",
+  "server_head": "d1200f16d35816ef2e5a5eef42f221d1586898c4",
+  "baseline_web_image": "sha256:36cc8da8b0c9652bfe6dec2f87e36a01a9acaad7bba56d8e214ac1fec32e911f",
+  "baseline_worker_image": "sha256:36cc8da8b0c9652bfe6dec2f87e36a01a9acaad7bba56d8e214ac1fec32e911f",
+  "ui_frozen_at": "2026-10-15T15:01:13.620Z",
+  "production_deployed": false,
+  "migration_executed": false,
+  "bundle": {
+    "path": "C:\\Users\\boss0\\AppData\\Local\\Temp\\lampstage-unified-release-20261015\\video-templates-delivery.production-r2.tar.gz",
+    "sha256": "c0d7b419b36612cbb64520dc2b07699cbca01ded79966505e24a1ddd541a2acf",
+    "bytes": 53321,
+    "members": 27
+  },
+  "files": [
+    {
+      "path": "apps/web/prisma/schema.prisma",
+      "operation": "update",
+      "before_sha256": "5ac105d33b8f6e56b38aad8c995131e2260be439482cbd3525d1db7e3a7a10b7",
+      "sha256": "f95ba7295f9274cf2b418b7ce35846dbac73a8ed0b5d067a1b6f6b640a8db7e5",
+      "bytes": 15638
+    },
+    {
+      "path": "apps/web/prisma/migrations/20261015150000_video_templates_delivery/migration.sql",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+      "bytes": 5061
+    },
+    {
+      "path": "apps/web/app/api/v1/capabilities/route.ts",
+      "operation": "update",
+      "before_sha256": "0d06e2ec902871db424c1cfa961a80245ebdbf6ca70c972fd8b95d7efdbf460c",
+      "sha256": "3dc2236b460ef99bab16a91483c6792a1a5e34a03698dd17d5e9f64eb468bc4d",
+      "bytes": 4735
+    },
+    {
+      "path": "apps/web/lib/mcp-tools.ts",
+      "operation": "update",
+      "before_sha256": "f7651b156bbd3dcbc259eb6aab6e80af68f85a422e1a02372ca65ebbb72fe11d",
+      "sha256": "fc77ad231f469f9a4f349c389d9ea5bc38b68e41b8154859ccd443de4e1fd59e",
+      "bytes": 38460
+    },
+    {
+      "path": "apps/web/lib/video/template-contracts.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "8563dc5c1356e712335295e0ce0493a4a26c657c398f4a2774ac31be3d4d649d",
+      "bytes": 2402
+    },
+    {
+      "path": "apps/web/lib/video/template-recipe.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "73b7f656b36baa3bacade69f09e4e622a4fd967cc8c91df0c0a51b9e2a7a66a3",
+      "bytes": 4209
+    },
+    {
+      "path": "apps/web/lib/video/template-service.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "cd268b25a2e3be30c174654d00411e4a55bb852119db3f4a15df46367a482bd5",
+      "bytes": 16190
+    },
+    {
+      "path": "apps/web/lib/video/template-http.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "ad4d739650ec0b7a714e7274c8e3b2d179f5dbf46135e27abe9a99e4fec3a043",
+      "bytes": 3121
+    },
+    {
+      "path": "apps/web/lib/video/asset-hash.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "2d17981e2bacc5fdaf692144a35eecd91f770b790026b9ea421ce1d24288b3be",
+      "bytes": 1523
+    },
+    {
+      "path": "apps/web/lib/video/delivery-service.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "835c51b64d4cb468fa26c6231cdf4ce2d9e6854204a923569114207259854fa5",
+      "bytes": 3237
+    },
+    {
+      "path": "apps/web/lib/video/job-quota.ts",
+      "operation": "update",
+      "before_sha256": "eb6485b416d42d370875ae62a9ebda770aff0ec9bc3d53f2159c983c4a5061ae",
+      "sha256": "f67f8ff6e60bc0dd3261b8c72d5d3d63f3ae7703b5ad8667b99f54bea018c5e2",
+      "bytes": 15463
+    },
+    {
+      "path": "apps/web/lib/video/sixref-media.ts",
+      "operation": "update",
+      "before_sha256": "8c037fdc30064afd82d229d5be1cf5efac72c8bbb85708a50fbfe128fdf52c3c",
+      "sha256": "0462b699dfa9400849d2fb7559a5690e381c46fa7b137a6ae01f9db3cec32941",
+      "bytes": 11531
+    },
+    {
+      "path": "apps/web/app/api/v1/video-assets/route.ts",
+      "operation": "update",
+      "before_sha256": "065c1d054ba16816ccb18e4dce8e3cd71720e08570c00cee381a81486dd5fcd2",
+      "sha256": "136fdc2ff81cc82c12727e9c8bddbb93437ec911554b3ec5a87e9951709d4118",
+      "bytes": 2612
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/route.ts",
+      "operation": "update",
+      "before_sha256": "b8c5a08e4bd517282998368b061505d8205930c089c5601dbece1856f3a32c30",
+      "sha256": "5843ada0918291cc9791a052c2e76df90bc8fa26ddb4cbc757044f76bc565eae",
+      "bytes": 5345
+    },
+    {
+      "path": "apps/web/app/api/account/video-jobs/[id]/delivery/route.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "ffbc5b8703c3b8b5a5318e882cd51e1f2b77521f89093274100a987459e5be1e",
+      "bytes": 504
+    },
+    {
+      "path": "apps/web/app/api/account/video-jobs/[id]/feedback/route.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "bc330b2b4d6f44489d56bd3dd13e6d0f78d9e6d9f7d2f217c1ab69ae9410ae25",
+      "bytes": 514
+    },
+    {
+      "path": "apps/web/app/api/account/video-jobs/[id]/media/route.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "68791f4f51d14ca9bc65a7bb7b84e755441fdfcd29425db3b98b8b6dc8c46102",
+      "bytes": 2158
+    },
+    {
+      "path": "apps/web/app/api/account/video-templates/route.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "e8cca2592437c9efaa8a53a156b644a919a3cb1c6d09c3b6c3f791458a85efb4",
+      "bytes": 472
+    },
+    {
+      "path": "apps/web/app/api/account/video-templates/[id]/route.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "77603c23c607f34298c4810843c0162de5581ab5e6c850b245aff8797cf28f16",
+      "bytes": 836
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/delivery/route.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "e593db9e803f12528dddc2a7437ce1c107d912d3ed6a7594878a2feedae22086",
+      "bytes": 524
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/feedback/route.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "f27ffc6311c555cfb8106be758a357bea632cc9fa1acb9792fd0a996d023ca6b",
+      "bytes": 534
+    },
+    {
+      "path": "apps/web/app/api/v1/video-templates/route.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "43cdcdd19f33ed60819eaf748c39ee2a3546e9123770e19f49724bc3e2de8161",
+      "bytes": 492
+    },
+    {
+      "path": "apps/web/app/api/v1/video-templates/[id]/route.ts",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "af8c826b4bd529160d8fb49e32b698ccb845467274ae33be6f4b2ced7f3be0cb",
+      "bytes": 851
+    },
+    {
+      "path": "apps/web/app/account/page.tsx",
+      "operation": "update",
+      "before_sha256": "b146849408aa9e63c4f2e98333cbe08faf56ecf6afd444bf56a73d791100b679",
+      "sha256": "ead0b2cd07db5deba9d25ed3e2d1e617b15ccf95bc18af0f4cb38e16b808689b",
+      "bytes": 14581
+    },
+    {
+      "path": "apps/web/components/account/VideoJobManager.tsx",
+      "operation": "update",
+      "before_sha256": "69c627f602ae1752973e0c5661aabf7aa65c4c83a24b6d7322db67290f5bfda9",
+      "sha256": "2c4e4b46f2a452d33330cbe52822ffe0602b51284d0ddbac5a5ad324b0e98e20",
+      "bytes": 20892
+    },
+    {
+      "path": "apps/web/components/account/VideoDeliveryPanel.tsx",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "cd8232f0f4f15328d52d77d595f842c144eacee1f3a53c2050c2f5ae2f92ea70",
+      "bytes": 22851
+    },
+    {
+      "path": "apps/web/components/account/VideoTemplateManager.tsx",
+      "operation": "add",
+      "before_sha256": null,
+      "sha256": "8d4fde65f3eab1ec14cc1641d00792ef063402680ae6ea59e225778073ef46a9",
+      "bytes": 22613
+    }
+  ],
+  "unchanged_dependency_guards": [
+    {
+      "path": "apps/web/lib/video/job-management-http.ts",
+      "sha256": "4ab55ba4c58cb6626cce7e8e7b13f48e03d28e7be912bd0737350fd76900042d"
+    },
+    {
+      "path": "apps/web/lib/video/job-lifecycle.ts",
+      "sha256": "8e748ed896a4e5cfec9d4313bd8427e06284a39bffb4cdfbc5493e05e167e093"
+    },
+    {
+      "path": "apps/web/lib/video/six-reference-plan.ts",
+      "sha256": "39c440377691d3108734c90e6e422e12db1d2095148d0de8ca9c68fcdad93f3c"
+    },
+    {
+      "path": "apps/web/lib/video/lifecycle-error.ts",
+      "sha256": "32ae593d91df4cfd488059de63204d0f720bbf8aba69a8c4680c5cbc52717c2d"
+    },
+    {
+      "path": "apps/web/app/api/v1/account/usage/route.ts",
+      "sha256": "036afa46bfc1e239aaf676a3a5f98b6d707c9dd96828a2abee94e3cf9af32e75"
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/assemble/route.ts",
+      "sha256": "f8c6a28b3b0a4249d60aadae029ed61308975f1e9dd330380a7739fbb2623276"
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/cancel/route.ts",
+      "sha256": "c14e05bd87667930abc32c0c610282b958a2f5f1cfcf0795124ecfc68b473cca"
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/reconcile/route.ts",
+      "sha256": "94c4b107fa4a8015c60687d8585f79545fefc534623986eee443e825a0208bb2"
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/review/route.ts",
+      "sha256": "316b8f071d552789aa69380cf36fc6755ccc0f55fa42df39a80647ba1ec3e1e9"
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "63b347a66b59ae4cd4d1e6e6936d2188c79170a3016f621e7276222722ed7aad"
+    },
+    {
+      "path": "apps/web/package-lock.json",
+      "sha256": "3ca272524a25fbce5d0f430c904eac02ea58865637cf00cdca0b3692eba06866"
+    },
+    {
+      "path": "infra/tencent/Dockerfile",
+      "sha256": "21b7cf4a16cda651676915085caf9a111cb64af4778cf63297334ff93c33bee7"
+    },
+    {
+      "path": "infra/tencent/docker-compose.yml",
+      "sha256": "66045450b86dda37ca765cb217cf14fa1208f73972b936c4c52c2b1ccfb826dd"
+    },
+    {
+      "path": "apps/web/lib/video/sixref-processor.ts",
+      "sha256": "731aadb561c845e70d540c00e8ff5e0bedea94ffef06ddbd90b12f8ddca17b57"
+    },
+    {
+      "path": "apps/web/lib/video/media.ts",
+      "sha256": "bee90bb2b21e1be3466a0afc5799e5f3947349a57404df3cce68bbf7479c9ee9"
+    }
+  ],
+  "revision": 2,
+  "supersedes_manifest_sha256": "91e845fcb21062e229cabf4a5164065e79d300c5cb8ad4468b9afd87bb1588b8",
+  "revision_reason": "Coordinator removed one unused VideoTemplateVersion type import after unified lint; no other production file changed."
+}

@@ -1,0 +1,1499 @@
+{
+  "preflight.json": {
+    "at": "2026-10-16T10:41:55.499675+00:00",
+    "source": {
+      "checked_paths": 353,
+      "create_paths_checked": 6,
+      "mismatches": [],
+      "identical_preexisting_create_paths": []
+    },
+    "containers": {
+      "web": {
+        "id": "e9c39f334c9083f21c0b9889b640d887266919dc45198adbf5745c420dc88fed",
+        "image": "sha256:e924186b66119e23449b2600f6a9674435fd2f21f82c49661619be1088a7acf6",
+        "state": "running",
+        "restart_count": 0
+      },
+      "worker": {
+        "id": "cc903ebe432c892b06d3d6ebecce4cbbf50aaa28d13ac9878acd49c8850fc962",
+        "image": "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643",
+        "state": "running",
+        "restart_count": 0
+      },
+      "db": {
+        "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+        "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+        "state": "running",
+        "restart_count": 0
+      },
+      "edge": {
+        "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+        "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+        "state": "running",
+        "restart_count": 0
+      }
+    },
+    "database": {
+      "video": [
+        {
+          "status": "attention",
+          "n": 3
+        },
+        {
+          "status": "cancelled",
+          "n": 6
+        },
+        {
+          "status": "completed",
+          "n": 2
+        },
+        {
+          "status": "draft",
+          "n": 1
+        },
+        {
+          "status": "review",
+          "n": 7
+        }
+      ],
+      "images": [
+        {
+          "status": "completed",
+          "n": 7
+        }
+      ],
+      "leases": 0,
+      "permits": [
+        {
+          "status": "released",
+          "n": 10
+        }
+      ],
+      "worker": {
+        "heartbeat_at": "2026-10-16T10:41:51.737",
+        "image_ready": true,
+        "video_ready": true,
+        "sixref_ready": true,
+        "age_seconds": 4
+      },
+      "recharge_orders": 0,
+      "recharge_transactions": 0,
+      "migrations": [
+        {
+          "migration_name": "20260610093400_init",
+          "checksum": "8dff71d7c2d626b79513bf3a5d8ab8f2ad88dd494163c7b25dd8224d379ba85a",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20260610110718_add_scene_kind",
+          "checksum": "70ef49447f909dd321392a71d318d7e9cd3c48ad7d8be841dd3e708e5711d15f",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20260611065414_add_password_hash",
+          "checksum": "2ec950e0db66d36777823817d33d3316893a60289767df208ad3e9ef376f4dfd",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20260613012931_add_recharge_order",
+          "checksum": "71569e7d357949c8d9bbe98e0d40d8363e3fe5308bba7834c6c9379827250f17",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20260615044657_add_lamp_profile",
+          "checksum": "effd6bb4e887bfca18c110bf31e0929560e6b9ae06afd44825787e9613650690",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20260615050405_add_profile_scenekind",
+          "checksum": "506f097d5f62a0c9b0b4119df4b6ddd2bc02969e32ba9a9061340f9420b9c191",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261007120000_video_beta",
+          "checksum": "2e3bc0e3c2fae62f1e4ed87de579be4fb4b5d28909b807197facc0f98f585df5",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261010130000_api_keys",
+          "checksum": "2e4e03c7a8b3302cccc619e346d2d7e9dcc012eef74b3c397b547b2520580d69",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261012120000_reconcile_schema_drift",
+          "checksum": "02f54ee0234e69acf730eb3e0d93bea7d8ec90b90e713ef1cb704bbf2156e199",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261015120000_video_permits",
+          "checksum": "7edee4ed1e14a3e68130f4f7153bc1bb4bbb7eab7d377902ccf666c73ef8a024",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261015150000_video_templates_delivery",
+          "checksum": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261016010000_character_library",
+          "checksum": "4511f348a3a30c875d3fe18a1c39d4df61dc6c82451d74aa277ae9d84db507b1",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261016020000_recharge_integrity",
+          "checksum": "6a15c3aec52ffb08db10fa421bb3af301be085695f4ab973fd1e8cd558f22895",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261016103000_internal_test_credits",
+          "checksum": "b1fcd3da297e88277486dd9100e8dd76036789295a209eb3a92e1f87e4484ad1",
+          "finished": true,
+          "rolled_back": false
+        }
+      ],
+      "expired_drafts": 0
+    },
+    "account": {
+      "matches": 1,
+      "role": "USER",
+      "balance": 5,
+      "unlimited": true,
+      "other_unlimited": 0
+    },
+    "usage": {
+      "total": 19,
+      "draft": 1,
+      "active": 10,
+      "history": 8
+    },
+    "resources": {
+      "at": "2026-10-16T10:41:55.499642+00:00",
+      "df_percent": 88,
+      "disk_available_bytes": 7595524096,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 2326122496,
+        "SwapTotal": 0
+      }
+    },
+    "configuration_unchanged": true
+  },
+  "source-backup.json": {
+    "before_hashes": {
+      "apps/web/app/api/v1/capabilities/route.ts": "6b6b884341cc0fe332c55ce49b4dcfa23b340a2c90b5e643255d51679ab9be90",
+      "apps/web/components/account/VideoJobManager.tsx": "99ac58cf052f15a6ad889cb63b4e29089d7322660f70638d7720c0d52c46db72",
+      "apps/web/lib/mcp-tools.ts": "7496be196220cbf2a863f4b589fc4d88519f416a34efea57feccb47f1c021efe",
+      "apps/web/lib/video/job-lifecycle.ts": "8e748ed896a4e5cfec9d4313bd8427e06284a39bffb4cdfbc5493e05e167e093",
+      "apps/web/lib/video/job-quota.ts": "e61bd0cfc2bcf2f013702369c30d020452f1c6a78b4c41b72a0c7c09ea640b22",
+      "apps/web/lib/video/job-management-http.ts": "4ab55ba4c58cb6626cce7e8e7b13f48e03d28e7be912bd0737350fd76900042d",
+      "apps/web/lib/video/lifecycle-error.ts": "32ae593d91df4cfd488059de63204d0f720bbf8aba69a8c4680c5cbc52717c2d",
+      "apps/web/lib/video/permits.ts": "23af4a9bae0602834b6385639c21f3612b3ddf1af56751abce97665cc4039028",
+      "apps/web/lib/video/repository.ts": "80530b89ae9a1acabb2008703694a03dd04bb74448e763e6539fb57d5d845563",
+      "apps/web/lib/video/types.ts": "b5cf24e2ec9aff167f5a8aeb230a98c4f1bd36021c154ace77653d5c1244f1a9",
+      "apps/web/scripts/tests/video-permits.test.ts": "b91142fab13c8fd926c69ca8379bed977c61c867c85fc6626433167bbe832f1c",
+      "apps/web/scripts/tests/video-permits-postgres.test.ts": "880e8796294ea958d8d20f0a0f5f7b61608cc2fb6ad68a026bd2afc55af75823",
+      "apps/web/scripts/tests/video-lifecycle-mcp.test.ts": "b154d8a3e6f8c74a42a58ffe3c3659c419ce313ecafdf7f6c992ad56802e312d"
+    },
+    "absent_paths": [
+      "apps/web/app/api/account/video-jobs/[id]/close/route.ts",
+      "apps/web/app/api/v1/video-jobs/[id]/close/route.ts",
+      "apps/web/scripts/tests/video-close.test.ts",
+      "apps/web/scripts/tests/video-close-http.test.ts",
+      "apps/web/scripts/tests/video-close-postgres.test.ts",
+      "apps/web/scripts/tests/video-template-mcp.test.ts"
+    ],
+    "archive_sha256": "a9e7523496593fe7e6808982fe07a68e3c869407e9e09b95a469ebaa90ed1987",
+    "verified": true
+  },
+  "backup-result.json": {
+    "at": "2026-10-16T10:41:55.865458+00:00",
+    "bytes": 168118,
+    "sha256": "72908d8e57df25e58bfac673011bbf28a197432c9dd141cf57658f9cccdb174f",
+    "mode": "0o600",
+    "catalogue_and_full_decode_passed": true,
+    "server_only": true
+  },
+  "build-result.json": {
+    "attempt": 3,
+    "started_at": "2026-10-16T11:08:27.969294+00:00",
+    "ended_at": "2026-10-16T11:08:37.006646+00:00",
+    "exit_code": 0,
+    "capacity_stop": false,
+    "dependency_cache_stop": false,
+    "dependency_cache": {
+      "copy_packages": {
+        "present": true,
+        "cached": true,
+        "executed": false,
+        "miss": false
+      },
+      "install_web": {
+        "present": true,
+        "cached": true,
+        "executed": false,
+        "miss": false
+      }
+    },
+    "sample_count": 11,
+    "max_df_percent": 76,
+    "minimum_disk_available_bytes": 14545465344,
+    "minimum_memory_available_bytes": 1953411072,
+    "resources": {
+      "at": "2026-10-16T11:08:37.006628+00:00",
+      "df_percent": 76,
+      "disk_available_bytes": 14545465344,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 2243317760,
+        "SwapTotal": 0
+      }
+    },
+    "image": "sha256:683c54eab94f7ae4ae9764b1f1d5e42cb19878a9d96f9d1a2cc338450cbfbb0d",
+    "source": {
+      "checked_paths": 359,
+      "create_paths_checked": 0,
+      "mismatches": [],
+      "identical_preexisting_create_paths": []
+    },
+    "image_source": {
+      "checked_paths": 357,
+      "mismatches": []
+    },
+    "isolated_context_paths": 359
+  },
+  "switch-private-result.json": {
+    "started_at": "2026-10-16T11:09:14.273617+00:00",
+    "verified_at": "2026-10-16T11:09:32.146461+00:00",
+    "old_web": {
+      "container_id": "e9c39f334c9083f21c0b9889b640d887266919dc45198adbf5745c420dc88fed",
+      "stopped_at": "2026-10-16T11:09:16.479762+00:00",
+      "exit_code": 1,
+      "original_process_count": 3,
+      "all_original_processes_exited": true,
+      "forced_kill": false
+    },
+    "old_worker": {
+      "container_id": "cc903ebe432c892b06d3d6ebecce4cbbf50aaa28d13ac9878acd49c8850fc962",
+      "stopped_at": "2026-10-16T11:09:18.957154+00:00",
+      "exit_code": 1,
+      "original_process_count": 8,
+      "all_original_processes_exited": true,
+      "forced_kill": false
+    },
+    "new_worker_started_at": "2026-10-16T11:09:19.279173+00:00",
+    "worker": {
+      "heartbeat_at": "2026-10-16T11:09:24.791",
+      "image_ready": true,
+      "video_ready": true,
+      "sixref_ready": true,
+      "age_seconds": 2
+    },
+    "containers": {
+      "web": {
+        "id": "d9dffb532fe055c93b2910e762c98f64c3bbee1966e33de5a40ce5e0602a7a5a",
+        "image": "sha256:683c54eab94f7ae4ae9764b1f1d5e42cb19878a9d96f9d1a2cc338450cbfbb0d",
+        "state": "running",
+        "restart_count": 0
+      },
+      "worker": {
+        "id": "93dbb91c4971568ea339f0269065f2df7ebb16b8d81f9cfa94659397224e115a",
+        "image": "sha256:683c54eab94f7ae4ae9764b1f1d5e42cb19878a9d96f9d1a2cc338450cbfbb0d",
+        "state": "running",
+        "restart_count": 0
+      },
+      "db": {
+        "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+        "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+        "state": "running",
+        "restart_count": 0
+      },
+      "edge": {
+        "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+        "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+        "state": "running",
+        "restart_count": 0
+      }
+    },
+    "image_sources": {
+      "web": {
+        "checked_paths": 357,
+        "mismatches": []
+      },
+      "worker": {
+        "checked_paths": 357,
+        "mismatches": []
+      }
+    },
+    "private_http": {
+      "verified": true,
+      "checks": [
+        {
+          "path": "/",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "path": "/account",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "path": "/api/v1/health",
+          "status": 200,
+          "cache_control": "no-store"
+        },
+        {
+          "path": "/api/v1/capabilities",
+          "status": 200,
+          "cache_control": "public, max-age=60"
+        },
+        {
+          "path": "/api/me",
+          "status": 401,
+          "cache_control": "private, no-store"
+        },
+        {
+          "path": "/api/account/billing",
+          "status": 401,
+          "cache_control": "private, no-store"
+        },
+        {
+          "path": "/api/account/usage",
+          "status": 401,
+          "cache_control": "private, no-store"
+        },
+        {
+          "route": "/api/account/video-jobs/:id/close",
+          "status": 401,
+          "cache_control": "no-store"
+        },
+        {
+          "route": "/api/v1/video-jobs/:id/close",
+          "status": 401,
+          "cache_control": "no-store"
+        }
+      ],
+      "close_capability_marker": true,
+      "anonymous_close_routes_rejected": true,
+      "sessions_created": 0,
+      "credentials_used": false,
+      "process_exit_code": 0
+    },
+    "bridge_isolation": {
+      "all_blocked": true,
+      "checked": 1
+    },
+    "public_admission_status": 502,
+    "services": {
+      "verified": true,
+      "transaction_read_only": true,
+      "real_existing_account": true,
+      "target_unlimited": true,
+      "other_accounts_unlimited": 0,
+      "billing_mode_internal_test": true,
+      "balance_matches_database": true,
+      "billing_unit_token": true,
+      "recharge_disabled": true,
+      "packs_empty": true,
+      "usage_totals_match_database": true,
+      "usage_records_owner_scoped": true,
+      "usage_has_no_media_urls": true,
+      "planned_video_duration_explicit": true,
+      "actual_video_cost_remains_unknown": true,
+      "image_jobs": 7,
+      "delivered_images": 13,
+      "video_jobs": 19,
+      "video_attempts_reserved": 10,
+      "customer_identifiers_emitted": false,
+      "network_calls": 0,
+      "process_exit_code": 0
+    },
+    "business_unchanged": true,
+    "configuration_unchanged": true,
+    "resources": {
+      "at": "2026-10-16T11:09:32.148674+00:00",
+      "df_percent": 77,
+      "disk_available_bytes": 14537084928,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 2805293056,
+        "SwapTotal": 0
+      }
+    }
+  },
+  "close-result.json": {
+    "completed": true,
+    "started_at": "2026-10-16T11:09:44.467Z",
+    "ended_at": "2026-10-16T11:09:44.739Z",
+    "results": [
+      {
+        "id": "cmv6pa2qj000lpg0jfqgq74pk",
+        "outcome": "closed",
+        "previous_status": "attention",
+        "previous_revision": 3,
+        "status": "cancelled",
+        "revision": 4,
+        "audit": {
+          "at": "2026-10-16T11:09:44.581Z",
+          "reason": "user_closed",
+          "previous_status": "attention",
+          "previous_revision": 3
+        },
+        "full_data_except_new_cancellation_preserved": true,
+        "other_row_fields_preserved": true,
+        "permit_count": 0,
+        "all_permits_released": true
+      },
+      {
+        "id": "cmv6rajjm001gn70j295ldhfv",
+        "outcome": "closed",
+        "previous_status": "attention",
+        "previous_revision": 3,
+        "status": "cancelled",
+        "revision": 4,
+        "audit": {
+          "at": "2026-10-16T11:09:44.595Z",
+          "reason": "user_closed",
+          "previous_status": "attention",
+          "previous_revision": 3
+        },
+        "full_data_except_new_cancellation_preserved": true,
+        "other_row_fields_preserved": true,
+        "permit_count": 0,
+        "all_permits_released": true
+      },
+      {
+        "id": "cmv6upax0002sn70jxu0ovl93",
+        "outcome": "closed",
+        "previous_status": "attention",
+        "previous_revision": 4,
+        "status": "cancelled",
+        "revision": 5,
+        "audit": {
+          "at": "2026-10-16T11:09:44.626Z",
+          "reason": "user_closed",
+          "previous_status": "attention",
+          "previous_revision": 4
+        },
+        "full_data_except_new_cancellation_preserved": true,
+        "other_row_fields_preserved": true,
+        "permit_count": 0,
+        "all_permits_released": true
+      },
+      {
+        "id": "cmv85q4zv008drs0jn80gfx4f",
+        "outcome": "closed",
+        "previous_status": "review",
+        "previous_revision": 11,
+        "status": "cancelled",
+        "revision": 12,
+        "audit": {
+          "at": "2026-10-16T11:09:44.640Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 11
+        },
+        "full_data_except_new_cancellation_preserved": true,
+        "other_row_fields_preserved": true,
+        "permit_count": 0,
+        "all_permits_released": true
+      },
+      {
+        "id": "cmv9hgkwe001nps0jtbh80a9m",
+        "outcome": "closed",
+        "previous_status": "review",
+        "previous_revision": 15,
+        "status": "cancelled",
+        "revision": 16,
+        "audit": {
+          "at": "2026-10-16T11:09:44.654Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 15
+        },
+        "full_data_except_new_cancellation_preserved": true,
+        "other_row_fields_preserved": true,
+        "permit_count": 1,
+        "all_permits_released": true
+      },
+      {
+        "id": "cmv9q7on3001yrv0j8edofl4e",
+        "outcome": "closed",
+        "previous_status": "review",
+        "previous_revision": 7,
+        "status": "cancelled",
+        "revision": 8,
+        "audit": {
+          "at": "2026-10-16T11:09:44.671Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 7
+        },
+        "full_data_except_new_cancellation_preserved": true,
+        "other_row_fields_preserved": true,
+        "permit_count": 0,
+        "all_permits_released": true
+      },
+      {
+        "id": "cmva7frba0048rv0j1b80ttii",
+        "outcome": "closed",
+        "previous_status": "review",
+        "previous_revision": 22,
+        "status": "cancelled",
+        "revision": 23,
+        "audit": {
+          "at": "2026-10-16T11:09:44.685Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 22
+        },
+        "full_data_except_new_cancellation_preserved": true,
+        "other_row_fields_preserved": true,
+        "permit_count": 3,
+        "all_permits_released": true
+      },
+      {
+        "id": "cmvajsgw20020lq0jf9sabsgf",
+        "outcome": "closed",
+        "previous_status": "review",
+        "previous_revision": 14,
+        "status": "cancelled",
+        "revision": 15,
+        "audit": {
+          "at": "2026-10-16T11:09:44.699Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 14
+        },
+        "full_data_except_new_cancellation_preserved": true,
+        "other_row_fields_preserved": true,
+        "permit_count": 1,
+        "all_permits_released": true
+      },
+      {
+        "id": "cmvakr21h004wlq0ji2rwgip3",
+        "outcome": "closed",
+        "previous_status": "review",
+        "previous_revision": 14,
+        "status": "cancelled",
+        "revision": 15,
+        "audit": {
+          "at": "2026-10-16T11:09:44.713Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 14
+        },
+        "full_data_except_new_cancellation_preserved": true,
+        "other_row_fields_preserved": true,
+        "permit_count": 1,
+        "all_permits_released": true
+      },
+      {
+        "id": "cmvaluy9k007ulq0j3jq8et5c",
+        "outcome": "closed",
+        "previous_status": "review",
+        "previous_revision": 14,
+        "status": "cancelled",
+        "revision": 15,
+        "audit": {
+          "at": "2026-10-16T11:09:44.727Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 14
+        },
+        "full_data_except_new_cancellation_preserved": true,
+        "other_row_fields_preserved": true,
+        "permit_count": 1,
+        "all_permits_released": true
+      }
+    ],
+    "usage": {
+      "active": 0,
+      "draft": 1,
+      "active_remaining": 10
+    },
+    "network_calls": 0,
+    "owner_unique": true,
+    "owner_id_emitted": false,
+    "direct_task_sql_updates": false,
+    "preserved_account_policy": true,
+    "no_revision_refresh_or_retry": true,
+    "process_exit_code": 0
+  },
+  "close-verification.json": {
+    "at": "2026-10-16T11:09:44.897619+00:00",
+    "closed": 10,
+    "skipped": 0,
+    "usage": {
+      "total": 19,
+      "draft": 1,
+      "active": 0,
+      "history": 18
+    },
+    "all_preserved_fingerprints_match": true,
+    "permits": {
+      "total": 10,
+      "released": 10,
+      "unreleased": 0
+    },
+    "candidate_count": 7,
+    "accepted_count": 1,
+    "draft_unchanged": true,
+    "account": {
+      "matches": 1,
+      "role": "USER",
+      "balance": 5,
+      "unlimited": true,
+      "other_unlimited": 0
+    },
+    "jobs": [
+      {
+        "id": "cmv6pa2qj000lpg0jfqgq74pk",
+        "status": "cancelled",
+        "phase": "prepare",
+        "revision": 4,
+        "created_at": "2026-10-13T13:12:00.091",
+        "updated_at": "2026-10-16T11:09:44.582",
+        "lease_owner_present": false,
+        "lease_until": null,
+        "has_cancellation": true,
+        "full_fingerprint": "e5b4b7e4b1ace7a506c4c8f85ed13af5",
+        "preserved_fingerprint": "7abd86ecbe353c0d58c95cebf64e7d8e",
+        "cancellation": {
+          "at": "2026-10-16T11:09:44.581Z",
+          "reason": "user_closed",
+          "previous_status": "attention",
+          "previous_revision": 3
+        }
+      },
+      {
+        "id": "cmv6rajjm001gn70j295ldhfv",
+        "status": "cancelled",
+        "phase": "prepare",
+        "revision": 4,
+        "created_at": "2026-10-13T14:08:21.106",
+        "updated_at": "2026-10-16T11:09:44.597",
+        "lease_owner_present": false,
+        "lease_until": null,
+        "has_cancellation": true,
+        "full_fingerprint": "580a3b256396a3a24d1554e0a48fbe6b",
+        "preserved_fingerprint": "275c3ad2b4ffbd6a52e5230dc34cc03f",
+        "cancellation": {
+          "at": "2026-10-16T11:09:44.595Z",
+          "reason": "user_closed",
+          "previous_status": "attention",
+          "previous_revision": 3
+        }
+      },
+      {
+        "id": "cmv6upax0002sn70jxu0ovl93",
+        "status": "cancelled",
+        "phase": "prepare",
+        "revision": 5,
+        "created_at": "2026-10-13T15:43:48.613",
+        "updated_at": "2026-10-16T11:09:44.627",
+        "lease_owner_present": false,
+        "lease_until": null,
+        "has_cancellation": true,
+        "full_fingerprint": "ea9f554da3d78cfe4d797a54200dbc6b",
+        "preserved_fingerprint": "96af1a37bdc387a5410f2acf210c36ce",
+        "cancellation": {
+          "at": "2026-10-16T11:09:44.626Z",
+          "reason": "user_closed",
+          "previous_status": "attention",
+          "previous_revision": 4
+        }
+      },
+      {
+        "id": "cmv85q4zv008drs0jn80gfx4f",
+        "status": "cancelled",
+        "phase": "prepare_references",
+        "revision": 12,
+        "created_at": "2026-10-14T13:40:09.547",
+        "updated_at": "2026-10-16T11:09:44.642",
+        "lease_owner_present": false,
+        "lease_until": null,
+        "has_cancellation": true,
+        "full_fingerprint": "21d5cb0984d2ea8899339d157226c463",
+        "preserved_fingerprint": "aca947fb01fccb801b6caa7db33039da",
+        "cancellation": {
+          "at": "2026-10-16T11:09:44.640Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 11
+        }
+      },
+      {
+        "id": "cmv9hgkwe001nps0jtbh80a9m",
+        "status": "cancelled",
+        "phase": "render",
+        "revision": 16,
+        "created_at": "2026-10-15T11:56:25.158",
+        "updated_at": "2026-10-16T11:09:44.657",
+        "lease_owner_present": false,
+        "lease_until": null,
+        "has_cancellation": true,
+        "full_fingerprint": "779d0a39687a971da8aac95ac2428bd7",
+        "preserved_fingerprint": "e250849ba05215c7f522558d8ae7e239",
+        "cancellation": {
+          "at": "2026-10-16T11:09:44.654Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 15
+        }
+      },
+      {
+        "id": "cmv9q7on3001yrv0j8edofl4e",
+        "status": "cancelled",
+        "phase": "prepare_sixref",
+        "revision": 8,
+        "created_at": "2026-10-15T16:01:26.648",
+        "updated_at": "2026-10-16T11:09:44.673",
+        "lease_owner_present": false,
+        "lease_until": null,
+        "has_cancellation": true,
+        "full_fingerprint": "1998ffe59b2072a70f2744538a07192a",
+        "preserved_fingerprint": "701de473d1220e40b1e5cedd0900d0d5",
+        "cancellation": {
+          "at": "2026-10-16T11:09:44.671Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 7
+        }
+      },
+      {
+        "id": "cmva7frba0048rv0j1b80ttii",
+        "status": "cancelled",
+        "phase": "render",
+        "revision": 23,
+        "created_at": "2026-10-16T00:03:36.832",
+        "updated_at": "2026-10-16T11:09:44.687",
+        "lease_owner_present": false,
+        "lease_until": null,
+        "has_cancellation": true,
+        "full_fingerprint": "648ff288c117366a321f0a96f3a367a6",
+        "preserved_fingerprint": "c38f94ded86383c7b89756cde744d8bc",
+        "cancellation": {
+          "at": "2026-10-16T11:09:44.685Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 22
+        }
+      },
+      {
+        "id": "cmvajsgw20020lq0jf9sabsgf",
+        "status": "cancelled",
+        "phase": "render",
+        "revision": 15,
+        "created_at": "2026-10-16T05:49:25.222",
+        "updated_at": "2026-10-16T11:09:44.701",
+        "lease_owner_present": false,
+        "lease_until": null,
+        "has_cancellation": true,
+        "full_fingerprint": "f2eb9fc252424429f4b8f7b494475f42",
+        "preserved_fingerprint": "d1cf3cca9e8a857bd267eaa0e004c698",
+        "cancellation": {
+          "at": "2026-10-16T11:09:44.699Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 14
+        }
+      },
+      {
+        "id": "cmvakr21h004wlq0ji2rwgip3",
+        "status": "cancelled",
+        "phase": "render",
+        "revision": 15,
+        "created_at": "2026-10-16T06:16:18.938",
+        "updated_at": "2026-10-16T11:09:44.715",
+        "lease_owner_present": false,
+        "lease_until": null,
+        "has_cancellation": true,
+        "full_fingerprint": "0686a40ad91235e7a6929b59437e226a",
+        "preserved_fingerprint": "0831a6d8336c35f1dcaa5f98b6d0effd",
+        "cancellation": {
+          "at": "2026-10-16T11:09:44.713Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 14
+        }
+      },
+      {
+        "id": "cmvaluy9k007ulq0j3jq8et5c",
+        "status": "cancelled",
+        "phase": "render",
+        "revision": 15,
+        "created_at": "2026-10-16T06:47:20.275",
+        "updated_at": "2026-10-16T11:09:44.729",
+        "lease_owner_present": false,
+        "lease_until": null,
+        "has_cancellation": true,
+        "full_fingerprint": "ec3f99e2723951935cb514c1a2101d2d",
+        "preserved_fingerprint": "fa93fe2ed161b5ea9d0212011d8c20e4",
+        "cancellation": {
+          "at": "2026-10-16T11:09:44.727Z",
+          "reason": "user_closed",
+          "previous_status": "review",
+          "previous_revision": 14
+        }
+      }
+    ]
+  },
+  "expose-result.json": {
+    "started_at": "2026-10-16T11:09:52.609191+00:00",
+    "verified_at": "2026-10-16T11:09:57.901998+00:00",
+    "containers": {
+      "web": {
+        "id": "66027d12b70388018a3f46076f3533d5f62fd7d887fb63c737f48d0d0439d49c",
+        "image": "sha256:683c54eab94f7ae4ae9764b1f1d5e42cb19878a9d96f9d1a2cc338450cbfbb0d",
+        "state": "running",
+        "restart_count": 0
+      },
+      "worker": {
+        "id": "93dbb91c4971568ea339f0269065f2df7ebb16b8d81f9cfa94659397224e115a",
+        "image": "sha256:683c54eab94f7ae4ae9764b1f1d5e42cb19878a9d96f9d1a2cc338450cbfbb0d",
+        "state": "running",
+        "restart_count": 0
+      },
+      "db": {
+        "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+        "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+        "state": "running",
+        "restart_count": 0
+      },
+      "edge": {
+        "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+        "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+        "state": "running",
+        "restart_count": 0
+      }
+    },
+    "worker": {
+      "heartbeat_at": "2026-10-16T11:09:47.242",
+      "image_ready": true,
+      "video_ready": true,
+      "sixref_ready": true,
+      "age_seconds": 10
+    },
+    "http": {
+      "verified": true,
+      "checks": [
+        {
+          "path": "/",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "path": "/account",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "path": "/api/v1/health",
+          "status": 200,
+          "cache_control": "no-store"
+        },
+        {
+          "path": "/api/v1/capabilities",
+          "status": 200,
+          "cache_control": "public, max-age=60"
+        },
+        {
+          "path": "/api/me",
+          "status": 401,
+          "cache_control": "private, no-store"
+        },
+        {
+          "path": "/api/account/billing",
+          "status": 401,
+          "cache_control": "private, no-store"
+        },
+        {
+          "path": "/api/account/usage",
+          "status": 401,
+          "cache_control": "private, no-store"
+        },
+        {
+          "route": "/api/account/video-jobs/:id/close",
+          "status": 401,
+          "cache_control": "no-store"
+        },
+        {
+          "route": "/api/v1/video-jobs/:id/close",
+          "status": 401,
+          "cache_control": "no-store"
+        }
+      ],
+      "close_capability_marker": true,
+      "anonymous_close_routes_rejected": true,
+      "sessions_created": 0,
+      "credentials_used": false,
+      "process_exit_code": 0
+    },
+    "public": [
+      {
+        "method": "GET",
+        "path": "/",
+        "status": 200,
+        "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "method": "GET",
+        "path": "/account",
+        "status": 200,
+        "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/health",
+        "status": 200,
+        "cache_control": "no-store",
+        "ready": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/capabilities",
+        "status": 200,
+        "cache_control": "public, max-age=60",
+        "error": null
+      },
+      {
+        "method": "GET",
+        "path": "/api/me",
+        "status": 401,
+        "cache_control": "private, no-store",
+        "error": "not_signed_in"
+      },
+      {
+        "method": "GET",
+        "path": "/api/account/billing",
+        "status": 401,
+        "cache_control": "private, no-store",
+        "error": "not_signed_in"
+      },
+      {
+        "method": "GET",
+        "path": "/api/account/usage",
+        "status": 401,
+        "cache_control": "private, no-store",
+        "error": "not_signed_in"
+      }
+    ],
+    "services": {
+      "verified": true,
+      "transaction_read_only": true,
+      "real_existing_account": true,
+      "target_unlimited": true,
+      "other_accounts_unlimited": 0,
+      "billing_mode_internal_test": true,
+      "balance_matches_database": true,
+      "billing_unit_token": true,
+      "recharge_disabled": true,
+      "packs_empty": true,
+      "usage_totals_match_database": true,
+      "usage_records_owner_scoped": true,
+      "usage_has_no_media_urls": true,
+      "planned_video_duration_explicit": true,
+      "actual_video_cost_remains_unknown": true,
+      "image_jobs": 7,
+      "delivered_images": 13,
+      "video_jobs": 19,
+      "video_attempts_reserved": 10,
+      "customer_identifiers_emitted": false,
+      "network_calls": 0,
+      "process_exit_code": 0
+    },
+    "configuration_unchanged": true,
+    "resources": {
+      "at": "2026-10-16T11:09:58.017553+00:00",
+      "df_percent": 77,
+      "disk_available_bytes": 14536941568,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 2809663488,
+        "SwapTotal": 0
+      }
+    }
+  },
+  "build-result.attempt-1.json": {
+    "started_at": "2026-10-16T10:42:04.391782+00:00",
+    "ended_at": "2026-10-16T10:42:37.595444+00:00",
+    "exit_code": 130,
+    "capacity_stop": true,
+    "sample_count": 36,
+    "max_df_percent": 90,
+    "minimum_disk_available_bytes": 6642978816,
+    "minimum_memory_available_bytes": 1374818304,
+    "resources": {
+      "at": "2026-10-16T10:42:37.595424+00:00",
+      "df_percent": 90,
+      "disk_available_bytes": 6642978816,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 1935036416,
+        "SwapTotal": 0
+      }
+    }
+  },
+  "build-result.attempt-2.json": {
+    "attempt": 2,
+    "started_at": "2026-10-16T10:51:49.236205+00:00",
+    "ended_at": "2026-10-16T10:53:24.659786+00:00",
+    "exit_code": 130,
+    "capacity_stop": true,
+    "dependency_cache_stop": false,
+    "dependency_cache": {
+      "copy_packages": {
+        "present": true,
+        "cached": true,
+        "executed": false,
+        "miss": false
+      },
+      "install_web": {
+        "present": true,
+        "cached": true,
+        "executed": false,
+        "miss": false
+      }
+    },
+    "sample_count": 98,
+    "max_df_percent": 90,
+    "minimum_disk_available_bytes": 6519955456,
+    "minimum_memory_available_bytes": 1050873856,
+    "resources": {
+      "at": "2026-10-16T10:53:24.659769+00:00",
+      "df_percent": 90,
+      "disk_available_bytes": 6519955456,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 2244362240,
+        "SwapTotal": 0
+      }
+    }
+  },
+  "build-result.attempt-3.json": {
+    "attempt": 3,
+    "started_at": "2026-10-16T11:08:27.969294+00:00",
+    "ended_at": "2026-10-16T11:08:37.006646+00:00",
+    "exit_code": 0,
+    "capacity_stop": false,
+    "dependency_cache_stop": false,
+    "dependency_cache": {
+      "copy_packages": {
+        "present": true,
+        "cached": true,
+        "executed": false,
+        "miss": false
+      },
+      "install_web": {
+        "present": true,
+        "cached": true,
+        "executed": false,
+        "miss": false
+      }
+    },
+    "sample_count": 11,
+    "max_df_percent": 76,
+    "minimum_disk_available_bytes": 14545465344,
+    "minimum_memory_available_bytes": 1953411072,
+    "resources": {
+      "at": "2026-10-16T11:08:37.006628+00:00",
+      "df_percent": 76,
+      "disk_available_bytes": 14545465344,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 2243317760,
+        "SwapTotal": 0
+      }
+    },
+    "image": "sha256:683c54eab94f7ae4ae9764b1f1d5e42cb19878a9d96f9d1a2cc338450cbfbb0d",
+    "source": {
+      "checked_paths": 359,
+      "create_paths_checked": 0,
+      "mismatches": [],
+      "identical_preexisting_create_paths": []
+    },
+    "image_source": {
+      "checked_paths": 357,
+      "mismatches": []
+    },
+    "isolated_context_paths": 359
+  },
+  "source-cache-cleanup-result.json": {
+    "at": "2026-10-16T10:51:36.005840+00:00",
+    "command": [
+      "docker",
+      "buildx",
+      "prune",
+      "--builder",
+      "default",
+      "--filter",
+      "type=source.local",
+      "--force"
+    ],
+    "exit_code": 0,
+    "cache_records_before": 6,
+    "before": {
+      "at": "2026-10-16T10:51:34.424101+00:00",
+      "df_percent": 88,
+      "disk_available_bytes": 7455084544,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 2257608704,
+        "SwapTotal": 0
+      }
+    },
+    "after": {
+      "at": "2026-10-16T10:51:36.005824+00:00",
+      "df_percent": 88,
+      "disk_available_bytes": 7592878080,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 2241667072,
+        "SwapTotal": 0
+      }
+    },
+    "disk_available_increase_bytes": 137793536,
+    "image_ids_and_tags_unchanged": true,
+    "raw_diagnostics_withheld": true,
+    "verified": true
+  },
+  "historical-cleanup-result.json": {
+    "at": "2026-10-16T11:08:13.089535+00:00",
+    "verified": true,
+    "proposal_sha256": "3bfcbf4f01c554f9113430eaf3040a03bc785f8dff79374888b04405d6bec3ee",
+    "removed_images": [
+      "sha256:f0efe5e40c40a2c69b5b112ebee72906b9bcf586a125c824c686d456b25102f7",
+      "sha256:7b149d9838ad4fa5ef500ba5a697fc12535e113de09f8fbd5a37fcfe72b0ad32"
+    ],
+    "cache_results": [
+      {
+        "id": "zf1487oko06jp9jeybu9ikb30",
+        "outcome": "prune_completed"
+      },
+      {
+        "id": "ko0px3lcuobk5d8tx7orp4x06",
+        "outcome": "prune_completed"
+      },
+      {
+        "id": "sb7vii5x4vluppcpyypahzk1a",
+        "outcome": "prune_completed"
+      },
+      {
+        "id": "n77j0e0axvgg8h4bxac98dclf",
+        "outcome": "prune_completed"
+      },
+      {
+        "id": "jo984ibdin65jxi9gqgskfcy3",
+        "outcome": "prune_completed"
+      },
+      {
+        "id": "kc768zsqis3jzs2drfhyl16p0",
+        "outcome": "prune_completed"
+      },
+      {
+        "id": "xe8kxtv6ifva86cafetzmhghp",
+        "outcome": "prune_completed"
+      },
+      {
+        "id": "o0i8tnqldkkgnsy9d6t6w17oq",
+        "outcome": "prune_completed"
+      },
+      {
+        "id": "vr0in8m0a6fru4fyipruxgv1s",
+        "outcome": "prune_completed"
+      },
+      {
+        "id": "x1w9i53h08f7xcv8jxzmn4z19",
+        "outcome": "prune_completed"
+      },
+      {
+        "id": "jifpjnyov69d7beqfj0b1gtpo",
+        "outcome": "prune_completed"
+      },
+      {
+        "id": "anb4f76z9dpaix629nz7nxc54",
+        "outcome": "prune_completed"
+      }
+    ],
+    "all_other_image_ids_and_tags_preserved": true,
+    "protected_images": {
+      "sha256:e924186b66119e23449b2600f6a9674435fd2f21f82c49661619be1088a7acf6": "current_web",
+      "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643": "current_worker",
+      "sha256:da61d4e55c7421322c6920b76421629da6d4f01159d23a3adb97ce392f34dc11": "immediate_previous_web",
+      "sha256:d51d9c28c375a68038debbeb1ff67ec2aa106e33cbc11e6ec481c9fda43c5aca": "immediate_previous_worker",
+      "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea": "current_database",
+      "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f": "current_edge"
+    },
+    "before": {
+      "at": "2026-10-16T11:07:18.551561+00:00",
+      "df_percent": 89,
+      "disk_available_bytes": 6892224512,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 2264576000,
+        "SwapTotal": 0
+      }
+    },
+    "after": {
+      "at": "2026-10-16T11:08:12.340340+00:00",
+      "df_percent": 76,
+      "disk_available_bytes": 15096438784,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 2143584256,
+        "SwapTotal": 0
+      }
+    },
+    "disk_available_increase_bytes": 8204214272,
+    "containers_source_configuration_business_backup_unchanged": true,
+    "health": {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200,
+      "cache_control": "no-store",
+      "ready": true
+    },
+    "space_gate_passed": true,
+    "no_build_executed": true
+  },
+  "final": {
+    "at": "2026-10-16T11:10:09.916381+00:00",
+    "containers": {
+      "web": {
+        "id": "66027d12b70388018a3f46076f3533d5f62fd7d887fb63c737f48d0d0439d49c",
+        "image": "sha256:683c54eab94f7ae4ae9764b1f1d5e42cb19878a9d96f9d1a2cc338450cbfbb0d",
+        "state": "running",
+        "restart_count": 0
+      },
+      "worker": {
+        "id": "93dbb91c4971568ea339f0269065f2df7ebb16b8d81f9cfa94659397224e115a",
+        "image": "sha256:683c54eab94f7ae4ae9764b1f1d5e42cb19878a9d96f9d1a2cc338450cbfbb0d",
+        "state": "running",
+        "restart_count": 0
+      },
+      "db": {
+        "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+        "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+        "state": "running",
+        "restart_count": 0
+      },
+      "edge": {
+        "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+        "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+        "state": "running",
+        "restart_count": 0
+      }
+    },
+    "configuration_unchanged": true,
+    "environment_sha256": "23c02978ce380b15e7b1c86c82190f6905c92d90fe29fded5ab304da5248ff13",
+    "source": {
+      "checked_paths": 359,
+      "create_paths_checked": 0,
+      "mismatches": [],
+      "identical_preexisting_create_paths": []
+    },
+    "image_sources": {
+      "web": {
+        "checked_paths": 357,
+        "mismatches": []
+      },
+      "worker": {
+        "checked_paths": 357,
+        "mismatches": []
+      }
+    },
+    "business": {
+      "account": {
+        "matches": 1,
+        "role": "USER",
+        "balance": 5,
+        "unlimited": true,
+        "other_unlimited": 0
+      },
+      "usage": {
+        "total": 19,
+        "draft": 1,
+        "active": 0,
+        "history": 18
+      },
+      "protected_data_verified_before_public_exposure": true,
+      "draft_verified_before_public_exposure": true,
+      "permits": {
+        "total": 10,
+        "released": 10,
+        "unreleased": 0
+      },
+      "candidate_count": 7,
+      "accepted_count": 1
+    },
+    "database": {
+      "video": [
+        {
+          "status": "cancelled",
+          "n": 16
+        },
+        {
+          "status": "completed",
+          "n": 2
+        },
+        {
+          "status": "draft",
+          "n": 1
+        }
+      ],
+      "images": [
+        {
+          "status": "completed",
+          "n": 7
+        }
+      ],
+      "leases": 0,
+      "permits": [
+        {
+          "status": "released",
+          "n": 10
+        }
+      ],
+      "worker": {
+        "heartbeat_at": "2026-10-16T11:10:07.029",
+        "image_ready": true,
+        "video_ready": true,
+        "sixref_ready": true,
+        "age_seconds": 3
+      },
+      "recharge_orders": 0,
+      "recharge_transactions": 0,
+      "migrations": [
+        {
+          "migration_name": "20260610093400_init",
+          "checksum": "8dff71d7c2d626b79513bf3a5d8ab8f2ad88dd494163c7b25dd8224d379ba85a",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20260610110718_add_scene_kind",
+          "checksum": "70ef49447f909dd321392a71d318d7e9cd3c48ad7d8be841dd3e708e5711d15f",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20260611065414_add_password_hash",
+          "checksum": "2ec950e0db66d36777823817d33d3316893a60289767df208ad3e9ef376f4dfd",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20260613012931_add_recharge_order",
+          "checksum": "71569e7d357949c8d9bbe98e0d40d8363e3fe5308bba7834c6c9379827250f17",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20260615044657_add_lamp_profile",
+          "checksum": "effd6bb4e887bfca18c110bf31e0929560e6b9ae06afd44825787e9613650690",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20260615050405_add_profile_scenekind",
+          "checksum": "506f097d5f62a0c9b0b4119df4b6ddd2bc02969e32ba9a9061340f9420b9c191",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261007120000_video_beta",
+          "checksum": "2e3bc0e3c2fae62f1e4ed87de579be4fb4b5d28909b807197facc0f98f585df5",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261010130000_api_keys",
+          "checksum": "2e4e03c7a8b3302cccc619e346d2d7e9dcc012eef74b3c397b547b2520580d69",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261012120000_reconcile_schema_drift",
+          "checksum": "02f54ee0234e69acf730eb3e0d93bea7d8ec90b90e713ef1cb704bbf2156e199",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261015120000_video_permits",
+          "checksum": "7edee4ed1e14a3e68130f4f7153bc1bb4bbb7eab7d377902ccf666c73ef8a024",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261015150000_video_templates_delivery",
+          "checksum": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261016010000_character_library",
+          "checksum": "4511f348a3a30c875d3fe18a1c39d4df61dc6c82451d74aa277ae9d84db507b1",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261016020000_recharge_integrity",
+          "checksum": "6a15c3aec52ffb08db10fa421bb3af301be085695f4ab973fd1e8cd558f22895",
+          "finished": true,
+          "rolled_back": false
+        },
+        {
+          "migration_name": "20261016103000_internal_test_credits",
+          "checksum": "b1fcd3da297e88277486dd9100e8dd76036789295a209eb3a92e1f87e4484ad1",
+          "finished": true,
+          "rolled_back": false
+        }
+      ]
+    },
+    "resources": {
+      "at": "2026-10-16T11:10:10.495966+00:00",
+      "df_percent": 77,
+      "disk_available_bytes": 14536904704,
+      "memory": {
+        "MemTotal": 3833405440,
+        "MemAvailable": 2798616576,
+        "SwapTotal": 0
+      }
+    },
+    "log_marker_counts": {
+      "web": {
+        "uncaughtexception": 0,
+        "unhandledrejection": 0,
+        "prismaclientknownrequesterror": 0,
+        "fatal": 0
+      },
+      "worker": {
+        "uncaughtexception": 0,
+        "unhandledrejection": 0,
+        "prismaclientknownrequesterror": 0,
+        "fatal": 0
+      }
+    },
+    "manifest_sha256": "9de0056e65528f521808e0bfedac36d6cf3c0f830db5e3bad6229962e502d44a",
+    "bundle_sha256": "ca85c0537ab4da23bef427dcb478651949b1f426be7b8189485f9398ac669756",
+    "allowlist_sha256": "2b46b1f80f0d01328d0bd24424f854b68aa6fc12a3ba70319c7b5b2260aa0ff3",
+    "paid_requests": 0,
+    "schema_migrations": 0,
+    "direct_task_sql_updates": 0,
+    "old_worker_or_database_rollback_after_close": false
+  }
+}

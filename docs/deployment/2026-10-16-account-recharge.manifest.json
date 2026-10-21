@@ -1,0 +1,162 @@
+{
+  "release": "20261016-account-recharge-01",
+  "created_at": "2026-10-16T06:53:45.535883+00:00",
+  "baseline_release": "20261016-image-multi-reference-01",
+  "expected_old_images": {
+    "web": "sha256:b005929dfad6bcadb70421f192016d82738de800e9949f7993f52f349bd45824",
+    "worker": "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643"
+  },
+  "switch_services": [
+    "web"
+  ],
+  "worker_must_not_restart": true,
+  "schema_migration": "20261016020000_recharge_integrity",
+  "additive_only": true,
+  "backfill": false,
+  "requires_database_backup": true,
+  "requires_no_inflight_generation_jobs_before_build": true,
+  "requires_no_inflight_generation_jobs_before_switch": true,
+  "recharge_enabled": false,
+  "credential_transfer_included": false,
+  "resource_stop": {
+    "df_percent_at_least": 90,
+    "disk_available_bytes_below": 5368709120
+  },
+  "entries": [
+    {
+      "path": "apps/web/app/account/page.tsx",
+      "sha256": "53c827a0aab115f86a297959cda18e10a1aeadb0e18e42e73962885439923a33",
+      "bytes": 16572
+    },
+    {
+      "path": "apps/web/app/api/account/billing/route.ts",
+      "sha256": "73d736cdeb5343546cb92cf9cd749fbbe9508d9b469e8771ecc1f13a6ce37f6c",
+      "bytes": 395
+    },
+    {
+      "path": "apps/web/app/api/auth/sign-out/route.ts",
+      "sha256": "df570200922095e6267054d95930dba5ccfa2d61d0e4da3fc60b0048ac06d39c",
+      "bytes": 758
+    },
+    {
+      "path": "apps/web/app/api/recharge/[id]/refresh/route.ts",
+      "sha256": "7229c1a7aef745f0968b6c05d52cb16aa05a714c4cc602a5b88b0d0484643b28",
+      "bytes": 467
+    },
+    {
+      "path": "apps/web/app/api/recharge/[id]/route.ts",
+      "sha256": "71b4a398320c8ac443ed27872ce4a22054a5c59f5e6de295bc10e0f3a408202a",
+      "bytes": 479
+    },
+    {
+      "path": "apps/web/app/api/recharge/create/route.ts",
+      "sha256": "366a0a0de59b0591a9e34f394c6be28108210f84426c7a825ab07ddbf8de57b2",
+      "bytes": 527
+    },
+    {
+      "path": "apps/web/app/api/recharge/notify/route.ts",
+      "sha256": "b8194e2f9e6c132220ef92a7d003c0b7572133855e42e48a53c0585da6d8a399",
+      "bytes": 805
+    },
+    {
+      "path": "apps/web/app/globals.css",
+      "sha256": "a38d7b100f7345e8f52aa9e3943e7d4a4e9c6a271b29284b42ad6255a82042ec",
+      "bytes": 17630
+    },
+    {
+      "path": "apps/web/components/account/AccountBilling.tsx",
+      "sha256": "6de8b72cc90fdc93223e651c28444047eb6e984daee7de8ef82f1e9e98f93336",
+      "bytes": 8127
+    },
+    {
+      "path": "apps/web/components/auth/session-events.ts",
+      "sha256": "e8431c9bc2239d4025f033c9ac023ec2913f5bbd5861bebb381dd940bbfbae45",
+      "bytes": 675
+    },
+    {
+      "path": "apps/web/components/auth/useSessionUser.ts",
+      "sha256": "3dabeefa450f1153a5cdaf383d6808461314d3176a5d14328f58d99391873390",
+      "bytes": 3138
+    },
+    {
+      "path": "apps/web/components/credits/RechargeDialog.tsx",
+      "sha256": "edd90d6fcec56da9aded6b6f33614cc37227021e6074b70d0a64303299006d35",
+      "bytes": 13635
+    },
+    {
+      "path": "apps/web/components/site/SiteHeader.tsx",
+      "sha256": "8794ae42b457ad76a6ff6229d904960b6e3288b45d4e01ad2ab5bf7194fca10e",
+      "bytes": 6383
+    },
+    {
+      "path": "apps/web/lib/auth-route.ts",
+      "sha256": "6d4c41b3bca58ceacb0bbb40726822d99a9747d24278c86ef81725869dc20d8c",
+      "bytes": 1042
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "sha256": "5bf0783f50327cf0ab0628f62eefde6f83bb24827b81953ed355984bbb0c2ef1",
+      "bytes": 13301
+    },
+    {
+      "path": "apps/web/lib/billing/catalog.ts",
+      "sha256": "f30a0793353bef707f1808a37a4f61dd6029b3bc482cbc409823d2e5ca666049",
+      "bytes": 1147
+    },
+    {
+      "path": "apps/web/lib/billing/config.ts",
+      "sha256": "cfdc2038d88b72324541d7b8a8dc08ee32568f867d6a8b1272b9f36bf08c5c94",
+      "bytes": 1524
+    },
+    {
+      "path": "apps/web/lib/billing/contract.ts",
+      "sha256": "36d384384444bdaa94a5ec7f5675ecda775032c8444ac36da40da444b52bc35a",
+      "bytes": 1109
+    },
+    {
+      "path": "apps/web/lib/billing/http.ts",
+      "sha256": "b436f28878cd438b0e8b4f653c45aa0b0ff4a326867d7f38da0a92632448d389",
+      "bytes": 2291
+    },
+    {
+      "path": "apps/web/lib/billing/notifications.ts",
+      "sha256": "51fbf11b9f1f2905c718e2446cd9af2e2a0fb480d4ca2bc7336d7f622a6987b8",
+      "bytes": 6862
+    },
+    {
+      "path": "apps/web/lib/billing/orders.ts",
+      "sha256": "2d210d5dc9d349873217293c8054bd4637933e830fec5153dcf4dba72f431f32",
+      "bytes": 10122
+    },
+    {
+      "path": "apps/web/lib/xunhupay.ts",
+      "sha256": "2e9815b4da7f724e96c8a109ecb09cbc400e7c7e90a8a48e30342ccce8584221",
+      "bytes": 9868
+    },
+    {
+      "path": "apps/web/prisma/migrations/20261016020000_recharge_integrity/migration.sql",
+      "sha256": "6a15c3aec52ffb08db10fa421bb3af301be085695f4ab973fd1e8cd558f22895",
+      "bytes": 1072
+    },
+    {
+      "path": "apps/web/prisma/schema.prisma",
+      "sha256": "663a73f670c7f0cf31333d7b4a330c84ff44f6075699b428733166a19d5b3de2",
+      "bytes": 20287
+    },
+    {
+      "path": "apps/web/scripts/tests/recharge-notify.test.ts",
+      "sha256": "d8d4b2c19fc6b7df34ae73cf551d8c10c1a7a002d8f05b1a6f58f54fe3103709",
+      "bytes": 4914
+    },
+    {
+      "path": "apps/web/scripts/tests/recharge-postgres.test.ts",
+      "sha256": "ffa3b5aebf0f027278a2e741543d8986da792c731d51c0f6251619779c37a8c0",
+      "bytes": 17804
+    },
+    {
+      "path": "apps/web/scripts/tests/recharge-provider.test.ts",
+      "sha256": "786bfdf2c23199cb5f3e8fa13796000d96fd94e4b0fa9802a4ca13ad190fdf8c",
+      "bytes": 6960
+    }
+  ]
+}

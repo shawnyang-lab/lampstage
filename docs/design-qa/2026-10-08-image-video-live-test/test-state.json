@@ -1,0 +1,197 @@
+{
+  "checkedAt": "2026-10-08T15:38:36.960Z",
+  "creditBalance": 17,
+  "images": [
+    {
+      "id": "cmuzn8vn5000bjg141z9uv5d5",
+      "status": "completed",
+      "createdAt": "2026-10-08T14:40:41.777Z",
+      "updatedAt": "2026-10-08T14:41:09.705Z",
+      "durationSeconds": 27.928,
+      "metadata": {
+        "image_model": "nano_banana_21",
+        "provider_model": "gemini-nano-banana-2.1"
+      },
+      "outputImages": [
+        {
+          "id": "cmuzn9h6v000fjg14lu98j3ev",
+          "url": "/generated/cmuzn8vn5000bjg141z9uv5d5/1.jpg",
+          "downloaded": true
+        }
+      ],
+      "logs": [
+        {
+          "tool": "nano-banana",
+          "model": "gemini-nano-banana-2.1",
+          "status": "ok",
+          "http_status": 200,
+          "duration_ms": 26095
+        }
+      ],
+      "ledger": [
+        {
+          "type": "consume",
+          "amount": -1
+        }
+      ]
+    },
+    {
+      "id": "cmuzn6m470005jg14yvzrq12o",
+      "status": "completed",
+      "createdAt": "2026-10-08T14:38:56.120Z",
+      "updatedAt": "2026-10-08T14:39:40.213Z",
+      "durationSeconds": 44.093,
+      "metadata": {
+        "image_model": "image_25",
+        "provider_model": "gpt-image-2-c"
+      },
+      "outputImages": [
+        {
+          "id": "cmuzn7k4y0009jg14hpl6g6gj",
+          "url": "/generated/cmuzn6m470005jg14yvzrq12o/1.png",
+          "downloaded": true
+        }
+      ],
+      "logs": [
+        {
+          "tool": "gpt-image-2",
+          "model": "gpt-image-2-c",
+          "status": "ok",
+          "http_status": 200,
+          "duration_ms": 42248
+        }
+      ],
+      "ledger": [
+        {
+          "type": "consume",
+          "amount": -1
+        }
+      ]
+    },
+    {
+      "id": "cmuzi6onv0003jgrsp4sl1e7h",
+      "status": "completed",
+      "createdAt": "2026-10-08T12:19:01.339Z",
+      "updatedAt": "2026-10-08T12:19:44.431Z",
+      "durationSeconds": 43.092,
+      "metadata": null,
+      "outputImages": [
+        {
+          "id": "cmuzi7lws0007jgrsobpnr9ol",
+          "url": "/generated/cmuzi6onv0003jgrsp4sl1e7h/1.jpg",
+          "downloaded": true
+        }
+      ],
+      "logs": [
+        {
+          "tool": "nano-banana",
+          "model": "gemini-3.1-flash-image-preview",
+          "status": "ok",
+          "http_status": 200,
+          "duration_ms": 41064
+        }
+      ],
+      "ledger": [
+        {
+          "type": "consume",
+          "amount": -1
+        }
+      ]
+    },
+    {
+      "id": "cmuzgoti30001jgxwi39gz17u",
+      "status": "failed",
+      "createdAt": "2026-10-08T11:37:08.187Z",
+      "updatedAt": "2026-10-08T11:37:16.348Z",
+      "durationSeconds": 8.161,
+      "metadata": null,
+      "outputImages": [],
+      "logs": [
+        {
+          "tool": "nano-banana",
+          "model": "gemini-3.1-flash-image",
+          "status": "failed",
+          "http_status": 403,
+          "duration_ms": 6720
+        }
+      ],
+      "ledger": [
+        {
+          "type": "consume",
+          "amount": -1
+        },
+        {
+          "type": "refund",
+          "amount": 1
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "cmuznouf60005jglwd20a31qc",
+      "title": "5秒台灯视频 · 本地真实测试",
+      "status": "completed",
+      "phase": "render",
+      "stage": "完整视频已生成，可预览并下载",
+      "error": null,
+      "createdAt": "2026-10-08T14:53:06.690Z",
+      "updatedAt": "2026-10-08T15:38:17.120Z",
+      "imageCalls": 2,
+      "segments": 1,
+      "outputSaved": true,
+      "consent": {
+        "at": "2026-10-08T15:21:45.762Z",
+        "maxCoins": 650,
+        "estimatedCoins": 650,
+        "segmentIndices": [
+          0
+        ],
+        "perSegmentCoins": 650
+      },
+      "segmentDetails": [
+        {
+          "index": 0,
+          "duration": 5,
+          "buildId": "bld_20261008T152158771Z_F1C5C16850",
+          "providerTaskId": "2108216376530530306",
+          "submittedAt": "2026-10-08T15:21:48.353Z",
+          "openingSaved": true,
+          "endingSaved": true,
+          "candidateSaved": true
+        }
+      ],
+      "imageLogs": [
+        {
+          "tool": "nano-banana",
+          "model": "gemini-nano-banana-2.1",
+          "status": "ok",
+          "http_status": 200,
+          "duration_ms": 48400
+        },
+        {
+          "tool": "nano-banana",
+          "model": "gemini-nano-banana-2.1",
+          "status": "ok",
+          "http_status": 200,
+          "duration_ms": 23821
+        }
+      ]
+    },
+    {
+      "id": "cmuzd5fxo000xjg7gw8qd9nii",
+      "title": "本地保存验收 · 测试素材",
+      "status": "draft",
+      "phase": "prepare",
+      "stage": "等待准备参考图",
+      "error": null,
+      "createdAt": "2026-10-08T09:58:05.292Z",
+      "updatedAt": "2026-10-08T09:58:05.292Z",
+      "imageCalls": 0,
+      "segments": 0,
+      "outputSaved": false,
+      "segmentDetails": [],
+      "imageLogs": []
+    }
+  ]
+}

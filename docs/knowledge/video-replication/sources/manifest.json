@@ -1,0 +1,32 @@
+[
+  {
+    "id": "infant-change-20261007",
+    "original_path": "C:/Users/boss0/Desktop/05-项目文件夹/hypit/replicate_weixin_20261006/后续替换操作规范.md",
+    "archived_file": "2026-10-07-infant-replacement-original.md",
+    "sha256": "31F29D311741C549519DF489292B6C5A2ACDC72E1112E20B04AEFC17B8C8BD77",
+    "source_date": "2026-10-07",
+    "imported_at": "2026-10-14",
+    "evidence": "Reported user-approved case in original SOP; media not revalidated during import",
+    "original_relative_links": "Resolve against original_path parent; linked assets not copied"
+  },
+  {
+    "id": "infant-reuse-20261007",
+    "original_path": "C:/Users/boss0/Desktop/05-项目文件夹/hypit/runninghub_trial/hypit_retry_20261004/VIDEO_REUSE_SOP_20261007.md",
+    "archived_file": "2026-10-07-infant-video-reuse-original.md",
+    "sha256": "A0B2A731B141DF86996DABF3886F02D935957B849CFF187F03BFD2A128A7CF3D",
+    "source_date": "2026-10-07",
+    "imported_at": "2026-10-14",
+    "evidence": "Reported user-approved case in original SOP; media not revalidated during import",
+    "original_relative_links": "Resolve against original_path parent; linked assets not copied"
+  },
+  {
+    "id": "infant-sixref-20261015",
+    "original_path": "C:/Users/boss0/Desktop/05-项目文件夹/hypit/replicate_weixin_20261006/生成经验总结_20261015.md",
+    "archived_file": "2026-10-15-infant-sixref-original.md",
+    "sha256": "F1EFA77E91F4B146DB3EF59606EAECD7A15A437FD3C6CE4319E0268E47F0A0D8",
+    "source_date": "2026-10-15",
+    "imported_at": "2026-10-15",
+    "evidence": "Original report states the user accepted the second 16-second infant clothing video; it also records remaining lace-cuff and pale-green bracelet drift. Historical media and billing were not revalidated during import; this is not a general first-try success claim.",
+    "original_relative_links": "Resolve against original_path parent; linked assets and account records not copied"
+  }
+]

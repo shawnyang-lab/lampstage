@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-07",
+  "url": "http://127.0.0.1:3000",
+  "home390": {
+    "images": [
+      {
+        "alt": "客厅",
+        "loaded": true
+      },
+      {
+        "alt": "餐厅",
+        "loaded": true
+      },
+      {
+        "alt": "阅读角",
+        "loaded": true
+      }
+    ],
+    "scrollWidth": 375,
+    "viewport": 390
+  },
+  "loginEscapeFocus": {
+    "tag": "BUTTON",
+    "text": "登录"
+  },
+  "templateState": "HTTP 500 with retry, scrollY 0",
+  "scope": "anonymous local UI, no generation/payment submission"
+}

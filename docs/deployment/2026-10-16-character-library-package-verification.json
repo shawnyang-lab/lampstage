@@ -1,0 +1,327 @@
+{
+  "release": "20261016-character-library-01",
+  "prepared_only": true,
+  "production_mismatches": 0,
+  "baseline_paths": 310,
+  "entries": 38,
+  "updates": 19,
+  "creates": 19,
+  "deletes": 0,
+  "preserved_baseline_paths": 291,
+  "static_logo_matches": true,
+  "package_bytes": 109641,
+  "package_sha256": "133017f81845a9b782a6d719588eff11a91d5465d1c29e50fda3605c94d35334",
+  "excluded_local_baseline_differences": [
+    {
+      "path": "apps/web/app/admin/page.tsx",
+      "production_sha256": "8140ddd561d57849aa0408f4e20d23b5991bfe59bea4cf5b0205da6ff2191c28",
+      "local_sha256": "9e1606c68f6c84797e238f1294c2f68daf29712818e386c1ee00ce0f5cd4818b",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/api/admin/tool-logs/route.ts",
+      "production_sha256": "59fd82be3105596a87c9d6a67e7cc96544089071b9b6e505480329916ca17b11",
+      "local_sha256": "9d94a9e4506a94ac579707e08c14b835eb2bbdca08bb3ced76c26242017ac2b9",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/api/cron/weekly-scenes/route.ts",
+      "production_sha256": "4256e66e7946d0d590672d6c5123d52ebeb299105174a29d50f669ba4a127b04",
+      "local_sha256": "5b286783d09f04f4b7b123364e9119765b58bbac2389391c727b876f0f559d30",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/api/generation/plan/route.ts",
+      "production_sha256": "665bb93ac6d7afdcb78a9ef46e235fc3bbd5f93caf5f7a5b1c61e93ff1cf6625",
+      "local_sha256": "5eea6bc61e5a3db37c0fa1b2c7e27638de8a9747b558c5540da98545e8ef1178",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/api/scenes/quality-check/route.ts",
+      "production_sha256": "4581af3ea25684c0292ebc8d6668b3d1b59c9eb77f958a19b4ffb3373c0b2c44",
+      "local_sha256": "afb0ea11461fe13f7f91d7b4d3d91295107b3e9e293dfaec4ac41ff5ec72dcd1",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/api/scenes/seed/route.ts",
+      "production_sha256": "92264263172d55c62293627f0a0dba037bc42116cb87a6589c111ffed5508d28",
+      "local_sha256": "6c164d616cd13f63ac36abc49ae9ee2694c6887fbe8bb63643f41e5c4c199be8",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/api/uploads/[id]/profile/route.ts",
+      "production_sha256": "f30554044148dc8cbd5a942afbdff413512d89a5f9781906d07524c85b273c68",
+      "local_sha256": "69d662e1c37b741e547f821e2765499e5baf78ea6e52dee655672a42b0751ec7",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/cases/page.tsx",
+      "production_sha256": "8f18c999e8e5fffcc9d379ecdf5729624cee264f162f5d9d310f767bf229c2b1",
+      "local_sha256": "eef127adba63375105eabae607d4cf57e8d7cd192d01bb7e419ec20927fd88c0",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/credits/page.tsx",
+      "production_sha256": "8634178f99ae2479ee404afc3b5827cc0ed21cf0b6486f0ddfba9698c4ec0a99",
+      "local_sha256": "e1f030702baad4ede80fc1b78429fb306fc48e813ba0cd802e260e73236cb662",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/developers/page.tsx",
+      "production_sha256": "8c256aafad7d77758eb6e40c0a30a3dc1707e2aac4bdafe5a801c2a1f58977a6",
+      "local_sha256": "b10792e69c05ca7b9e2ff61251a10994f11576628a8e4e223588f7893bf75b4a",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/help/page.tsx",
+      "production_sha256": "952e10658284aac05553b769a9c0b5192f78ef17e74949088e5f50576ed6cb5c",
+      "local_sha256": "5829dbd03e62bebca8a1e668a7dd50657ac768deab9b813ee4807dafa32b47ab",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/my/page.tsx",
+      "production_sha256": "4a7bb0fe8275ca4fb298f2ae0ee5221da387576b1792515116f9ce2d315a10b2",
+      "local_sha256": "414ae619919a3040f12903b175e827fdf066555c0fb265b1c59331d83b1aaae8",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/page.tsx",
+      "production_sha256": "f17c3e204241c3aa3902534029ca87d8ec03d715f119dc6936d13046cda220f5",
+      "local_sha256": "c520271705c6c8c735d59057b8f78eebaf1d048cd2fdb72d3d2dbda82b4a84be",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/privacy/page.tsx",
+      "production_sha256": "c37d77ac764f118988ab54b7dcf7bd25d3ffd19fbf7874233e4108c9a4010407",
+      "local_sha256": "aa7d7ed447ceb29b52f51f241554c232d4eb3e397a360ee6a454f22eeb294fcc",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/terms/page.tsx",
+      "production_sha256": "d9062d227b8988d47e22b072ea807fa785119584f83a8f9d88ba5b2fe4278a9a",
+      "local_sha256": "6961afa49df8d4580ea79fbb62a8aad82d7e533089c46b72efe3a80002082eff",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/video-workspace/page.tsx",
+      "production_sha256": "1142c1857da4726b12717b07cd9dda15dd67ffb265db699a71acff5f8bb9d42f",
+      "local_sha256": "9df7a31459fb1334cd6b1849c478e8e248bfa2755c8a54cf35021c28be1ec53b",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/app/workspace/page.tsx",
+      "production_sha256": "f862c98e782a9ad9e4442e272409155bff477a1b56df821829e068bf3d83bcbe",
+      "local_sha256": "212912e97a2192b1bbb8bb35f98fedca6e22509c0bc1c687086066af6e2812af",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/components/auth/LoginModal.tsx",
+      "production_sha256": "31f5f6070de81412719869880d1f4300fe2bf1739b6a35b1830b13de4d3bb0e2",
+      "local_sha256": "59e51e0fb4012e39d04f5a3d7764969672ac11971aa368ab98f172c2a90fe228",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/components/credits/LeadCaptureModal.tsx",
+      "production_sha256": "22154178b0672a1967efe466e8d8f6ff3e4ec5ddc0576a18b0ada30579aef933",
+      "local_sha256": "4a1a48b0dd976f499d45af726d484b95454e11e3882abcd2a427f16764c8884d",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/components/credits/RechargeDialog.tsx",
+      "production_sha256": "32ab5ac38874c10d8bbaad247b79a31482466c487f3c09b0ab0611bda8e8971d",
+      "local_sha256": "be2018b984d777520ae0a0f90334546bc94f5d7c10a7c886697f0c8faf7c5507",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/components/i18n/LangToggle.tsx",
+      "production_sha256": "9fa8443a7b75248e0ee1cb5fcddff20692ffe166a78ccbff9939f9aa33361b40",
+      "local_sha256": "3ca63075199ecb1c35a0fe763e2b039ec5f82524812346da2609ee9917efae19",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/components/site/SiteHeader.tsx",
+      "production_sha256": "9167a18ca10c0e35c5dc836fa599291ec7fc0f728bd7935169368ea4255e7f57",
+      "local_sha256": "013a6a5c30c716c1fe999aa6d9b88c215db57395446ec09b4ce0f2d2103c4489",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/components/workspace/LampProfileCard.tsx",
+      "production_sha256": "af87a080de0ac7630266ddc1b82eeb9fee74716c7b4e4a25da6f3c4cb3341f82",
+      "local_sha256": "0258c23d32443e6eb8f4dade20d3eaf0b3d93eafde918e1b60af52fd13909866",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/components/workspace/SceneSelector.tsx",
+      "production_sha256": "40b340393028582027a49d0216b16ea40e57230ba0ff953e23d6f0444fd15fb5",
+      "local_sha256": "da7ecd4099647fdfb7887964f947bbd7e3f9fa49215300473128acccac24e1a2",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/lib/cron/weekly-scenes.ts",
+      "production_sha256": "511aa008f018468ddca62f1985a27c0e4040ae957f361965a602206bd91aafe2",
+      "local_sha256": "36391bd10e7ca58b2c423f1582d536eccbca8e8a244de6da0b9c74777abfb67f",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/lib/generation.ts",
+      "production_sha256": "b57aae53b8206007d519a75ab77c1f903ff6b541609de698d8ee6292090bf121",
+      "local_sha256": "4218fc8c88da0a16ccf547205687c98b634b4e19a57ff3025e5fd5109faa8b75",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/lib/lamp-profile.ts",
+      "production_sha256": "cd756c8be6f6f96948f40bcadeb9dbb537e4782872df64971172b03246fa2f3f",
+      "local_sha256": "48d349791f80c61920791f3f39ebefeea0fa8d37f6afefc866025a81546f085b",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/lib/providers/gpt-image-2.ts",
+      "production_sha256": "2595ed47ef340041e06cb3e250ace569dce55fd759f9ec3d198dbcf149dbc0fe",
+      "local_sha256": "bb15c72c48432491cd9a6545d014f5fbcd6b3a73808abf34cfc32116c5284af7",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/lib/providers/nano-banana.ts",
+      "production_sha256": "12eddddf0a26545861300c17a5703ac5dfe60768722cf265426dc0da5e319f84",
+      "local_sha256": "9cd82cd5f3c7e859c006feba68c3ac87c4b6ecce436d83fda752bbbae6f1402d",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/lib/scene-examples.ts",
+      "production_sha256": "c7ad9590da5df0e6db89ae36228816d9f7e4c0251b3f2a3ec4da7bb15beefbed",
+      "local_sha256": "44c36c5ef429996a45cbb718cd2a90c606416a0d7edd648c2a01f365aabf96b4",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/lib/scene-generator.ts",
+      "production_sha256": "63094a90655cb91aa2b511388ec8e1b35d1ac3fc54843e88cb1f9b9788dc581d",
+      "local_sha256": "6528fa45b9fd5b58a7879241685dc531c6dbefa8143c8eaa13f7c98806c8aea7",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/lib/scene-seed.ts",
+      "production_sha256": "fdd191981559f779c30eed7c5a49b6201dac92aa83a7f31a4c2042f1ce6dd2fa",
+      "local_sha256": "f9a40a5e80b071b4cf27ee49e803133cdec7324fc71c87ce808fc2399eb59c58",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/public/brand-gallery/lampstage-static.svg",
+      "production_sha256": "158ba5a56d75d96e3cf04cdd1b39b2e04c6fbc9280417471755df1df783d70b9",
+      "local_sha256": "239a0c7f45c13de7f290eff97725704f84dff09d1b65ad78522e4e0147b7c98c",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/public/brand-gallery/lampstage-white.svg",
+      "production_sha256": "09258dbb86c662c45eeb9a1ea43c852784f94de696588df81369e0c17bc0c067",
+      "local_sha256": "33263931dfd39b4865bb478485f02735e9c7a33884d03e61cd0da831a13facc7",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/scripts/init-scene-seeds.ts",
+      "production_sha256": "a77ff66c662a45103f99770053c615823f666e63c483edfc0410ab7857ed31fc",
+      "local_sha256": "75b106be084c3ef86601a1f122ed056f0350225054f610acdf7dafd11043347a",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/scripts/local-profile.ts",
+      "production_sha256": "ade65af04c79374c9ee44983bdc371b20bbacac581f51c7ea32b76650cef70fc",
+      "local_sha256": "78a4f8b070a78c399dd04df6d3d75454f4d944545a509bd65b9a7f1e38e5c3ad",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/scripts/tests/helpers/isolated-video-postgres.ts",
+      "production_sha256": "6cd1939fd4caa7f733baeafb77223d5804642567e621e858d883b45dd9c309d1",
+      "local_sha256": "be31277ee9d1b56b6e643b89f518c53c2bcf3819db72b83f3731ac1d9debc2ce",
+      "line_endings_only": false,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/scripts/tests/mcp.test.ts",
+      "production_sha256": "f660456de6c43d987be84acbe6089ac42f0531e988710e7901dbba5fabc299bc",
+      "local_sha256": "d705fa7b6b6333e4230a70d71aad6485c67c16cc98d31d9e97947cc689efa76e",
+      "line_endings_only": false,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/scripts/tests/video-sixref-media.test.ts",
+      "production_sha256": "ac6e5aa1a25fe20a3e972bc52c2f9d1ce4db2bced40498aba7db8c85712f983f",
+      "local_sha256": "8b8f11406754a4973786881506686ae7c941e14097ff7bb9086454983a67b18c",
+      "line_endings_only": false,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/scripts/tests/video-sixref-plan.test.ts",
+      "production_sha256": "d2b6406641d9f602419dd8cc2c50349f46417e093654203b9e8ca38cc41e8d6c",
+      "local_sha256": "cf5d18d0d105817a5d4038a285d348e32050e70c40e80a075c370f4850d57c34",
+      "line_endings_only": false,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/scripts/tests/video-sixref-processor.test.ts",
+      "production_sha256": "e38321b17cdb1a13ea211a70ce9e491ce4e80d28f4cefdeaa21e8c4c3444410d",
+      "local_sha256": "646c02d5ac727cf62dbd648002833adb8bc794d447befab2f86928814f3c4511",
+      "line_endings_only": false,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/vendor/hypit/README.md",
+      "production_sha256": "0ce97458885a624682614587a4deb4383ea32d4393e3ad0f28b14ff799a187fd",
+      "local_sha256": "c6726b42880d5f5518519b060d928deaf2a762fa5bf279178014d05718792351",
+      "line_endings_only": true,
+      "packaged": false
+    },
+    {
+      "path": "apps/web/vercel.json",
+      "production_sha256": "e8e9d1b087e3bf4aaac65f18598ad6ebff48db2a0f9677000f5a21eecedd10b5",
+      "local_sha256": "f4892d24fce2f0423a82a6181795e2a997b85a398879e2467a0ae158b38a2a11",
+      "line_endings_only": true,
+      "packaged": false
+    }
+  ],
+  "dependency_closure": {
+    "application_entries": 38,
+    "local_imports_resolved": 158,
+    "missing_from_production_and_package": [],
+    "unresolved_local_imports": []
+  },
+  "archive_members": 39,
+  "archive_paths_valid": true,
+  "credential_files": 0,
+  "all_current_candidate_hashes_match": true
+}

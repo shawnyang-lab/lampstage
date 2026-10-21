@@ -1,0 +1,1503 @@
+{
+  "phase": "code_release_complete_before_merchant_configuration",
+  "production": {
+    "preflight.json": {
+      "source": {
+        "checked_paths": 346,
+        "mismatches": []
+      },
+      "containers": {
+        "web": {
+          "id": "4e665525d9920f23d8146860349a72483b4f4fabd7ae82cecbfeb48ee97a3674",
+          "image": "sha256:b005929dfad6bcadb70421f192016d82738de800e9949f7993f52f349bd45824",
+          "state": "running",
+          "restart_count": 0
+        },
+        "worker": {
+          "id": "cc903ebe432c892b06d3d6ebecce4cbbf50aaa28d13ac9878acd49c8850fc962",
+          "image": "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643",
+          "state": "running",
+          "restart_count": 0
+        },
+        "db": {
+          "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+          "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+          "state": "running",
+          "restart_count": 0
+        },
+        "edge": {
+          "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+          "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+          "state": "running",
+          "restart_count": 0
+        }
+      },
+      "database": {
+        "video": [
+          {
+            "status": "attention",
+            "n": 3
+          },
+          {
+            "status": "cancelled",
+            "n": 6
+          },
+          {
+            "status": "completed",
+            "n": 2
+          },
+          {
+            "status": "review",
+            "n": 7
+          }
+        ],
+        "images": [
+          {
+            "status": "completed",
+            "n": 6
+          }
+        ],
+        "leases": 0,
+        "permits": [
+          {
+            "status": "released",
+            "n": 10
+          }
+        ],
+        "worker": {
+          "heartbeat_at": "2026-10-16T07:15:11.209",
+          "image_ready": true,
+          "video_ready": true,
+          "sixref_ready": true,
+          "age_seconds": 11
+        },
+        "recharge_orders": 0,
+        "recharge_transactions": 0,
+        "migrations": [
+          {
+            "migration_name": "20260610093400_init",
+            "checksum": "8dff71d7c2d626b79513bf3a5d8ab8f2ad88dd494163c7b25dd8224d379ba85a",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260610110718_add_scene_kind",
+            "checksum": "70ef49447f909dd321392a71d318d7e9cd3c48ad7d8be841dd3e708e5711d15f",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260611065414_add_password_hash",
+            "checksum": "2ec950e0db66d36777823817d33d3316893a60289767df208ad3e9ef376f4dfd",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260613012931_add_recharge_order",
+            "checksum": "71569e7d357949c8d9bbe98e0d40d8363e3fe5308bba7834c6c9379827250f17",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615044657_add_lamp_profile",
+            "checksum": "effd6bb4e887bfca18c110bf31e0929560e6b9ae06afd44825787e9613650690",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615050405_add_profile_scenekind",
+            "checksum": "506f097d5f62a0c9b0b4119df4b6ddd2bc02969e32ba9a9061340f9420b9c191",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261007120000_video_beta",
+            "checksum": "2e3bc0e3c2fae62f1e4ed87de579be4fb4b5d28909b807197facc0f98f585df5",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261010130000_api_keys",
+            "checksum": "2e4e03c7a8b3302cccc619e346d2d7e9dcc012eef74b3c397b547b2520580d69",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261012120000_reconcile_schema_drift",
+            "checksum": "02f54ee0234e69acf730eb3e0d93bea7d8ec90b90e713ef1cb704bbf2156e199",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015120000_video_permits",
+            "checksum": "7edee4ed1e14a3e68130f4f7153bc1bb4bbb7eab7d377902ccf666c73ef8a024",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015150000_video_templates_delivery",
+            "checksum": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016010000_character_library",
+            "checksum": "4511f348a3a30c875d3fe18a1c39d4df61dc6c82451d74aa277ae9d84db507b1",
+            "finished": true,
+            "rolled_back": false
+          }
+        ]
+      },
+      "payment": {
+        "running_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        },
+        "resolved_compose_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        }
+      },
+      "resources": {
+        "at": "2026-10-16T07:15:22.191048+00:00",
+        "df_percent": 85,
+        "disk_available_bytes": 9510559744,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2162466816,
+          "SwapTotal": 0
+        }
+      }
+    },
+    "source-backup-verification.json": {
+      "files": 14,
+      "all_hashes_match": true,
+      "sha256": "0800fee7d3865c77b074bf86175d862382dd2ab29541055f5b5c7488a90a2de9"
+    },
+    "build-result.json": {
+      "started_at": "2026-10-16T07:15:22.795846+00:00",
+      "ended_at": "2026-10-16T07:16:56.174392+00:00",
+      "exit_code": 0,
+      "capacity_stop": false,
+      "sample_count": 95,
+      "maximum_df_percent": 86,
+      "minimum_disk_available_bytes": 8540053504,
+      "minimum_memory_available_bytes": 804085760,
+      "end": {
+        "at": "2026-10-16T07:16:56.174373+00:00",
+        "df_percent": 86,
+        "disk_available_bytes": 8540053504,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2113429504,
+          "SwapTotal": 0
+        }
+      },
+      "image": "sha256:da61d4e55c7421322c6920b76421629da6d4f01159d23a3adb97ce392f34dc11",
+      "image_verification": {
+        "checked_paths": 344,
+        "mismatches": []
+      },
+      "source_verification": {
+        "checked_paths": 346,
+        "mismatches": []
+      }
+    },
+    "before-backup.json": {
+      "at": "2026-10-16T07:17:23.688208+00:00",
+      "database": {
+        "video": [
+          {
+            "status": "attention",
+            "n": 3
+          },
+          {
+            "status": "cancelled",
+            "n": 6
+          },
+          {
+            "status": "completed",
+            "n": 2
+          },
+          {
+            "status": "review",
+            "n": 7
+          }
+        ],
+        "images": [
+          {
+            "status": "completed",
+            "n": 6
+          }
+        ],
+        "leases": 0,
+        "permits": [
+          {
+            "status": "released",
+            "n": 10
+          }
+        ],
+        "worker": {
+          "heartbeat_at": "2026-10-16T07:17:11.232",
+          "image_ready": true,
+          "video_ready": true,
+          "sixref_ready": true,
+          "age_seconds": 12
+        },
+        "recharge_orders": 0,
+        "recharge_transactions": 0,
+        "migrations": [
+          {
+            "migration_name": "20260610093400_init",
+            "checksum": "8dff71d7c2d626b79513bf3a5d8ab8f2ad88dd494163c7b25dd8224d379ba85a",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260610110718_add_scene_kind",
+            "checksum": "70ef49447f909dd321392a71d318d7e9cd3c48ad7d8be841dd3e708e5711d15f",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260611065414_add_password_hash",
+            "checksum": "2ec950e0db66d36777823817d33d3316893a60289767df208ad3e9ef376f4dfd",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260613012931_add_recharge_order",
+            "checksum": "71569e7d357949c8d9bbe98e0d40d8363e3fe5308bba7834c6c9379827250f17",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615044657_add_lamp_profile",
+            "checksum": "effd6bb4e887bfca18c110bf31e0929560e6b9ae06afd44825787e9613650690",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615050405_add_profile_scenekind",
+            "checksum": "506f097d5f62a0c9b0b4119df4b6ddd2bc02969e32ba9a9061340f9420b9c191",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261007120000_video_beta",
+            "checksum": "2e3bc0e3c2fae62f1e4ed87de579be4fb4b5d28909b807197facc0f98f585df5",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261010130000_api_keys",
+            "checksum": "2e4e03c7a8b3302cccc619e346d2d7e9dcc012eef74b3c397b547b2520580d69",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261012120000_reconcile_schema_drift",
+            "checksum": "02f54ee0234e69acf730eb3e0d93bea7d8ec90b90e713ef1cb704bbf2156e199",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015120000_video_permits",
+            "checksum": "7edee4ed1e14a3e68130f4f7153bc1bb4bbb7eab7d377902ccf666c73ef8a024",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015150000_video_templates_delivery",
+            "checksum": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016010000_character_library",
+            "checksum": "4511f348a3a30c875d3fe18a1c39d4df61dc6c82451d74aa277ae9d84db507b1",
+            "finished": true,
+            "rolled_back": false
+          }
+        ]
+      },
+      "payment": {
+        "running_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        },
+        "resolved_compose_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        }
+      },
+      "resources": {
+        "at": "2026-10-16T07:17:23.841073+00:00",
+        "df_percent": 86,
+        "disk_available_bytes": 8539783168,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2128003072,
+          "SwapTotal": 0
+        }
+      }
+    },
+    "backup-verification.json": {
+      "at": "2026-10-16T07:17:24.235768+00:00",
+      "bytes": 160228,
+      "sha256": "3cfeddfb5ed3522dd536f3635c28b66a8a883e0c09c6be6cf2d82419a0ec9238",
+      "catalogue_readable": true,
+      "full_archive_decoded": true,
+      "restored_to_production": false,
+      "customer_data_exported_off_server": false,
+      "mode": "0o600",
+      "resources": {
+        "at": "2026-10-16T07:17:24.238107+00:00",
+        "df_percent": 86,
+        "disk_available_bytes": 8539615232,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2141360128,
+          "SwapTotal": 0
+        }
+      }
+    },
+    "before-migration.json": {
+      "at": "2026-10-16T07:25:59.487930+00:00",
+      "database": {
+        "video": [
+          {
+            "status": "attention",
+            "n": 3
+          },
+          {
+            "status": "cancelled",
+            "n": 6
+          },
+          {
+            "status": "completed",
+            "n": 2
+          },
+          {
+            "status": "review",
+            "n": 7
+          }
+        ],
+        "images": [
+          {
+            "status": "completed",
+            "n": 6
+          }
+        ],
+        "leases": 0,
+        "permits": [
+          {
+            "status": "released",
+            "n": 10
+          }
+        ],
+        "worker": {
+          "heartbeat_at": "2026-10-16T07:25:51.303",
+          "image_ready": true,
+          "video_ready": true,
+          "sixref_ready": true,
+          "age_seconds": 8
+        },
+        "recharge_orders": 0,
+        "recharge_transactions": 0,
+        "migrations": [
+          {
+            "migration_name": "20260610093400_init",
+            "checksum": "8dff71d7c2d626b79513bf3a5d8ab8f2ad88dd494163c7b25dd8224d379ba85a",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260610110718_add_scene_kind",
+            "checksum": "70ef49447f909dd321392a71d318d7e9cd3c48ad7d8be841dd3e708e5711d15f",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260611065414_add_password_hash",
+            "checksum": "2ec950e0db66d36777823817d33d3316893a60289767df208ad3e9ef376f4dfd",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260613012931_add_recharge_order",
+            "checksum": "71569e7d357949c8d9bbe98e0d40d8363e3fe5308bba7834c6c9379827250f17",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615044657_add_lamp_profile",
+            "checksum": "effd6bb4e887bfca18c110bf31e0929560e6b9ae06afd44825787e9613650690",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615050405_add_profile_scenekind",
+            "checksum": "506f097d5f62a0c9b0b4119df4b6ddd2bc02969e32ba9a9061340f9420b9c191",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261007120000_video_beta",
+            "checksum": "2e3bc0e3c2fae62f1e4ed87de579be4fb4b5d28909b807197facc0f98f585df5",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261010130000_api_keys",
+            "checksum": "2e4e03c7a8b3302cccc619e346d2d7e9dcc012eef74b3c397b547b2520580d69",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261012120000_reconcile_schema_drift",
+            "checksum": "02f54ee0234e69acf730eb3e0d93bea7d8ec90b90e713ef1cb704bbf2156e199",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015120000_video_permits",
+            "checksum": "7edee4ed1e14a3e68130f4f7153bc1bb4bbb7eab7d377902ccf666c73ef8a024",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015150000_video_templates_delivery",
+            "checksum": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016010000_character_library",
+            "checksum": "4511f348a3a30c875d3fe18a1c39d4df61dc6c82451d74aa277ae9d84db507b1",
+            "finished": true,
+            "rolled_back": false
+          }
+        ]
+      },
+      "payment": {
+        "running_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        },
+        "resolved_compose_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        }
+      },
+      "resources": {
+        "at": "2026-10-16T07:25:59.636938+00:00",
+        "df_percent": 86,
+        "disk_available_bytes": 8538443776,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2129870848,
+          "SwapTotal": 0
+        }
+      }
+    },
+    "migration-result.json": {
+      "at": "2026-10-16T07:26:00.026872+00:00",
+      "migration": "20261016020000_recharge_integrity",
+      "checksum": "6a15c3aec52ffb08db10fa421bb3af301be085695f4ab973fd1e8cd558f22895",
+      "migration_applied_once": true,
+      "new_columns_verified": 13,
+      "unique_indexes_verified": 3,
+      "ledger_foreign_key_verified": true,
+      "schema": {
+        "columns": [
+          {
+            "column_name": "id",
+            "data_type": "text",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "order_no",
+            "data_type": "text",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "user_id",
+            "data_type": "text",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "pack",
+            "data_type": "text",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "amount_yuan",
+            "data_type": "numeric",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "credits",
+            "data_type": "integer",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "channel",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "status",
+            "data_type": "USER-DEFINED",
+            "is_nullable": "NO",
+            "column_default": "'pending'::\"RechargeStatus\""
+          },
+          {
+            "column_name": "pay_url",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "xunhupay_trade_no",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "callback_raw",
+            "data_type": "jsonb",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "paid_at",
+            "data_type": "timestamp without time zone",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "created_at",
+            "data_type": "timestamp without time zone",
+            "is_nullable": "NO",
+            "column_default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "column_name": "updated_at",
+            "data_type": "timestamp without time zone",
+            "is_nullable": "NO",
+            "column_default": null
+          },
+          {
+            "column_name": "request_key",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "request_hash",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "display_mode",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "provider_appid",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "provider_gateway",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "provider_order_id",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "provider_payment_key",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "qr_code_url",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "expires_at",
+            "data_type": "timestamp without time zone",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "creation_state",
+            "data_type": "text",
+            "is_nullable": "NO",
+            "column_default": "'legacy'::text"
+          },
+          {
+            "column_name": "provider_query_at",
+            "data_type": "timestamp without time zone",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "provider_query_status",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          },
+          {
+            "column_name": "credit_transaction_id",
+            "data_type": "text",
+            "is_nullable": "YES",
+            "column_default": null
+          }
+        ],
+        "indexes": [
+          {
+            "indexname": "RechargeOrder_credit_transaction_id_key",
+            "indexdef": "CREATE UNIQUE INDEX \"RechargeOrder_credit_transaction_id_key\" ON public.\"RechargeOrder\" USING btree (credit_transaction_id)"
+          },
+          {
+            "indexname": "RechargeOrder_order_no_key",
+            "indexdef": "CREATE UNIQUE INDEX \"RechargeOrder_order_no_key\" ON public.\"RechargeOrder\" USING btree (order_no)"
+          },
+          {
+            "indexname": "RechargeOrder_pkey",
+            "indexdef": "CREATE UNIQUE INDEX \"RechargeOrder_pkey\" ON public.\"RechargeOrder\" USING btree (id)"
+          },
+          {
+            "indexname": "RechargeOrder_provider_payment_key_key",
+            "indexdef": "CREATE UNIQUE INDEX \"RechargeOrder_provider_payment_key_key\" ON public.\"RechargeOrder\" USING btree (provider_payment_key)"
+          },
+          {
+            "indexname": "RechargeOrder_status_created_at_idx",
+            "indexdef": "CREATE INDEX \"RechargeOrder_status_created_at_idx\" ON public.\"RechargeOrder\" USING btree (status, created_at)"
+          },
+          {
+            "indexname": "RechargeOrder_user_id_created_at_idx",
+            "indexdef": "CREATE INDEX \"RechargeOrder_user_id_created_at_idx\" ON public.\"RechargeOrder\" USING btree (user_id, created_at)"
+          },
+          {
+            "indexname": "RechargeOrder_user_id_request_key_key",
+            "indexdef": "CREATE UNIQUE INDEX \"RechargeOrder_user_id_request_key_key\" ON public.\"RechargeOrder\" USING btree (user_id, request_key)"
+          }
+        ],
+        "constraints": [
+          {
+            "conname": "RechargeOrder_credit_transaction_id_fkey",
+            "definition": "FOREIGN KEY (credit_transaction_id) REFERENCES \"CreditTransaction\"(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+          },
+          {
+            "conname": "RechargeOrder_pkey",
+            "definition": "PRIMARY KEY (id)"
+          },
+          {
+            "conname": "RechargeOrder_user_id_fkey",
+            "definition": "FOREIGN KEY (user_id) REFERENCES \"User\"(id) ON UPDATE CASCADE ON DELETE CASCADE"
+          }
+        ]
+      },
+      "started_at": "2026-10-16T07:25:59.751410+00:00",
+      "ended_at": "2026-10-16T07:26:00.241304+00:00",
+      "exit_code": 0,
+      "atomic_ddl_and_prisma_history": true,
+      "database_backfill": false,
+      "balance_conversion": false,
+      "containers_unchanged": true
+    },
+    "before-switch.json": {
+      "at": "2026-10-16T07:26:19.484644+00:00",
+      "database": {
+        "video": [
+          {
+            "status": "attention",
+            "n": 3
+          },
+          {
+            "status": "cancelled",
+            "n": 6
+          },
+          {
+            "status": "completed",
+            "n": 2
+          },
+          {
+            "status": "review",
+            "n": 7
+          }
+        ],
+        "images": [
+          {
+            "status": "completed",
+            "n": 6
+          }
+        ],
+        "leases": 0,
+        "permits": [
+          {
+            "status": "released",
+            "n": 10
+          }
+        ],
+        "worker": {
+          "heartbeat_at": "2026-10-16T07:26:11.497",
+          "image_ready": true,
+          "video_ready": true,
+          "sixref_ready": true,
+          "age_seconds": 8
+        },
+        "recharge_orders": 0,
+        "recharge_transactions": 0,
+        "migrations": [
+          {
+            "migration_name": "20260610093400_init",
+            "checksum": "8dff71d7c2d626b79513bf3a5d8ab8f2ad88dd494163c7b25dd8224d379ba85a",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260610110718_add_scene_kind",
+            "checksum": "70ef49447f909dd321392a71d318d7e9cd3c48ad7d8be841dd3e708e5711d15f",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260611065414_add_password_hash",
+            "checksum": "2ec950e0db66d36777823817d33d3316893a60289767df208ad3e9ef376f4dfd",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260613012931_add_recharge_order",
+            "checksum": "71569e7d357949c8d9bbe98e0d40d8363e3fe5308bba7834c6c9379827250f17",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615044657_add_lamp_profile",
+            "checksum": "effd6bb4e887bfca18c110bf31e0929560e6b9ae06afd44825787e9613650690",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615050405_add_profile_scenekind",
+            "checksum": "506f097d5f62a0c9b0b4119df4b6ddd2bc02969e32ba9a9061340f9420b9c191",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261007120000_video_beta",
+            "checksum": "2e3bc0e3c2fae62f1e4ed87de579be4fb4b5d28909b807197facc0f98f585df5",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261010130000_api_keys",
+            "checksum": "2e4e03c7a8b3302cccc619e346d2d7e9dcc012eef74b3c397b547b2520580d69",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261012120000_reconcile_schema_drift",
+            "checksum": "02f54ee0234e69acf730eb3e0d93bea7d8ec90b90e713ef1cb704bbf2156e199",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015120000_video_permits",
+            "checksum": "7edee4ed1e14a3e68130f4f7153bc1bb4bbb7eab7d377902ccf666c73ef8a024",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015150000_video_templates_delivery",
+            "checksum": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016010000_character_library",
+            "checksum": "4511f348a3a30c875d3fe18a1c39d4df61dc6c82451d74aa277ae9d84db507b1",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016020000_recharge_integrity",
+            "checksum": "6a15c3aec52ffb08db10fa421bb3af301be085695f4ab973fd1e8cd558f22895",
+            "finished": true,
+            "rolled_back": false
+          }
+        ]
+      },
+      "payment": {
+        "running_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        },
+        "resolved_compose_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        }
+      },
+      "resources": {
+        "at": "2026-10-16T07:26:19.586335+00:00",
+        "df_percent": 86,
+        "disk_available_bytes": 8538341376,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2122780672,
+          "SwapTotal": 0
+        }
+      }
+    },
+    "switch-result.json": {
+      "started_at": "2026-10-16T07:26:19.768786+00:00",
+      "container_recreated_at": "2026-10-16T07:26:20.975084+00:00",
+      "verified_at": "2026-10-16T07:26:24.474790+00:00",
+      "image": "sha256:da61d4e55c7421322c6920b76421629da6d4f01159d23a3adb97ce392f34dc11",
+      "containers": {
+        "web": {
+          "id": "b550a868aeba3c9b0f1f96226a7eff9ff73635f46335d6968cf95e96e6ace8c3",
+          "image": "sha256:da61d4e55c7421322c6920b76421629da6d4f01159d23a3adb97ce392f34dc11",
+          "state": "running",
+          "restart_count": 0
+        },
+        "worker": {
+          "id": "cc903ebe432c892b06d3d6ebecce4cbbf50aaa28d13ac9878acd49c8850fc962",
+          "image": "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643",
+          "state": "running",
+          "restart_count": 0
+        },
+        "db": {
+          "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+          "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+          "state": "running",
+          "restart_count": 0
+        },
+        "edge": {
+          "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+          "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+          "state": "running",
+          "restart_count": 0
+        }
+      },
+      "database": {
+        "video": [
+          {
+            "status": "attention",
+            "n": 3
+          },
+          {
+            "status": "cancelled",
+            "n": 6
+          },
+          {
+            "status": "completed",
+            "n": 2
+          },
+          {
+            "status": "review",
+            "n": 7
+          }
+        ],
+        "images": [
+          {
+            "status": "completed",
+            "n": 6
+          }
+        ],
+        "leases": 0,
+        "permits": [
+          {
+            "status": "released",
+            "n": 10
+          }
+        ],
+        "worker": {
+          "heartbeat_at": "2026-10-16T07:26:11.497",
+          "image_ready": true,
+          "video_ready": true,
+          "sixref_ready": true,
+          "age_seconds": 13
+        },
+        "recharge_orders": 0,
+        "recharge_transactions": 0,
+        "migrations": [
+          {
+            "migration_name": "20260610093400_init",
+            "checksum": "8dff71d7c2d626b79513bf3a5d8ab8f2ad88dd494163c7b25dd8224d379ba85a",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260610110718_add_scene_kind",
+            "checksum": "70ef49447f909dd321392a71d318d7e9cd3c48ad7d8be841dd3e708e5711d15f",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260611065414_add_password_hash",
+            "checksum": "2ec950e0db66d36777823817d33d3316893a60289767df208ad3e9ef376f4dfd",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260613012931_add_recharge_order",
+            "checksum": "71569e7d357949c8d9bbe98e0d40d8363e3fe5308bba7834c6c9379827250f17",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615044657_add_lamp_profile",
+            "checksum": "effd6bb4e887bfca18c110bf31e0929560e6b9ae06afd44825787e9613650690",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615050405_add_profile_scenekind",
+            "checksum": "506f097d5f62a0c9b0b4119df4b6ddd2bc02969e32ba9a9061340f9420b9c191",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261007120000_video_beta",
+            "checksum": "2e3bc0e3c2fae62f1e4ed87de579be4fb4b5d28909b807197facc0f98f585df5",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261010130000_api_keys",
+            "checksum": "2e4e03c7a8b3302cccc619e346d2d7e9dcc012eef74b3c397b547b2520580d69",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261012120000_reconcile_schema_drift",
+            "checksum": "02f54ee0234e69acf730eb3e0d93bea7d8ec90b90e713ef1cb704bbf2156e199",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015120000_video_permits",
+            "checksum": "7edee4ed1e14a3e68130f4f7153bc1bb4bbb7eab7d377902ccf666c73ef8a024",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015150000_video_templates_delivery",
+            "checksum": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016010000_character_library",
+            "checksum": "4511f348a3a30c875d3fe18a1c39d4df61dc6c82451d74aa277ae9d84db507b1",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016020000_recharge_integrity",
+            "checksum": "6a15c3aec52ffb08db10fa421bb3af301be085695f4ab973fd1e8cd558f22895",
+            "finished": true,
+            "rolled_back": false
+          }
+        ]
+      },
+      "payment": {
+        "running_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        },
+        "resolved_compose_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        }
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "method": "GET",
+          "path": "/account",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "method": "GET",
+          "path": "/credits",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "method": "GET",
+          "path": "/developers",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "method": "GET",
+          "path": "/help",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/health",
+          "status": 200,
+          "cache_control": "no-store",
+          "ready": true
+        },
+        {
+          "method": "GET",
+          "path": "/brand-gallery/lampstage-white.svg",
+          "status": 200,
+          "cache_control": "public, max-age=0",
+          "sha256": "09258dbb86c662c45eeb9a1ea43c852784f94de696588df81369e0c17bc0c067"
+        },
+        {
+          "method": "GET",
+          "path": "/api/me",
+          "status": 401,
+          "cache_control": "private, no-store",
+          "error": "not_signed_in"
+        },
+        {
+          "method": "GET",
+          "path": "/api/account/billing",
+          "status": 401,
+          "cache_control": "private, no-store",
+          "error": "not_signed_in"
+        },
+        {
+          "method": "POST",
+          "path": "/api/recharge/create",
+          "status": 401,
+          "cache_control": "private, no-store",
+          "error": "not_signed_in"
+        },
+        {
+          "method": "POST",
+          "path": "/api/auth/sign-out",
+          "status": 403,
+          "cache_control": "no-store",
+          "error": "invalid_origin"
+        },
+        {
+          "method": "POST",
+          "path": "/api/recharge/notify",
+          "status": 503,
+          "cache_control": "no-store",
+          "body_is_fail": true,
+          "body_is_success": false
+        }
+      ],
+      "billing_readonly": {
+        "checked": true,
+        "real_existing_account": true,
+        "transaction_read_only": true,
+        "balance_matches_database": true,
+        "balance_is_safe_integer": true,
+        "unit_is_token": true,
+        "recharge_enabled": false,
+        "packs_empty": true,
+        "orders_structure_valid": true,
+        "transaction_structure_valid": true,
+        "live_payment_links_absent": true,
+        "network_calls": 0,
+        "customer_details_emitted": false
+      },
+      "source_verification": {
+        "checked_paths": 346,
+        "mismatches": []
+      },
+      "running_web_source_verification": {
+        "checked_paths": 344,
+        "mismatches": []
+      },
+      "configuration_unchanged": true,
+      "protected_services_unchanged": true,
+      "resources": {
+        "at": "2026-10-16T07:26:24.754245+00:00",
+        "df_percent": 86,
+        "disk_available_bytes": 8538443776,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2292228096,
+          "SwapTotal": 0
+        }
+      }
+    },
+    "final": {
+      "at": "2026-10-16T07:26:37.484892+00:00",
+      "containers": {
+        "web": {
+          "id": "b550a868aeba3c9b0f1f96226a7eff9ff73635f46335d6968cf95e96e6ace8c3",
+          "image": "sha256:da61d4e55c7421322c6920b76421629da6d4f01159d23a3adb97ce392f34dc11",
+          "state": "running",
+          "restart_count": 0
+        },
+        "worker": {
+          "id": "cc903ebe432c892b06d3d6ebecce4cbbf50aaa28d13ac9878acd49c8850fc962",
+          "image": "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643",
+          "state": "running",
+          "restart_count": 0
+        },
+        "db": {
+          "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+          "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+          "state": "running",
+          "restart_count": 0
+        },
+        "edge": {
+          "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+          "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+          "state": "running",
+          "restart_count": 0
+        }
+      },
+      "database": {
+        "video": [
+          {
+            "status": "attention",
+            "n": 3
+          },
+          {
+            "status": "cancelled",
+            "n": 6
+          },
+          {
+            "status": "completed",
+            "n": 2
+          },
+          {
+            "status": "review",
+            "n": 7
+          }
+        ],
+        "images": [
+          {
+            "status": "completed",
+            "n": 6
+          }
+        ],
+        "leases": 0,
+        "permits": [
+          {
+            "status": "released",
+            "n": 10
+          }
+        ],
+        "worker": {
+          "heartbeat_at": "2026-10-16T07:26:31.53",
+          "image_ready": true,
+          "video_ready": true,
+          "sixref_ready": true,
+          "age_seconds": 6
+        },
+        "recharge_orders": 0,
+        "recharge_transactions": 0,
+        "migrations": [
+          {
+            "migration_name": "20260610093400_init",
+            "checksum": "8dff71d7c2d626b79513bf3a5d8ab8f2ad88dd494163c7b25dd8224d379ba85a",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260610110718_add_scene_kind",
+            "checksum": "70ef49447f909dd321392a71d318d7e9cd3c48ad7d8be841dd3e708e5711d15f",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260611065414_add_password_hash",
+            "checksum": "2ec950e0db66d36777823817d33d3316893a60289767df208ad3e9ef376f4dfd",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260613012931_add_recharge_order",
+            "checksum": "71569e7d357949c8d9bbe98e0d40d8363e3fe5308bba7834c6c9379827250f17",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615044657_add_lamp_profile",
+            "checksum": "effd6bb4e887bfca18c110bf31e0929560e6b9ae06afd44825787e9613650690",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615050405_add_profile_scenekind",
+            "checksum": "506f097d5f62a0c9b0b4119df4b6ddd2bc02969e32ba9a9061340f9420b9c191",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261007120000_video_beta",
+            "checksum": "2e3bc0e3c2fae62f1e4ed87de579be4fb4b5d28909b807197facc0f98f585df5",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261010130000_api_keys",
+            "checksum": "2e4e03c7a8b3302cccc619e346d2d7e9dcc012eef74b3c397b547b2520580d69",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261012120000_reconcile_schema_drift",
+            "checksum": "02f54ee0234e69acf730eb3e0d93bea7d8ec90b90e713ef1cb704bbf2156e199",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015120000_video_permits",
+            "checksum": "7edee4ed1e14a3e68130f4f7153bc1bb4bbb7eab7d377902ccf666c73ef8a024",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015150000_video_templates_delivery",
+            "checksum": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016010000_character_library",
+            "checksum": "4511f348a3a30c875d3fe18a1c39d4df61dc6c82451d74aa277ae9d84db507b1",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016020000_recharge_integrity",
+            "checksum": "6a15c3aec52ffb08db10fa421bb3af301be085695f4ab973fd1e8cd558f22895",
+            "finished": true,
+            "rolled_back": false
+          }
+        ]
+      },
+      "source": {
+        "checked_paths": 346,
+        "mismatches": []
+      },
+      "running_web_source": {
+        "checked_paths": 344,
+        "mismatches": []
+      },
+      "payment": {
+        "running_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        },
+        "resolved_compose_web": {
+          "recharge_enabled": false,
+          "appid_configured": false,
+          "appsecret_configured": false,
+          "public_base_url_matches": true
+        }
+      },
+      "configuration_unchanged": true,
+      "resources": {
+        "at": "2026-10-16T07:26:37.863605+00:00",
+        "df_percent": 86,
+        "disk_available_bytes": 8538386432,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2321735680,
+          "SwapTotal": 0
+        }
+      },
+      "log_marker_counts_since_switch": {
+        "web": {
+          "uncaught_exception": 0,
+          "unhandled_rejection": 0,
+          "prisma_known_error": 0,
+          "fatal": 0
+        },
+        "worker": {
+          "uncaught_exception": 0,
+          "unhandled_rejection": 0,
+          "prisma_known_error": 0,
+          "fatal": 0
+        }
+      },
+      "migration_applied_once": true,
+      "manifest_sha256": "7a2ddedd412dd1198ff1f361e59bb6753e0009e55b8b6499baefb2f7c351825f",
+      "package_sha256": "1782182c502b5ebad14beefba3aaabcb6319e949ba44a3b7829ab36d71243e07",
+      "ops_sha256": "48c71728f48ccffdbdf63a84d7e0c66b9c414d749316ea691eeeda0315f70925"
+    }
+  },
+  "package_verification": {
+    "package_sha256": "1782182c502b5ebad14beefba3aaabcb6319e949ba44a3b7829ab36d71243e07",
+    "approved_manifest_sha256": "7a2ddedd412dd1198ff1f361e59bb6753e0009e55b8b6499baefb2f7c351825f",
+    "raw_manifest_sha256": "7a2ddedd412dd1198ff1f361e59bb6753e0009e55b8b6499baefb2f7c351825f",
+    "manifest_difference": "CRLF/LF only",
+    "payload_files": 27,
+    "updates": 14,
+    "creates": 13,
+    "preserved_paths": 319,
+    "target_paths": 346,
+    "baseline_migrations": 12,
+    "deployment_plan_sha256": "72f790a102c8010ac2ced25e6edcdea48df6faabca6c386458530cc84f7abb32",
+    "all_payload_hashes_match": true
+  },
+  "ops_local_verification": {
+    "syntax_valid": true,
+    "frozen_package_and_plan_verified": true,
+    "exact_payload_files": 27,
+    "updates": 14,
+    "creates": 13,
+    "partial_atomic_write_restore_verified": true,
+    "unknown_hash_restore_refused_before_writes": true,
+    "image_video_lease_permit_payment_guards_verified": true,
+    "resource_stop_boundaries_verified": true,
+    "worker_image_pin_verified": true,
+    "missing_web_rollback_verified": true,
+    "missing_web_and_source_drift_rollback_verified": true,
+    "rollback_independent_of_database_heartbeat": true
+  },
+  "atomic_migration_verification": {
+    "scope": "isolated_test_only",
+    "network": "none",
+    "data_storage": "tmpfs",
+    "memory_limit_bytes": 268435456,
+    "postgres_image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+    "cases": {
+      "success": {
+        "passed": true,
+        "psql_exit_code": 0,
+        "new_columns": 13,
+        "new_indexes": 3,
+        "new_foreign_keys": 1,
+        "migration_rows": 1
+      },
+      "failure_after_ddl": {
+        "passed": true,
+        "psql_exit_code": 3,
+        "new_columns": 0,
+        "new_indexes": 0,
+        "new_foreign_keys": 0,
+        "migration_rows": 0
+      },
+      "failure_after_history": {
+        "passed": true,
+        "psql_exit_code": 3,
+        "new_columns": 0,
+        "new_indexes": 0,
+        "new_foreign_keys": 0,
+        "migration_rows": 0
+      }
+    },
+    "production_database_touched": false,
+    "passed": true,
+    "test_container_removed": true
+  },
+  "approval": {
+    "release": "20261016-account-recharge-01",
+    "source": "coordinator release authorization and corrected raw-manifest approval",
+    "source_thread_id": "01a13e90-25af-7a92-95ae-3194a1ffbc5c",
+    "approved_manifest_sha256": "7a2ddedd412dd1198ff1f361e59bb6753e0009e55b8b6499baefb2f7c351825f",
+    "normalized_LF_manifest_sha256_reference_only": "24f6d11c366670a5c3f022e445fca1de4dac5e0c20d3c2ead020a2a1a5963d3a",
+    "approved_package_sha256": "1782182c502b5ebad14beefba3aaabcb6319e949ba44a3b7829ab36d71243e07",
+    "exact_payload_files": 27,
+    "first_phase": {
+      "code_release": true,
+      "additive_migration": "20261016020000_recharge_integrity",
+      "backup_before_migration": true,
+      "switch_services": [
+        "web"
+      ],
+      "credential_transfer": false,
+      "recharge_enabled": false,
+      "database_backfill": false,
+      "balance_conversion": false
+    },
+    "separately_authorized_second_phase_after_first_phase_acceptance": {
+      "use_existing_project_private_merchant_configuration": true,
+      "update_only_XUNHUPAY_APPID_XUNHUPAY_APPSECRET_RECHARGE_ENABLED": true,
+      "stop_on_different_nonempty_existing_credential": true,
+      "recharge_enabled": false,
+      "gateway_change": false,
+      "public_base_url_change": false,
+      "reuse_accepted_web_image": true,
+      "recreate_services": [
+        "web"
+      ],
+      "maximum_readonly_query_signature_comparison_pairs": 1,
+      "payment_order_creation": false,
+      "credential_values_in_reports_or_packages": false
+    },
+    "reviews": [
+      {
+        "task": "review_account_recharge_migration_release",
+        "model": "gpt-6-astra",
+        "reasoning_effort": "high",
+        "evidence": "actual spawn parameters",
+        "scope": "additive schema and payment gate boundaries"
+      },
+      {
+        "task": "review_account_recharge_ops",
+        "model": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "evidence": "actual spawn parameters",
+        "scope": "operational script, corrected transaction invocation and rollback"
+      },
+      {
+        "task": "verify_recharge_atomic_migration",
+        "model": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "evidence": "actual spawn parameters",
+        "scope": "isolated local PostgreSQL fault injection"
+      }
+    ]
+  }
+}

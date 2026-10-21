@@ -1,0 +1,66 @@
+{
+  "auditAtUtc": "2026-10-08T15:24:44.588Z",
+  "scope": "Read-only local receipt and isolated Hypit execution ledger for video draft cmuznouf60005jglwd20a31qc, segment 0",
+  "buildId": "bld_20261008T152158771Z_F1C5C16850",
+  "output": "result.video",
+  "localBuildCount": 1,
+  "localOperationCount": 1,
+  "endpoint": "runninghub.account01",
+  "pool": "runninghub.account01",
+  "provider": "hypit-provider-runninghub-product-v6",
+  "workflowIdConfiguredByProvider": "2102537586127491074",
+  "request": {
+    "durationSeconds": 5,
+    "resolution": "768P",
+    "aspectRatio": "9:16",
+    "referenceImageCount": 3,
+    "referenceVideoCount": 1
+  },
+  "operation": {
+    "localStatus": "pending",
+    "submission": "accepted",
+    "upstreamTaskId": "2108216376530530306",
+    "receiptMatchesHandle": true,
+    "acknowledgedAtUtc": "2026-10-08T15:22:07.452Z"
+  },
+  "terminalStateAtAudit": "unknown; local operation pending",
+  "followupAtUtc": "2026-10-08T15:33:24.575Z",
+  "followup": {
+    "localOperationStatus": "pending",
+    "latestProgressPhase": "running",
+    "wakeAtFirstObservedUtc": "2026-10-08T15:33:12.911Z",
+    "wakeAtNextObservedUtc": "2026-10-08T15:33:28.327Z",
+    "workerProcessIdsObserved": [708, 25128],
+    "pollingEvidence": "Both worker processes were alive, and the isolated ledger wake time advanced by 15.416 seconds. The provider sets progress.phase from the status returned by RunningHub /openapi/v2/query while polling.",
+    "upstreamStatusInferredFromProviderPoll": "RUNNING",
+    "independentPlatformQueryPerformed": false,
+    "resultCount": null,
+    "cost": null
+  },
+  "finalAuditAtUtc": "2026-10-08T15:39:28.972Z",
+  "final": {
+    "resultOutcome": "complete",
+    "resultFinishedAtUtc": "2026-10-08T15:38:02.582Z",
+    "resultCountForThisBuild": 1,
+    "outputNames": ["result.video"],
+    "resultOperationCount": 1,
+    "resultOperationStatus": "completed",
+    "resultOperationEndpoint": "runninghub.account01",
+    "resultOperationPool": "runninghub.account01",
+    "resultOperationReceiptTaskId": "2108216376530530306",
+    "localOutputMp4Bytes": 1561023,
+    "runningHubCost": null,
+    "costEvidence": "The final Hypit result and its completed operation include no numeric cost or billing fields; no source-account platform billing response was available in this read-only audit. The earlier estimate of about 650 RH coins is not an actual charge."
+  },
+  "finalCost": null,
+  "finalCostNote": "No cost, price, charge, billing, or credit field appears in the local receipt, isolated ledger, or result metadata. RunningHub account billing was not queried.",
+  "evidence": [
+    "apps/web/.local-runtime/video-work/cmuznouf60005jglwd20a31qc/segment-0/hypit-build-receipt.json",
+    "apps/web/.local-runtime/video-work/cmuznouf60005jglwd20a31qc/segment-0/hypit-submission-intent.json",
+    "apps/web/.local-runtime/video-work/cmuznouf60005jglwd20a31qc/segment-0/hypit.runtime.json",
+    "apps/web/.local-runtime/video-work/cmuznouf60005jglwd20a31qc/segment-0/.hypit/execution/runtime.sqlite",
+    "apps/web/.local-runtime/video-work/cmuznouf60005jglwd20a31qc/segment-0/.hypit/results/2026-10-08/bld_20261008T152158771Z_F1C5C16850/result.json",
+    "apps/web/.local-runtime/private-media/videos/cmuznouf60005jglwd20a31qc/output.mp4",
+    "apps/web/vendor/hypit/packages/hypit-provider-runninghub-product-v6/provider.js"
+  ]
+}

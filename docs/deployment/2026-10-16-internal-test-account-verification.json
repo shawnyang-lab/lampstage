@@ -1,0 +1,983 @@
+{
+  "release": "20261016-internal-test-account-01",
+  "complete": true,
+  "target_email": "<OWNER_EMAIL>",
+  "production": {
+    "preflight.json": {
+      "source": {
+        "checked_paths": 353,
+        "mismatches": []
+      },
+      "containers": {
+        "web": {
+          "id": "7c46fc7d47708e0e6cb456445f882cfc89d10feab03ae5fa782ae015b46e1ea0",
+          "image": "sha256:da61d4e55c7421322c6920b76421629da6d4f01159d23a3adb97ce392f34dc11",
+          "state": "running",
+          "restart_count": 0
+        },
+        "worker": {
+          "id": "cc903ebe432c892b06d3d6ebecce4cbbf50aaa28d13ac9878acd49c8850fc962",
+          "image": "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643",
+          "state": "running",
+          "restart_count": 0
+        },
+        "db": {
+          "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+          "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+          "state": "running",
+          "restart_count": 0
+        },
+        "edge": {
+          "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+          "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+          "state": "running",
+          "restart_count": 0
+        }
+      },
+      "migration": {
+        "history_count": 13,
+        "new_migration_applied_once": false,
+        "schema": []
+      },
+      "database": {
+        "video": [
+          {
+            "status": "attention",
+            "n": 3
+          },
+          {
+            "status": "cancelled",
+            "n": 6
+          },
+          {
+            "status": "completed",
+            "n": 2
+          },
+          {
+            "status": "draft",
+            "n": 1
+          },
+          {
+            "status": "review",
+            "n": 7
+          }
+        ],
+        "images": [
+          {
+            "status": "completed",
+            "n": 7
+          }
+        ],
+        "leases": 0,
+        "permits": [
+          {
+            "status": "released",
+            "n": 10
+          }
+        ],
+        "worker": {
+          "heartbeat_at": "2026-10-16T09:36:51.589",
+          "image_ready": true,
+          "video_ready": true,
+          "sixref_ready": true,
+          "age_seconds": 17
+        },
+        "recharge_orders": 0,
+        "recharge_transactions": 0,
+        "migrations": [
+          {
+            "migration_name": "20260610093400_init",
+            "checksum": "8dff71d7c2d626b79513bf3a5d8ab8f2ad88dd494163c7b25dd8224d379ba85a",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260610110718_add_scene_kind",
+            "checksum": "70ef49447f909dd321392a71d318d7e9cd3c48ad7d8be841dd3e708e5711d15f",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260611065414_add_password_hash",
+            "checksum": "2ec950e0db66d36777823817d33d3316893a60289767df208ad3e9ef376f4dfd",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260613012931_add_recharge_order",
+            "checksum": "71569e7d357949c8d9bbe98e0d40d8363e3fe5308bba7834c6c9379827250f17",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615044657_add_lamp_profile",
+            "checksum": "effd6bb4e887bfca18c110bf31e0929560e6b9ae06afd44825787e9613650690",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615050405_add_profile_scenekind",
+            "checksum": "506f097d5f62a0c9b0b4119df4b6ddd2bc02969e32ba9a9061340f9420b9c191",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261007120000_video_beta",
+            "checksum": "2e3bc0e3c2fae62f1e4ed87de579be4fb4b5d28909b807197facc0f98f585df5",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261010130000_api_keys",
+            "checksum": "2e4e03c7a8b3302cccc619e346d2d7e9dcc012eef74b3c397b547b2520580d69",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261012120000_reconcile_schema_drift",
+            "checksum": "02f54ee0234e69acf730eb3e0d93bea7d8ec90b90e713ef1cb704bbf2156e199",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015120000_video_permits",
+            "checksum": "7edee4ed1e14a3e68130f4f7153bc1bb4bbb7eab7d377902ccf666c73ef8a024",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015150000_video_templates_delivery",
+            "checksum": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016010000_character_library",
+            "checksum": "4511f348a3a30c875d3fe18a1c39d4df61dc6c82451d74aa277ae9d84db507b1",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016020000_recharge_integrity",
+            "checksum": "6a15c3aec52ffb08db10fa421bb3af301be085695f4ab973fd1e8cd558f22895",
+            "finished": true,
+            "rolled_back": false
+          }
+        ]
+      },
+      "account": {
+        "matches": 1,
+        "images": 7,
+        "outputs": 13,
+        "videos": 19,
+        "ledger": 8,
+        "others_unlimited": 0,
+        "role": "USER",
+        "credit_balance": 5,
+        "credits_unlimited": false
+      },
+      "resources": {
+        "at": "2026-10-16T09:37:08.871570+00:00",
+        "df_percent": 86,
+        "disk_available_bytes": 8576159744,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2256764928,
+          "SwapTotal": 0
+        }
+      },
+      "environment_sha256": "23c02978ce380b15e7b1c86c82190f6905c92d90fe29fded5ab304da5248ff13"
+    },
+    "source-backup.json": {
+      "files": 11,
+      "sha256": "b972d4735291a4e165af60ed8e8a149e6152665eb2681880192c5e90c8137e88",
+      "verified": true
+    },
+    "build-result.json": {
+      "started_at": "2026-10-16T09:37:09.301050+00:00",
+      "ended_at": "2026-10-16T09:38:46.684098+00:00",
+      "exit_code": 0,
+      "capacity_stop": false,
+      "samples": 99,
+      "max_df_percent": 88,
+      "minimum_disk_available_bytes": 7604535296,
+      "minimum_memory_available_bytes": 954613760,
+      "resources": {
+        "at": "2026-10-16T09:38:46.684080+00:00",
+        "df_percent": 88,
+        "disk_available_bytes": 7604535296,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2221199360,
+          "SwapTotal": 0
+        }
+      },
+      "image": "sha256:e924186b66119e23449b2600f6a9674435fd2f21f82c49661619be1088a7acf6",
+      "source": {
+        "checked_paths": 353,
+        "mismatches": []
+      },
+      "image_source": {
+        "checked_paths": 351,
+        "mismatches": []
+      }
+    },
+    "backup-result.json": {
+      "at": "2026-10-16T09:39:07.989483+00:00",
+      "bytes": 167942,
+      "sha256": "2cde47cac80e2b6b87b4e787cc0e60a7047d084f4c3e5286d57accf75472cc61",
+      "mode": "0o600",
+      "catalogue_and_full_decode_passed": true,
+      "server_only": true,
+      "resources": {
+        "at": "2026-10-16T09:39:07.991610+00:00",
+        "df_percent": 88,
+        "disk_available_bytes": 7604178944,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2238672896,
+          "SwapTotal": 0
+        }
+      }
+    },
+    "migration-result.json": {
+      "started_at": "2026-10-16T09:39:19.089057+00:00",
+      "ended_at": "2026-10-16T09:39:19.263539+00:00",
+      "exit_code": 0,
+      "atomic_ddl_and_prisma_history": true,
+      "migration": {
+        "history_count": 14,
+        "new_migration_applied_once": true,
+        "schema": [
+          {
+            "column_name": "credits_unlimited",
+            "data_type": "boolean",
+            "is_nullable": "NO",
+            "column_default": "false"
+          }
+        ]
+      },
+      "business": {
+        "users_unchanged": true,
+        "images_unchanged": true,
+        "outputs_unchanged": true,
+        "videos_unchanged": true,
+        "ledger_unchanged": true
+      },
+      "all_flags_default_false": true,
+      "backfill": false
+    },
+    "flag-result.json": {
+      "at": "2026-10-16T09:39:33.932958+00:00",
+      "enabled": true,
+      "balance_role_and_ledger_preserved_in_transaction": true,
+      "idempotent": true
+    },
+    "switch-result.json": {
+      "started_at": "2026-10-16T09:39:32.117679+00:00",
+      "web_recreated_at": "2026-10-16T09:39:33.820532+00:00",
+      "flag": {
+        "at": "2026-10-16T09:39:33.932958+00:00",
+        "enabled": true,
+        "balance_role_and_ledger_preserved_in_transaction": true,
+        "idempotent": true
+      },
+      "verified_at": "2026-10-16T09:39:37.529209+00:00",
+      "health": {
+        "method": "GET",
+        "path": "/api/v1/health",
+        "status": 200,
+        "cache_control": "no-store",
+        "ready": true
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "method": "GET",
+          "path": "/account",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "method": "GET",
+          "path": "/credits",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/health",
+          "status": 200,
+          "cache_control": "no-store",
+          "ready": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/account/usage",
+          "status": 401,
+          "cache_control": "private, no-store",
+          "error": "not_signed_in"
+        },
+        {
+          "method": "GET",
+          "path": "/api/account/billing",
+          "status": 401,
+          "cache_control": "private, no-store",
+          "error": "not_signed_in"
+        },
+        {
+          "method": "GET",
+          "path": "/api/me",
+          "status": 401,
+          "cache_control": "private, no-store",
+          "error": "not_signed_in"
+        }
+      ],
+      "services_readonly": {
+        "verified": true,
+        "transaction_read_only": true,
+        "real_existing_account": true,
+        "target_unlimited": true,
+        "other_accounts_unlimited": 0,
+        "billing_mode_internal_test": true,
+        "balance_matches_database": true,
+        "billing_unit_token": true,
+        "recharge_disabled": true,
+        "packs_empty": true,
+        "usage_totals_match_database": true,
+        "usage_records_owner_scoped": true,
+        "usage_has_no_media_urls": true,
+        "planned_video_duration_explicit": true,
+        "actual_video_cost_remains_unknown": true,
+        "image_jobs": 7,
+        "delivered_images": 13,
+        "video_jobs": 19,
+        "video_attempts_reserved": 10,
+        "customer_identifiers_emitted": false,
+        "network_calls": 0
+      },
+      "account": {
+        "matches": 1,
+        "images": 7,
+        "outputs": 13,
+        "videos": 19,
+        "ledger": 8,
+        "others_unlimited": 0,
+        "role": "USER",
+        "credit_balance": 5,
+        "credits_unlimited": true
+      },
+      "business": {
+        "users_unchanged": true,
+        "images_unchanged": true,
+        "outputs_unchanged": true,
+        "videos_unchanged": true,
+        "ledger_unchanged": true
+      },
+      "containers": {
+        "web": {
+          "id": "e9c39f334c9083f21c0b9889b640d887266919dc45198adbf5745c420dc88fed",
+          "image": "sha256:e924186b66119e23449b2600f6a9674435fd2f21f82c49661619be1088a7acf6",
+          "state": "running",
+          "restart_count": 0
+        },
+        "worker": {
+          "id": "cc903ebe432c892b06d3d6ebecce4cbbf50aaa28d13ac9878acd49c8850fc962",
+          "image": "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643",
+          "state": "running",
+          "restart_count": 0
+        },
+        "db": {
+          "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+          "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+          "state": "running",
+          "restart_count": 0
+        },
+        "edge": {
+          "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+          "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+          "state": "running",
+          "restart_count": 0
+        }
+      },
+      "database": {
+        "video": [
+          {
+            "status": "attention",
+            "n": 3
+          },
+          {
+            "status": "cancelled",
+            "n": 6
+          },
+          {
+            "status": "completed",
+            "n": 2
+          },
+          {
+            "status": "draft",
+            "n": 1
+          },
+          {
+            "status": "review",
+            "n": 7
+          }
+        ],
+        "images": [
+          {
+            "status": "completed",
+            "n": 7
+          }
+        ],
+        "leases": 0,
+        "permits": [
+          {
+            "status": "released",
+            "n": 10
+          }
+        ],
+        "worker": {
+          "heartbeat_at": "2026-10-16T09:39:32.983",
+          "image_ready": true,
+          "video_ready": true,
+          "sixref_ready": true,
+          "age_seconds": 5
+        },
+        "recharge_orders": 0,
+        "recharge_transactions": 0,
+        "migrations": [
+          {
+            "migration_name": "20260610093400_init",
+            "checksum": "8dff71d7c2d626b79513bf3a5d8ab8f2ad88dd494163c7b25dd8224d379ba85a",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260610110718_add_scene_kind",
+            "checksum": "70ef49447f909dd321392a71d318d7e9cd3c48ad7d8be841dd3e708e5711d15f",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260611065414_add_password_hash",
+            "checksum": "2ec950e0db66d36777823817d33d3316893a60289767df208ad3e9ef376f4dfd",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260613012931_add_recharge_order",
+            "checksum": "71569e7d357949c8d9bbe98e0d40d8363e3fe5308bba7834c6c9379827250f17",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615044657_add_lamp_profile",
+            "checksum": "effd6bb4e887bfca18c110bf31e0929560e6b9ae06afd44825787e9613650690",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615050405_add_profile_scenekind",
+            "checksum": "506f097d5f62a0c9b0b4119df4b6ddd2bc02969e32ba9a9061340f9420b9c191",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261007120000_video_beta",
+            "checksum": "2e3bc0e3c2fae62f1e4ed87de579be4fb4b5d28909b807197facc0f98f585df5",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261010130000_api_keys",
+            "checksum": "2e4e03c7a8b3302cccc619e346d2d7e9dcc012eef74b3c397b547b2520580d69",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261012120000_reconcile_schema_drift",
+            "checksum": "02f54ee0234e69acf730eb3e0d93bea7d8ec90b90e713ef1cb704bbf2156e199",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015120000_video_permits",
+            "checksum": "7edee4ed1e14a3e68130f4f7153bc1bb4bbb7eab7d377902ccf666c73ef8a024",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015150000_video_templates_delivery",
+            "checksum": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016010000_character_library",
+            "checksum": "4511f348a3a30c875d3fe18a1c39d4df61dc6c82451d74aa277ae9d84db507b1",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016020000_recharge_integrity",
+            "checksum": "6a15c3aec52ffb08db10fa421bb3af301be085695f4ab973fd1e8cd558f22895",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016103000_internal_test_credits",
+            "checksum": "b1fcd3da297e88277486dd9100e8dd76036789295a209eb3a92e1f87e4484ad1",
+            "finished": true,
+            "rolled_back": false
+          }
+        ]
+      },
+      "source": {
+        "checked_paths": 353,
+        "mismatches": []
+      },
+      "running_web_source": {
+        "checked_paths": 351,
+        "mismatches": []
+      },
+      "environment_sha256": "23c02978ce380b15e7b1c86c82190f6905c92d90fe29fded5ab304da5248ff13",
+      "configuration_unchanged": true,
+      "protected_services_unchanged": true,
+      "resources": {
+        "at": "2026-10-16T09:39:37.819177+00:00",
+        "df_percent": 88,
+        "disk_available_bytes": 7604060160,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2285334528,
+          "SwapTotal": 0
+        }
+      }
+    },
+    "final": {
+      "at": "2026-10-16T09:41:42.701594+00:00",
+      "account": {
+        "matches": 1,
+        "images": 7,
+        "outputs": 13,
+        "videos": 19,
+        "ledger": 8,
+        "others_unlimited": 0,
+        "role": "USER",
+        "credit_balance": 5,
+        "credits_unlimited": true
+      },
+      "business": {
+        "users_unchanged": true,
+        "images_unchanged": true,
+        "outputs_unchanged": true,
+        "videos_unchanged": true,
+        "ledger_unchanged": true
+      },
+      "containers": {
+        "web": {
+          "id": "e9c39f334c9083f21c0b9889b640d887266919dc45198adbf5745c420dc88fed",
+          "image": "sha256:e924186b66119e23449b2600f6a9674435fd2f21f82c49661619be1088a7acf6",
+          "state": "running",
+          "restart_count": 0
+        },
+        "worker": {
+          "id": "cc903ebe432c892b06d3d6ebecce4cbbf50aaa28d13ac9878acd49c8850fc962",
+          "image": "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643",
+          "state": "running",
+          "restart_count": 0
+        },
+        "db": {
+          "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+          "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+          "state": "running",
+          "restart_count": 0
+        },
+        "edge": {
+          "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+          "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+          "state": "running",
+          "restart_count": 0
+        }
+      },
+      "migration": {
+        "history_count": 14,
+        "new_migration_applied_once": true,
+        "schema": [
+          {
+            "column_name": "credits_unlimited",
+            "data_type": "boolean",
+            "is_nullable": "NO",
+            "column_default": "false"
+          }
+        ]
+      },
+      "database": {
+        "video": [
+          {
+            "status": "attention",
+            "n": 3
+          },
+          {
+            "status": "cancelled",
+            "n": 6
+          },
+          {
+            "status": "completed",
+            "n": 2
+          },
+          {
+            "status": "draft",
+            "n": 1
+          },
+          {
+            "status": "review",
+            "n": 7
+          }
+        ],
+        "images": [
+          {
+            "status": "completed",
+            "n": 7
+          }
+        ],
+        "leases": 0,
+        "permits": [
+          {
+            "status": "released",
+            "n": 10
+          }
+        ],
+        "worker": {
+          "heartbeat_at": "2026-10-16T09:41:31.741",
+          "image_ready": true,
+          "video_ready": true,
+          "sixref_ready": true,
+          "age_seconds": 11
+        },
+        "recharge_orders": 0,
+        "recharge_transactions": 0,
+        "migrations": [
+          {
+            "migration_name": "20260610093400_init",
+            "checksum": "8dff71d7c2d626b79513bf3a5d8ab8f2ad88dd494163c7b25dd8224d379ba85a",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260610110718_add_scene_kind",
+            "checksum": "70ef49447f909dd321392a71d318d7e9cd3c48ad7d8be841dd3e708e5711d15f",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260611065414_add_password_hash",
+            "checksum": "2ec950e0db66d36777823817d33d3316893a60289767df208ad3e9ef376f4dfd",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260613012931_add_recharge_order",
+            "checksum": "71569e7d357949c8d9bbe98e0d40d8363e3fe5308bba7834c6c9379827250f17",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615044657_add_lamp_profile",
+            "checksum": "effd6bb4e887bfca18c110bf31e0929560e6b9ae06afd44825787e9613650690",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20260615050405_add_profile_scenekind",
+            "checksum": "506f097d5f62a0c9b0b4119df4b6ddd2bc02969e32ba9a9061340f9420b9c191",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261007120000_video_beta",
+            "checksum": "2e3bc0e3c2fae62f1e4ed87de579be4fb4b5d28909b807197facc0f98f585df5",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261010130000_api_keys",
+            "checksum": "2e4e03c7a8b3302cccc619e346d2d7e9dcc012eef74b3c397b547b2520580d69",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261012120000_reconcile_schema_drift",
+            "checksum": "02f54ee0234e69acf730eb3e0d93bea7d8ec90b90e713ef1cb704bbf2156e199",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015120000_video_permits",
+            "checksum": "7edee4ed1e14a3e68130f4f7153bc1bb4bbb7eab7d377902ccf666c73ef8a024",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261015150000_video_templates_delivery",
+            "checksum": "520ee4f52cad5409430d88a19b82d45485db06393f5ea9d612295c2d25ee1bd6",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016010000_character_library",
+            "checksum": "4511f348a3a30c875d3fe18a1c39d4df61dc6c82451d74aa277ae9d84db507b1",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016020000_recharge_integrity",
+            "checksum": "6a15c3aec52ffb08db10fa421bb3af301be085695f4ab973fd1e8cd558f22895",
+            "finished": true,
+            "rolled_back": false
+          },
+          {
+            "migration_name": "20261016103000_internal_test_credits",
+            "checksum": "b1fcd3da297e88277486dd9100e8dd76036789295a209eb3a92e1f87e4484ad1",
+            "finished": true,
+            "rolled_back": false
+          }
+        ]
+      },
+      "source": {
+        "checked_paths": 353,
+        "mismatches": []
+      },
+      "running_web_source": {
+        "checked_paths": 351,
+        "mismatches": []
+      },
+      "environment_sha256": "23c02978ce380b15e7b1c86c82190f6905c92d90fe29fded5ab304da5248ff13",
+      "configuration_unchanged": true,
+      "resources": {
+        "at": "2026-10-16T09:41:43.245276+00:00",
+        "df_percent": 88,
+        "disk_available_bytes": 7603687424,
+        "memory": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2335543296,
+          "SwapTotal": 0
+        }
+      },
+      "log_marker_counts": {
+        "web": {
+          "uncaughtexception": 0,
+          "unhandledrejection": 0,
+          "prismaclientknownrequesterror": 0,
+          "fatal": 0
+        },
+        "worker": {
+          "uncaughtexception": 0,
+          "unhandledrejection": 0,
+          "prismaclientknownrequesterror": 0,
+          "fatal": 0
+        }
+      },
+      "public": [
+        {
+          "method": "GET",
+          "path": "/",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "method": "GET",
+          "path": "/account",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "method": "GET",
+          "path": "/credits",
+          "status": 200,
+          "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/health",
+          "status": 200,
+          "cache_control": "no-store",
+          "ready": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/account/usage",
+          "status": 401,
+          "cache_control": "private, no-store",
+          "error": "not_signed_in"
+        },
+        {
+          "method": "GET",
+          "path": "/api/account/billing",
+          "status": 401,
+          "cache_control": "private, no-store",
+          "error": "not_signed_in"
+        },
+        {
+          "method": "GET",
+          "path": "/api/me",
+          "status": 401,
+          "cache_control": "private, no-store",
+          "error": "not_signed_in"
+        }
+      ],
+      "manifest_sha256": "1f79099f69fa79b5a3edfe03943f9b9e1d8b36f65b33c4c27767f09c2d170c6a",
+      "package_sha256": "6cf643983d8bb96d039997a382a12cf2d266d5e7bf9a85dff78c9ece70205556",
+      "ops_sha256": "8520d78a0bb01ce187fdf5ca3963cb2acdc76a929f94b2478f7c6865daf1891d",
+      "paid_requests": 0,
+      "test_users_created": 0,
+      "sessions_created": 0,
+      "historical_backfill": false
+    }
+  },
+  "rollback_anchor": {
+    "verified": true,
+    "server_directory": "/srv/lampstage/releases/20261016-internal-test-account-01",
+    "directory_mode": "0o700",
+    "files": {
+      "manifest.json": {
+        "sha256": "1f79099f69fa79b5a3edfe03943f9b9e1d8b36f65b33c4c27767f09c2d170c6a",
+        "mode": "0o600"
+      },
+      "20261016-internal-test-account-01.tar.gz": {
+        "sha256": "6cf643983d8bb96d039997a382a12cf2d266d5e7bf9a85dff78c9ece70205556",
+        "mode": "0o600"
+      },
+      "source.before.tar.gz": {
+        "sha256": "b972d4735291a4e165af60ed8e8a149e6152665eb2681880192c5e90c8137e88",
+        "mode": "0o600"
+      },
+      "before.dump": {
+        "sha256": "2cde47cac80e2b6b87b4e787cc0e60a7047d084f4c3e5286d57accf75472cc61",
+        "mode": "0o600"
+      },
+      "account.before.private.json": {
+        "sha256": "74e53cbb69ba693183409aacb51326d0483b824e00aec0905acff52116c95a03",
+        "mode": "0o600"
+      },
+      "containers.before.json": {
+        "sha256": "b1bad7401ec9c398544081987cfcb07be4629241b534774af733e3b8f0a9d670",
+        "mode": "0o600"
+      },
+      "configuration.before.json": {
+        "sha256": "37c6e170455a7d18d03576073ff10048748f8cbecfaec32599406e5ce598e138",
+        "mode": "0o600"
+      },
+      "rollback.yml": {
+        "sha256": "c05b884488aeb86c00de5959a64649d55368d74cfe82e04a1ff6538efed20516",
+        "mode": "0o600"
+      },
+      "release.yml": {
+        "sha256": "2e469cf48bb1c8d8aae87c6addcf893af8c06873e2da6985e3e4a51ad2e30cc4",
+        "mode": "0o600"
+      },
+      "ops.py": {
+        "sha256": "8520d78a0bb01ce187fdf5ca3963cb2acdc76a929f94b2478f7c6865daf1891d",
+        "mode": "0o600"
+      },
+      "verify-services.cjs": {
+        "sha256": "e2097164e06178a0e8ff7d0801a774b19fc98f59d03fc87d227fc4fe3c859337",
+        "mode": "0o600"
+      },
+      "common-accepted.py": {
+        "sha256": "48c71728f48ccffdbdf63a84d7e0c66b9c414d749316ea691eeeda0315f70925",
+        "mode": "0o600"
+      },
+      "rollback-entry.py": {
+        "sha256": "a63e39d7873b0f33d8131514fa1e0e0570bd28f7e095566eecb9cafe15706c48",
+        "mode": "0o600"
+      }
+    },
+    "old_web_image": "sha256:da61d4e55c7421322c6920b76421629da6d4f01159d23a3adb97ce392f34dc11",
+    "original_target_flag": false,
+    "private_account_anchor_server_only": true,
+    "database_backup_server_only": true,
+    "self_contained_rollback_entry": "rollback-entry.py",
+    "rollback_requires_idle_generation": true,
+    "flag_restore_failure_defers_web_rollback": true,
+    "old_web_ignores_unlimited_flag": true,
+    "rollback_executed": false,
+    "schema_and_history_retained_on_runtime_rollback": true
+  },
+  "local_safety_verification": {
+    "frozen_manifest_package_and_payload_verified": true,
+    "source_lineage_346_to_353_verified": true,
+    "partial_source_restore_verified": true,
+    "unknown_source_drift_refuses_restore_before_writes": true,
+    "active_generation_defers_rollback_before_flag": true,
+    "unreadable_database_defers_rollback_before_flag": true,
+    "failed_flag_restore_defers_web_rollback": true,
+    "successful_flag_restore_then_web_only_rollback": true,
+    "flag_update_only_and_identifier_guard_verified": true,
+    "production_access": false
+  },
+  "independent_public_verification": {
+    "at": "2026-10-16T09:42:22.338465+00:00",
+    "passed": true,
+    "anonymous_public_checks": [
+      {
+        "url": "https://lampstage.com/",
+        "status": 200,
+        "expected": 200,
+        "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      {
+        "url": "https://lampstage.com/api/v1/health",
+        "status": 200,
+        "expected": 200,
+        "cache_control": "no-store"
+      },
+      {
+        "url": "https://lampstage.com/api/me",
+        "status": 401,
+        "expected": 401,
+        "cache_control": "private, no-store"
+      },
+      {
+        "url": "https://lampstage.com/api/account/billing",
+        "status": 401,
+        "expected": 401,
+        "cache_control": "private, no-store"
+      },
+      {
+        "url": "https://lampstage.com/api/account/usage",
+        "status": 401,
+        "expected": 401,
+        "cache_control": "private, no-store"
+      }
+    ],
+    "credentials_used": false,
+    "paid_work_created": false
+  },
+  "independent_review": {
+    "task": "/root/review_internal_test_release_boundary",
+    "spawn_model": "gpt-6-astra",
+    "spawn_reasoning_effort": "high",
+    "spawn_fork_turns": "none",
+    "read_only": true,
+    "remaining_blockers": []
+  },
+  "coordinator_pre_release_validation": {
+    "typescript_and_next_build": true,
+    "image_usage_provider_tests": 22,
+    "prior_recharge_regression_tests": 39,
+    "paid_calls": 0,
+    "source": "frozen manifest and coordinator handoff; not re-run against production"
+  },
+  "limitations": [
+    "No paid generation or payment was initiated for acceptance.",
+    "No authenticated browser session was created; real billing and usage services were checked read-only inside the container.",
+    "Historical missing provider token or cost data remain unknown.",
+    "Unlimited platform credits do not bypass video capacity, concurrency, provider budgets or generation authorization."
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "backend_files": 27,
+  "expert": {
+    "deployment": "local_download_only",
+    "sha256": "178727f6761df6d3b98431ee9ec53fc903075ccdb2add531fb8980d00435d0aa",
+    "path": "workbuddy-expert/releases/lampstage-creative-expert-0.5.0.zip",
+    "bytes": 49320
+  },
+  "ui_files": 2,
+  "schema_version": 1,
+  "files": [
+    {
+      "before_sha256": "1cf18bfc199ef2aa175343d91def0053c3e5babe5ac4cfe1669f235c581f2541",
+      "owner": "ui",
+      "sha256": "b146849408aa9e63c4f2e98333cbe08faf56ecf6afd444bf56a73d791100b679",
+      "path": "apps/web/app/account/page.tsx",
+      "bytes": 13844
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "be7738a308cdc285e9a0f4de7462ac307e092e1faf06fd09a44cf13e9af2c5b7",
+      "path": "apps/web/app/api/account/video-jobs/[id]/cancel/route.ts",
+      "bytes": 613
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "1ea4732d4206de8349b4152205af81082af0b13d59fd8bc38e3cc1a1f9164fa6",
+      "path": "apps/web/app/api/account/video-jobs/route.ts",
+      "bytes": 426
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "036afa46bfc1e239aaf676a3a5f98b6d707c9dd96828a2abee94e3cf9af32e75",
+      "path": "apps/web/app/api/v1/account/usage/route.ts",
+      "bytes": 504
+    },
+    {
+      "before_sha256": "aee76a11fd6e5f1e3261afa1be689b29d6faa860bb0b14b71a7ba42e88db75dd",
+      "owner": "backend",
+      "sha256": "0d06e2ec902871db424c1cfa961a80245ebdbf6ca70c972fd8b95d7efdbf460c",
+      "path": "apps/web/app/api/v1/capabilities/route.ts",
+      "bytes": 4150
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "c14e05bd87667930abc32c0c610282b958a2f5f1cfcf0795124ecfc68b473cca",
+      "path": "apps/web/app/api/v1/video-jobs/[id]/cancel/route.ts",
+      "bytes": 598
+    },
+    {
+      "before_sha256": "0159ad90f89b6ed955bd93f3149a32e649286568ddab614bdf972931c0830ac1",
+      "owner": "backend",
+      "sha256": "478274e7b2fc4a9d7dc69389f223c4b15ff6a9f7821fd1e0c55f9f3e595d9b3d",
+      "path": "apps/web/app/api/v1/video-jobs/[id]/prepare/route.ts",
+      "bytes": 1664
+    },
+    {
+      "before_sha256": "a799fcc0136646d6b78d044822b567ab4ae589e25e4fbc4dcac14cd8a625a0dc",
+      "owner": "backend",
+      "sha256": "b8c5a08e4bd517282998368b061505d8205930c089c5601dbece1856f3a32c30",
+      "path": "apps/web/app/api/v1/video-jobs/route.ts",
+      "bytes": 3932
+    },
+    {
+      "before_sha256": "548c588adc67d47c39bb3f2abe3b2492171742d796a50b26beb722a91e72c8ae",
+      "owner": "backend",
+      "sha256": "51b2ccc5de0281566a9f569caf44bea20a4539c2f28d2a5d759d928b060450ec",
+      "path": "apps/web/app/api/videos/projects/[id]/prepare/route.ts",
+      "bytes": 1276
+    },
+    {
+      "before_sha256": "5eedce1736cb75bcfdac9b745b326122d05b04c480f3e5fad0f6327fe90ecb6a",
+      "owner": "backend",
+      "sha256": "8f92def9ece000be0ded69668476d6c0d3c4afe47c1855ee0aa7cc8cd331d170",
+      "path": "apps/web/app/api/videos/projects/route.ts",
+      "bytes": 3311
+    },
+    {
+      "before_sha256": null,
+      "owner": "ui",
+      "sha256": "69c627f602ae1752973e0c5661aabf7aa65c4c83a24b6d7322db67290f5bfda9",
+      "path": "apps/web/components/account/VideoJobManager.tsx",
+      "bytes": 19843
+    },
+    {
+      "before_sha256": "21ebd5664aad6b7d6a0bbcc7e53c00e6e8661d6824b7d2b9ccf0af06f732355f",
+      "owner": "backend",
+      "sha256": "f7651b156bbd3dcbc259eb6aab6e80af68f85a422e1a02372ca65ebbb72fe11d",
+      "path": "apps/web/lib/mcp-tools.ts",
+      "bytes": 26010
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "dd542b65a8104d2498cee42cac9be83df7f4ceacbe201f7a84d34882d5e0787b",
+      "path": "apps/web/lib/video/draft-expiry-loop.ts",
+      "bytes": 1189
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "8e748ed896a4e5cfec9d4313bd8427e06284a39bffb4cdfbc5493e05e167e093",
+      "path": "apps/web/lib/video/job-lifecycle.ts",
+      "bytes": 7155
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "4ab55ba4c58cb6626cce7e8e7b13f48e03d28e7be912bd0737350fd76900042d",
+      "path": "apps/web/lib/video/job-management-http.ts",
+      "bytes": 1462
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "eb6485b416d42d370875ae62a9ebda770aff0ec9bc3d53f2159c983c4a5061ae",
+      "path": "apps/web/lib/video/job-quota.ts",
+      "bytes": 14438
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "32ae593d91df4cfd488059de63204d0f720bbf8aba69a8c4680c5cbc52717c2d",
+      "path": "apps/web/lib/video/lifecycle-error.ts",
+      "bytes": 4593
+    },
+    {
+      "before_sha256": "942797561cf881127dfa3108a93050c780f31021684eb539614638be32107273",
+      "owner": "backend",
+      "sha256": "b5cf24e2ec9aff167f5a8aeb230a98c4f1bd36021c154ace77653d5c1244f1a9",
+      "path": "apps/web/lib/video/types.ts",
+      "bytes": 7635
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "6cd1939fd4caa7f733baeafb77223d5804642567e621e858d883b45dd9c309d1",
+      "path": "apps/web/scripts/tests/helpers/isolated-video-postgres.ts",
+      "bytes": 5958
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "bc433f954f9d2d651cd7e9fb71722256f6b74bc8f26c2e7fde322a426c3715b7",
+      "path": "apps/web/scripts/tests/lifecycle-route-fixture.ts",
+      "bytes": 1183
+    },
+    {
+      "before_sha256": "d5211cf231172fe3fcc7f28b0f9daf0e7177a8b9b53ff695aeb4bd3def12e7ac",
+      "owner": "backend",
+      "sha256": "f660456de6c43d987be84acbe6089ac42f0531e988710e7901dbba5fabc299bc",
+      "path": "apps/web/scripts/tests/mcp.test.ts",
+      "bytes": 2937
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "1ecadc3b6e8f84da4f917a4abe26d1027fc48e7ce9b2f8d8f9479a2c2822b20a",
+      "path": "apps/web/scripts/tests/video-draft-expiry-loop.test.ts",
+      "bytes": 2212
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "c94244f9ebc4ea5874cc1da823b8931b46e770351e6cb70aa9dccddd6a1fa4db",
+      "path": "apps/web/scripts/tests/video-lifecycle-http.test.ts",
+      "bytes": 17342
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "b154d8a3e6f8c74a42a58ffe3c3659c419ce313ecafdf7f6c992ad56802e312d",
+      "path": "apps/web/scripts/tests/video-lifecycle-mcp.test.ts",
+      "bytes": 5286
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "f896e4bb6ab024d62ee783f810ac47846b59391712133f1e993114f22c42d3dd",
+      "path": "apps/web/scripts/tests/video-lifecycle-postgres.test.ts",
+      "bytes": 22104
+    },
+    {
+      "before_sha256": null,
+      "owner": "backend",
+      "sha256": "7c9509d78c08f647464e0b3def0f57b41a02d2c1a94757da0f7e6f626bf593c7",
+      "path": "apps/web/scripts/tests/video-lifecycle.test.ts",
+      "bytes": 3673
+    },
+    {
+      "before_sha256": "4c8858320678d840b20caeb4ace50ed812b069030ddd53d5e59f0bdebfb1ee4d",
+      "owner": "backend",
+      "sha256": "03ffa351d85526a3003729ed65e47221c3801531ccc9d71cb7dd19dbb61007a0",
+      "path": "apps/web/scripts/tests/video-reference-api.test.ts",
+      "bytes": 15045
+    },
+    {
+      "before_sha256": "bbb4eae400b9deef1a09521cd87a9eac2f4fa5fa7a59b34e57f18a7ff6434a9a",
+      "owner": "backend",
+      "sha256": "108f51ee2f575c0c1a90b6b00e2834421f7cb871b3e64cd0a1fe916f6d2a868a",
+      "path": "apps/web/scripts/tests/video-sixref-api.test.ts",
+      "bytes": 15922
+    },
+    {
+      "before_sha256": "8f7a764bd3aae0a777c6e51727937954922dcf95ef2187213544edbcee8fac82",
+      "owner": "backend",
+      "sha256": "1b7e1688b39ebb0ddd69f1b8bad13bb5d52da2107569374ecb928c78cb31d565",
+      "path": "apps/web/scripts/video-worker.ts",
+      "bytes": 5649
+    }
+  ],
+  "preserved_api_key_delete_sha256": "fe031bef3868a8e3bd1caacce27648c4e347d042536ddb5fccb1c36a3014ae5d",
+  "status": "verified_local_pending_production_acceptance",
+  "baseline": {
+    "worker_image": "sha256:f098d00b77122bb5add39bc0dae3d2f97cb4eb7465a6db05901f4588130836be",
+    "checked_files": 18,
+    "remote_head": "d1200f16d35816ef2e5a5eef42f221d1586898c4",
+    "source_mismatches": 0,
+    "web_image": "sha256:2aed19ba7ac42c021ebbde0473de0da00b22b55f8cb5cfecafc858a26e1fb1b5"
+  },
+  "created_at": "2026-10-15T09:49:57.2362885Z"
+}

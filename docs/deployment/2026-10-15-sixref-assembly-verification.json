@@ -1,0 +1,128 @@
+{
+  "ffmpeg": "ffmpeg version 5.1.2-essentials_build-www.gyan.dev Copyright (c) 2000-2022 the FFmpeg developers\r",
+  "source_sha256": "2bd2501c941d849cc22d4c339ad166372f06a58e8e1fd36388cc549ecbd19702",
+  "candidate_sha256": [
+    "aa204a103b0021b95036690b9cf5d2cf99d917a9e139fe68cdc6d74a867892ed",
+    "4fa6f25ab9bc6605ea36ab1da479ef9cf910bf1c81857f08377e5a6435207201",
+    "fe4e2aa92f0136460284b5098541b479a2cfdb634e5c39eaf310760f0287bb2f"
+  ],
+  "source": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "44100",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/44100",
+        "duration_ts": 718784,
+        "duration": "16.298957",
+        "nb_frames": "355"
+      },
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "time_base": "1/15360",
+        "duration_ts": 250368,
+        "duration": "16.300000",
+        "nb_frames": "489"
+      }
+    ],
+    "format": {
+      "duration": "16.300000",
+      "size": "5873730"
+    }
+  },
+  "results": {
+    "before": {
+      "elapsed_ms": 4665,
+      "sha256": "218c25e1b7f7e028a9f7c23290e0bc6ec3e3d93b6ee10929b63aa68ac5522399",
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "7511040/250373",
+          "time_base": "1/15360",
+          "duration_ts": 250373,
+          "duration": "16.300326",
+          "nb_frames": "489"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "44100",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/44100",
+          "duration_ts": 718830,
+          "duration": "16.300000",
+          "nb_frames": "703"
+        }
+      ],
+      "format": {
+        "duration": "16.301000",
+        "size": "10976383"
+      }
+    },
+    "after": {
+      "elapsed_ms": 4318,
+      "sha256": "2b0d16eff953c652895a2b649e7f2e5751aa49e193de781989568297bd6d2633",
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "duration_ts": 250368,
+          "duration": "16.300000",
+          "nb_frames": "489"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "44100",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/44100",
+          "duration_ts": 718830,
+          "duration": "16.300000",
+          "nb_frames": "703"
+        }
+      ],
+      "format": {
+        "duration": "16.300000",
+        "size": "10976367"
+      }
+    }
+  },
+  "audio": {
+    "matches_expected_source_pcm": true,
+    "output_pcm_sha256": "2a95c394ae2a4b895dbc83c970e3f9185cbb5b9ee5fa63d6e1a2008728a6ec2d",
+    "reference_pcm_sha256": "2a95c394ae2a4b895dbc83c970e3f9185cbb5b9ee5fa63d6e1a2008728a6ec2d",
+    "channels": 2,
+    "source_pcm_frames": 712828,
+    "output_pcm_frames": 718848,
+    "common_channel_samples": 1425656,
+    "correlation": 0.9997109180506236,
+    "signal_to_error_db": 32.35893218557515,
+    "requested_duration": 16.3,
+    "source_audio_duration": 16.298957,
+    "output_audio_duration": 16.3
+  }
+}

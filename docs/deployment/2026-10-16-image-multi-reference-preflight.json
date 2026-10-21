@@ -1,0 +1,161 @@
+{
+  "captured_at": "2026-10-16T04:56:58.594268+00:00",
+  "mode": "read_only_preflight",
+  "production_mutations_performed": false,
+  "baseline_release": "20261016-header-session-01",
+  "source_paths": 331,
+  "source_mismatches": [],
+  "containers": {
+    "web": {
+      "id": "4ab2f4536e9fb42a4393394d73e0496b9775dea10320d54dac95e00aba047295",
+      "image": "sha256:3c53d4a76e31cc4e1fbd6ce41568db67de18365ff670dc86284d4fa2aaf96cfe",
+      "state": "running",
+      "restart_count": 0
+    },
+    "worker": {
+      "id": "cc903ebe432c892b06d3d6ebecce4cbbf50aaa28d13ac9878acd49c8850fc962",
+      "image": "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643",
+      "state": "running",
+      "restart_count": 0
+    },
+    "db": {
+      "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+      "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+      "state": "running",
+      "restart_count": 0
+    },
+    "edge": {
+      "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+      "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+      "state": "running",
+      "restart_count": 0
+    }
+  },
+  "jobs": {
+    "video": [
+      {
+        "status": "attention",
+        "n": 3
+      },
+      {
+        "status": "cancelled",
+        "n": 6
+      },
+      {
+        "status": "completed",
+        "n": 2
+      },
+      {
+        "status": "review",
+        "n": 4
+      }
+    ],
+    "images": [
+      {
+        "status": "completed",
+        "n": 2
+      }
+    ],
+    "leases": 0,
+    "permits": [
+      {
+        "status": "released",
+        "n": 7
+      }
+    ],
+    "worker": {
+      "heartbeat_at": "2026-10-16T04:56:50.92",
+      "image_ready": true,
+      "video_ready": true,
+      "sixref_ready": true,
+      "age_seconds": 8
+    }
+  },
+  "resources": {
+    "df_percent": 83,
+    "disk_available_bytes": 10593632256,
+    "disk_used_bytes": 49995567104,
+    "memory": {
+      "MemTotal": 3833405440,
+      "MemAvailable": 2636836864,
+      "SwapTotal": 0
+    }
+  },
+  "protected_source_hashes": {
+    "apps/web/components/site/SiteHeader.tsx": "c22f8e953cb9db7bc745cbf48235bea68ac3c3e4c3b59da1ba03d847612ebf7d",
+    "apps/web/components/auth/LoginModal.tsx": "c0e438786ca18fced4ae7f3597246bea9a72fced12fe236201644047fd98abb5",
+    "apps/web/components/auth/session-events.ts": "af6db23c39b0d1f375401855c4a592d9a26e3cc3efe27b56bbaaf2c094b7e278",
+    "apps/web/components/auth/useSessionUser.ts": "f0fe63fd8de6c705ccd70c9de6682418e80382ac765d65e90d58575184a0a0ce",
+    "apps/web/app/account/page.tsx": "4385fa216321473a55aa82d8b041d880902432886949c774000352871eef2bfd",
+    "apps/web/app/globals.css": "75a93fd7e96336f8570e9db0b90ff602bfc385d82bc8aed969a36c453db958be",
+    "apps/web/app/api/me/route.ts": "3d439f5f6b406c8558f8ff35c1997c1a89519592f306a700c76fef9e228538eb",
+    "apps/web/public/brand-gallery/lampstage-white.svg": "09258dbb86c662c45eeb9a1ea43c852784f94de696588df81369e0c17bc0c067"
+  },
+  "candidate_paths_before": [
+    {
+      "path": "apps/web/lib/generation.ts",
+      "exists": true,
+      "sha256": "b57aae53b8206007d519a75ab77c1f903ff6b541609de698d8ee6292090bf121"
+    },
+    {
+      "path": "apps/web/lib/image-models.ts",
+      "exists": true,
+      "sha256": "1469a7ee3165c4bf95b453e505cdf3a44efbca67a8dc422b23cd7a34358b8eaf"
+    },
+    {
+      "path": "apps/web/lib/image-reference-contract.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "apps/web/lib/image-references.ts",
+      "exists": false,
+      "sha256": null
+    },
+    {
+      "path": "apps/web/lib/mcp-tools.ts",
+      "exists": true,
+      "sha256": "6da25a2ce34de6621164930411615cc6b8a8f890931913a524c72835e906bcbb"
+    },
+    {
+      "path": "apps/web/lib/providers/types.ts",
+      "exists": true,
+      "sha256": "a1626c48ad5459f0580b1b517861966cc08307017fe55b0e5129d9e0654a45b8"
+    },
+    {
+      "path": "apps/web/lib/providers/image-io.ts",
+      "exists": true,
+      "sha256": "df180dd27b67861fc232c6336e5077785701a09aaf2d13a70e09de038ea9a34d"
+    },
+    {
+      "path": "apps/web/lib/providers/image-requests.ts",
+      "exists": true,
+      "sha256": "8f7bc442abd30ccab4d86611ea0fb0fe119227e01ec3a84dee9ad4b190f885be"
+    },
+    {
+      "path": "apps/web/app/api/v1/image-jobs/route.ts",
+      "exists": true,
+      "sha256": "a5a55bdf406b84b4f54a50ca5a2476c07aded6fab240e089822ec4220560ec85"
+    },
+    {
+      "path": "apps/web/app/api/generation/jobs/route.ts",
+      "exists": true,
+      "sha256": "d0d56ebb87cf92d2dfa11cb4ff851c926f494d7ac2a6ae5fa73d117f7108da60"
+    },
+    {
+      "path": "apps/web/app/api/v1/jobs/[id]/route.ts",
+      "exists": true,
+      "sha256": "231b996a90a99013aee421771a66ca654e0766cdda1282f9e478c90e537a58ac"
+    },
+    {
+      "path": "apps/web/app/api/generation/jobs/[id]/route.ts",
+      "exists": true,
+      "sha256": "7c84d2455a729b5feb51debb15f668ed3b37d1a028b09df148d2d6383ce37d9d"
+    },
+    {
+      "path": "apps/web/app/api/v1/capabilities/route.ts",
+      "exists": true,
+      "sha256": "ea306aa7640d6439b7b94e16b521fe2e99426dc346cf97cba8cb1a75a5388623"
+    }
+  ]
+}

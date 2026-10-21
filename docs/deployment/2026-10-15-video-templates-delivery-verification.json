@@ -1,0 +1,292 @@
+{
+  "post_release": {
+    "at": "2026-10-15T15:25:16.109323+00:00",
+    "checks": {
+      "db": {
+        "latest_worker": {
+          "id": "video-d73b5811-54d2-403e-a530-49524b032b89",
+          "heartbeat_at": "2026-10-15T15:25:14.281Z",
+          "image_ready": true,
+          "video_ready": true,
+          "sixref_ready": true
+        },
+        "leases": 0,
+        "permits": [
+          {
+            "_count": 4,
+            "status": "released"
+          }
+        ],
+        "video_status": [
+          {
+            "_count": 3,
+            "status": "attention",
+            "phase": "prepare"
+          },
+          {
+            "_count": 2,
+            "status": "cancelled",
+            "phase": "prepare"
+          },
+          {
+            "_count": 1,
+            "status": "completed",
+            "phase": "assemble"
+          },
+          {
+            "_count": 1,
+            "status": "completed",
+            "phase": "render"
+          },
+          {
+            "_count": 4,
+            "status": "draft",
+            "phase": "prepare"
+          },
+          {
+            "_count": 1,
+            "status": "review",
+            "phase": "prepare_references"
+          },
+          {
+            "_count": 1,
+            "status": "review",
+            "phase": "render"
+          }
+        ],
+        "target": {
+          "id": "cmv9iaeou003ops0jbjlbpmgc",
+          "status": "completed",
+          "phase": "assemble",
+          "revision": 39,
+          "hasLease": false,
+          "outputSha256": "0bda5c94970ed371fe211c29e27b46c65ce18fe54a234dbe852c3716478d892d",
+          "outputMedia": {
+            "fps": 30,
+            "width": 720,
+            "height": 1280,
+            "duration": 16.3,
+            "frameCount": 489
+          },
+          "candidateSha256": [
+            "aa204a103b0021b95036690b9cf5d2cf99d917a9e139fe68cdc6d74a867892ed",
+            "4fa6f25ab9bc6605ea36ab1da479ef9cf910bf1c81857f08377e5a6435207201",
+            "fe4e2aa92f0136460284b5098541b479a2cfdb634e5c39eaf310760f0287bb2f"
+          ]
+        },
+        "new_table_counts": {
+          "templates": 0,
+          "versions": 0,
+          "feedback": 0
+        },
+        "migration": [
+          {
+            "migration_name": "20261015150000_video_templates_delivery",
+            "finished_at": "2026-10-15T15:22:04.399Z",
+            "rolled_back_at": null
+          }
+        ]
+      },
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "service": "lampstage-api",
+          "version": "v1",
+          "status": "ready",
+          "checks": {
+            "database": "ready",
+            "api_keys": "ready"
+          },
+          "timestamp": "2026-10-15T15:25:14.522Z"
+        }
+      },
+      "capabilities": {
+        "status": 200,
+        "endpoint_keys": [
+          "health",
+          "capabilities",
+          "mcp",
+          "assets",
+          "image_jobs",
+          "video_jobs",
+          "account_usage",
+          "video_cancel",
+          "video_prepare",
+          "video_render",
+          "video_review",
+          "video_assemble",
+          "video_reconcile",
+          "video_delivery",
+          "video_feedback",
+          "video_templates",
+          "video_template",
+          "jobs"
+        ],
+        "capability_keys": [
+          "object",
+          "version",
+          "service",
+          "authentication",
+          "capabilities",
+          "endpoints"
+        ],
+        "new_features": [
+          {
+            "id": "video.delivery",
+            "kind": "private_result",
+            "status": "available",
+            "description": "Read a video's full output and accepted segments, then give explicit hash-bound feedback."
+          },
+          {
+            "id": "video.templates",
+            "kind": "private_library",
+            "status": "available",
+            "description": "List, inspect, update and explicitly reuse account-private video template versions."
+          }
+        ]
+      }
+    },
+    "containers": [
+      {
+        "service": "web",
+        "id": "92449a068ecbb47ab329d0c4943335c7cd68ab26f4c20355079d24fb9874d264",
+        "image": "sha256:d51d9c28c375a68038debbeb1ff67ec2aa106e33cbc11e6ec481c9fda43c5aca",
+        "running": true,
+        "restart_count": 0
+      },
+      {
+        "service": "worker",
+        "id": "ca7f21b158c7b65a36707dce8f10bd0ad02a47266e8e641167a076e044bbd52b",
+        "image": "sha256:d51d9c28c375a68038debbeb1ff67ec2aa106e33cbc11e6ec481c9fda43c5aca",
+        "running": true,
+        "restart_count": 0
+      }
+    ],
+    "worker_error_markers": 0,
+    "formal_media": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "duration_ts": 250368,
+          "duration": "16.300000",
+          "nb_frames": "489"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "44100",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/44100",
+          "duration_ts": 718830,
+          "duration": "16.300000",
+          "nb_frames": "703"
+        }
+      ],
+      "format": {
+        "duration": "16.300000",
+        "size": "10755166"
+      }
+    },
+    "formal_audio": {
+      "matches_independent_source_pcm": true,
+      "channels": 2,
+      "sample_rate": 44100,
+      "pcm_bytes": 5750784,
+      "pcm_sha256": "98ab84ae3bedec624ce67b67b4063a7425afc315ae57ec43c737acd4250486d2"
+    },
+    "disk": {
+      "used_bytes": 46984994816,
+      "available_bytes": 13604204544,
+      "df_percent": "78%"
+    },
+    "memory_bytes": {
+      "MemTotal": 3833405440,
+      "MemAvailable": 2741772288
+    },
+    "build_resources": {
+      "finished_at": "2026-10-15T15:20:23.782272+00:00",
+      "exit_code": 0,
+      "capacity_warning": false,
+      "critical_stopped": false,
+      "sampling_interval_seconds": 1,
+      "start": {
+        "at": "2026-10-15T15:18:50.455810+00:00",
+        "used_bytes": 46036381696,
+        "available_bytes": 14552817664,
+        "df_percent": 76,
+        "memory_bytes": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2120802304
+        }
+      },
+      "end": {
+        "at": "2026-10-15T15:20:23.782252+00:00",
+        "used_bytes": 46984237056,
+        "available_bytes": 13604962304,
+        "df_percent": 78,
+        "memory_bytes": {
+          "MemTotal": 3833405440,
+          "MemAvailable": 2089934848
+        }
+      },
+      "maximum_observed_used_bytes": 46984245248,
+      "minimum_observed_available_bytes": 13604954112,
+      "maximum_observed_df_percent": 78,
+      "minimum_observed_memory_available_bytes": 1139789824,
+      "sample_count": 95,
+      "image": "sha256:d51d9c28c375a68038debbeb1ff67ec2aa106e33cbc11e6ec481c9fda43c5aca",
+      "release_tag": "lampstage-web:release-20261015-video-templates-delivery-01"
+    },
+    "formal_assemble_caller": "coordinator; one authorized call; this deployment chat made no assemble/render/feedback request"
+  },
+  "backup_verification": {
+    "at": "2026-10-15T15:17:17.357883+00:00",
+    "old_files": 9,
+    "new_files": 18,
+    "dump_bytes": 95334,
+    "dump_sha256": "341c55ab0fb598880fb9a18c0248cc9c58f2bb2af268a752f162fe090ff00164",
+    "restored_tables": 19,
+    "table_counts": {
+      "ApiKey": 7,
+      "ContactLead": 0,
+      "CreditTransaction": 2,
+      "GenerationJob": 1,
+      "OutputImage": 2,
+      "RechargeOrder": 0,
+      "SceneSeed": 0,
+      "Session": 2,
+      "Template": 0,
+      "ToolCallLog": 1475,
+      "UploadedAsset": 18,
+      "User": 1,
+      "VerificationCode": 4,
+      "VideoAsset": 6,
+      "VideoJob": 13,
+      "VideoPermit": 4,
+      "VideoPermitAccount": 1,
+      "VideoWorker": 19,
+      "_prisma_migrations": 10
+    },
+    "full_restore_verified": true,
+    "offsite": {
+      "verified": true,
+      "bytes": 95334,
+      "sha256": "341c55ab0fb598880fb9a18c0248cc9c58f2bb2af268a752f162fe090ff00164",
+      "key": "db-backups/20261015-video-templates-delivery-01/before.dump"
+    },
+    "rollback_tag": "lampstage-web:rollback-20261015-video-templates-delivery-01"
+  },
+  "rollback_image": "sha256:36cc8da8b0c9652bfe6dec2f87e36a01a9acaad7bba56d8e214ac1fec32e911f",
+  "release_directory_mode": "0o700",
+  "manifest_sha256": "700e6ad25dc405f79019b37a8246b056ce6cc8443d9d2ceaaf50d21745ecd9a6"
+}

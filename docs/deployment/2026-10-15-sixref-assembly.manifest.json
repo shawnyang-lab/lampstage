@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "before_sha256": "8c037fdc30064afd82d229d5be1cf5efac72c8bbb85708a50fbfe128fdf52c3c",
+      "after_sha256": "0462b699dfa9400849d2fb7559a5690e381c46fa7b137a6ae01f9db3cec32941",
+      "kind": "production",
+      "bytes": 11531,
+      "path": "apps/web/lib/video/sixref-media.ts"
+    },
+    {
+      "before_sha256": "ac6e5aa1a25fe20a3e972bc52c2f9d1ce4db2bced40498aba7db8c85712f983f",
+      "after_sha256": "8b8f11406754a4973786881506686ae7c941e14097ff7bb9086454983a67b18c",
+      "kind": "test",
+      "bytes": 11294,
+      "path": "apps/web/scripts/tests/video-sixref-media.test.ts"
+    },
+    {
+      "before_sha256": null,
+      "after_sha256": "5e845db8e174ca8b26f813b528a65a4b11b81052e9b8adccbd1f0ea4e9aebbd2",
+      "kind": "documentation",
+      "bytes": 12912,
+      "path": "docs/deployment/2026-10-15-sixref-assembly-pending.md"
+    },
+    {
+      "before_sha256": null,
+      "after_sha256": "66da4642bf091e5e347d5039e714fa1364c4412fb0063a5a9c1e8e9ad56752ec",
+      "kind": "evidence",
+      "bytes": 3832,
+      "path": "docs/deployment/2026-10-15-sixref-assembly-verification.json"
+    }
+  ],
+  "production_deployed": false,
+  "unchanged_guards": [
+    {
+      "path": "apps/web/lib/video/sixref-processor.ts",
+      "sha256": "731aadb561c845e70d540c00e8ff5e0bedea94ffef06ddbd90b12f8ddca17b57"
+    },
+    {
+      "path": "apps/web/lib/video/media.ts",
+      "sha256": "bee90bb2b21e1be3466a0afc5799e5f3947349a57404df3cce68bbf7479c9ee9"
+    }
+  ],
+  "status": "pending-unified-release",
+  "production_job_reassembled": false,
+  "release": "2026-10-15-sixref-assembly"
+}

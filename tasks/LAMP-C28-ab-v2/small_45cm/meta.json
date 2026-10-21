@@ -1,0 +1,103 @@
+{
+  "name": "small_45cm",
+  "displayName": "45cm 小吊灯",
+  "imagePath": "C:\\tmp\\lamp-c5-source-three-head-white-pendant.png",
+  "profile": {
+    "lamp_type": "pendant",
+    "size_class": "small",
+    "size_hint_cm": 45,
+    "color_temp": "warm_3000k",
+    "target_audience": "modern_luxury",
+    "material_keywords": [
+      "white glass",
+      "chrome"
+    ],
+    "space_fit": []
+  },
+  "shots": [
+    {
+      "index": 0,
+      "scene_type": "dining_room",
+      "time_of_day": "daylight",
+      "lit": false,
+      "singlePrompt": "A real interior photograph of a dining room on a bright day, styled as modern luxury interior, black metal accents, marble surfaces, leather and velvet upholstery, brass details, deep neutrals with gold trim. A long wooden dining table with six chairs sits in the middle of the room, the table set with ceramic plates and a small vase, large windows along one side. Directly above the centre of the table, hanging high on its cord, is a single white glass, chrome pendant lamp (the same lamp as in the reference image — keep its exact shape, material and colour). IMPORTANT SCALE: the lamp is a small, modest accent, much smaller than the main furniture below it — its shade is only about the size of a dinner plate. It hangs high on its cord near the ceiling and reads as one small detail in the room, NOT an oversized hero piece — compare it to whatever furniture sits beneath it and keep it clearly smaller. It is a bright morning and the lamp is switched OFF: the bulb is completely dark and unlit, with no glow, no warm light and no pink light at all — the whole room is lit only by soft natural daylight coming through the windows. Shot with a wide lens showing the whole room, the room and its furniture filling most of the frame; the small lamp blends in as one natural piece of the décor, not an oversized centred product.\n\nClean Chinese e-commerce lifestyle image: bright, tidy, realistic home scene, clear enough to understand the lamp, but the room atmosphere is the main selling point.\n\nRender at 4:5 portrait aspect ratio.\n\nPhotoreal interior photography. Lamp appearance (material, color, shade shape) matches the reference image. The lamp and room share one coherent lighting system: correct ceiling perspective, contact shadows, ambient tint, depth of field and grain. No text or watermark.",
+      "dualPrompt": "Image 1 is the locked room reference. Keep its exact room layout, furniture, wall colour, flooring, window daylight, camera angle, ceiling geometry and overall atmosphere unchanged, while allowing and requiring new local shadows and subtle relighting caused by the added lamp. Image 2 is only the lamp's appearance reference. Add the white glass, chrome pendant lamp exactly as shown in Image 2, keeping the same number of heads/shades/pendants and their arrangement, hanging high on a cord, centered above the main table or seating area. Preserve the lamp's exact silhouette, number of pendants/heads, shade shape, material and proportions from Image 2; do not redesign, simplify, or reduce it to a single head. Relight the lamp to match the room's light direction, color temperature and ambient tint; add realistic shadows on nearby ceiling/canopy surfaces, the table or floor below, and any wall behind it, with soft contact shadows at the mounting point. Let the lamp shades and materials softly pick up and reflect surrounding room colors. Blend edges with the image grain, depth of field and lens softness so it must not look like a cutout pasted on top. Match the room's perspective, daylight and shadow direction so the lamp looks truly photographed in the room. Keep the lamp about the size of a dinner plate, at most one-quarter the width of the furniture below it; it reads as one small installed fixture, secondary to the room. The lamp is switched OFF — dark, unlit bulb with no glow; the room stays lit only by the natural daylight already in the reference image.\n\nClean Chinese e-commerce lifestyle image: bright, tidy, realistic home scene, clear enough to understand the lamp, but the room atmosphere is the main selling point.\n\nRender at 4:5 portrait aspect ratio.\n\nPhotoreal interior photography. Lamp appearance (material, color, shade shape) matches the reference image. The lamp and room share one coherent lighting system: correct ceiling perspective, contact shadows, ambient tint, depth of field and grain. No text or watermark.",
+      "seedUrl": "/scene-refs-v2/dining_offcenter_no_lamp.jpg",
+      "single": {
+        "ok": false,
+        "fileName": "0_dining_room_daylight_single.png",
+        "filePath": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\tasks\\LAMP-C28-ab-v2\\small_45cm\\0_dining_room_daylight_single.png",
+        "error": "nano-banana exception: AggregateError"
+      },
+      "dual": {
+        "ok": false,
+        "fileName": "0_dining_room_daylight_dual.png",
+        "filePath": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\tasks\\LAMP-C28-ab-v2\\small_45cm\\0_dining_room_daylight_dual.png",
+        "error": "nano-banana exception: AggregateError"
+      }
+    },
+    {
+      "index": 1,
+      "scene_type": "living_room",
+      "time_of_day": "dusk",
+      "lit": true,
+      "singlePrompt": "A real interior photograph of a living room on a bright day, styled as modern luxury interior, black metal accents, marble surfaces, leather and velvet upholstery, brass details, deep neutrals with gold trim. A comfortable three-seater sofa faces a low coffee table on a soft area rug, with a couple of cushions, a side table and a leafy plant in the corner. From the ceiling above the seating area, hanging high on its cord, is a single white glass, chrome pendant lamp (the same lamp as in the reference image — keep its exact shape, material and colour). IMPORTANT SCALE: the lamp is a small, modest accent, much smaller than the main furniture below it — its shade is only about the size of a dinner plate. It hangs high on its cord near the ceiling and reads as one small detail in the room, NOT an oversized hero piece — compare it to whatever furniture sits beneath it and keep it clearly smaller. It is a bright morning and the lamp is switched OFF: the bulb is completely dark and unlit, with no glow, no warm light and no pink light at all — the whole room is lit only by soft natural daylight coming through the windows. Shot with a wide lens showing the whole room, the room and its furniture filling most of the frame; the small lamp blends in as one natural piece of the décor, not an oversized centred product.\n\nClean Chinese e-commerce lifestyle image: bright, tidy, realistic home scene, clear enough to understand the lamp, but the room atmosphere is the main selling point.\n\nRender at 4:5 portrait aspect ratio.\n\nPhotoreal interior photography. Lamp appearance (material, color, shade shape) matches the reference image. The lamp and room share one coherent lighting system: correct ceiling perspective, contact shadows, ambient tint, depth of field and grain. No text or watermark.",
+      "dualPrompt": "Image 1 is the locked room reference. Keep its exact room layout, furniture, wall colour, flooring, window daylight, camera angle, ceiling geometry and overall atmosphere unchanged, while allowing and requiring new local shadows and subtle relighting caused by the added lamp. Image 2 is only the lamp's appearance reference. Add the white glass, chrome pendant lamp exactly as shown in Image 2, keeping the same number of heads/shades/pendants and their arrangement, hanging high on a cord, centered above the main table or seating area. Preserve the lamp's exact silhouette, number of pendants/heads, shade shape, material and proportions from Image 2; do not redesign, simplify, or reduce it to a single head. Relight the lamp to match the room's light direction, color temperature and ambient tint; add realistic shadows on nearby ceiling/canopy surfaces, the table or floor below, and any wall behind it, with soft contact shadows at the mounting point. Let the lamp shades and materials softly pick up and reflect surrounding room colors. Blend edges with the image grain, depth of field and lens softness so it must not look like a cutout pasted on top. Match the room's perspective, daylight and shadow direction so the lamp looks truly photographed in the room. Keep the lamp about the size of a dinner plate, at most one-quarter the width of the furniture below it; it reads as one small installed fixture, secondary to the room. The lamp is switched ON with a soft, realistic warm glow; let the glow spill subtly onto nearby ceiling, wall and surfaces while the rest of the room stays calm and natural, keeping the daylight already in the reference.\n\nClean Chinese e-commerce lifestyle image: bright, tidy, realistic home scene, clear enough to understand the lamp, but the room atmosphere is the main selling point.\n\nRender at 4:5 portrait aspect ratio.\n\nPhotoreal interior photography. Lamp appearance (material, color, shade shape) matches the reference image. The lamp and room share one coherent lighting system: correct ceiling perspective, contact shadows, ambient tint, depth of field and grain. No text or watermark.",
+      "seedUrl": "/scene-refs-v2/living_offcenter_no_lamp.jpg",
+      "single": {
+        "ok": false,
+        "fileName": "1_living_room_dusk_single.png",
+        "filePath": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\tasks\\LAMP-C28-ab-v2\\small_45cm\\1_living_room_dusk_single.png",
+        "error": "nano-banana exception: AggregateError"
+      },
+      "dual": {
+        "ok": false,
+        "fileName": "1_living_room_dusk_dual.png",
+        "filePath": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\tasks\\LAMP-C28-ab-v2\\small_45cm\\1_living_room_dusk_dual.png",
+        "error": "nano-banana exception: AggregateError"
+      }
+    },
+    {
+      "index": 2,
+      "scene_type": "entryway",
+      "time_of_day": "daylight",
+      "lit": false,
+      "singlePrompt": "A real interior photograph of a entryway on a bright day, styled as modern luxury interior, black metal accents, marble surfaces, leather and velvet upholstery, brass details, deep neutrals with gold trim. A slim console table stands against the wall near the front door, a round mirror above it and a vase of dried branches on top. From the ceiling above the seating area, hanging high on its cord, is a single white glass, chrome pendant lamp (the same lamp as in the reference image — keep its exact shape, material and colour). IMPORTANT SCALE: the lamp is a small, modest accent, much smaller than the main furniture below it — its shade is only about the size of a dinner plate. It hangs high on its cord near the ceiling and reads as one small detail in the room, NOT an oversized hero piece — compare it to whatever furniture sits beneath it and keep it clearly smaller. It is a bright morning and the lamp is switched OFF: the bulb is completely dark and unlit, with no glow, no warm light and no pink light at all — the whole room is lit only by soft natural daylight coming through the windows. Shot with a wide lens showing the whole room, the room and its furniture filling most of the frame; the small lamp blends in as one natural piece of the décor, not an oversized centred product.\n\nClean Chinese e-commerce lifestyle image: bright, tidy, realistic home scene, clear enough to understand the lamp, but the room atmosphere is the main selling point.\n\nRender at 4:5 portrait aspect ratio.\n\nPhotoreal interior photography. Lamp appearance (material, color, shade shape) matches the reference image. The lamp and room share one coherent lighting system: correct ceiling perspective, contact shadows, ambient tint, depth of field and grain. No text or watermark.",
+      "dualPrompt": "Image 1 is the locked room reference. Keep its exact room layout, furniture, wall colour, flooring, window daylight, camera angle, ceiling geometry and overall atmosphere unchanged, while allowing and requiring new local shadows and subtle relighting caused by the added lamp. Image 2 is only the lamp's appearance reference. Add the white glass, chrome pendant lamp exactly as shown in Image 2, keeping the same number of heads/shades/pendants and their arrangement, hanging high on a cord, centered above the main table or seating area. Preserve the lamp's exact silhouette, number of pendants/heads, shade shape, material and proportions from Image 2; do not redesign, simplify, or reduce it to a single head. Relight the lamp to match the room's light direction, color temperature and ambient tint; add realistic shadows on nearby ceiling/canopy surfaces, the table or floor below, and any wall behind it, with soft contact shadows at the mounting point. Let the lamp shades and materials softly pick up and reflect surrounding room colors. Blend edges with the image grain, depth of field and lens softness so it must not look like a cutout pasted on top. Match the room's perspective, daylight and shadow direction so the lamp looks truly photographed in the room. Keep the lamp about the size of a dinner plate, at most one-quarter the width of the furniture below it; it reads as one small installed fixture, secondary to the room. The lamp is switched OFF — dark, unlit bulb with no glow; the room stays lit only by the natural daylight already in the reference image.\n\nClean Chinese e-commerce lifestyle image: bright, tidy, realistic home scene, clear enough to understand the lamp, but the room atmosphere is the main selling point.\n\nRender at 4:5 portrait aspect ratio.\n\nPhotoreal interior photography. Lamp appearance (material, color, shade shape) matches the reference image. The lamp and room share one coherent lighting system: correct ceiling perspective, contact shadows, ambient tint, depth of field and grain. No text or watermark.",
+      "seedUrl": "/scene-refs-v2/entryway_offcenter_no_lamp.jpg",
+      "single": {
+        "ok": false,
+        "fileName": "2_entryway_daylight_single.png",
+        "filePath": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\tasks\\LAMP-C28-ab-v2\\small_45cm\\2_entryway_daylight_single.png",
+        "error": "nano-banana exception: AggregateError"
+      },
+      "dual": {
+        "ok": false,
+        "fileName": "2_entryway_daylight_dual.png",
+        "filePath": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\tasks\\LAMP-C28-ab-v2\\small_45cm\\2_entryway_daylight_dual.png",
+        "error": "nano-banana exception: AggregateError"
+      }
+    },
+    {
+      "index": 3,
+      "scene_type": "bedroom",
+      "time_of_day": "dusk",
+      "lit": true,
+      "singlePrompt": "A real interior photograph of a bedroom on a bright day, styled as modern luxury interior, black metal accents, marble surfaces, leather and velvet upholstery, brass details, deep neutrals with gold trim. A neatly made queen bed with linen bedding sits against the wall between two matching nightstands, soft daylight from a nearby window. From the ceiling above the seating area, hanging high on its cord, is a single white glass, chrome pendant lamp (the same lamp as in the reference image — keep its exact shape, material and colour). IMPORTANT SCALE: the lamp is a small, modest accent, much smaller than the main furniture below it — its shade is only about the size of a dinner plate. It hangs high on its cord near the ceiling and reads as one small detail in the room, NOT an oversized hero piece — compare it to whatever furniture sits beneath it and keep it clearly smaller. It is a bright morning and the lamp is switched OFF: the bulb is completely dark and unlit, with no glow, no warm light and no pink light at all — the whole room is lit only by soft natural daylight coming through the windows. Shot with a wide lens showing the whole room, the room and its furniture filling most of the frame; the small lamp blends in as one natural piece of the décor, not an oversized centred product.\n\nClean Chinese e-commerce lifestyle image: bright, tidy, realistic home scene, clear enough to understand the lamp, but the room atmosphere is the main selling point.\n\nRender at 4:5 portrait aspect ratio.\n\nPhotoreal interior photography. Lamp appearance (material, color, shade shape) matches the reference image. The lamp and room share one coherent lighting system: correct ceiling perspective, contact shadows, ambient tint, depth of field and grain. No text or watermark.",
+      "dualPrompt": "Image 1 is the locked room reference. Keep its exact room layout, furniture, wall colour, flooring, window daylight, camera angle, ceiling geometry and overall atmosphere unchanged, while allowing and requiring new local shadows and subtle relighting caused by the added lamp. Image 2 is only the lamp's appearance reference. Add the white glass, chrome pendant lamp exactly as shown in Image 2, keeping the same number of heads/shades/pendants and their arrangement, hanging high on a cord, centered above the main table or seating area. Preserve the lamp's exact silhouette, number of pendants/heads, shade shape, material and proportions from Image 2; do not redesign, simplify, or reduce it to a single head. Relight the lamp to match the room's light direction, color temperature and ambient tint; add realistic shadows on nearby ceiling/canopy surfaces, the table or floor below, and any wall behind it, with soft contact shadows at the mounting point. Let the lamp shades and materials softly pick up and reflect surrounding room colors. Blend edges with the image grain, depth of field and lens softness so it must not look like a cutout pasted on top. Match the room's perspective, daylight and shadow direction so the lamp looks truly photographed in the room. Keep the lamp about the size of a dinner plate, at most one-quarter the width of the furniture below it; it reads as one small installed fixture, secondary to the room. The lamp is switched ON with a soft, realistic warm glow; let the glow spill subtly onto nearby ceiling, wall and surfaces while the rest of the room stays calm and natural, keeping the daylight already in the reference.\n\nClean Chinese e-commerce lifestyle image: bright, tidy, realistic home scene, clear enough to understand the lamp, but the room atmosphere is the main selling point.\n\nRender at 4:5 portrait aspect ratio.\n\nPhotoreal interior photography. Lamp appearance (material, color, shade shape) matches the reference image. The lamp and room share one coherent lighting system: correct ceiling perspective, contact shadows, ambient tint, depth of field and grain. No text or watermark.",
+      "seedUrl": "/scene-refs-v2/bedroom_offcenter_no_lamp.jpg",
+      "single": {
+        "ok": false,
+        "fileName": "3_bedroom_dusk_single.png",
+        "filePath": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\tasks\\LAMP-C28-ab-v2\\small_45cm\\3_bedroom_dusk_single.png",
+        "error": "nano-banana exception: AggregateError"
+      },
+      "dual": {
+        "ok": false,
+        "fileName": "3_bedroom_dusk_dual.png",
+        "filePath": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\tasks\\LAMP-C28-ab-v2\\small_45cm\\3_bedroom_dusk_dual.png",
+        "error": "nano-banana exception: AggregateError"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "time": "2026-10-08T14:32:18.531Z",
+  "modelsEndpointStatus": 200,
+  "exactModelsAvailable": [
+    "gemini-nano-banana-2.1",
+    "gpt-image-2-c"
+  ],
+  "nativeApiCases": [
+    {
+      "model": "gpt-image-2.5",
+      "aspect": "1_1",
+      "status": 400,
+      "error": "bad_image_model"
+    },
+    {
+      "model": "nano_banana_21",
+      "aspect": "4_5",
+      "status": 400,
+      "error": "unsupported_model_aspect"
+    },
+    {
+      "model": "image_25",
+      "aspect": "16_9",
+      "status": 400,
+      "error": "unsupported_model_aspect"
+    },
+    {
+      "model": "nano_banana_21",
+      "aspect": "1_1",
+      "status": 404,
+      "error": "asset_not_found"
+    },
+    {
+      "model": "image_25",
+      "aspect": "1_1",
+      "status": 404,
+      "error": "asset_not_found"
+    }
+  ],
+  "historicalJobs": 2,
+  "historicalModelLabels": "null (preserved)",
+  "creditBefore": 19,
+  "creditAfter": 19,
+  "jobsBefore": 2,
+  "paidImageCalls": 0
+}

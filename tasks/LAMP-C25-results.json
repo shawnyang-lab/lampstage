@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-06-27T02:51:06.056Z",
+  "key_source": "YUNWU_API_KEY",
+  "endpoint": "https://yunwu.ai/v1/images/edits",
+  "model": "gpt-image-2:stable",
+  "source_assets": {
+    "room": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\apps\\web\\public\\scene-refs\\living_no_lamp.jpg",
+    "lamp": "C:\\tmp\\lamp-c5-correct-source-three-white-pendants.png",
+    "mask": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\tasks\\LAMP-C25-mask.png"
+  },
+  "results": [
+    {
+      "name": "test1_room_only",
+      "status": 403,
+      "elapsed_ms": 4179,
+      "ok": false,
+      "returned_image": false,
+      "image": null,
+      "usage": null,
+      "error": "{\"error\":{\"message\":\"该令牌无权访问模型 gpt-image-1 (request id: 20260627105100715526282sZldsl6K)\",\"type\":\"new_api_error\"}}",
+      "response_keys": [
+        "error"
+      ]
+    },
+    {
+      "name": "test2_prompt_lamp",
+      "status": 403,
+      "elapsed_ms": 3972,
+      "ok": false,
+      "returned_image": false,
+      "image": null,
+      "usage": null,
+      "error": "{\"error\":{\"message\":\"该令牌无权访问模型 gpt-image-1 (request id: 20260627105104699242639aY5PvIsp)\",\"type\":\"new_api_error\"}}",
+      "response_keys": [
+        "error"
+      ]
+    },
+    {
+      "name": "test3a_mask",
+      "status": 403,
+      "elapsed_ms": 699,
+      "ok": false,
+      "returned_image": false,
+      "image": null,
+      "usage": null,
+      "error": "{\"error\":{\"message\":\"该令牌无权访问模型 gpt-image-1 (request id: 20260627105105388219055H2gw8iU4)\",\"type\":\"new_api_error\"}}",
+      "response_keys": [
+        "error"
+      ]
+    },
+    {
+      "name": "test3b_reference_image",
+      "status": 403,
+      "elapsed_ms": 722,
+      "ok": false,
+      "returned_image": false,
+      "image": null,
+      "usage": null,
+      "error": "{\"error\":{\"message\":\"该令牌无权访问模型 gpt-image-1 (request id: 20260627105106119225447FN0mmxtk)\",\"type\":\"new_api_error\"}}",
+      "response_keys": [
+        "error"
+      ]
+    },
+    {
+      "name": "test3c_image_array",
+      "status": 403,
+      "elapsed_ms": 548,
+      "ok": false,
+      "returned_image": false,
+      "image": null,
+      "usage": null,
+      "error": "{\"error\":{\"message\":\"该令牌无权访问模型 gpt-image-1 (request id: 20260627105106649508426BeNnmmy6)\",\"type\":\"new_api_error\"}}",
+      "response_keys": [
+        "error"
+      ]
+    },
+    {
+      "name": "test3d_image_array_data_url",
+      "status": 403,
+      "elapsed_ms": 470,
+      "ok": false,
+      "returned_image": false,
+      "image": null,
+      "usage": null,
+      "error": "{\"error\":{\"message\":\"该令牌无权访问模型 gpt-image-1 (request id: 20260627105107136215308rhYDSTB0)\",\"type\":\"new_api_error\"}}",
+      "response_keys": [
+        "error"
+      ]
+    }
+  ]
+}

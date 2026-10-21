@@ -1,0 +1,1021 @@
+{
+  "operation": "read_only_old_job_close_preflight",
+  "at": "2026-10-16T10:07:01.713237+00:00",
+  "target_email": "<OWNER_EMAIL>",
+  "baseline": {
+    "accepted_release": "20261016-internal-test-account-01",
+    "containers": {
+      "web": {
+        "id": "e9c39f334c9083f21c0b9889b640d887266919dc45198adbf5745c420dc88fed",
+        "image": "sha256:e924186b66119e23449b2600f6a9674435fd2f21f82c49661619be1088a7acf6",
+        "state": "running",
+        "restart_count": 0
+      },
+      "worker": {
+        "id": "cc903ebe432c892b06d3d6ebecce4cbbf50aaa28d13ac9878acd49c8850fc962",
+        "image": "sha256:b0a8df43e710109f2f52ec63057a1cf41d48c0853948c8a4c0fd4501ce561643",
+        "state": "running",
+        "restart_count": 0
+      },
+      "db": {
+        "id": "f92599e81dee567c82bc0dbdefe2189b31019b3767269f4c13305c6d7f35de90",
+        "image": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+        "state": "running",
+        "restart_count": 0
+      },
+      "edge": {
+        "id": "8d7dbe6c795551a634d5830b2a3ae60c2682c7cc357b2ecbb3c066c941b0c1ed",
+        "image": "sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f",
+        "state": "running",
+        "restart_count": 0
+      }
+    },
+    "containers_match_accepted_release": true,
+    "environment_sha256": "23c02978ce380b15e7b1c86c82190f6905c92d90fe29fded5ab304da5248ff13",
+    "environment_matches_accepted_release": true,
+    "configuration_matches_accepted_release": true,
+    "source": {
+      "checked_paths": 353,
+      "mismatches": []
+    },
+    "running_web_source": {
+      "checked_paths": 351,
+      "mismatches": []
+    },
+    "migration": {
+      "history_count": 14,
+      "new_migration_applied_once": true,
+      "schema": [
+        {
+          "column_name": "credits_unlimited",
+          "data_type": "boolean",
+          "is_nullable": "NO",
+          "column_default": "false"
+        }
+      ]
+    },
+    "worker": {
+      "heartbeat_at": "2026-10-16T10:06:51.854",
+      "image_ready": true,
+      "video_ready": true,
+      "sixref_ready": true,
+      "age_seconds": 10
+    },
+    "recharge_gate_exactly_false": true
+  },
+  "account": {
+    "matches": 1,
+    "images": 7,
+    "outputs": 13,
+    "videos": 19,
+    "ledger": 8,
+    "others_unlimited": 0,
+    "role": "USER",
+    "credit_balance": 5,
+    "credits_unlimited": true
+  },
+  "business_since_last_release": {
+    "users_unchanged": true,
+    "images_unchanged": true,
+    "outputs_unchanged": true,
+    "videos_unchanged": true,
+    "ledger_unchanged": true
+  },
+  "all_video_rows_unchanged_since_last_release": true,
+  "same_previously_observed_7_review_3_attention": true,
+  "snapshot_stable": true,
+  "usage": {
+    "observed_at": "2026-10-16T10:07:01.595776+00:00",
+    "draft": 1,
+    "active": 10,
+    "history": 8,
+    "total": 19,
+    "by_status": [
+      {
+        "status": "attention",
+        "n": 3
+      },
+      {
+        "status": "cancelled",
+        "n": 6
+      },
+      {
+        "status": "completed",
+        "n": 2
+      },
+      {
+        "status": "draft",
+        "n": 1
+      },
+      {
+        "status": "review",
+        "n": 7
+      }
+    ],
+    "global_processing_jobs": 0,
+    "global_video_leases": 0,
+    "global_permits_not_released": 0,
+    "global_images_processing": 0
+  },
+  "draft_limit": 10,
+  "active_limit": 10,
+  "selected_jobs": [
+    {
+      "id": "cmv6pa2qj000lpg0jfqgq74pk",
+      "status": "attention",
+      "phase": "prepare",
+      "revision": 3,
+      "created_at": "2026-10-13T13:12:00.091",
+      "updated_at": "2026-10-13T13:13:57.625",
+      "lease_owner_present": false,
+      "lease_until": null,
+      "lease_unexpired": false,
+      "lease_expired": false,
+      "mode": "legacy_frames",
+      "image_calls": 0,
+      "stage_code": null,
+      "last_progress_at": null,
+      "output_present": false,
+      "error_present": true,
+      "segments": [],
+      "permits": [],
+      "persisted_reference_images": 0,
+      "reference_image_intents_without_persisted_result": 0,
+      "processing_indications": {
+        "lease_unexpired": false,
+        "nonreleased_permit": false,
+        "unresolved_video_submission": false,
+        "image_outcome_unknown": false
+      },
+      "classification": "eligible_for_future_close_service",
+      "classification_reasons": [
+        "no_lease",
+        "no_unreleased_permit",
+        "no_unresolved_submission_in_recorded_state"
+      ],
+      "existing_draft_cancel_supported": false
+    },
+    {
+      "id": "cmv6rajjm001gn70j295ldhfv",
+      "status": "attention",
+      "phase": "prepare",
+      "revision": 3,
+      "created_at": "2026-10-13T14:08:21.106",
+      "updated_at": "2026-10-14T03:42:46.717",
+      "lease_owner_present": false,
+      "lease_until": null,
+      "lease_unexpired": false,
+      "lease_expired": false,
+      "mode": "legacy_frames",
+      "image_calls": 0,
+      "stage_code": null,
+      "last_progress_at": null,
+      "output_present": false,
+      "error_present": true,
+      "segments": [],
+      "permits": [],
+      "persisted_reference_images": 0,
+      "reference_image_intents_without_persisted_result": 0,
+      "processing_indications": {
+        "lease_unexpired": false,
+        "nonreleased_permit": false,
+        "unresolved_video_submission": false,
+        "image_outcome_unknown": false
+      },
+      "classification": "eligible_for_future_close_service",
+      "classification_reasons": [
+        "no_lease",
+        "no_unreleased_permit",
+        "no_unresolved_submission_in_recorded_state"
+      ],
+      "existing_draft_cancel_supported": false
+    },
+    {
+      "id": "cmv6upax0002sn70jxu0ovl93",
+      "status": "attention",
+      "phase": "prepare",
+      "revision": 4,
+      "created_at": "2026-10-13T15:43:48.613",
+      "updated_at": "2026-10-14T08:24:52.804",
+      "lease_owner_present": false,
+      "lease_until": null,
+      "lease_unexpired": false,
+      "lease_expired": false,
+      "mode": "legacy_frames",
+      "image_calls": 0,
+      "stage_code": null,
+      "last_progress_at": null,
+      "output_present": false,
+      "error_present": true,
+      "segments": [],
+      "permits": [],
+      "persisted_reference_images": 0,
+      "reference_image_intents_without_persisted_result": 0,
+      "processing_indications": {
+        "lease_unexpired": false,
+        "nonreleased_permit": false,
+        "unresolved_video_submission": false,
+        "image_outcome_unknown": false
+      },
+      "classification": "eligible_for_future_close_service",
+      "classification_reasons": [
+        "no_lease",
+        "no_unreleased_permit",
+        "no_unresolved_submission_in_recorded_state"
+      ],
+      "existing_draft_cancel_supported": false
+    },
+    {
+      "id": "cmv85q4zv008drs0jn80gfx4f",
+      "status": "review",
+      "phase": "prepare_references",
+      "revision": 11,
+      "created_at": "2026-10-14T13:40:09.547",
+      "updated_at": "2026-10-14T13:40:37.883",
+      "lease_owner_present": false,
+      "lease_until": null,
+      "lease_unexpired": false,
+      "lease_expired": false,
+      "mode": "direct_references",
+      "image_calls": 0,
+      "stage_code": "segment_extract",
+      "last_progress_at": "2026-10-14T13:40:37.875000+00:00",
+      "output_present": false,
+      "error_present": false,
+      "segments": [
+        {
+          "index": 0,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 1,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 2,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        }
+      ],
+      "permits": [],
+      "persisted_reference_images": 0,
+      "reference_image_intents_without_persisted_result": 0,
+      "processing_indications": {
+        "lease_unexpired": false,
+        "nonreleased_permit": false,
+        "unresolved_video_submission": false,
+        "image_outcome_unknown": false
+      },
+      "classification": "eligible_for_future_close_service",
+      "classification_reasons": [
+        "no_lease",
+        "no_unreleased_permit",
+        "no_unresolved_submission_in_recorded_state"
+      ],
+      "existing_draft_cancel_supported": false
+    },
+    {
+      "id": "cmv9hgkwe001nps0jtbh80a9m",
+      "status": "review",
+      "phase": "render",
+      "revision": 15,
+      "created_at": "2026-10-15T11:56:25.158",
+      "updated_at": "2026-10-16T08:11:58.478",
+      "lease_owner_present": false,
+      "lease_until": null,
+      "lease_unexpired": false,
+      "lease_expired": false,
+      "mode": "six_references",
+      "image_calls": 0,
+      "stage_code": "render",
+      "last_progress_at": "2026-10-15T12:09:01.527000+00:00",
+      "output_present": false,
+      "error_present": false,
+      "segments": [
+        {
+          "index": 0,
+          "attempt": 0,
+          "build_id_present": true,
+          "provider_task_id_present": true,
+          "submission_intent_present": true,
+          "submission_intent_at": "2026-10-15T12:01:30.412000+00:00",
+          "candidate_present": true,
+          "terminal_failure": false,
+          "accepted": true,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "candidate_saved",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 1,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 2,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        }
+      ],
+      "permits": [
+        {
+          "segment_index": 0,
+          "attempt_number": 0,
+          "attempt_identity_valid": true,
+          "status": "released",
+          "released": true,
+          "released_at": "2026-10-15T12:08:55.784",
+          "unknown_at": null,
+          "created_at": "2026-10-15T12:01:24.958",
+          "updated_at": "2026-10-15T12:08:55.785"
+        }
+      ],
+      "persisted_reference_images": 0,
+      "reference_image_intents_without_persisted_result": 0,
+      "processing_indications": {
+        "lease_unexpired": false,
+        "nonreleased_permit": false,
+        "unresolved_video_submission": false,
+        "image_outcome_unknown": false
+      },
+      "classification": "eligible_for_future_close_service",
+      "classification_reasons": [
+        "no_lease",
+        "no_unreleased_permit",
+        "no_unresolved_submission_in_recorded_state"
+      ],
+      "existing_draft_cancel_supported": false
+    },
+    {
+      "id": "cmv9q7on3001yrv0j8edofl4e",
+      "status": "review",
+      "phase": "prepare_sixref",
+      "revision": 7,
+      "created_at": "2026-10-15T16:01:26.648",
+      "updated_at": "2026-10-15T16:02:04.538",
+      "lease_owner_present": false,
+      "lease_until": null,
+      "lease_unexpired": false,
+      "lease_expired": false,
+      "mode": "six_references",
+      "image_calls": 0,
+      "stage_code": "prepare_sixref",
+      "last_progress_at": "2026-10-15T16:02:04.532000+00:00",
+      "output_present": false,
+      "error_present": false,
+      "segments": [
+        {
+          "index": 0,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 1,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 2,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        }
+      ],
+      "permits": [],
+      "persisted_reference_images": 0,
+      "reference_image_intents_without_persisted_result": 0,
+      "processing_indications": {
+        "lease_unexpired": false,
+        "nonreleased_permit": false,
+        "unresolved_video_submission": false,
+        "image_outcome_unknown": false
+      },
+      "classification": "eligible_for_future_close_service",
+      "classification_reasons": [
+        "no_lease",
+        "no_unreleased_permit",
+        "no_unresolved_submission_in_recorded_state"
+      ],
+      "existing_draft_cancel_supported": false
+    },
+    {
+      "id": "cmva7frba0048rv0j1b80ttii",
+      "status": "review",
+      "phase": "render",
+      "revision": 22,
+      "created_at": "2026-10-16T00:03:36.832",
+      "updated_at": "2026-10-16T00:12:23.255",
+      "lease_owner_present": false,
+      "lease_until": null,
+      "lease_unexpired": false,
+      "lease_expired": false,
+      "mode": "six_references",
+      "image_calls": 0,
+      "stage_code": "render",
+      "last_progress_at": "2026-10-16T00:12:23.250000+00:00",
+      "output_present": false,
+      "error_present": false,
+      "segments": [
+        {
+          "index": 0,
+          "attempt": 0,
+          "build_id_present": true,
+          "provider_task_id_present": true,
+          "submission_intent_present": true,
+          "submission_intent_at": "2026-10-16T00:05:22.322000+00:00",
+          "candidate_present": true,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "candidate_saved",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 1,
+          "attempt": 0,
+          "build_id_present": true,
+          "provider_task_id_present": true,
+          "submission_intent_present": true,
+          "submission_intent_at": "2026-10-16T00:05:22.930000+00:00",
+          "candidate_present": true,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "candidate_saved",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 2,
+          "attempt": 0,
+          "build_id_present": true,
+          "provider_task_id_present": true,
+          "submission_intent_present": true,
+          "submission_intent_at": "2026-10-16T00:05:23.269000+00:00",
+          "candidate_present": true,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "candidate_saved",
+          "historical_receipt_without_candidate": false
+        }
+      ],
+      "permits": [
+        {
+          "segment_index": 0,
+          "attempt_number": 0,
+          "attempt_identity_valid": true,
+          "status": "released",
+          "released": true,
+          "released_at": "2026-10-16T00:11:51.17",
+          "unknown_at": null,
+          "created_at": "2026-10-16T00:05:09.143",
+          "updated_at": "2026-10-16T00:11:51.17"
+        },
+        {
+          "segment_index": 1,
+          "attempt_number": 0,
+          "attempt_identity_valid": true,
+          "status": "released",
+          "released": true,
+          "released_at": "2026-10-16T00:12:11.891",
+          "unknown_at": null,
+          "created_at": "2026-10-16T00:05:09.128",
+          "updated_at": "2026-10-16T00:12:11.891"
+        },
+        {
+          "segment_index": 2,
+          "attempt_number": 0,
+          "attempt_identity_valid": true,
+          "status": "released",
+          "released": true,
+          "released_at": "2026-10-16T00:12:16.911",
+          "unknown_at": null,
+          "created_at": "2026-10-16T00:05:09.156",
+          "updated_at": "2026-10-16T00:12:16.912"
+        }
+      ],
+      "persisted_reference_images": 0,
+      "reference_image_intents_without_persisted_result": 0,
+      "processing_indications": {
+        "lease_unexpired": false,
+        "nonreleased_permit": false,
+        "unresolved_video_submission": false,
+        "image_outcome_unknown": false
+      },
+      "classification": "eligible_for_future_close_service",
+      "classification_reasons": [
+        "no_lease",
+        "no_unreleased_permit",
+        "no_unresolved_submission_in_recorded_state"
+      ],
+      "existing_draft_cancel_supported": false
+    },
+    {
+      "id": "cmvajsgw20020lq0jf9sabsgf",
+      "status": "review",
+      "phase": "render",
+      "revision": 14,
+      "created_at": "2026-10-16T05:49:25.222",
+      "updated_at": "2026-10-16T06:06:52.811",
+      "lease_owner_present": false,
+      "lease_until": null,
+      "lease_unexpired": false,
+      "lease_expired": false,
+      "mode": "six_references",
+      "image_calls": 0,
+      "stage_code": "render",
+      "last_progress_at": "2026-10-16T06:06:52.804000+00:00",
+      "output_present": false,
+      "error_present": false,
+      "segments": [
+        {
+          "index": 0,
+          "attempt": 0,
+          "build_id_present": true,
+          "provider_task_id_present": true,
+          "submission_intent_present": true,
+          "submission_intent_at": "2026-10-16T06:00:44.541000+00:00",
+          "candidate_present": true,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "candidate_saved",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 1,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 2,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        }
+      ],
+      "permits": [
+        {
+          "segment_index": 0,
+          "attempt_number": 0,
+          "attempt_identity_valid": true,
+          "status": "released",
+          "released": true,
+          "released_at": "2026-10-16T06:06:46.376",
+          "unknown_at": null,
+          "created_at": "2026-10-16T06:00:38.669",
+          "updated_at": "2026-10-16T06:06:46.376"
+        }
+      ],
+      "persisted_reference_images": 0,
+      "reference_image_intents_without_persisted_result": 0,
+      "processing_indications": {
+        "lease_unexpired": false,
+        "nonreleased_permit": false,
+        "unresolved_video_submission": false,
+        "image_outcome_unknown": false
+      },
+      "classification": "eligible_for_future_close_service",
+      "classification_reasons": [
+        "no_lease",
+        "no_unreleased_permit",
+        "no_unresolved_submission_in_recorded_state"
+      ],
+      "existing_draft_cancel_supported": false
+    },
+    {
+      "id": "cmvakr21h004wlq0ji2rwgip3",
+      "status": "review",
+      "phase": "render",
+      "revision": 14,
+      "created_at": "2026-10-16T06:16:18.938",
+      "updated_at": "2026-10-16T06:24:44.689",
+      "lease_owner_present": false,
+      "lease_until": null,
+      "lease_unexpired": false,
+      "lease_expired": false,
+      "mode": "six_references",
+      "image_calls": 0,
+      "stage_code": "render",
+      "last_progress_at": "2026-10-16T06:24:44.683000+00:00",
+      "output_present": false,
+      "error_present": false,
+      "segments": [
+        {
+          "index": 0,
+          "attempt": 0,
+          "build_id_present": true,
+          "provider_task_id_present": true,
+          "submission_intent_present": true,
+          "submission_intent_at": "2026-10-16T06:18:01.302000+00:00",
+          "candidate_present": true,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "candidate_saved",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 1,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 2,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        }
+      ],
+      "permits": [
+        {
+          "segment_index": 0,
+          "attempt_number": 0,
+          "attempt_identity_valid": true,
+          "status": "released",
+          "released": true,
+          "released_at": "2026-10-16T06:24:12.427",
+          "unknown_at": null,
+          "created_at": "2026-10-16T06:17:53.825",
+          "updated_at": "2026-10-16T06:24:12.428"
+        }
+      ],
+      "persisted_reference_images": 0,
+      "reference_image_intents_without_persisted_result": 0,
+      "processing_indications": {
+        "lease_unexpired": false,
+        "nonreleased_permit": false,
+        "unresolved_video_submission": false,
+        "image_outcome_unknown": false
+      },
+      "classification": "eligible_for_future_close_service",
+      "classification_reasons": [
+        "no_lease",
+        "no_unreleased_permit",
+        "no_unresolved_submission_in_recorded_state"
+      ],
+      "existing_draft_cancel_supported": false
+    },
+    {
+      "id": "cmvaluy9k007ulq0j3jq8et5c",
+      "status": "review",
+      "phase": "render",
+      "revision": 14,
+      "created_at": "2026-10-16T06:47:20.275",
+      "updated_at": "2026-10-16T06:55:49.255",
+      "lease_owner_present": false,
+      "lease_until": null,
+      "lease_unexpired": false,
+      "lease_expired": false,
+      "mode": "six_references",
+      "image_calls": 0,
+      "stage_code": "render",
+      "last_progress_at": "2026-10-16T06:55:49.247000+00:00",
+      "output_present": false,
+      "error_present": false,
+      "segments": [
+        {
+          "index": 0,
+          "attempt": 0,
+          "build_id_present": true,
+          "provider_task_id_present": true,
+          "submission_intent_present": true,
+          "submission_intent_at": "2026-10-16T06:49:19.509000+00:00",
+          "candidate_present": true,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "candidate_saved",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 1,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        },
+        {
+          "index": 2,
+          "attempt": 0,
+          "build_id_present": false,
+          "provider_task_id_present": false,
+          "submission_intent_present": false,
+          "submission_intent_at": null,
+          "candidate_present": false,
+          "terminal_failure": false,
+          "accepted": false,
+          "clip_present": true,
+          "opening_present": false,
+          "ending_present": false,
+          "error_present": false,
+          "history": [],
+          "submission_intent_unresolved": false,
+          "state": "not_submitted",
+          "historical_receipt_without_candidate": false
+        }
+      ],
+      "permits": [
+        {
+          "segment_index": 0,
+          "attempt_number": 0,
+          "attempt_identity_valid": true,
+          "status": "released",
+          "released": true,
+          "released_at": "2026-10-16T06:55:44.329",
+          "unknown_at": null,
+          "created_at": "2026-10-16T06:49:05.953",
+          "updated_at": "2026-10-16T06:55:44.33"
+        }
+      ],
+      "persisted_reference_images": 0,
+      "reference_image_intents_without_persisted_result": 0,
+      "processing_indications": {
+        "lease_unexpired": false,
+        "nonreleased_permit": false,
+        "unresolved_video_submission": false,
+        "image_outcome_unknown": false
+      },
+      "classification": "eligible_for_future_close_service",
+      "classification_reasons": [
+        "no_lease",
+        "no_unreleased_permit",
+        "no_unresolved_submission_in_recorded_state"
+      ],
+      "existing_draft_cancel_supported": false
+    }
+  ],
+  "other_nonterminal_jobs": [
+    {
+      "id": "cmvao06jg000moa0j9advgue2",
+      "status": "draft",
+      "phase": "prepare",
+      "revision": 0,
+      "created_at": "2026-10-16T07:47:23.517",
+      "updated_at": "2026-10-16T07:47:23.548",
+      "lease_owner_present": false,
+      "lease_until": null
+    }
+  ],
+  "classification_counts": {
+    "eligible_for_future_close_service": 10,
+    "requires_verification": 0
+  },
+  "resources": {
+    "at": "2026-10-16T10:07:01.713223+00:00",
+    "df_percent": 88,
+    "disk_available_bytes": 7600316416,
+    "memory": {
+      "MemTotal": 3833405440,
+      "MemAvailable": 2328514560,
+      "SwapTotal": 0
+    }
+  },
+  "capacity_stop_condition": false,
+  "boundaries": {
+    "database_writes": false,
+    "production_file_writes": false,
+    "upstream_status_queries": 0,
+    "generation_requests": 0,
+    "reconcile_performed": false,
+    "candidate_acceptance_performed": false,
+    "deletions": false,
+    "credentials_or_urls_or_prompts_emitted": false
+  },
+  "summary": {
+    "eligible_for_future_close": 10,
+    "requires_upstream_verification": 0,
+    "selected_permits": 7,
+    "persisted_candidates": 7,
+    "historically_accepted_candidates": 1,
+    "submitted_attempts_match_released_permits": true,
+    "new_close_service_required": true,
+    "task_mutations": 0
+  },
+  "source_review": {
+    "task": "/root/audit_old_task_close_contract",
+    "actual_spawn_model": "gpt-6-sol",
+    "actual_spawn_reasoning_effort": "medium",
+    "actual_spawn_fork_turns": "none",
+    "scope": "read-only local source and sanitized snapshot"
+  },
+  "limitations": [
+    "Classification uses persisted local state; no upstream status endpoint was contacted.",
+    "Eligibility is a preflight result, not execution authorization; recheck state and revision inside the future close service.",
+    "No media contents were read or candidates accepted."
+  ]
+}

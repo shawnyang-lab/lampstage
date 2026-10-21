@@ -1,0 +1,103 @@
+{
+  "checked_at": "2026-10-14T12:03:45+08:00",
+  "scope": "Local rebuilt artifact and source snapshot; no deployment or paid calls",
+  "repository_head": "d6e483cdfd9dfb060e0c4d0f69fea98bd6f14277",
+  "version": "0.2.1",
+  "archive": "workbuddy-expert/releases/lampstage-creative-expert-0.2.1.zip",
+  "archive_bytes": 32906,
+  "archive_sha256": "31B3C7190FFC7AA292961905E94D985F7BB7186A909243E116BDB41935DC2B4D",
+  "files": 16,
+  "zip_crc": "passed",
+  "entry_set_equals_source": true,
+  "each_entry_bytes_equal_source": true,
+  "contract_4_to_30_seconds_vertical_and_segments_present": true,
+  "hidden_connector_files_present": true,
+  "internal_research_excluded": true,
+  "known_internal_source_values_scan": "passed; not a full confidentiality audit",
+  "local_package_markdown_links_resolved": 7,
+  "video_skill_word_count": 482,
+  "entries": [
+    {
+      "path": ".codebuddy-plugin/plugin.json",
+      "bytes": 2127,
+      "sha256": "36C5D790CA70F8362B14D28005A2BC1D25FFBD005B497C48E988EEAB62FAE8F5"
+    },
+    {
+      "path": ".mcp.json",
+      "bytes": 1642,
+      "sha256": "CC473CD538A3736104AF3FEF42FFA7C7FFB0CC38F4CCEBA915C8DB202BA1C60F"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2820,
+      "sha256": "F08C4B8FE829E82565C51102C16423FEDDAB7E5FE56E5908B73EA22C2ED62C84"
+    },
+    {
+      "path": "agents/lampstage-creative-expert.md",
+      "bytes": 3550,
+      "sha256": "98B425C0E822BDE027ACCDB0A25643E541DA1947D7FA2A794A054520F48635C8"
+    },
+    {
+      "path": "avatars/expert.png",
+      "bytes": 14090,
+      "sha256": "40994FF546F6F9E4175C4DFC4F03B85E802F710C41A9BF0B07F6B8ADFDBADB87"
+    },
+    {
+      "path": "avatars/expert.svg",
+      "bytes": 468,
+      "sha256": "D3231E2EEA0154E966CE096D34C99668AD1050EBD77AEB77D1E90AEDF022D4CC"
+    },
+    {
+      "path": "references/connector-setup.md",
+      "bytes": 1183,
+      "sha256": "A0033691267FAA0491E38DD70476C792163408606BCA9B6C13C8E538BA419EA0"
+    },
+    {
+      "path": "references/mcp-contract.md",
+      "bytes": 651,
+      "sha256": "7A610ABE3DB83D40988101381EA4CF3F85429FD70168990E5DE84632B0F9ADC9"
+    },
+    {
+      "path": "scripts/lampstage-http.mjs",
+      "bytes": 8760,
+      "sha256": "CCCF690C7CEF288D52335EE37D908F36CB77411D1571E53FC52023AFA9CB0AA6"
+    },
+    {
+      "path": "skills/ecommerce-keyword-optimizer/SKILL.md",
+      "bytes": 656,
+      "sha256": "854661C8FB7C696DBFF0B813E6227A2C2EB831F36DF9578630B7B06C2271C274"
+    },
+    {
+      "path": "skills/image-generation/SKILL.md",
+      "bytes": 580,
+      "sha256": "B1D8EEBC73E140606710EDBE3E6CAE36A19EBA1E6A9A86766AD2BA77A6754960"
+    },
+    {
+      "path": "skills/jobs-and-assets/SKILL.md",
+      "bytes": 556,
+      "sha256": "636D7849431B09246628E2DB4724CA8B1DD80A93B5B62E86E454769C8E68D2C7"
+    },
+    {
+      "path": "skills/product-understanding/SKILL.md",
+      "bytes": 658,
+      "sha256": "DE6E5E22C45034FF8F754B82D1BCF5F420B32CA25C790D7FEA162218D6114A80"
+    },
+    {
+      "path": "skills/video-generation/SKILL.md",
+      "bytes": 3575,
+      "sha256": "802E2CE11A5BC28F521D58349CEECD7C56FCADD95E7D404620CA250D53F05A3E"
+    },
+    {
+      "path": "skills/video-generation/references/infant-clothing.md",
+      "bytes": 10359,
+      "sha256": "9D141A9C53FF6B352C5DA4DA9508FB54664748C9863B5CA52C4669D1FF16555C"
+    },
+    {
+      "path": "skills/video-generation/references/replication-review-template.md",
+      "bytes": 2470,
+      "sha256": "E909EF7B50B182856F2AC5C57D8D8BB9B29176D1B06EF914B49EC0AA7B95D503"
+    }
+  ],
+  "same_environment_unchanged_inputs_repeat_build_sha_equal": true,
+  "reproducibility_scope": "Same files, metadata and Python environment; ZIP metadata is not normalized"
+}
