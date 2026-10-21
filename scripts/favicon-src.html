@@ -2,28 +2,14 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { background:transparent; }
-  .ico { width:512px; height:512px; display:block; background:transparent; }
+  .ico { width:512px; height:512px; display:block; }
 </style></head><body>
-  <!-- BrandMark B3 spotlight, 透明底, 放大铺满画布 -->
-  <svg class="ico" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffd86b" stop-opacity="1"/>
-        <stop offset="0.55" stop-color="#f3a93b" stop-opacity="0.85"/>
-        <stop offset="1" stop-color="#f3a93b" stop-opacity="0.25"/>
-      </linearGradient>
-      <radialGradient id="glow" cx="50%" cy="40%" r="60%">
-        <stop offset="0" stop-color="#fff8d8"/>
-        <stop offset="55%" stop-color="#ffcf66"/>
-        <stop offset="100%" stop-color="#e09a30"/>
-      </radialGradient>
-    </defs>
-    <!-- 光锥（放大铺满） -->
-    <path d="M14.6 4 L3 29 L29 29 L17.4 4 Z" fill="url(#beam)"/>
-    <!-- 描边增强（透明底上更立体） -->
-    <path d="M14.6 4 L3 29 L29 29 L17.4 4 Z" fill="none" stroke="#c9852a" stroke-width="0.5" stroke-opacity="0.45"/>
-    <!-- 外发光 + 光源点 -->
-    <circle cx="16" cy="4.5" r="4" fill="#f3a93b" fill-opacity="0.4"/>
-    <circle cx="16" cy="4.5" r="2.6" fill="url(#glow)"/>
+  <!-- Stage mark: raised curtain L on a folded proof tile -->
+  <svg class="ico" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lampstage">
+    <title>Lampstage app icon</title>
+    <rect width="512" height="512" fill="#b13622"/>
+    <path d="M0 0h356l156 156v356H0Z" fill="#1b1a16"/>
+    <path d="M136 201.6 224 140.8V363.2H136Z" fill="#f3ecdf"/>
+    <path d="M136 291.2H368V369.6H136Z" fill="#f3ecdf"/>
   </svg>
 </body></html>
