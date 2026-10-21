@@ -2,6 +2,27 @@
 
 本文件给所有自动化执行者（Codex / WorkBuddy / 其他 agent）读。**动手前先读完本文件。**
 
+## 0. 生产部署在哪（先看这条，2026-10-21 用户确认）
+
+**生产 = 腾讯云香港单台服务器，docker compose（`db` / `web` / `worker` / `edge`=Caddy），配置在 `infra/tencent/`。不是 Vercel。**
+
+| 项 | 值 |
+|---|---|
+| 正式域名 | `https://lampstage.com`（响应头 `Via: 1.1 Caddy`） |
+| 健康检查 | `https://lampstage.com/api/v1/health` |
+| 部署配置 | `infra/tencent/`（`docker-compose.yml`、`Dockerfile`、`Caddyfile`） |
+| 发布流程 | `docs/deployment/release-runbook.md` |
+| 部署执行者 | WorkBuddy（持有服务器通道）；其他 agent 不部署 |
+| 生产基线 | `tasks/2026-10-21-prod-readonly-baseline-workbuddy.md`（地域、镜像、迁移待核对） |
+
+Vercel 已于 2026-10-16 **退役并暂停**（见 `docs/deployment/2026-10-16-vercel-retirement.md`），`lampstage.vercel.app` 返回 503。因此：
+
+- **不要**用 `vercel` CLI、`.vercel/`、`apps/web/vercel.json`、`scripts/deploy_vercel.py`、`scripts/push_*_env.py` 等 Vercel 脚本去部署、改环境变量、查日志或判断生产状态。这些是历史遗留。
+- 环境变量在服务器的 `infra/tencent/.env.prod`（模板 `.env.prod.example`），不在 Vercel env。
+- `apps/web/vercel.json` 里的 cron（`/api/cron/weekly-scenes`）在腾讯云上**不会自动运行**；截至 2026-10-13 记录，服务器 `CRON_SECRET` 为空、未配定时触发。要启用需另开 SPEC（该链路会产生真实生图费用）。
+- 旧文档里写「Vercel / Supabase / 广州地域 / 未备案被拦截」的段落都是历史快照，与本条冲突时以本条为准。
+- 函数超时、Hobby 套餐限制等 Vercel 约束**不适用**于当前生产（Node 常驻进程）。
+
 ## 1. 坐标
 
 | 项 | 值 |

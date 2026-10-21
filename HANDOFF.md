@@ -153,7 +153,7 @@ C11 有单图主路径决策，C26 后本地转为双图。默认方法用新 A/
 
 ## 服务与敏感资产
 
-历史 Vercel 项目 lampstage；Supabase/Prisma、Cloudflare R2、Resend、yunwu.ai/DeepSeek、虎皮椒。
+（已过时：生产现为腾讯云香港，Vercel 已于 2026-10-16 暂停，见 AGENTS.md 第 0 节。）历史 Vercel 项目 lampstage；Supabase/Prisma、Cloudflare R2、Resend、yunwu.ai/DeepSeek、虎皮椒。
 
 密钥笔记在外层，运行环境文件 apps/web/.env.local。只记位置/类别，不读取、打印、复制凭据。旧脚本依赖外层路径，移动密钥前清点依赖；本轮未移动。
 

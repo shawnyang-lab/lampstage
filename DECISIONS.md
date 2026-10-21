@@ -48,6 +48,8 @@ The outer folder is named `hermes`, but LAMP-R1 identifies `lamp-saas-mvp/` as t
 
 ## 2026-06-18: Keep Production Binding Intact
 
+> **已过时（2026-10-21 标注）**：生产已迁至腾讯云香港（`infra/tencent/`），Vercel 项目于 2026-10-16 暂停退役。见 `AGENTS.md` 第 0 节。以下为当时原文。
+
 The production website is already online at `lampstage.com` and is tied to the Vercel project `lampstage`. The local repository, GitHub `master`, and production deployment were reported as aligned in LAMP-R1. Avoid actions that could change deployment behavior unless explicitly requested.
 
 ## 2026-06-18: Preserve Current Application Stack
