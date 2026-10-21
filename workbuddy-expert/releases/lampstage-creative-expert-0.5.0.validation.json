@@ -1,0 +1,193 @@
+{
+  "version": "0.5.0",
+  "validated_at_utc": "2026-10-15T09:40:08.546391+00:00",
+  "archive": "lampstage-creative-expert-0.5.0.zip",
+  "archive_bytes": 49320,
+  "sha256": "178727F6761DF6D3B98431EE9EC53FC903075CCDB2ADD531FB8980D00435D0AA",
+  "entry_count": 17,
+  "checks": {
+    "crc": true,
+    "entry_set_matches_source": true,
+    "every_entry_byte_matches_source": true,
+    "required_hidden_files": true,
+    "connector_uses_placeholder_only": true,
+    "manifest_matches_bundled_runtime": true
+  },
+  "bundled_runtime": {
+    "version": "0.5.0",
+    "tool_count": 16,
+    "lifecycle_tools": [
+      "get_account_usage",
+      "list_video_jobs",
+      "cancel_video_job"
+    ],
+    "method": "unpacked ZIP initialize and tools/list; no credentials or network requests"
+  },
+  "tests": {
+    "command": "node --test scripts/tests/video-lifecycle-expert.test.mjs scripts/tests/video-expert-bridge.test.mjs scripts/tests/video-sixref-expert.test.mjs scripts/tests/video-local-upload-expert.test.mjs",
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "loopback mocks; current remote schema source parity only"
+  },
+  "independent_review": {
+    "task": "/root/review_expert_lifecycle",
+    "spawn_model": "gpt-6-sol",
+    "spawn_reasoning_effort": "medium",
+    "fork_turns": "none",
+    "result": "no blocking findings"
+  },
+  "baseline": "C:\\Users\\boss0\\AppData\\Local\\Temp\\lampstage-expert-lifecycle-before-20261015T092145Z",
+  "delta_files": [
+    {
+      "path": "workbuddy-expert/README.md",
+      "sha256": "D3050820C161EE78A2F9A3CC3E0107B9941394F2076C6DAED8572040F733A638",
+      "change": "modified"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/README.md",
+      "sha256": "6D2E2904C50D0DC960168A13147C34396F65372FF50D5CE02E7B610CA0AA6725",
+      "change": "modified"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/.codebuddy-plugin/plugin.json",
+      "sha256": "B099D3E68012351EEDACAA0C4FB6EAA22577AB1606F46CE192070B4F3C972C1F",
+      "change": "modified"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/agents/lampstage-creative-expert.md",
+      "sha256": "5FED9A2845ED838903A3D6C4162047A3F4837066D6C6182132FB2A6ED3F56E0A",
+      "change": "modified"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/references/connector-setup.md",
+      "sha256": "C754AA8675CF659569431F1C7A6BFC03D8BA1D8D91CF1F8878FD3160FCA35E8C",
+      "change": "modified"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/references/mcp-contract.md",
+      "sha256": "9254274FEB5BF7BD1CA86F3512ECACE70DB5A9B0D98869CC664053CF1B3D3557",
+      "change": "modified"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/scripts/lampstage-http.mjs",
+      "sha256": "EB24F67332D8512380289F8B994F6A6CCCEB92F131B1B05213A465EEEE0ECCFD",
+      "change": "modified"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/skills/jobs-and-assets/SKILL.md",
+      "sha256": "55BBFBDCBFFEA97E09BB59B892E4C2D53A13D7E6C261BBEF8A03E14CF8B664F2",
+      "change": "modified"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/skills/video-generation/SKILL.md",
+      "sha256": "C292E09A19DDC76DB28C7181C828F646700A698DAE652EF30C9F2559170C4FE1",
+      "change": "modified"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/scripts/lifecycle-errors.mjs",
+      "sha256": "A34011FD1861593C7A8AF0894A89D3BC22AB3B02F6EF47B3F5A72B2302DE2E8B",
+      "change": "added"
+    },
+    {
+      "path": "scripts/tests/video-lifecycle-expert.test.mjs",
+      "sha256": "B8A9E9351224EF751284EE2992162781DA0B4486E36E3C99818AA40EBE7E0AB4",
+      "change": "added"
+    }
+  ],
+  "package_files": [
+    {
+      "path": ".codebuddy-plugin/plugin.json",
+      "bytes": 2162,
+      "sha256": "B099D3E68012351EEDACAA0C4FB6EAA22577AB1606F46CE192070B4F3C972C1F"
+    },
+    {
+      "path": ".mcp.json",
+      "bytes": 1642,
+      "sha256": "CC473CD538A3736104AF3FEF42FFA7C7FFB0CC38F4CCEBA915C8DB202BA1C60F"
+    },
+    {
+      "path": "agents/lampstage-creative-expert.md",
+      "bytes": 5515,
+      "sha256": "5FED9A2845ED838903A3D6C4162047A3F4837066D6C6182132FB2A6ED3F56E0A"
+    },
+    {
+      "path": "avatars/expert.png",
+      "bytes": 14090,
+      "sha256": "40994FF546F6F9E4175C4DFC4F03B85E802F710C41A9BF0B07F6B8ADFDBADB87"
+    },
+    {
+      "path": "avatars/expert.svg",
+      "bytes": 468,
+      "sha256": "D3231E2EEA0154E966CE096D34C99668AD1050EBD77AEB77D1E90AEDF022D4CC"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3868,
+      "sha256": "6D2E2904C50D0DC960168A13147C34396F65372FF50D5CE02E7B610CA0AA6725"
+    },
+    {
+      "path": "references/connector-setup.md",
+      "bytes": 3179,
+      "sha256": "C754AA8675CF659569431F1C7A6BFC03D8BA1D8D91CF1F8878FD3160FCA35E8C"
+    },
+    {
+      "path": "references/mcp-contract.md",
+      "bytes": 8514,
+      "sha256": "9254274FEB5BF7BD1CA86F3512ECACE70DB5A9B0D98869CC664053CF1B3D3557"
+    },
+    {
+      "path": "scripts/lampstage-http.mjs",
+      "bytes": 26206,
+      "sha256": "EB24F67332D8512380289F8B994F6A6CCCEB92F131B1B05213A465EEEE0ECCFD"
+    },
+    {
+      "path": "scripts/lifecycle-errors.mjs",
+      "bytes": 5172,
+      "sha256": "A34011FD1861593C7A8AF0894A89D3BC22AB3B02F6EF47B3F5A72B2302DE2E8B"
+    },
+    {
+      "path": "skills/ecommerce-keyword-optimizer/SKILL.md",
+      "bytes": 656,
+      "sha256": "854661C8FB7C696DBFF0B813E6227A2C2EB831F36DF9578630B7B06C2271C274"
+    },
+    {
+      "path": "skills/image-generation/SKILL.md",
+      "bytes": 580,
+      "sha256": "B1D8EEBC73E140606710EDBE3E6CAE36A19EBA1E6A9A86766AD2BA77A6754960"
+    },
+    {
+      "path": "skills/jobs-and-assets/SKILL.md",
+      "bytes": 5112,
+      "sha256": "55BBFBDCBFFEA97E09BB59B892E4C2D53A13D7E6C261BBEF8A03E14CF8B664F2"
+    },
+    {
+      "path": "skills/product-understanding/SKILL.md",
+      "bytes": 658,
+      "sha256": "DE6E5E22C45034FF8F754B82D1BCF5F420B32CA25C790D7FEA162218D6114A80"
+    },
+    {
+      "path": "skills/video-generation/references/infant-clothing.md",
+      "bytes": 11419,
+      "sha256": "0CCC37B3E2A7B469B4EF427210D0BF07679A175ACB92E8BC25372D71F8034C90"
+    },
+    {
+      "path": "skills/video-generation/references/replication-review-template.md",
+      "bytes": 3022,
+      "sha256": "298960E042B49557600FD75A6B6DAC8CB38D7BF3496F754E3B5145A770B8BDB9"
+    },
+    {
+      "path": "skills/video-generation/SKILL.md",
+      "bytes": 7096,
+      "sha256": "C292E09A19DDC76DB28C7181C828F646700A698DAE652EF30C9F2559170C4FE1"
+    }
+  ],
+  "limits": {
+    "installed_cache_modified": false,
+    "installed_runtime_verified": false,
+    "production_deployed_by_this_chat": false,
+    "live_authenticated_check_performed": false,
+    "paid_generation_performed": false,
+    "input_character_and_windows_path_fixes_included": false
+  }
+}

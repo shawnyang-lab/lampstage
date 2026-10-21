@@ -1,0 +1,41 @@
+{
+  "status": "verified",
+  "installed": false,
+  "version": "0.11.0",
+  "entry_count": 22,
+  "sha256": "a56560a3a466130aa398fad73828fb318d143df8f9c72837aa28e9f92728e885",
+  "tool_count": 28,
+  "handshake": "local_bundled_bridge_default_and_local_upload_only",
+  "online_verified": false,
+  "workbuddy_import_verified": false,
+  "local_upload_tool_count": 2,
+  "declared_connection_count": 2,
+  "declared_combined_tool_count": 29,
+  "declared_remote_tool_count": 27,
+  "remote_live_verified": false,
+  "archive_bytes": 103680,
+  "skill_count": 6,
+  "relative_markdown_links_checked": 52,
+  "sensitive_pattern_scan": "passed",
+  "expert_regression": {
+    "tests": 85,
+    "pass": 85,
+    "fail": 0,
+    "skip": 0,
+    "duration_ms": 4125.0093
+  },
+  "validator_regression": {
+    "tests": 35,
+    "pass": 35,
+    "fail": 0
+  },
+  "typecheck": "passed",
+  "native_host_code_review": {
+    "application": "WorkBuddy",
+    "version": "5.8.3",
+    "relative_args_resolution": "confirmed_in_application_code",
+    "token_env_substitution": "confirmed_in_application_code",
+    "actual_native_dialog": "not_verified"
+  },
+  "real_asset_upload_verified": false
+}

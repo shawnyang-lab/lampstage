@@ -1,0 +1,223 @@
+{
+  "version": "0.7.0",
+  "validated_at_utc": "2026-10-16T01:17:33.741556+00:00",
+  "package_files": [
+    {
+      "path": ".codebuddy-plugin/plugin.json",
+      "bytes": 2197,
+      "sha256": "9F85EB8F2CD0A2FFA6BFD516CABCFCB0B459CB4A71B9BB2DBE1E482B34AD0675"
+    },
+    {
+      "path": ".mcp.json",
+      "bytes": 1642,
+      "sha256": "CC473CD538A3736104AF3FEF42FFA7C7FFB0CC38F4CCEBA915C8DB202BA1C60F"
+    },
+    {
+      "path": "agents/lampstage-creative-expert.md",
+      "bytes": 8456,
+      "sha256": "21042572F2D5236E0B0A887787E537297567E9DABE3A6F2F7794AE13571B68E4"
+    },
+    {
+      "path": "avatars/expert.png",
+      "bytes": 14090,
+      "sha256": "40994FF546F6F9E4175C4DFC4F03B85E802F710C41A9BF0B07F6B8ADFDBADB87"
+    },
+    {
+      "path": "avatars/expert.svg",
+      "bytes": 468,
+      "sha256": "D3231E2EEA0154E966CE096D34C99668AD1050EBD77AEB77D1E90AEDF022D4CC"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6435,
+      "sha256": "7C025B2C30D7704ADFF5E643CC243C59E61290B3246A7F2E217C5FCF5F312C93"
+    },
+    {
+      "path": "references/connector-setup.md",
+      "bytes": 4588,
+      "sha256": "3CF5E698BAC2BCA9FF953F4242FD77AD62C1032D126409E1E3DF4EE9B6E4D4E3"
+    },
+    {
+      "path": "references/mcp-contract.md",
+      "bytes": 21229,
+      "sha256": "68C7015F7956CDD2FF3C96E06B8FF2F70D34877554138DAAC9DD86F3A8EDBBB0"
+    },
+    {
+      "path": "scripts/lampstage-http.mjs",
+      "bytes": 46299,
+      "sha256": "BA9A142A74516BB516292E982FA2CA485471528796F74B247966392740E4B85A"
+    },
+    {
+      "path": "scripts/lifecycle-errors.mjs",
+      "bytes": 7022,
+      "sha256": "9CA169398DD02289B56B8D49A2031390C6D735CDD14CEEBAB43FC8678C02F83C"
+    },
+    {
+      "path": "skills/character-library/references/character-workflow.md",
+      "bytes": 9609,
+      "sha256": "F9AF35569983E3AF110EF64063B2C4ADEB82EB3B698B15599555F6EA44E82A4E"
+    },
+    {
+      "path": "skills/character-library/SKILL.md",
+      "bytes": 1778,
+      "sha256": "EF541D3662068AFF0879B6846141019FDD73150C0245469600ABDDBFC2269972"
+    },
+    {
+      "path": "skills/ecommerce-keyword-optimizer/SKILL.md",
+      "bytes": 656,
+      "sha256": "854661C8FB7C696DBFF0B813E6227A2C2EB831F36DF9578630B7B06C2271C274"
+    },
+    {
+      "path": "skills/image-generation/SKILL.md",
+      "bytes": 914,
+      "sha256": "BB785DED8FBF5DDB8A67FAC4676B57F8B3778958689C8BE6ECF37F68B279F208"
+    },
+    {
+      "path": "skills/jobs-and-assets/SKILL.md",
+      "bytes": 7736,
+      "sha256": "BB64B59DFBC236297EF6EFCC25219ACC787C5BA791788956F931ECC9349C926C"
+    },
+    {
+      "path": "skills/product-understanding/SKILL.md",
+      "bytes": 658,
+      "sha256": "DE6E5E22C45034FF8F754B82D1BCF5F420B32CA25C790D7FEA162218D6114A80"
+    },
+    {
+      "path": "skills/video-generation/references/infant-clothing.md",
+      "bytes": 14750,
+      "sha256": "34D87EF6726BFC769039E1A74025ECEC935DF0C7B6C24D9F20AC4ACD0E2F19C7"
+    },
+    {
+      "path": "skills/video-generation/references/production-workflow.md",
+      "bytes": 10886,
+      "sha256": "AD5281E0913D9593CAA0F1F8079AF30B20C7392AB59BD5E26DB6E983A0A5EDEB"
+    },
+    {
+      "path": "skills/video-generation/references/replication-review-template.md",
+      "bytes": 5687,
+      "sha256": "5BE87047A0DC0D03F7333469BAA583A11D40EABFC6B6FCC6528F32A7CDDF5175"
+    },
+    {
+      "path": "skills/video-generation/references/video-templates.md",
+      "bytes": 7540,
+      "sha256": "FE52959CD662E4BFBC057C10BC56835912FC36DB4DA739A009CC55918B69B2B1"
+    },
+    {
+      "path": "skills/video-generation/SKILL.md",
+      "bytes": 9112,
+      "sha256": "8DF9010D07CDCCC3377857013914B354C186A569998025702FF71D4CDEF61A36"
+    }
+  ],
+  "remote_schema_source_sha256": "6DA25A2CE34DE6621164930411615CC6B8A8F890931913A524C72835E906BCBB",
+  "tests": {
+    "command": "node --test scripts/tests/video-lifecycle-expert.test.mjs scripts/tests/video-expert-bridge.test.mjs scripts/tests/video-sixref-expert.test.mjs scripts/tests/video-local-upload-expert.test.mjs scripts/tests/video-production-expert.test.mjs scripts/tests/video-template-expert.test.mjs scripts/tests/video-character-expert.test.mjs",
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 3026.9471,
+    "syntax_checks_previously_passed": 2,
+    "production_scripts_unchanged_since_syntax_checks": true,
+    "scope": "loopback fake credentials and static current remote schema source parity only",
+    "character_red": {
+      "tests": 11,
+      "passed": 2,
+      "failed": 9
+    },
+    "character_green": {
+      "tests": 11,
+      "passed": 11
+    },
+    "body_boundary_bytes": {
+      "accepted": 16384,
+      "rejected_without_network": 16385
+    },
+    "final_main_recheck": "Corrected selected_version.character_bindings fixture; strengthened byte-boundary, old-capability and segment-only non-six cases; full 65 passed afterward.",
+    "files": [
+      {
+        "path": "scripts/tests/video-lifecycle-expert.test.mjs",
+        "sha256": "B8A9E9351224EF751284EE2992162781DA0B4486E36E3C99818AA40EBE7E0AB4"
+      },
+      {
+        "path": "scripts/tests/video-expert-bridge.test.mjs",
+        "sha256": "84EAE5486A82020D432D4364284B96C81B6AFF9FBE8C0F41E9C949FDD7A52625"
+      },
+      {
+        "path": "scripts/tests/video-sixref-expert.test.mjs",
+        "sha256": "A3C6A2696FD24E2A31E182882007DEA5DC4572CA56460D400646F81BD1D87BA6"
+      },
+      {
+        "path": "scripts/tests/video-local-upload-expert.test.mjs",
+        "sha256": "EA72B6884BCA5B0AA1820ADC99B6E30D62878ACEBD8D40B6B0844A620E0FD8E0"
+      },
+      {
+        "path": "scripts/tests/video-production-expert.test.mjs",
+        "sha256": "666E1C246483688C024A386AE23A2022CF62A30AC7BAF0DDB868C9E40E562FE0"
+      },
+      {
+        "path": "scripts/tests/video-template-expert.test.mjs",
+        "sha256": "7F40E4B079A4B1CD12F1FC89C95971CD538042E8A322C3FE9BAC0DC224057356"
+      },
+      {
+        "path": "scripts/tests/video-character-expert.test.mjs",
+        "sha256": "D78FD8C2CC6E13A476F141F140716B5362717458CA028555A2B5BD5016A07DEF"
+      }
+    ]
+  },
+  "behavior_review": {
+    "task": "/root/character_skill_baseline",
+    "spawn_model": "gpt-6-sol",
+    "spawn_reasoning_effort": "medium",
+    "fork_turns": "none",
+    "baseline_cases": 9,
+    "green_cases": 13,
+    "green_passed": 13,
+    "blind_review": false,
+    "record": "../validation/2026-10-16-character-behavior-regression.md"
+  },
+  "independent_code_review": {
+    "task": "/root/character_bridge_review_v07",
+    "spawn_model": "gpt-6-sol",
+    "spawn_reasoning_effort": "medium",
+    "fork_turns": "none",
+    "completed": false,
+    "reason": "Agent execution quota limit; no independent pass claimed."
+  },
+  "main_code_review": {
+    "completed": true,
+    "scope": "Six new tools, reference bindings, capability gate, forwarding and uncertain-response safety against frozen 0.6 source and current contract. Found test fixture/coverage issues and corrected them. No production code defect found in this bounded review."
+  },
+  "supplemental_main_behavior_check": {
+    "cases": 1,
+    "passed": 1,
+    "independent": false,
+    "scope": "Only product, baby and mother references with no prepared/reviewed full-scene first frame: stop affected paid submission; no inference about image1 wiring/weights or guaranteed replacement.",
+    "evidence": "Coordinator handoff of public App prompt-field description; formal deployment diagnosis document pending at handoff."
+  },
+  "limits": {
+    "installed_cache_modified": false,
+    "installed_runtime_verified": false,
+    "production_deployed_by_this_chat": false,
+    "live_authenticated_new_api_check_performed": false,
+    "paid_generation_performed": false,
+    "user_satisfaction_or_template_save_performed": false,
+    "current_person_replacement_quality_verified": false,
+    "upstream_app_role_slot_semantics": "Public prompt-field description requires a scene first frame for motion transfer; internal image1 wiring, slot weights and guaranteed person replacement remain unknown.",
+    "stronger_prompt_guarantees_replacement": false,
+    "secret_scan_is_not_absolute_proof": true
+  },
+  "checks": {
+    "required_hidden_files": true,
+    "manifest_registered_paths_exist": true,
+    "connector_uses_placeholder_only": true,
+    "connector_unchanged_from_baseline": true,
+    "relative_markdown_links_valid": true,
+    "relative_markdown_link_count": 32,
+    "no_detected_secret_patterns_or_private_local_paths": true,
+    "known_reference_error_allowlist_parity": true,
+    "known_reference_error_message_count": 19,
+    "previous_0_6_archive_unchanged": true,
+    "required_scene_first_frame_guidance_in_both_documents": true,
+    "production_code_and_test_files_unchanged_after_final_suite": true
+  },
+  "release_validation": "../releases/lampstage-creative-expert-0.7.0.validation.json"
+}

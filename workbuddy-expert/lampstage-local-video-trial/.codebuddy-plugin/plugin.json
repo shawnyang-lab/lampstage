@@ -1,0 +1,74 @@
+{
+  "name": "lampstage-local-video-trial",
+  "version": "0.1.7",
+  "description": "Produce videos locally in WorkBuddy with Hypit media tools, local editing and metered Lampstage model calls.",
+  "author": {
+    "name": "Lampstage",
+    "email": "hello@lampstage.com"
+  },
+  "license": "UNLICENSED",
+  "agents": [
+    "./agents/lampstage-local-video-trial.md"
+  ],
+  "skills": [
+    "./skills/local-video-production"
+  ],
+  "expertType": "agent",
+  "agentName": "lampstage-local-video-trial",
+  "displayName": {
+    "en": "Lampstage Local Video Trial",
+    "zh": "创境视频复刻·本地试用"
+  },
+  "profession": {
+    "en": "Local video replication specialist",
+    "zh": "本地视频复刻专家"
+  },
+  "displayDescription": {
+    "en": "Review state images and motion, call Lampstage models, then edit and deliver videos locally with auditable records.",
+    "zh": "本机分析原片和首尾状态，调用平台模型，审阅完整动作并剪辑合成，保留原音与可追溯制作记录。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "Check local runtime and account usage without generating",
+    "zh": "免费检查本地运行环境和账户用量"
+  },
+  "plugin": "lampstage-local-video-trial",
+  "dependencies": {
+    "mcpServers": "./.mcp.json"
+  },
+  "keywords": [
+    "lampstage",
+    "workbuddy",
+    "hypit",
+    "local-video"
+  ],
+  "tags": [
+    {
+      "en": "Local production",
+      "zh": "本地制作"
+    },
+    {
+      "en": "Motion review",
+      "zh": "动作审阅"
+    },
+    {
+      "en": "Metered API",
+      "zh": "平台计费"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Check local runtime and account usage without generating",
+      "zh": "免费检查本地运行环境和账户用量"
+    },
+    {
+      "en": "Review opening and ending states before one clip",
+      "zh": "先审阅首尾状态图，再制作一个短片"
+    },
+    {
+      "en": "Recreate my video locally and keep the original audio",
+      "zh": "在本机复刻视频并保留原音，记录全过程"
+    }
+  ]
+}

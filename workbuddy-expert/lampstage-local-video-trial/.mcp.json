@@ -1,0 +1,67 @@
+{
+  "mcpServers": {
+    "lampstage-trial": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./scripts/local-mcp.mjs"
+      ],
+      "runtime": {
+        "type": "node",
+        "version": "22"
+      },
+      "env": {
+        "LAMPSTAGE_API_BASE_URL": "https://lampstage.com/api/v1",
+        "LAMPSTAGE_API_KEY": "${LAMPSTAGE_API_KEY}"
+      },
+      "timeout": 360000,
+      "x-workbuddy": {
+        "displayName": {
+          "en": "Lampstage Local Video Trial",
+          "zh": "Lampstage 本地视频试用"
+        },
+        "description": {
+          "en": "Local Hypit media and editing tools with personal Lampstage model calls.",
+          "zh": "本地媒体与剪辑工具，使用个人账户调用 Lampstage 模型。"
+        },
+        "auth": {
+          "type": "token",
+          "tokenSchema": {
+            "title": {
+              "en": "Connect local video trial",
+              "zh": "连接本地视频试用"
+            },
+            "description": {
+              "en": "Use your personal Lampstage API key for model calls and account usage. Enter it only in this native form.",
+              "zh": "使用个人 Lampstage API Key 进行模型调用和账户用量查询，仅在此原生表单中填写。"
+            },
+            "docUrl": "https://lampstage.com/account",
+            "docLabel": {
+              "en": "Get your API key",
+              "zh": "查看个人 API 密钥"
+            },
+            "fields": [
+              {
+                "key": "LAMPSTAGE_API_KEY",
+                "label": {
+                  "en": "Lampstage API key",
+                  "zh": "Lampstage API Key"
+                },
+                "placeholder": {
+                  "en": "Enter your personal API key",
+                  "zh": "填写个人 API Key"
+                },
+                "type": "password",
+                "required": true,
+                "description": {
+                  "en": "Never send this value in chat. It is injected into the local trial connector process.",
+                  "zh": "不要发送到聊天中。此值仅注入本地试用连接器进程。"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

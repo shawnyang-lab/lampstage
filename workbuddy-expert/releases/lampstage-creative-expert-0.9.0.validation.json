@@ -1,0 +1,157 @@
+{
+  "version": "0.9.0",
+  "archive": "lampstage-creative-expert-0.9.0.zip",
+  "archive_bytes": 92214,
+  "sha256": "65899B95A10C4A601478200D530E5FE84E32D33DD2D4978E174333ADF60A7E47",
+  "entry_count": 22,
+  "checks": {
+    "crc": true,
+    "entry_count_22": true,
+    "entry_set_matches_source": true,
+    "every_entry_byte_matches_source": true,
+    "mcp_native_credential_config_same_as_0_8": true,
+    "mcp_initialize_tools_list_close_schema": true,
+    "secret_pattern_scan_passed": true,
+    "private_path_scan_passed": true
+  },
+  "mcp": {
+    "server_version": "0.9.0",
+    "tool_count": 28,
+    "new_tool": "close_video_job",
+    "required": [
+      "job_id",
+      "expected_revision"
+    ],
+    "method": "extracted package stdio MCP initialize/tools/list; fixture credential only; no API calls"
+  },
+  "tests": {
+    "video_lifecycle": "17 passed, 0 failed",
+    "all_expert_tests": "74 passed, 0 failed; node --test scripts/tests/*.test.mjs; 8 scripts",
+    "scripts_tested": 8,
+    "final_run": {
+      "command": "node --test scripts/tests/*.test.mjs",
+      "passed": 74,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 3658.603
+    }
+  },
+  "source_files": [
+    {
+      "path": ".codebuddy-plugin/plugin.json",
+      "sha256": "0147E90FF9A6DB4EEEA015A9751EDADB6998FB9F2661274FD745A8E716662C81",
+      "bytes": 2197
+    },
+    {
+      "path": ".mcp.json",
+      "sha256": "CC473CD538A3736104AF3FEF42FFA7C7FFB0CC38F4CCEBA915C8DB202BA1C60F",
+      "bytes": 1642
+    },
+    {
+      "path": "README.md",
+      "sha256": "F99267BDFD6838582A1CCB6B128FBFF4DB3642BC6C39B6881F2B950B4927930F",
+      "bytes": 8065
+    },
+    {
+      "path": "agents/lampstage-creative-expert.md",
+      "sha256": "7079A895858EE24C470C462B0EBCF8733E015516A34535C86BFE5B257F341BEF",
+      "bytes": 9606
+    },
+    {
+      "path": "avatars/expert.png",
+      "sha256": "40994FF546F6F9E4175C4DFC4F03B85E802F710C41A9BF0B07F6B8ADFDBADB87",
+      "bytes": 14090
+    },
+    {
+      "path": "avatars/expert.svg",
+      "sha256": "D3231E2EEA0154E966CE096D34C99668AD1050EBD77AEB77D1E90AEDF022D4CC",
+      "bytes": 468
+    },
+    {
+      "path": "references/connector-setup.md",
+      "sha256": "76D800115A67E67A8A96BFE9C3BAF7F9B6BA8DD7DAD21315A4FF55CDB4BFCEBB",
+      "bytes": 5255
+    },
+    {
+      "path": "references/mcp-contract.md",
+      "sha256": "EB2B57AD9B681B66C4C75AF4408213FD72627A7D5B4E2CEA86D442348A50DBD8",
+      "bytes": 25778
+    },
+    {
+      "path": "scripts/lampstage-http.mjs",
+      "sha256": "4532D30E00237A9B9A0B19229BBA3889ECF0D88DE5039F29654CF2F906FAEFDA",
+      "bytes": 52017
+    },
+    {
+      "path": "scripts/lifecycle-errors.mjs",
+      "sha256": "186EE9FD686D873D7DD6B4E812E8BE31F83128FD91350648E30E6A76DF326897",
+      "bytes": 7383
+    },
+    {
+      "path": "skills/character-library/SKILL.md",
+      "sha256": "98D62AAF6DEA656A16A9793B1CDB45B0714FF985F57048958B355D7915329D38",
+      "bytes": 1952
+    },
+    {
+      "path": "skills/character-library/references/character-workflow.md",
+      "sha256": "AC9244673B02B41E800188C501041C2F906F39DD85781F5DF76E3471938B0BBE",
+      "bytes": 10263
+    },
+    {
+      "path": "skills/ecommerce-keyword-optimizer/SKILL.md",
+      "sha256": "854661C8FB7C696DBFF0B813E6227A2C2EB831F36DF9578630B7B06C2271C274",
+      "bytes": 656
+    },
+    {
+      "path": "skills/image-generation/SKILL.md",
+      "sha256": "D22286E4DDD38465BBDF0E60B5B68BF81530C2FF3DE59820EB73C19FEF6A83E9",
+      "bytes": 1862
+    },
+    {
+      "path": "skills/image-generation/references/multi-reference-images.md",
+      "sha256": "2A824C168D6AF1333A48FAF31E5600E7B0210D0B1502F60ACC11866E5A7EE5D3",
+      "bytes": 7636
+    },
+    {
+      "path": "skills/jobs-and-assets/SKILL.md",
+      "sha256": "D3F4BB117F9FEBEE88A623CEB37F712858632291D25574F15DDFD630586ADAB4",
+      "bytes": 9358
+    },
+    {
+      "path": "skills/product-understanding/SKILL.md",
+      "sha256": "DE6E5E22C45034FF8F754B82D1BCF5F420B32CA25C790D7FEA162218D6114A80",
+      "bytes": 658
+    },
+    {
+      "path": "skills/video-generation/SKILL.md",
+      "sha256": "9D1CAD925D891A8C9DAEF02EC9E3C3B2B6786FC470FC60FF82A24AA02C9D90E8",
+      "bytes": 9262
+    },
+    {
+      "path": "skills/video-generation/references/infant-clothing.md",
+      "sha256": "954E2AFDD1A6BFF679D5CD426D57CC02D951FAA8E4220BE9A618D5B08D9FA58F",
+      "bytes": 15001
+    },
+    {
+      "path": "skills/video-generation/references/production-workflow.md",
+      "sha256": "1CBFC86C7B6E94D7F0966814387AFD8996666F159173C8F1D998895EFD2FF295",
+      "bytes": 11188
+    },
+    {
+      "path": "skills/video-generation/references/replication-review-template.md",
+      "sha256": "5BE87047A0DC0D03F7333469BAA583A11D40EABFC6B6FCC6528F32A7CDDF5175",
+      "bytes": 5687
+    },
+    {
+      "path": "skills/video-generation/references/video-templates.md",
+      "sha256": "FE52959CD662E4BFBC057C10BC56835912FC36DB4DA739A009CC55918B69B2B1",
+      "bytes": 7540
+    }
+  ],
+  "limits": {
+    "production_deployment_performed": false,
+    "workbuddy_import_verified": false,
+    "installed_cache_modified": false,
+    "paid_work_created": false
+  }
+}

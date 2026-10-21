@@ -1,0 +1,96 @@
+{
+  "status": "verified",
+  "installed": false,
+  "version": "0.11.2",
+  "entry_count": 24,
+  "sha256": "613aa68445ba5514c45bc110e66db9edbfaf4dad455169fee72eb38f52293655",
+  "tool_count": 28,
+  "handshake": "local_bundled_bridge_default_and_local_upload_only",
+  "online_verified": false,
+  "workbuddy_import_verified": false,
+  "local_upload_tool_count": 2,
+  "declared_connection_count": 2,
+  "declared_combined_tool_count": 29,
+  "declared_remote_tool_count": 27,
+  "remote_live_verified": false,
+  "package_diff_from_0111": {
+    "changed": [
+      ".codebuddy-plugin/plugin.json",
+      "README.md",
+      "agents/lampstage-creative-expert.md",
+      "references/connector-setup.md",
+      "references/mcp-contract.md",
+      "scripts/lampstage-http.mjs",
+      "skills/jobs-and-assets/SKILL.md"
+    ],
+    "added": [
+      "scripts/local-upload-path.mjs"
+    ],
+    "deleted": [],
+    "unchanged_count": 16
+  },
+  "protected_prior_release_files": 49,
+  "skill_count": 6,
+  "relative_markdown_links_checked": 60,
+  "sensitive_pattern_scan": "passed",
+  "connector_exactly_unchanged": true,
+  "error_parser_exactly_unchanged": true,
+  "connector_sha256": "06c94e293638fcbf6a1e31acda0cc21bb282a38bcd94fae4064b40ae59c38408",
+  "archive_bytes": 114154,
+  "verified_at": "2026-10-17T13:38:55.971262+00:00",
+  "release_status": "awaiting_independent_acceptance",
+  "real_asset_upload_verified": false,
+  "real_business_writes": 0,
+  "real_upload_http_calls": 0,
+  "paid_generation_calls": 0,
+  "actual_billed_amount": null,
+  "billing_status": "unpriced_not_verified",
+  "guidance_scenarios": {
+    "baseline_scenarios": 2,
+    "final_scenarios": 4,
+    "scope": "offline_agent_simulation_not_host_execution"
+  },
+  "expert_regression": {
+    "tests": 96,
+    "pass": 96,
+    "fail": 0,
+    "skip": 0
+  },
+  "video_regression": {
+    "tests": 273,
+    "pass": 251,
+    "fail": 0,
+    "skip": 22,
+    "provider_mock": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0
+    }
+  },
+  "validator_regression": {
+    "tests": 40,
+    "pass": 40,
+    "fail": 0
+  },
+  "typecheck": {
+    "status": "failed",
+    "exit_code": 2,
+    "error_count": 8,
+    "reason": "Shared workspace desktop-auth import configuration, BodyInit and test-header types outside this Expert task.",
+    "files": [
+      "apps/desktop-harness/packages/lampstage/desktop-auth/src/broker.ts",
+      "apps/desktop-harness/packages/lampstage/desktop-auth/src/loopback.ts",
+      "apps/desktop-harness/packages/lampstage/desktop-auth/src/transport.ts",
+      "apps/web/lib/desktop-auth-http/node-server.ts",
+      "apps/web/scripts/tests/desktop-auth-http.test.ts",
+      "apps/web/scripts/tests/desktop-auth-integration.test.ts"
+    ]
+  },
+  "limitations": [
+    "0.11.2 native installation, authenticated native connection and real asset upload not performed.",
+    "Whole-workspace typecheck failed in unrelated desktop-auth files; package byte/handshake verification does not imply whole-workspace acceptance.",
+    "22 media/integration tests remain skipped under existing switches.",
+    "No actual invoice inspected; zero generation calls does not prove zero actual billing."
+  ]
+}

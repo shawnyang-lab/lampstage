@@ -1,0 +1,221 @@
+{
+  "version": "0.8.0",
+  "validated_at_utc": "2026-10-16T05:12:05.647328+00:00",
+  "archive": "lampstage-creative-expert-0.8.0.zip",
+  "archive_bytes": 90921,
+  "sha256": "F6DBE162B9ADC1C17B1ED2F274609A9EA1B59D62C3C99AC5D629495E59187EE9",
+  "entry_count": 22,
+  "checks": {
+    "crc": true,
+    "entry_set_matches_source": true,
+    "every_entry_byte_matches_source": true,
+    "required_hidden_files": true,
+    "manifest_registered_paths_exist": true,
+    "connector_placeholder_configuration_unchanged_from_0_7": true,
+    "relative_markdown_links_valid": true,
+    "relative_markdown_link_count": 44,
+    "no_detected_secret_patterns_or_private_local_paths": true,
+    "text_files_scanned": 21,
+    "known_reference_error_allowlist_parity": true,
+    "known_reference_error_message_count": 19,
+    "manifest_matches_bundled_runtime": true,
+    "previous_0_7_archive_unchanged": true
+  },
+  "bundled_runtime": {
+    "version": "0.8.0",
+    "tool_count": 27,
+    "skill_count": 6,
+    "new_tool_names": [],
+    "changed_tool": "create_image_job",
+    "method": "unpacked ZIP initialize/tools/list, minimal environment without credentials, no API calls"
+  },
+  "tests": {
+    "scope": "loopback fixture credentials and static remote schema only; no paid work",
+    "earlier_full_suite": {
+      "file_count": 8,
+      "passed": 70,
+      "failed": 0,
+      "skipped": 0,
+      "image_tests_at_that_time": 5,
+      "other_regression_tests": 65,
+      "duration_ms": 3589.1807
+    },
+    "final_related_suite": {
+      "command": "node --test scripts/tests/image-expert-bridge.test.mjs",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 1225.6392,
+      "missing_single_asset_fields_red": {
+        "passed": 6,
+        "failed": 1
+      }
+    },
+    "final_syntax_check": "node --check workbuddy-expert/lampstage-creative-expert/scripts/lampstage-http.mjs",
+    "no_claim_of_final_full_72_test_run": true,
+    "coordinator_independent_final_image_suite": "reported 7/7 PASS",
+    "files": [
+      {
+        "path": "scripts/tests/image-expert-bridge.test.mjs",
+        "sha256": "A47AF4632EB021671F3140B3EC9555287612EE80D17785F1D153BC8D356AD5E3"
+      },
+      {
+        "path": "scripts/tests/video-character-expert.test.mjs",
+        "sha256": "51E42E6ED6452A487B390680864F82E438F4378242CEC8D6024B8777DE7088C4"
+      },
+      {
+        "path": "scripts/tests/video-expert-bridge.test.mjs",
+        "sha256": "84EAE5486A82020D432D4364284B96C81B6AFF9FBE8C0F41E9C949FDD7A52625"
+      },
+      {
+        "path": "scripts/tests/video-lifecycle-expert.test.mjs",
+        "sha256": "573C81EC945B150CFA090AB7CB20E2A9C705AC571EB8CD82852763E4FE0CD247"
+      },
+      {
+        "path": "scripts/tests/video-local-upload-expert.test.mjs",
+        "sha256": "EA72B6884BCA5B0AA1820ADC99B6E30D62878ACEBD8D40B6B0844A620E0FD8E0"
+      },
+      {
+        "path": "scripts/tests/video-production-expert.test.mjs",
+        "sha256": "666E1C246483688C024A386AE23A2022CF62A30AC7BAF0DDB868C9E40E562FE0"
+      },
+      {
+        "path": "scripts/tests/video-sixref-expert.test.mjs",
+        "sha256": "A3C6A2696FD24E2A31E182882007DEA5DC4572CA56460D400646F81BD1D87BA6"
+      },
+      {
+        "path": "scripts/tests/video-template-expert.test.mjs",
+        "sha256": "43FA705FBDD95782656F2AF88EDE68DBC5DABB3AA75313DEEECFBD27D19630B8"
+      }
+    ]
+  },
+  "behavior_record": "../validation/2026-10-16-image-behavior-regression.md",
+  "limits": {
+    "application_reference_cap_per_model": 6,
+    "output_count_min": 1,
+    "output_count_max": 4,
+    "aspect_ratios": [
+      "1_1"
+    ],
+    "openlux_four_six_reference_live_acceptance_and_visual_quality_verified": false,
+    "production_deployment_performed_by_this_chat": false,
+    "installed_cache_modified": false
+  },
+  "source_files": [
+    {
+      "path": ".codebuddy-plugin/plugin.json",
+      "sha256": "A977F00E3048508743C5F9D61D5F9B322D13CF8C7F01F5AB9CAA1D478228737C",
+      "bytes": 2197
+    },
+    {
+      "path": ".mcp.json",
+      "sha256": "CC473CD538A3736104AF3FEF42FFA7C7FFB0CC38F4CCEBA915C8DB202BA1C60F",
+      "bytes": 1642
+    },
+    {
+      "path": "README.md",
+      "sha256": "BBCC00825CF237ED43039DF65807F5621405415C16E9097E193E422D5C48B017",
+      "bytes": 7542
+    },
+    {
+      "path": "agents/lampstage-creative-expert.md",
+      "sha256": "3283D369ACE8543295E0D2492F00DE19233CDAD6440DA7B76752F1B22E979F20",
+      "bytes": 9337
+    },
+    {
+      "path": "avatars/expert.png",
+      "sha256": "40994FF546F6F9E4175C4DFC4F03B85E802F710C41A9BF0B07F6B8ADFDBADB87",
+      "bytes": 14090
+    },
+    {
+      "path": "avatars/expert.svg",
+      "sha256": "D3231E2EEA0154E966CE096D34C99668AD1050EBD77AEB77D1E90AEDF022D4CC",
+      "bytes": 468
+    },
+    {
+      "path": "references/connector-setup.md",
+      "sha256": "76D800115A67E67A8A96BFE9C3BAF7F9B6BA8DD7DAD21315A4FF55CDB4BFCEBB",
+      "bytes": 5255
+    },
+    {
+      "path": "references/mcp-contract.md",
+      "sha256": "E50E9DE7E5DFB31FE065DD284D581EC0A1C142421A756194FAEAE117EE13DFCC",
+      "bytes": 24694
+    },
+    {
+      "path": "scripts/lampstage-http.mjs",
+      "sha256": "1E2797EA771E3276EBFD372ABE1C1B03A95BE62BEDBA3E2B19EB3D997FC7E640",
+      "bytes": 50936
+    },
+    {
+      "path": "scripts/lifecycle-errors.mjs",
+      "sha256": "9CA169398DD02289B56B8D49A2031390C6D735CDD14CEEBAB43FC8678C02F83C",
+      "bytes": 7022
+    },
+    {
+      "path": "skills/character-library/SKILL.md",
+      "sha256": "98D62AAF6DEA656A16A9793B1CDB45B0714FF985F57048958B355D7915329D38",
+      "bytes": 1952
+    },
+    {
+      "path": "skills/character-library/references/character-workflow.md",
+      "sha256": "AC9244673B02B41E800188C501041C2F906F39DD85781F5DF76E3471938B0BBE",
+      "bytes": 10263
+    },
+    {
+      "path": "skills/ecommerce-keyword-optimizer/SKILL.md",
+      "sha256": "854661C8FB7C696DBFF0B813E6227A2C2EB831F36DF9578630B7B06C2271C274",
+      "bytes": 656
+    },
+    {
+      "path": "skills/image-generation/SKILL.md",
+      "sha256": "D22286E4DDD38465BBDF0E60B5B68BF81530C2FF3DE59820EB73C19FEF6A83E9",
+      "bytes": 1862
+    },
+    {
+      "path": "skills/image-generation/references/multi-reference-images.md",
+      "sha256": "2A824C168D6AF1333A48FAF31E5600E7B0210D0B1502F60ACC11866E5A7EE5D3",
+      "bytes": 7636
+    },
+    {
+      "path": "skills/jobs-and-assets/SKILL.md",
+      "sha256": "86953DD5517C6DE918B0C2BECACEBFE885B279C43352D59B3EFD40404706A2C1",
+      "bytes": 8455
+    },
+    {
+      "path": "skills/product-understanding/SKILL.md",
+      "sha256": "DE6E5E22C45034FF8F754B82D1BCF5F420B32CA25C790D7FEA162218D6114A80",
+      "bytes": 658
+    },
+    {
+      "path": "skills/video-generation/SKILL.md",
+      "sha256": "8DF9010D07CDCCC3377857013914B354C186A569998025702FF71D4CDEF61A36",
+      "bytes": 9112
+    },
+    {
+      "path": "skills/video-generation/references/infant-clothing.md",
+      "sha256": "954E2AFDD1A6BFF679D5CD426D57CC02D951FAA8E4220BE9A618D5B08D9FA58F",
+      "bytes": 15001
+    },
+    {
+      "path": "skills/video-generation/references/production-workflow.md",
+      "sha256": "1CBFC86C7B6E94D7F0966814387AFD8996666F159173C8F1D998895EFD2FF295",
+      "bytes": 11188
+    },
+    {
+      "path": "skills/video-generation/references/replication-review-template.md",
+      "sha256": "5BE87047A0DC0D03F7333469BAA583A11D40EABFC6B6FCC6528F32A7CDDF5175",
+      "bytes": 5687
+    },
+    {
+      "path": "skills/video-generation/references/video-templates.md",
+      "sha256": "FE52959CD662E4BFBC057C10BC56835912FC36DB4DA739A009CC55918B69B2B1",
+      "bytes": 7540
+    }
+  ],
+  "remote_schema_source": {
+    "path": "apps/web/lib/mcp-tools.ts",
+    "sha256": "7496BE196220CBF2A863F4B589FC4D88519F416A34EFEA57FECCB47F1C021EFE"
+  },
+  "previous_archive_sha256": "7D95BF646D6A977C180E95E76F7CAE55F4023F219121D7BE237BBD68F0F7B223"
+}

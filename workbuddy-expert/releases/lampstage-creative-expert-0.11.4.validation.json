@@ -1,0 +1,79 @@
+{
+  "status": "verified",
+  "installed": false,
+  "version": "0.11.4",
+  "entry_count": 25,
+  "sha256": "811f46aed0eae9caa992dbb3080c911ecf00a3a48e373f46fa9824b795fb00ea",
+  "tool_count": 28,
+  "handshake": "local_bundled_bridge_default_and_local_upload_only",
+  "online_verified": false,
+  "workbuddy_import_verified": false,
+  "local_upload_tool_count": 2,
+  "declared_connection_count": 2,
+  "declared_combined_tool_count": 29,
+  "declared_remote_tool_count": 27,
+  "remote_live_verified": false,
+  "verified_at": "2026-10-18T02:52:56.074499+00:00",
+  "archive_bytes": 125576,
+  "prior_release_files_preserved": 59,
+  "relative_markdown_links_checked": 71,
+  "connector_exactly_unchanged": true,
+  "path_validator_exactly_unchanged": true,
+  "bridge_only_version_changed": true,
+  "package_diff_from_0113": {
+    "changed": [
+      ".codebuddy-plugin/plugin.json",
+      "README.md",
+      "agents/lampstage-creative-expert.md",
+      "references/connector-setup.md",
+      "references/mcp-contract.md",
+      "scripts/lampstage-http.mjs",
+      "skills/image-generation/references/multi-reference-images.md",
+      "skills/jobs-and-assets/SKILL.md",
+      "skills/video-generation/SKILL.md",
+      "skills/video-generation/references/production-workflow.md",
+      "skills/video-generation/references/replication-review-template.md"
+    ],
+    "added": [
+      "skills/jobs-and-assets/references/local-media-and-endpoints.md"
+    ],
+    "deleted": []
+  },
+  "expert_tests": {
+    "passed": 96,
+    "failed": 0,
+    "evidence": ".codex-tmp/expert-local-intake-20261018/expert-tests.log"
+  },
+  "typecheck": "passed",
+  "behavioral_review": {
+    "scenarios": 5,
+    "result": "passed_after_clarifying_frame_upload",
+    "scope": "offline_read_only"
+  },
+  "real_asset_upload_verified": false,
+  "endpoint_images_verified": false,
+  "video_endpoint_adherence_verified": false,
+  "paid_generation_calls": 0,
+  "actual_billed_amount": null,
+  "billing_status": "not_verified",
+  "release_status": "offline_verified_pending_native_update",
+  "validator_tests": {
+    "passed": 45,
+    "failed": 0,
+    "evidence": ".codex-tmp/expert-local-intake-20261018/validator-tests.log"
+  },
+  "skill_format_validation": {
+    "passed": 3,
+    "failed": 0,
+    "mode": "python_utf8",
+    "initial_default_locale_attempt": "failed_GBK_decode"
+  },
+  "native_update": {
+    "status": "pending_window_restore",
+    "observed_card_version": "0.11.2",
+    "capture_error": "window crop is outside captured monitor",
+    "consecutive_failures": 2,
+    "installed_0114": false
+  },
+  "record_updated_at": "2026-10-18T02:59:36.965279+00:00"
+}

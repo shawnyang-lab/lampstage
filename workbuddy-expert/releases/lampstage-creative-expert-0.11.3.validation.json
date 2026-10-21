@@ -1,0 +1,104 @@
+{
+  "status": "verified",
+  "installed": false,
+  "version": "0.11.3",
+  "entry_count": 24,
+  "sha256": "0ef21385156bb98f94ede6238d5046ca90c4bc743e5b51c96d96ee1d353b9c10",
+  "tool_count": 28,
+  "handshake": "local_bundled_bridge_default_and_local_upload_only",
+  "online_verified": false,
+  "workbuddy_import_verified": false,
+  "local_upload_tool_count": 2,
+  "declared_connection_count": 2,
+  "declared_combined_tool_count": 29,
+  "declared_remote_tool_count": 27,
+  "remote_live_verified": false,
+  "package_diff_from_0112": {
+    "changed": [
+      ".codebuddy-plugin/plugin.json",
+      "README.md",
+      "agents/lampstage-creative-expert.md",
+      "references/mcp-contract.md",
+      "scripts/lampstage-http.mjs",
+      "skills/video-generation/SKILL.md",
+      "skills/video-generation/references/candidate-review-recovery.md",
+      "skills/video-generation/references/infant-clothing.md",
+      "skills/video-generation/references/production-workflow.md",
+      "skills/video-generation/references/replication-review-template.md"
+    ],
+    "added": [],
+    "deleted": [],
+    "unchanged_count": 14
+  },
+  "protected_prior_release_files": 54,
+  "skill_count": 6,
+  "relative_markdown_links_checked": 64,
+  "sensitive_pattern_scan": "passed",
+  "connector_exactly_unchanged": true,
+  "error_parser_exactly_unchanged": true,
+  "bridge_only_version_changed": true,
+  "path_validator_exactly_unchanged": true,
+  "connector_sha256": "06c94e293638fcbf6a1e31acda0cc21bb282a38bcd94fae4064b40ae59c38408",
+  "archive_bytes": 119194,
+  "verified_at": "2026-10-17T16:39:22.999509+00:00",
+  "release_status": "awaiting_independent_acceptance",
+  "real_asset_upload_verified": false,
+  "post_fix_visual_result_verified": false,
+  "historical_generation_root_cause_confirmed": false,
+  "backend_patch_live_verified": false,
+  "real_business_writes": 0,
+  "real_upload_http_calls": 0,
+  "paid_generation_calls": 0,
+  "paid_retries": 0,
+  "candidate_accept_calls": 0,
+  "deployments": 0,
+  "actual_billed_amount": null,
+  "billing_status": "unpriced_not_verified",
+  "guidance_scenarios": {
+    "baseline_scenarios": 5,
+    "final_scenarios": 6,
+    "scope": "offline_agent_simulation_not_host_execution",
+    "baseline_encoding_issue": "Console presentation issue; root verified frozen ZIP strict UTF-8 with zero replacement characters before interpreting Chinese passages."
+  },
+  "expert_regression": {
+    "tests": 96,
+    "pass": 96,
+    "fail": 0,
+    "skip": 0,
+    "initial_attempt": {
+      "tests": 96,
+      "pass": 95,
+      "fail": 1,
+      "skip": 0,
+      "reason": "Outer handshake test still expected 0.11.2 at lines 100 and 105."
+    },
+    "resolution": "Coordinator updated the two exact expected versions to 0.11.3; this agent then reran all 96 tests successfully. Initial failure logs preserved."
+  },
+  "video_regression": {
+    "tests": 275,
+    "pass": 253,
+    "fail": 0,
+    "skip": 22,
+    "provider_mock": {
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "skip": 0
+    }
+  },
+  "validator_regression": {
+    "tests": 42,
+    "pass": 42,
+    "fail": 0
+  },
+  "typecheck": {
+    "status": "passed",
+    "exit_code": 0
+  },
+  "limitations": [
+    "0.11.3 native installation and authenticated native connection not performed.",
+    "This package does not deploy the backend or establish historical paid-failure root cause or post-fix visual quality.",
+    "22 media/integration tests remain skipped under existing switches.",
+    "No actual invoice inspected; zero generation calls does not prove zero actual billing."
+  ]
+}

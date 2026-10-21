@@ -1,0 +1,79 @@
+{
+  "name": "lampstage-local-video-trial",
+  "version": "0.1.4",
+  "archive": "lampstage-local-video-trial-0.1.4.zip",
+  "sha256": "c34bc21ad67f682b3b26ab2b00f6aa01cb981f3c13acff12bea6c58f007efa28",
+  "entry_count": 14,
+  "entries": [
+    {
+      "path": "lampstage-local-video-trial/.codebuddy-plugin/plugin.json",
+      "bytes": 2191,
+      "sha256": "ebd9ece10c45f20dc585ffd391b99f037dc1bb9a65dcad1bb078a93edc699b20"
+    },
+    {
+      "path": "lampstage-local-video-trial/.mcp.json",
+      "bytes": 2304,
+      "sha256": "7a42b61a4d246f283dd27bd841caf717c075efe7f32e6c067f2f4a5307ec6ff8"
+    },
+    {
+      "path": "lampstage-local-video-trial/README.md",
+      "bytes": 5063,
+      "sha256": "4514fff97fd9806eeb5fff3ef7978741864cc76ac655a2476c0a78dfd2d048bf"
+    },
+    {
+      "path": "lampstage-local-video-trial/THIRD_PARTY_NOTICES.md",
+      "bytes": 1023,
+      "sha256": "16a05e08bc56721256df8590d91a4dcc0b5d6be5b5b725fc54bc541e31fbb50f"
+    },
+    {
+      "path": "lampstage-local-video-trial/agents/lampstage-local-video-trial.md",
+      "bytes": 3799,
+      "sha256": "96f3f5c7afef90d7ce0cfbe909d78b7afe5b38a7d18160058ff2d08d1536813f"
+    },
+    {
+      "path": "lampstage-local-video-trial/avatars/expert.png",
+      "bytes": 14090,
+      "sha256": "40994ff546f6f9e4175c4dfc4f03b85e802f710c41a9bf0b07f6b8adfdbadb87"
+    },
+    {
+      "path": "lampstage-local-video-trial/scripts/api-tools.mjs",
+      "bytes": 28744,
+      "sha256": "083269f346018abf01177759eefe56f18fef9ecd35fe59806d89eaad072b5326"
+    },
+    {
+      "path": "lampstage-local-video-trial/scripts/install-trial.mjs",
+      "bytes": 1075,
+      "sha256": "341f21fc984733389ce961e8f20091ae36151517c4a7fde5b92a209536a057dd"
+    },
+    {
+      "path": "lampstage-local-video-trial/scripts/local-mcp.mjs",
+      "bytes": 3134,
+      "sha256": "47f2fdbd3878ee44b96f3e5d781cd77335b885aa8803eda9210236d9ba353859"
+    },
+    {
+      "path": "lampstage-local-video-trial/scripts/local-tools.mjs",
+      "bytes": 28477,
+      "sha256": "d9dd8c02b3094b9dd0b9f3ea735a5d579e88df3eb6a7d894436a7a214db4bcf5"
+    },
+    {
+      "path": "lampstage-local-video-trial/scripts/trial-runtime.mjs",
+      "bytes": 9234,
+      "sha256": "edcf4c0193a34d1c455f1324ba0630caca99e722cd983d855522538a476bbb93"
+    },
+    {
+      "path": "lampstage-local-video-trial/skills/local-video-production/SKILL.md",
+      "bytes": 9556,
+      "sha256": "df8d2157c119f0a4c97739fbc7c705f1a012cd71014b527fd076a36481c376e3"
+    },
+    {
+      "path": "lampstage-local-video-trial/skills/local-video-production/references/records.md",
+      "bytes": 2670,
+      "sha256": "6278fbe5198bcf96ea5f4262c39f147468dab3184d6bdf7d6201c51bc68fe40b"
+    },
+    {
+      "path": "lampstage-local-video-trial/首次安装.cmd",
+      "bytes": 910,
+      "sha256": "39aa81eeabffb58a5d8f836b5c8de6ba00b6b4717c8fc759c765774afa51f8fe"
+    }
+  ]
+}
