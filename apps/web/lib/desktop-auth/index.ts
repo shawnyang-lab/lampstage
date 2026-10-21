@@ -1,0 +1,5 @@
+export * from './contracts'
+export type { DesktopAuthRecordTransaction, DesktopAuthRecordRepository } from './records'
+export { createMemoryDesktopAuthRepository } from './memory-repository'
+export { createDesktopAuthService } from './service'
+export { createPostgresDesktopAuthRepository } from './postgres-repository'

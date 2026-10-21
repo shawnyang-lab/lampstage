@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { runWorkerCycle } from "../../lib/video/worker-loop";
+import { runWorkerCycle, paidWorkerReady } from "../../lib/video/worker-loop";
 import type { VideoJobOutcome } from "../../lib/video/processor";
 
 /** 用 A/B 两个任务的假队列证明：A 结果不明时，B 的领取次数必须为 0。 */
@@ -71,4 +71,12 @@ test("a paused worker does not touch the queue at all", async () => {
   });
   assert.deepEqual(result, { claimed: false, processed: false, halted: false, paused: true });
   assert.equal(claimed, false);
+});
+
+test("a live worker cannot advertise paid readiness while halted, paused or stopping", () => {
+  const healthy = { runtimeReady: true, halted: false, paused: false, stopping: false };
+  assert.equal(paidWorkerReady(healthy), true);
+  for (const state of [ { halted: true }, { paused: true }, { stopping: true }, { runtimeReady: false } ]) {
+    assert.equal(paidWorkerReady({ ...healthy, ...state }), false);
+  }
 });

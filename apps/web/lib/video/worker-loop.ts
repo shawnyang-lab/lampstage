@@ -10,6 +10,10 @@
  */
 import type { VideoJobOutcome } from "./processor";
 
+export function paidWorkerReady(state: { runtimeReady: boolean; halted: boolean; paused: boolean; stopping: boolean }): boolean {
+  return state.runtimeReady && !state.halted && !state.paused && !state.stopping;
+}
+
 export type CycleResult = {
   /** 本轮是否真的领到了任务。 */
   claimed: boolean;

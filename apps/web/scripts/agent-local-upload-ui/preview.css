@@ -1,0 +1,24 @@
+body {
+  margin: 0;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  background: #111310;
+}
+
+.offline-upload-preview-header {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  width: 100%;
+  padding: 14px 24px;
+  color: #f6e7be;
+  background: #383124;
+  font-size: 14px;
+}
+
+.offline-upload-preview-header button {
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}

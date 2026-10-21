@@ -1,32 +1,55 @@
-import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
-import { generateApiKey, publicApiKey } from "@/lib/api-key";
+import {
+  ACTIVE_LIMIT_REACHED, generateApiKey, parseCreditLimit, withActiveKeySlot, parseExpiry, parseKeyName, parseUsageLimit, publicApiKey, tryEncryptApiKey,
+} from "@/lib/api-key";
+import { keyJson, keyManagementUser } from "@/lib/api-key-http";
 import { prisma } from "@/lib/db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET() {
-  const user = await getCurrentUser();
-  if (!user) return NextResponse.json({ error: "not_signed_in" }, { status: 401 });
+export async function GET(request: Request) {
+  const auth = await keyManagementUser(request);
+  if ("response" in auth) return auth.response;
   const keys = await prisma.apiKey.findMany({
-    where: { user_id: user.id },
+    where: { user_id: auth.user.id },
     orderBy: { created_at: "desc" },
   });
-  return NextResponse.json({ keys: keys.map(publicApiKey) }, { headers: { "Cache-Control": "no-store" } });
+  return keyJson({ keys: keys.map(publicApiKey) });
 }
 
 export async function POST(request: Request) {
-  const user = await getCurrentUser();
-  if (!user) return NextResponse.json({ error: "not_signed_in" }, { status: 401 });
-  const count = await prisma.apiKey.count({ where: { user_id: user.id, revoked_at: null } });
-  if (count >= 10) return NextResponse.json({ error: "key_limit_reached" }, { status: 409 });
-  let body: { name?: unknown } = {};
-  try { body = await request.json(); } catch { /* default name */ }
-  const name = typeof body.name === "string" && body.name.trim() ? body.name.trim().slice(0, 80) : "WorkBuddy";
+  const auth = await keyManagementUser(request);
+  if ("response" in auth) return auth.response;
+  const userId = auth.user.id;
+  let body: Record<string, unknown> = {};
+  try {
+    const parsed = await request.json();
+    if (parsed && typeof parsed === "object") body = parsed as Record<string, unknown>;
+  } catch { /* 无请求体时使用默认名称 */ }
+  const name = parseKeyName(body.name);
+  const usageLimit = parseUsageLimit(body.usage_limit);
+  const expiresAt = parseExpiry(body.expires_at);
+  const creditLimit = parseCreditLimit(body.credit_limit);
+  if (usageLimit.kind === "invalid") return keyJson({ error: "invalid_usage_limit" }, 400);
+  if (creditLimit.kind === "invalid") return keyJson({ error: "invalid_credit_limit" }, 400);
+  if (expiresAt.kind === "invalid") return keyJson({ error: "invalid_expiry" }, 400);
   const generated = generateApiKey();
-  const key = await prisma.apiKey.create({
-    data: { user_id: user.id, name, key_prefix: generated.prefix, key_hash: generated.hash },
-  });
-  return NextResponse.json({ key: generated.secret, credential: publicApiKey(key), warning: "请立即复制完整密钥；出于安全原因，之后不会再次显示。" }, { status: 201 });
+  const secretCiphertext = tryEncryptApiKey(generated.secret);
+  // 锁用户行后计数并创建，严格保证每账号最多 10 个启用中密钥。
+  const key = await withActiveKeySlot(userId, tx => tx.apiKey.create({
+    data: {
+      user_id: userId,
+      // 名称为空时沿用默认名（与原行为一致）；修改接口则对空名返回 400。
+      name: name.kind === "value" ? name.value : "WorkBuddy",
+      key_prefix: generated.prefix,
+      key_hash: generated.hash,
+      // 未配置加密密钥时降级为 null：密钥照常可用，只是不能重复复制。
+      secret_ciphertext: secretCiphertext,
+      usage_limit: usageLimit.kind === "value" ? usageLimit.value : null,
+      credit_limit: creditLimit.kind === "value" ? creditLimit.value : null,
+      expires_at: expiresAt.kind === "value" ? expiresAt.value : null,
+    },
+  }));
+  if (key === ACTIVE_LIMIT_REACHED) return keyJson({ error: "key_limit_reached" }, 409);
+  return keyJson({ key: generated.secret, credential: publicApiKey(key) }, 201);
 }
