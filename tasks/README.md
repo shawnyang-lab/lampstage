@@ -6,7 +6,7 @@
 
 | 主题 | SPEC |
 | --- | --- |
-| **2026-10-21 商业化下一阶段**（总 PRD：[platform-prd](../docs/product/2026-10-21-lampstage-platform-prd.md)） | [S0 版本基线](2026-10-21-release-baseline-spec.md)、[S1 API Key](2026-10-21-api-key-management.md)（待验收）、[S2 号池](2026-10-21-runninghub-account-pool-spec.md)、[S3 直连去 Hypit](2026-10-21-video-direct-backend-spec.md)、[S4 成本记录（暂不定价）](2026-10-21-video-billing-spec.md)、[S5 视觉协同](2026-10-21-visual-refresh-coordination-spec.md) |
+| **2026-10-21 商业化下一阶段**（总 PRD：[platform-prd](../docs/product/2026-10-21-lampstage-platform-prd.md)） | [S0 版本基线](2026-10-21-release-baseline-spec.md)、[S1 API Key](2026-10-21-api-key-management.md)（待验收）、[S2 号池](2026-10-21-runninghub-account-pool-spec.md)、[S3 直连去 Hypit](2026-10-21-video-direct-backend-spec.md)、[S4 成本记录（暂不定价）](2026-10-21-video-billing-spec.md)、[S5 视觉协同](2026-10-21-visual-refresh-coordination-spec.md)、[S6 供应商隐藏](2026-10-21-vendor-concealment-spec.md)、[生产只读核对（WorkBuddy）](2026-10-21-prod-readonly-baseline-workbuddy.md) |
 | 本次文档整理 | [2026-10-20-markdown-organization](2026-10-20-markdown-organization.md) |
 | 桌面开发资料打包 | [交接包](LAMP-AGENT-HANDOFF-PACKAGE-2026-10-20.md) |
 | 接手说明与私有仓库 | [GitHub 交接](LAMP-AGENT-GITHUB-HANDOFF-2026-10-20.md) |

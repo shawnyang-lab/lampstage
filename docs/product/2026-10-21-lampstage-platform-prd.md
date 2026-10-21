@@ -15,6 +15,7 @@
 | S3 | [视频生成直连 RunningHub（去 Hypit）](../../tasks/2026-10-21-video-direct-backend-spec.md) | [待执行] |
 | S4 | [视频成本记录（暂不定价）](../../tasks/2026-10-21-video-billing-spec.md) | [待执行] |
 | S5 | [视觉优化协同（Open Design）](../../tasks/2026-10-21-visual-refresh-coordination-spec.md) | [待执行] |
+| S6 | [供应商隐藏（RunningHub / OpenLux 藏在 Lampstage Key 后面）](../../tasks/2026-10-21-vendor-concealment-spec.md) | [待执行] |
 
 本 PRD 不覆盖、不推翻 [2026-10-18 视频复刻恢复 PRD](2026-10-18-video-workflow-recovery-prd.md)。那份针对的是一次具体复刻任务的修复与验收；本份针对平台在商业化之前必须补齐的能力。
 
@@ -55,7 +56,8 @@
 3. **视频并发上限**。单个 RunningHub 账号官方并发上限是 5（用户确认，依据官方文件），代码里保守写死成 3，而且只有一个号。客户多了就会排队，这就是 S2 号池要解决的问题。
 4. **视频成本看不见**。分段式视频的准备（生成首尾参考图）和渲染都不扣用户的 Token，系统里也没有任何一笔真实的供应商账单。用户决定暂不定价，先由 S4 把实际花销记录下来。
 5. **发布基线不清**。工作区约 660 项未提交改动，生产实际跑的是哪个版本、怎么回退都没有统一记录。S2–S5 都要上线，所以先做 S0。
-6. **并行改动冲突**。Open Design 正在改视觉，另一个对话框在做视频复刻，本对话的 API Key 改动也还没提交。三方可能同时改 `apps/web/app/**`、`globals.css` 和 `account/page.tsx`，见 S5 的文件归属规则。
+6. **供应商信息外露**。客户只持有 Lampstage Key，密钥层面是安全的；但 MCP 工具描述、任务阶段文案、单次调用的 `provider_receipt`、模型 id 和专家包文件里，仍然能看到 Hypit / RunningHub / OpenLux / nano banana 等字样，以及上游币数。见 S6。
+7. **并行改动冲突**。Open Design 正在改视觉，另一个对话框在做视频复刻，本对话的 API Key 改动也还没提交。三方可能同时改 `apps/web/app/**`、`globals.css` 和 `account/page.tsx`，见 S5 的文件归属规则。
 
 ## 2. 本阶段目标
 

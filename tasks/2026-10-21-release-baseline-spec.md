@@ -70,7 +70,35 @@
 
 **未做**：生产只读核对（第 1 项）；执行提交；修改 `.gitignore` 和 `.gitattributes`；GitHub 仓库可见性。
 
-**需要用户拍板**：见 grouping.md §7。
+### 2026-10-21 第二轮（Claude）：执行整理与提交
+
+用户答复：提交方式按建议，仓库可以改为私有，同意加 `.gitattributes`，授权我执行 commit，生产只读核对交给 WorkBuddy。
+
+- 备份：提交前的 `.git/index`、HEAD 和 status 副本放在会话工作目录（不在仓库内）。
+- 新增 `.gitattributes`（统一 LF；`*.cmd`/`*.bat`/`*.ps1` 用 CRLF；媒体和 zip 标为 binary），`.gitignore` 增加临时产物、`apps/desktop-harness/` 等。
+- 原先只有 CRLF 差异的 87 个文件，在新规则下不再显示为修改。
+- 提交前对 `docs/`、`tasks/` 里的 19 个文件做了打码：1 个真实邮箱 → `<OWNER_EMAIL>`，生产 IP → `<PROD_SERVER_IP>`，旧广州 IP → `<OLD_GZ_SERVER_IP>`。被改过的文件清单在会话工作目录。
+- 提交（本地 `master`，**未 push**）：
+
+| 提交 | 内容 |
+| --- | --- |
+| `9812b60` | chore：`.gitattributes`、`.gitignore`、`.env.example` |
+| `5e52feb` | feat：10-15 至 10-21 后端累积提交，473 个文件（schema 和 11 个迁移、视频、计费、图片、人物库、API Key、Agent 服务端、账号页组件、infra） |
+| `0bfe6e4` | style：品牌组件和展示素材，12 个文件 |
+| `2d6f3cc` | feat(expert)：专家包和发布物，147 个文件（冻结 zip 的字节不变） |
+| `a813f69` | chore(scripts)：本地脚本和桥接测试，20 个文件 |
+| `c921d50` | docs：根文档、`docs/`、`tasks/`，394 个文件 |
+| `de4a4bd` | docs(tasks)：生产只读核对任务单 |
+
+- 验证：
+  - 提交后 `git status --porcelain` 为 **0 项**。
+  - 用 `git archive HEAD apps/web` 导出一份干净副本，在上面跑 `tsc`：50 个错误，与基线相同，全部是副本缺 playwright 和 tailwind 依赖造成的，本次文件 0 个。
+  - 关键测试：API Key 8/11/6、video-call-acceptance 4、video-lifecycle-http 10、video-sixref-api 11、agent-image-jobs 28、recharge-provider 11、provider-usage 9，全部通过，0 失败。
+  - 暂存区扫描：新增行里没有邮箱、生产 IP 或 Key 形态的字符串。
+- 第 1 项（生产只读核对）：已写好 [WorkBuddy 任务单](2026-10-21-prod-readonly-baseline-workbuddy.md)。
+- **未做**：push；GitHub 仓库改为私有（需要用户在 GitHub 网页上操作，Settings → General → Danger Zone → Change visibility）。
+
+**需要用户拍板**：见 grouping.md §7（第二轮已答复）。
 1. 分组提交还是累积提交（推荐累积提交）。
 2. 先把仓库改为私有。
 3. 同意加 `.gitattributes`、补 `.gitignore`。
