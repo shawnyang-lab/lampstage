@@ -15,6 +15,7 @@ import { assembleVideo, inspectSource, prepareMotionSegment, prepareSegment, seg
 import { assertVideoPaidGenerationEnabled, paidBoundaryProblem } from "./control";
 import { heartbeatLease, LeaseLostError, patchJob, releaseJob } from "./repository";
 import { privateDownloadTo, privateUploadFile, privateWrite } from "./storage";
+import { PUBLIC_TEXT } from "../public-vocabulary";
 import { VIDEO_MAX_BYTES, isVideoPreparation, segmentCoinQuote, videoData, type VideoJobData, type VideoSegment } from "./types";
 import { generationMode, referenceDigest, referenceImagesFor, referenceVideoDirection, snapshotReferenceImages, VideoReferenceInputError } from "./reference-inputs";
 
@@ -238,7 +239,7 @@ export async function processVideoJob(initial: VideoJob, workerId: string, optio
     const plan = reconcile ? reconciliationPlan(data.segments) : { recoverable: data.segments, missing: [] };
     if (!reconcile) for (const segment of data.segments) segmentAction(segment, false);
     const needsRunner = plan.recoverable.some(s => !s.candidateKey);
-    if (needsRunner && !(await runnerReadiness()).ready) throw new VideoPipelineError("Minimax H3 account01 工作环境尚未就绪。");
+    if (needsRunner && !(await runnerReadiness()).ready) throw new VideoPipelineError(PUBLIC_TEXT.renderRuntimeNotReady);
     let productPath = "";
     const directPaths: string[] = [];
     if (!reconcile && data.segments.some(s => segmentAction(s, false) === "submit")) {

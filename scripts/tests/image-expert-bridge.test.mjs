@@ -96,7 +96,7 @@ test('image tool schema matches remote catalog for ordered references, bounds an
   assert.equal(schema.properties.custom_prompt.maxLength, 12000);
   assert.equal(schema.properties.image_count.minimum, 1);
   assert.equal(schema.properties.image_count.maximum, 4);
-  assert.deepEqual(schema.properties.image_model.enum, ['nano_banana_21', 'image_25']);
+  assert.deepEqual(schema.properties.image_model.enum, ['lampstage_standard', 'lampstage_hifi']);
   assert.deepEqual(schema.properties.aspect_ratio.enum, ['1_1']);
   assert.deepEqual(f.requests, []);
 });
@@ -104,7 +104,7 @@ test('image tool schema matches remote catalog for ordered references, bounds an
 test('one, four and six references forward in exact order with optional binding and independent output count', async t => {
   const f = await fixture(t);
   for (const length of [1, 4, 6]) {
-    const args = { ...multi(references.slice(0, length)), image_count: length === 6 ? 1 : 4, image_model: length === 4 ? 'image_25' : 'nano_banana_21', aspect_ratio: '1_1' };
+    const args = { ...multi(references.slice(0, length)), image_count: length === 6 ? 1 : 4, image_model: length === 4 ? 'lampstage_hifi' : 'lampstage_standard', aspect_ratio: '1_1' };
     assert.deepEqual(accepted(await f.call(args)), f.state.response);
     assert.deepEqual(f.requests.at(-1), post(args));
   }

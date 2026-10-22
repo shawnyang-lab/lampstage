@@ -1,6 +1,6 @@
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { prisma } from "../db";
-import { recordedImageModel, type ImageModelId } from "../image-models";
+import { recordedPublicImageModel, type PublicImageModelId } from "../image-models";
 import { imageErrorCategory, type ImageErrorCategory } from "../providers/image-diagnostics";
 
 type BillingSnapshot = {
@@ -33,7 +33,7 @@ export type AccountUsageView = {
   recent_images: Array<{
     id: string;
     status: string;
-    model: ImageModelId | null;
+    model: PublicImageModelId | null;
     requested_images: number | null;
     delivered_images: number;
     quoted_platform_tokens: number;
@@ -156,7 +156,7 @@ export async function getAccountUsage(userId: string, db: PrismaClient = prisma)
       video_attempts_reserved: Number(permitCount[0]?.count ?? 0),
     },
     recent_images: recentImages.map(job => ({
-      id: job.id, status: job.status, model: recordedImageModel(job.metadata),
+      id: job.id, status: job.status, model: recordedPublicImageModel(job.metadata),
       ...imageUsageMetadata(job.metadata), delivered_images: job._count.outputs,
       quoted_platform_tokens: job.credit_cost, created_at: job.created_at.toISOString(),
     })),

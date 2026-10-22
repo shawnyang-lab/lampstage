@@ -79,7 +79,7 @@ test("capabilities publish application limits and the provider verification boun
   const image = catalog.capabilities.find((item: { id: string }) => item.id === "image.generate");
   assert.equal(image.status, "available");
   assert.deepEqual(image.limits, { max_reference_images: 6, max_output_images: 4, supported_aspect_ratios: ["1_1"] });
-  assert.deepEqual(image.models.map((model: { id: string }) => model.id), ["nano_banana_21", "image_25"]);
+  assert.deepEqual(image.models.map((model: { id: string }) => model.id), ["lampstage_standard", "lampstage_hifi"]);
   assert.equal(image.inputs.reference_assets.ordered, true);
   assert.equal(image.inputs.reference_assets.schema_version, 1);
   assert.equal(image.provider_validation.boundary, "offline_only");

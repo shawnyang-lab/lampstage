@@ -10,7 +10,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { createAndRunGenerationJob } from "@/lib/generation";
 import { prisma } from "@/lib/db";
 import type { AspectRatio, PlatformStyle } from "@/lib/providers/types";
-import { validateImageSelection } from "@/lib/image-models";
+import { publicImageModelId, validateImageSelection } from "@/lib/image-models";
 import { ImageInputError, imageOutputCount, parseImageReferences } from "@/lib/image-reference-contract";
 
 export const runtime = "nodejs";
@@ -116,7 +116,7 @@ export async function POST(req: NextRequest) {
     job_id: result.jobId,
     status: job.status,
     credit_balance: account.credit_balance,
-    image_model: selection.imageModel,
+    image_model: publicImageModelId(selection.imageModel),
     image_count: imageCount ?? 3,
     ...(referenceAssets ? { reference_count: referenceAssets.length } : {}),
   });

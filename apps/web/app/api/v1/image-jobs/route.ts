@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { createAndRunGenerationJob } from "@/lib/generation";
-import { validateImageSelection } from "@/lib/image-models";
+import { publicImageModelId, validateImageSelection } from "@/lib/image-models";
 import { API_KEY_CREDIT_LIMIT_MESSAGE, apiJson, requireApiUser } from "@/lib/public-api";
 import type { AspectRatio, PlatformStyle } from "@/lib/providers/types";
 import { ImageInputError, imageOutputCount, parseImageReferences } from "@/lib/image-reference-contract";
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
     return apiJson({ error: result.reason }, { status });
   }
   const job = await prisma.generationJob.findUniqueOrThrow({ where: { id: result.jobId }, select: { status: true } });
-  return apiJson({ id: result.jobId, job_id: result.jobId, type: "image", status: job.status, image_model: selection.imageModel,
+  return apiJson({ id: result.jobId, job_id: result.jobId, type: "image", status: job.status, image_model: publicImageModelId(selection.imageModel),
     image_count: imageCount ?? 3, ...(selection.imageSize ? { image_size: selection.imageSize } : {}),
     ...(referenceAssets ? { reference_count: referenceAssets.length } : {}) }, { status: 202 });
 }

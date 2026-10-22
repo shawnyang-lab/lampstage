@@ -1,3 +1,4 @@
+import { publicJobText } from "../public-vocabulary";
 export const VIDEO_DRAFT_LIMIT = 10;
 export const VIDEO_ACTIVE_LIMIT = 10;
 export const VIDEO_DRAFT_TTL_SECONDS = 86400;
@@ -115,7 +116,7 @@ export function summarizeVideoJob(job: SummaryJob, hasPermit = false, permits?: 
   const audit = record(data.cancellation) ? data.cancellation : {};
   const reason = job.status === "cancelled" && typeof audit.reason === "string" && ["user_cancelled", "draft_expired", "user_closed"].includes(audit.reason) ? audit.reason as CancellationReason : null;
   const bucket = videoQuotaBucket(job.status);
-  return { id: job.id, title: job.title, status: job.status, stage: job.stage, revision: job.revision,
+  return { id: job.id, title: job.title, status: job.status, stage: publicJobText(job.stage, "stage") ?? "", revision: job.revision,
     ...(record(job.data) && "singleCall" in job.data ? { kind: "single_call" as const } : {}),
     created_at: job.created_at.toISOString(), updated_at: job.updated_at.toISOString(),
     progress_updated_at: record(data.progress) ? iso(data.progress.lastProgressAt) : null,

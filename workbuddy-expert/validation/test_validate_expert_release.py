@@ -287,7 +287,8 @@ class OfflineValidatorTests(unittest.TestCase):
             self.assertNotIn(b"tools/call", call.kwargs["input"])
 
     def test_unknown_version_is_rejected_before_io(self):
-        result, run = self.run_check(expected_version="0.12.0")
+        # 0.12.0 已成为真实版本（S6 供应商隐藏），改用尚不存在的版本号。
+        result, run = self.run_check(expected_version="0.13.0")
         self.assertEqual(result["reason"], "invalid_expected_version")
         run.assert_not_called()
 

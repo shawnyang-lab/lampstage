@@ -8,7 +8,7 @@
 
 ## Creative Expert 候选与历史说明
 
-当前候选为 **0.11.4**：[安装包](releases/lampstage-creative-expert-0.11.4.zip)、[发布说明](releases/lampstage-creative-expert-0.11.4.release.md)、[验证记录](releases/lampstage-creative-expert-0.11.4.validation.json)。明确接收用户选定/明确复用的本地素材与本次产物；记录宿主实际观察、抽帧和裁切能力；按正式图片→端点审阅→单段视频路径验证。离线检查已通过，原生更新与图片/视频效果尚未验收。
+当前候选为 **0.12.0**（2026-10-21，S6 供应商隐藏：去掉包内全部供应商和上游模型名，图片模型改名 `lampstage_standard` / `lampstage_hifi`），见[发布说明](releases/lampstage-creative-expert-0.12.0.release.md)。以下是上一候选 **0.11.4** 的说明：[安装包](releases/lampstage-creative-expert-0.11.4.zip)、[发布说明](releases/lampstage-creative-expert-0.11.4.release.md)、[验证记录](releases/lampstage-creative-expert-0.11.4.validation.json)。明确接收用户选定/明确复用的本地素材与本次产物；记录宿主实际观察、抽帧和裁切能力；按正式图片→端点审阅→单段视频路径验证。离线检查已通过，原生更新与图片/视频效果尚未验收。
 
 `lampstage-creative-expert` is the WorkBuddy Expert package for creating images, recreating reference videos and producing grounded ecommerce content. It uses Lampstage's authenticated API for asset uploads, image jobs and video jobs. Product understanding and ecommerce keyword optimization run in the Expert; provider credentials and paid rendering stay server-side.
 

@@ -30,8 +30,8 @@ export function validateRenderConsent(data: VideoJobData, maxCoins: unknown, quo
   const badCoins = typeof maxCoins !== "number" || !Number.isSafeInteger(maxCoins) || maxCoins <= 0 || maxCoins > 1000000;
   if (badCoins || (estimate !== null && maxCoins < estimate)) {
     return { ok: false as const, reason: estimate === null
-      ? "当前未配置单段报价，请给出 1–1000000 之间的整数 RH 币预算上限。"
-      : `本次预算需至少为 ${estimate} RH 币。` };
+      ? "当前未配置单段报价，请给出 1–1000000 之间的整数预算上限。"
+      : `本次预算需至少为 ${estimate}。` };
   }
   if (remaining.some(s => s.submissionIntentAt || s.buildId)) return { ok: false as const, reason: "项目已有提交记录，请核查原任务，不能重复生成。" };
   return { ok: true as const, estimate, maxCoins, quote, pricingBasis: (quote === null ? "unpriced_technical_cap" : "configured_quote") as PricingBasis,

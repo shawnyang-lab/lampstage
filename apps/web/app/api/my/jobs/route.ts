@@ -7,7 +7,7 @@ import { NextResponse } from "next/server";
 
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { recordedImageModel } from "@/lib/image-models";
+import { recordedPublicImageModel } from "@/lib/image-models";
 import { publicGenerationFailure } from "@/lib/provider-errors";
 
 export async function GET() {
@@ -39,7 +39,7 @@ export async function GET() {
       prompt_text: j.prompt_text,
       platform_style: j.platform_style,
       aspect_ratio: j.aspect_ratio,
-      image_model: recordedImageModel(j.metadata),
+      image_model: recordedPublicImageModel(j.metadata),
       input_image_url: j.uploaded_asset.image_url,
       output_images: j.outputs.map((o) => ({
         id: o.id,

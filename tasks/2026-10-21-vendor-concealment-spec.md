@@ -1,4 +1,4 @@
-[待执行]
+[待验收]
 # SPEC S6：供应商隐藏（RunningHub / OpenLux 藏在 Lampstage Key 后面）
 
 日期：2026-10-21
@@ -90,4 +90,83 @@ RunningHub（视频，AI 应用 API）   OpenLux（图片模型网关）
 
 ## 执行记录
 
-（执行者追加）
+### 2026-10-21 第一轮（Claude）：离线实现
+
+**用户补充（执行中）**：当前版本属于内部测试，暂不对客户输出。所以视频报价这次**不改数字和字段结构**（`max_coins`、`per_segment_coins`、`video_coins` 等保留），只去掉"RH 币"这类供应商字样。报价改成段数还是 Token，等 S4 定价时一起处理。
+
+**做了什么**
+
+1. 新建对外文案表 `lib/public-vocabulary.ts`，包括：
+   - 品牌名：创境·标准画质 / 创境·高保真 / 创境渲染；
+   - 渲染排队、服务未就绪等对外文案；
+   - 供应商词扫描规则 `VENDOR_TERM_PATTERN`；
+   - 读取时转述函数 `publicJobText()`：旧文本按表替换；其他仍含供应商词的整句换成通用说法；"RH 币"去掉单位。数据库里的历史数据不改。
+2. SPEC §1 表中第 1–11 条：
+   - MCP 工具描述（`render_video_job`、`reconcile_video_job`、`create_image_job`）已去掉 Hypit / RunningHub。
+   - render 路由：错误码 `hypit_worker_unavailable` 改为 `render_worker_unavailable`，排队阶段改为"等待创境渲染"。已确认专家包和测试都没有按这个错误码的值做判断。
+   - `lib/video/http.ts`、`processor.ts`、`sixref-processor.ts` 中的"RunningHub 01 / Minimax H3 account01 / 六图 account01"文案都改成从文案表取。
+   - 单次视频调用的 `provider_receipt` 只返回 `{ submitted_at }`。供应商任务号 `provider_task_id` 仍保存在服务器内部，用于对账。
+   - 视频任务的 `stage` / `error` 在 4 个对外读取点统一经 `publicJobText` 转述：`/api/v1/jobs/:id`、`jobView`、`summarizeVideoJob`、`callView`。
+   - `capabilities`：去掉 `api_model`（上游模型名）；OpenLux 字样改成中性说法；`provider_default_when_omitted` 改为 `default_when_omitted`。
+   - 图片失败原因 `publicGenerationFailure`：含供应商词、URL 或原始 JSON/HTML 的，换成"图片生成未完成，请稍后重试。"。完整原文仍保存在数据库，只有后台能看到。
+   - 预算提示里的"RH 币"去掉单位。
+3. 模型改名与兼容：
+   - `IMAGE_MODELS` 新增 `publicId`（`lampstage_standard` / `lampstage_hifi`），`name` 改为品牌名。
+   - 内部 id（`nano_banana_21` / `image_25`）不变：数据库元数据、供应商适配器、Agent 会话都继续用它。
+   - `validateImageSelection` 和 MCP 参数校验同时接受新旧两种 id。
+   - 所有对外响应只回显新 id：`image-jobs` POST、`generation/jobs` POST/GET、`my/jobs`、`v1/jobs/:id`、`account/usage`。
+   - `capabilities` 新增 `legacy_model_ids: { accepted_until: "2026-12-20" }`。这里不点名旧 id，因为旧 id 本身就是上游模型名。
+4. 专家包 0.12.0：
+   - 9 个文件中的供应商词全部清除。桥接脚本的模型 enum 改为新 id，握手版本改为 0.12.0。
+   - 离线校验器 `validate_expert_release.py` 增加 0.12.0 版本支持，另有 1 个校验器测试的"不存在版本"示例从 0.12.0 改为 0.13.0。
+   - 打包后生成 ZIP、manifest、sha256、validation.json 和发布说明。
+   - 发布导航已更新：0.11.4 标为旧版，本地试用 0.1.x 标为"仅限内部"。
+5. 自动检查 `scripts/tests/vendor-concealment.test.ts`，共 9 项：
+   - 扫描规则自检；
+   - MCP 工具定义、`capabilities` 完整响应、对外文案表、单次调用视图、历史文本转述、图片失败原因；
+   - 专家包目录扫描（排除 `tests/`、`avatars/`）；
+   - 旧 id 兼容：模拟旧专家包通过 MCP 用旧 id 下单。
+
+**改了哪些文件**
+
+- 网站代码，新增 1 个：`lib/public-vocabulary.ts`。
+- 网站代码，修改 19 个：
+  - `lib/`：`image-models.ts`、`mcp-tools.ts`、`provider-errors.ts`、`providers/index.ts`、`billing/usage.ts`、`video-calls/service.ts`、`video/{consent,http,job-lifecycle,processor,repository,sixref-processor}.ts`；
+  - 路由：`app/api/v1/{capabilities,image-jobs,jobs/[id],video-jobs/[id]/render}/route.ts`、`app/api/generation/jobs/route.ts`、`app/api/generation/jobs/[id]/route.ts`、`app/api/my/jobs/route.ts`。
+- 测试，新增 1 个：`apps/web/scripts/tests/vendor-concealment.test.ts`。
+- 测试，修改 4 个：
+  - `image-model-selection.test.ts`、`image-reference-mcp.test.ts`：断言改为新的对外名称；
+  - `scripts/tests/image-expert-bridge.test.mjs`、`local-upload-connector-expert.test.mjs`：模型名和握手版本改为新值。
+- 专家包与发布物：
+  - 源码 9 个文件；
+  - `validate_expert_release.py`、`validation/test_validate_expert_release.py`；
+  - `releases/lampstage-creative-expert-0.12.0.{zip,manifest.json,sha256,validation.json,release.md}`；
+  - `releases/README.md`、`workbuddy-expert/README.md`。
+
+**验证**（在 Linux 副本上进行：HEAD 加上本次改动的文件，与 HEAD 基线逐项对比）
+
+- `tsc --noEmit`：55 个错误，和基线完全相同，涉及的文件一致，本次改动没有新增错误。这 55 个都来自副本缺 playwright 和 tailwind 依赖。
+- 网站 tsx 测试，全部 142 个文件：
+  - 基线 910 通过 / 35 失败；改动后 919 通过 / 35 失败。
+  - 多出的 9 个通过就是新增的 `vendor-concealment`。其余每个测试文件的通过数和失败数都和基线一致。
+  - 35 个失败都是既有噪声：需要 Postgres 或浏览器运行环境，以及 `mcp` / `character-library-mcp` 的工具数量断言（26 对 27）。
+- `vendor-concealment.test.ts`：9/9 通过。
+- 专家包 Node 测试，10 个文件：每个文件和基线一致，共 94 通过 / 1 失败。
+  - 那 1 个失败是 `image-expert-bridge` 的 schema 对比，基线里也失败。原因是桥接脚本从未加入 `image_size` 参数，属于既有问题，本次没有处理。
+- 离线校验器：45/45 通过。0.12.0 ZIP 校验结果为 `verified`（握手 0.12.0，28 / 2 工具），ZIP 内供应商词 0 命中。
+- 冻结旧包 0.11.0–0.11.4 和本地试用 0.1.7：SHA-256 与改动前一致。
+
+**未做与限制**
+
+- **SPEC §5 第 2 条"用测试 Key 真实调用线上接口"没有做。** 这一步要等 WorkBuddy 按发布手册把本次改动部署上线后才能做。本轮只有离线验证，不能当作线上验收。
+- 视频报价的字段名和数字没改，原因见上方用户补充。
+- 后台 `/admin` 仍显示供应商名（只有运营能看到），不在范围内。
+- 内部标识符没改，按 SPEC §3：`hypit-runner.ts`、`runninghub.account01` 账号标识、`OPENLUX_API_KEY` 等。
+- 本地试用专家 0.1.x 的内容没改，只在导航里标为"仅限内部"。
+- 桥接脚本缺少 `image_size` 参数，这是既有问题，不在本 SPEC 范围内。
+
+**上线顺序提醒**：先部署服务器，再分发 0.12.0 专家包。0.12.0 用的是新模型名，旧服务器不认识；旧包在新服务器上可以继续用到 2026-12-20。
+
+**用于复刻目的触碰 Hypit 源码：否。** 没有读取 `vendor/hypit/**` 下的任何文件。
+
+**未 commit、未 push、未部署，没有执行迁移，没有读取密钥，没有付费调用。** 工作区里另有别人同时进行的页面和样式改动（账号页、首页、`globals.css` 等，S5 视觉方向），本次没有碰。

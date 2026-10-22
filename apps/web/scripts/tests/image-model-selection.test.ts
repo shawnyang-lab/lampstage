@@ -26,11 +26,12 @@ test("public names, IDs, default, validation, and historical metadata are exact"
   assert.equal(NANO_21_ENDPOINT, "https://api.openlux.ai/v1beta/models/gemini-nano-banana-2.1:generateContent");
   assert.equal(IMAGE_25_ENDPOINT, "https://api.openlux.ai/v1/images/edits");
   assert.deepEqual(IMAGE_MODELS, [
-    { id: "nano_banana_21", name: "nano banana 2.1", apiModel: "gemini-nano-banana-2.1", maxReferences: 6 },
-    { id: "image_25", name: "image 2.5", apiModel: "gpt-image-2-c", maxReferences: 6 },
+    { id: "nano_banana_21", publicId: "lampstage_standard", name: "创境·标准画质", apiModel: "gemini-nano-banana-2.1", maxReferences: 6 },
+    { id: "image_25", publicId: "lampstage_hifi", name: "创境·高保真", apiModel: "gpt-image-2-c", maxReferences: 6 },
   ]);
   assert.equal(APP_MAX_IMAGE_REFERENCES, 6);
-  assert.equal(DEFAULT_IMAGE_MODEL, "nano_banana_21");
+  // S6：对外默认是平台名；内部默认仍是原适配器。
+  assert.equal(DEFAULT_IMAGE_MODEL, "lampstage_standard");
   assert.equal(getImageModel("image_25").apiModel, "gpt-image-2-c");
   assert.equal(isImageModelId("gpt-image-2-c"), false);
   assert.deepEqual(validateImageSelection(undefined, "1_1"), { ok: true, imageModel: "nano_banana_21" });

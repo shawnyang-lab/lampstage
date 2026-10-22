@@ -4,7 +4,7 @@ import { videoMaintenanceReason } from "@/lib/video/control";
 import { VIDEO_MAX_SECONDS, VIDEO_MIN_SECONDS } from "@/lib/video/types";
 import { DIRECT_REFERENCE_CAPABILITY } from "@/lib/video/reference-inputs";
 import { VIDEO_DRAFT_LIMIT, VIDEO_ACTIVE_LIMIT, VIDEO_DRAFT_TTL_SECONDS, VIDEO_TERMINAL_STATUSES } from "@/lib/video/job-lifecycle";
-import { IMAGE_MODELS, DEFAULT_IMAGE_MODEL } from "@/lib/image-models";
+import { IMAGE_MODELS, DEFAULT_IMAGE_MODEL, LEGACY_IMAGE_MODEL_IDS_ACCEPTED_UNTIL } from "@/lib/image-models";
 import { IMAGE_REFERENCE_ROLES, IMAGE_REFERENCE_LIMIT } from "@/lib/image-reference-contract";
 
 const corsHeaders = {
@@ -32,15 +32,17 @@ export function GET() {
       { id: "image.generate", kind: "async_job", status: "available", description: "Generate product or campaign images from one asset or ordered references and instructions. image_count requests output images independently of the number of input references.",
         limits: { max_reference_images: IMAGE_REFERENCE_LIMIT, max_output_images: 4, supported_aspect_ratios: ["1_1"] },
         default_model: DEFAULT_IMAGE_MODEL,
-        models: IMAGE_MODELS.map(model => ({ id: model.id, name: model.name, api_model: model.apiModel, max_reference_images: model.maxReferences, reference_limit_basis: "application_policy" })),
+        models: IMAGE_MODELS.map(model => ({ id: model.publicId, name: model.name, max_reference_images: model.maxReferences, reference_limit_basis: "application_policy" })),
+        // 旧 id 兼容期内仍可提交，响应只回显新 id。不点名旧 id：它们本身就是上游模型名。
+        legacy_model_ids: { accepted: true, accepted_until: LEGACY_IMAGE_MODEL_IDS_ACCEPTED_UNTIL, applies_to: "expert_package_0.11_and_earlier", response_echo: "current_id_only" },
         inputs: { reference_assets: { schema_version: 1, ordered: true, min_items: 1, max_items: IMAGE_REFERENCE_LIMIT,
           roles: IMAGE_REFERENCE_ROLES, required_fields: ["asset_id", "role", "label"],
           optional_character_binding: { fields: ["character_version_id", "image_index"], must_be_paired: true, role: "character" },
           exclusive_with: ["asset_id", "uploaded_asset_id"] }, image_count: { meaning: "requested_outputs", min: 1, max: 4 },
-          image_size: { enum: ["2K"], supported_models: ["nano_banana_21"], provider_default_when_omitted: "1K", validation: "documented_not_live_verified", output_acceptance: "measure_original_pixels_without_upscale" } },
-        provider_validation: { boundary: "offline_only", multi_reference_wire_forms_tested: ["nano_banana_21", "image_25"],
-          previously_observed_reference_counts: { nano_banana_21: 2, image_25: 1 },
-          gateway_acceptance: "OpenLux aliases at four and six references have not been live verified. Previously observed counts do not establish upstream limits." } },
+          image_size: { enum: ["2K"], supported_models: ["lampstage_standard"], default_when_omitted: "1K", validation: "documented_not_live_verified", output_acceptance: "measure_original_pixels_without_upscale" } },
+        provider_validation: { boundary: "offline_only", multi_reference_wire_forms_tested: ["lampstage_standard", "lampstage_hifi"],
+          previously_observed_reference_counts: { lampstage_standard: 2, lampstage_hifi: 1 },
+          gateway_acceptance: "Four and six references have not been live verified for either model. Previously observed counts do not establish service limits." } },
       {
         id: "video.replicate",
         kind: "async_job",

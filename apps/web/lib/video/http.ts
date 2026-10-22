@@ -3,6 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { privateStorageReady } from "./storage";
 import { videoMaintenanceReason, videoWorkerPaused } from "./control";
+import { PUBLIC_TEXT } from "../public-vocabulary";
 import { VIDEO_MAX_BYTES, VIDEO_MAX_SECONDS, VIDEO_MIN_SECONDS, segmentCoinQuote, type VideoCapabilities, type VideoGenerationMode } from "./types";
 
 export class VideoHttpError extends Error {
@@ -38,7 +39,7 @@ export async function requireVideoWorker(video = false, requireImages = true, mo
   if (!worker) throw new VideoHttpError(503, "视频处理服务尚未启动，暂时无法提交。");
   if (mode === "six_references" && !worker.sixref_ready) throw new VideoHttpError(503, "六图视频处理服务尚未就绪。");
   if (requireImages && !worker.image_ready) throw new VideoHttpError(503, "原有图片生成工具尚未就绪。");
-  if (video && !(mode === "six_references" ? worker.sixref_ready : worker.video_ready)) throw new VideoHttpError(503, "RunningHub 01 视频服务尚未就绪。");
+  if (video && !(mode === "six_references" ? worker.sixref_ready : worker.video_ready)) throw new VideoHttpError(503, PUBLIC_TEXT.renderServiceNotReady);
 }
 export async function videoCapabilities(): Promise<VideoCapabilities> {
   const maintenance = videoMaintenanceReason();
@@ -63,7 +64,7 @@ export async function videoCapabilities(): Promise<VideoCapabilities> {
   // 但 pricing_basis 会如实告诉调用方"这次没有已定价报价"。
   result.ready = !paused && result.database_ready && result.storage_ready && result.worker_ready && result.image_ready && result.video_ready;
   result.reason ??= paused ? maintenance
-    : !result.storage_ready ? "私有视频存储尚未配置。" : !result.worker_ready ? "视频处理服务尚未启动。" : !result.image_ready ? "图片生成工具尚未就绪。" : !result.video_ready ? "RunningHub 01 视频连接待配置。" : null;
+    : !result.storage_ready ? "私有视频存储尚未配置。" : !result.worker_ready ? "视频处理服务尚未启动。" : !result.image_ready ? "图片生成工具尚未就绪。" : !result.video_ready ? PUBLIC_TEXT.renderServiceNotConfigured : null;
   return result;
 }
 export async function videoRoute(action: () => Promise<Response>): Promise<Response> {

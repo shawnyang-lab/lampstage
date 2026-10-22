@@ -7,10 +7,11 @@ import { isVideoPreparation, segmentCoinQuote, videoData } from "@/lib/video/typ
 import { checkReviewToken, validateRenderConsent } from "@/lib/video/consent";
 import { reviewToken } from "@/lib/video/review-token";
 import { generationMode } from "@/lib/video/reference-inputs";
+import { PUBLIC_TEXT, publicJobText } from "@/lib/public-vocabulary";
 
 export const runtime = "nodejs";
 
-/** Submit the reviewed reference frames to the Hypit/RunningHub H3 worker. */
+/** Submit the reviewed reference frames to the platform render worker. */
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const auth = await requireApiUser(request);
   if ("response" in auth) return auth.response;
@@ -34,14 +35,15 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
   try {
     await requireVideoWorker(true, generationMode(data) === "legacy_frames", generationMode(data));
   } catch (error) {
-    return apiJson({ error: "hypit_worker_unavailable", message: error instanceof Error ? error.message : "Hypit 视频处理服务尚未启动。" }, { status: 503 });
+    // 错误码改为平台中性名；旧码 hypit_worker_unavailable 未被已发专家包按值判断（只看 503）。
+    return apiJson({ error: "render_worker_unavailable", message: publicJobText(error instanceof Error ? error.message : null) ?? PUBLIC_TEXT.renderServiceUnavailable }, { status: 503 });
   }
   data.renderConsent = { at: new Date().toISOString(), maxCoins: consent.maxCoins, estimatedCoins: consent.estimate, perSegmentCoins: consent.quote,
     pricingBasis: consent.pricingBasis, segmentIndices: consent.segmentIndices,
     ...(consent.referenceDigest ? { referenceDigest: consent.referenceDigest } : {}) };
   const claimed = await prisma.videoJob.updateMany({
     where: { id: job.id, user_id: auth.auth.user.id, status: "review", revision: job.revision },
-    data: { status: "queued", phase: "render", stage: "等待 Hypit / RunningHub Minimax H3 生成", data: data as object, error: null, revision: { increment: 1 } },
+    data: { status: "queued", phase: "render", stage: PUBLIC_TEXT.renderQueued, data: data as object, error: null, revision: { increment: 1 } },
   });
   if (claimed.count !== 1) return apiJson({ error: "job_state_changed" }, { status: 409 });
   return apiJson({ id: job.id, job_id: job.id, status: "queued", phase: "render", estimated_coins: consent.estimate, pricing_basis: consent.pricingBasis }, { status: 202 });

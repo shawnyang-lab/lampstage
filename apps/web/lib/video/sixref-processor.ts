@@ -11,6 +11,7 @@ import { sixRefRunner, SubmissionUnknownError } from "./hypit-runner";
 import { inspectSource, VideoPipelineError } from "./media";
 import { heartbeatLease, LeaseLostError, patchJob, releaseJob } from "./repository";
 import { privateDownloadTo, privateUploadFile, privateWrite } from "./storage";
+import { PUBLIC_TEXT } from "../public-vocabulary";
 import { isVideoPreparation, segmentCoinQuote, videoData, type VideoJobData, type VideoSegment } from "./types";
 import { snapshotReferenceImages } from "./reference-inputs";
 import { assertSixStartStatePlan, effectiveSixReferences, readySixSegments, sixPlanDigest, sixSegmentDirection, validateSemanticWindows, SixReferencePlanError } from "./six-reference-plan";
@@ -155,7 +156,7 @@ export async function processSixRefVideoJob(initial: VideoJob, workerId: string,
     const reconcile = job.phase === "reconcile";
     if (!reconcile && job.phase !== "render") throw new VideoPipelineError("任务阶段无效。");
     if (!reconcile) verifySixConsent(data, segmentCoinQuote("six_references"));
-    if (!(await sixRefRunner.runnerReadiness()).ready) throw new VideoPipelineError("六图 account01 工作环境尚未就绪。");
+    if (!(await sixRefRunner.runnerReadiness()).ready) throw new VideoPipelineError(PUBLIC_TEXT.renderRuntimeNotReady);
     const segmentWorkspace = (s: VideoSegment) => path.join(workspace, `segment-${s.index}`, `attempt-${s.attempt ?? 0}`);
     if (reconcile) {
       for (const s of data.segments) if (!s.candidateKey && !s.terminalFailure && (s.buildId || s.submissionIntentAt)) {

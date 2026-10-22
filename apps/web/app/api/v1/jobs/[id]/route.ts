@@ -5,7 +5,7 @@ import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { apiJson, requireApiUser } from "@/lib/public-api";
 import { isProviderMigrationError, publicGenerationFailure } from "@/lib/provider-errors";
-import { recordedImageModel } from "@/lib/image-models";
+import { recordedPublicImageModel } from "@/lib/image-models";
 import { recordedImageInputs } from "@/lib/image-reference-contract";
 import { recordedImageDiagnostics } from "@/lib/providers/image-diagnostics";
 import { privateMediaUrl } from "@/lib/video/storage";
@@ -15,6 +15,7 @@ import { reviewToken } from "@/lib/video/review-token";
 import { isSingleCallJob } from "@/lib/video-calls/contract";
 import { callView } from "@/lib/video-calls/service";
 import { imageUsageMetadata } from "@/lib/billing/usage";
+import { publicJobText } from "@/lib/public-vocabulary";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -31,7 +32,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     stage: imageJob.stage_hint,
     error: publicGenerationFailure(imageJob.failure_reason),
     error_code: isProviderMigrationError(imageJob.failure_reason) ? "provider_migration_required" : null,
-    image_model: recordedImageModel(imageJob.metadata),
+    image_model: recordedPublicImageModel(imageJob.metadata),
     billing: imageUsageMetadata(imageJob.metadata).billing,
     ...recordedImageInputs(imageJob.metadata),
     ...recordedImageDiagnostics(imageJob.metadata),
@@ -72,10 +73,10 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     candidate_url: segment.candidateKey ? await privateMediaUrl(segment.candidateKey, "video/mp4", `${videoJob.id}-${segment.index}.mp4`) : null,
   })));
   return apiJson({
-    id: videoJob.id, type: "video", status: videoJob.status, stage: videoJob.stage,
+    id: videoJob.id, type: "video", status: videoJob.status, stage: publicJobText(videoJob.stage, "stage"),
     generation_mode: mode, reference_assets: references, source_duration: data.sourceDuration ?? null,
     references_ready: mode !== "legacy_frames" ? preparedReferencesReady(data) : data.segments.length > 0 && data.segments.every(s => s.openingKey && s.endingKey && s.clipKey),
-    phase: isVideoPreparation(videoJob.phase) ? "prepare" : videoJob.phase, error: videoJob.error, output_url: outputUrl, output_sha256: data.outputSha256 ?? null, output_media: data.outputMedia ?? null, segments,
+    phase: isVideoPreparation(videoJob.phase) ? "prepare" : videoJob.phase, error: publicJobText(videoJob.error), output_url: outputUrl, output_sha256: data.outputSha256 ?? null, output_media: data.outputMedia ?? null, segments,
     estimate: { segments: data.segments.length, image_calls: data.imageCalls, video_coins: quote === null ? null : data.segments.length ? quote * (mode === "six_references" ? readySixSegments(data).length : data.segments.filter(s => !s.candidateKey).length) : null },
     workflow_profile: data.workflowProfile ?? null,
     ready_segment_indices: mode === "six_references" ? readySixSegments(data).map(s => s.index) : data.segments.filter(s => !s.candidateKey).map(s => s.index),

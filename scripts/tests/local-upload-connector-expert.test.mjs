@@ -97,12 +97,12 @@ function multipartFile(request) {
 test('local connector exposes exactly two tools while default catalog retains 28', async t => {
   const local = await fixture(t);
   const init = (await local.rpc('initialize', {})).result;
-  assert.deepEqual(init.serverInfo, { name: 'lampstage-local-upload', version: '0.11.4' });
+  assert.deepEqual(init.serverInfo, { name: 'lampstage-local-upload', version: '0.12.0' });
   const listed = (await local.rpc('tools/list', {})).result.tools;
   assert.deepEqual(listed.map(tool => tool.name), ['upload_local_asset', 'check_local_upload_connection']);
   assert.deepEqual(listed[1].inputSchema, { type: 'object', properties: {}, additionalProperties: false });
   const regular = await fixture(t, { local: false });
-  assert.deepEqual((await regular.rpc('initialize', {})).result.serverInfo, { name: 'lampstage-http', version: '0.11.4' });
+  assert.deepEqual((await regular.rpc('initialize', {})).result.serverInfo, { name: 'lampstage-http', version: '0.12.0' });
   assert.equal((await regular.rpc('tools/list', {})).result.tools.length, 28);
 });
 

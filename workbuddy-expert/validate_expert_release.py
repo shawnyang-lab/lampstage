@@ -118,7 +118,7 @@ def check_registration(source: Path, paths: set[str], version: str) -> None:
     require(isinstance(plugin, dict) and plugin.get("name") == NAME and plugin.get("version") == version, "invalid_registration")
     require(plugin.get("dependencies", {}).get("mcpServers") == "./.mcp.json", "invalid_registration")
     require(isinstance(mcp, dict) and isinstance(mcp.get("mcpServers"), dict) and "lampstage" in mcp["mcpServers"], "invalid_registration")
-    if version in ("0.11.0", "0.11.1", "0.11.2", "0.11.3", "0.11.4"):
+    if version in ("0.11.0", "0.11.1", "0.11.2", "0.11.3", "0.11.4", "0.12.0"):
         servers = mcp["mcpServers"]
         require(set(servers) == {"lampstage", "lampstage-local-upload"}, "invalid_registration")
         require(isinstance(servers["lampstage"], dict)
@@ -176,7 +176,7 @@ def validate(archive: Path, source: Path, manifest: Path, expected_sha256: str,
     try:
         archive, source, manifest = Path(archive), Path(source), Path(manifest)
         require(isinstance(expected_sha256, str) and bool(HEX.fullmatch(expected_sha256)), "invalid_expected_sha256")
-        require(expected_version in ("0.10.1", "0.11.0", "0.11.1", "0.11.2", "0.11.3", "0.11.4"), "invalid_expected_version")
+        require(expected_version in ("0.10.1", "0.11.0", "0.11.1", "0.11.2", "0.11.3", "0.11.4", "0.12.0"), "invalid_expected_version")
         spec = read_json(manifest, MAX_MANIFEST)
         require(isinstance(spec, dict) and spec.get("version") == expected_version and spec.get("archive") == archive.name, "invalid_manifest")
         require(isinstance(spec.get("sha256"), str) and bool(HEX.fullmatch(spec["sha256"])) and spec["sha256"].lower() == expected_sha256.lower(), "hash_mismatch")
@@ -214,13 +214,13 @@ def validate(archive: Path, source: Path, manifest: Path, expected_sha256: str,
             require(seen == set(expected), "archive_mismatch")
         selected = Path(node) if node is not None else Path(shutil.which("node") or "")
         check_node(selected, source, expected_version)
-        if expected_version in ("0.11.0", "0.11.1", "0.11.2", "0.11.3", "0.11.4"):
+        if expected_version in ("0.11.0", "0.11.1", "0.11.2", "0.11.3", "0.11.4", "0.12.0"):
             check_node(selected, source, expected_version, local_upload_only=True)
         result = {"status": "verified", "installed": False, "version": expected_version,
                 "entry_count": count, "sha256": actual_sha, "tool_count": len(EXPECTED_TOOLS),
                 "handshake": "local_bundled_bridge_only", "online_verified": False,
                 "workbuddy_import_verified": False}
-        if expected_version in ("0.11.0", "0.11.1", "0.11.2", "0.11.3", "0.11.4"):
+        if expected_version in ("0.11.0", "0.11.1", "0.11.2", "0.11.3", "0.11.4", "0.12.0"):
             result.update(local_upload_tool_count=len(LOCAL_UPLOAD_TOOLS),
                           declared_connection_count=2, declared_combined_tool_count=29,
                           declared_remote_tool_count=27, remote_live_verified=False,

@@ -6,19 +6,19 @@ import { privateStorageReady } from "../video/storage";
 import { videoData, VIDEO_JOB_LIMIT } from "../video/types";
 import { callIdentity, callBillingPolicy, inputDigest, isSingleCallJob, VideoCallError, type CallInput, type SingleCall } from "./contract";
 import { inspectCallAssets } from "./assets";
+import { publicJobText } from "../public-vocabulary";
 
 export function callView(job: VideoJob) {
   const call = videoData(job.data).singleCall;
   if (!call || call.version !== 1 || call.kind !== "single_call") throw new VideoCallError("not_found", 404);
-  return { id: job.id, kind: "single_call", request_id: call.request_id, status: job.status, stage: job.stage, error: job.error,
+  return { id: job.id, kind: "single_call", request_id: call.request_id, status: job.status, stage: publicJobText(job.stage, "stage"), error: publicJobText(job.error),
     created_at: job.created_at.toISOString(), updated_at: job.updated_at.toISOString(),
     quote: { credits: call.quote_credits, unit: "platform_credits", billing_mode: call.billing.mode },
     billing: { charged_credits: call.billing.charged_credits, refunded_credits: call.billing.refunded_credits,
       debit_id: call.billing.debit_id ?? null, refund_id: call.billing.refund_id ?? null,
       supplier_cost: null, supplier_cost_status: "unknown" },
-    provider_receipt: { supplier: "runninghub",
-      task_id: call.provider_task_id && /^[A-Za-z0-9_-]{1,128}$/.test(call.provider_task_id) ? call.provider_task_id : null,
-      submitted_at: call.submission_intent_at ?? null },
+    // S6：不对外暴露供应商名和供应商任务号；provider_task_id 仍保存在服务器内部用于对账。
+    provider_receipt: { submitted_at: call.submission_intent_at ?? null },
     motion_asset: { asset_id: call.motion.asset_id, sha256: call.motion.sha256 },
     reference_assets: call.references.map((r, i) => ({ picture: i + 1, asset_id: r.asset_id, role: r.role, label: r.label, sha256: r.sha256 })),
     output_url: call.output ? `/api/v1/video-calls/${encodeURIComponent(job.id)}/output` : null,

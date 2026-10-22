@@ -6,8 +6,11 @@
 
 | 用途 | 归档与说明 | 已核边界 |
 | --- | --- | --- |
-| 在 WorkBuddy 本地准备素材、抽帧/编排/后期，调用 Lampstage 模型 API | **本地视频试用 0.1.7**：[ZIP](lampstage-local-video-trial-0.1.7.zip)、[SHA256](lampstage-local-video-trial-0.1.7.sha256)、[文件清单](lampstage-local-video-trial-0.1.7.manifest.json)、[其他电脑安装步骤](其他电脑安装步骤-本地视频试用0.1.7.md) | 2026-10-19 本机实核专家与工具均 0.1.7、认证成功；52 项 Node、9 项包测试及类型检查为当次结果。目标粉花视频仍未通过，不等于内容交付完成 |
-| 使用 Creative Expert 的平台工作流 | **Creative 0.11.4 候选**：[ZIP](lampstage-creative-expert-0.11.4.zip)、[发布说明](lampstage-creative-expert-0.11.4.release.md)、[验证记录](lampstage-creative-expert-0.11.4.validation.json) | 该候选离线检查与实际宿主/内容验收分别记录；不要套用本地试用 0.1.7 的验证结果 |
+> **2026-10-21 更新（S6 供应商隐藏）**：Creative Expert 当前候选改为 **0.12.0**，包内不再出现任何供应商或上游模型名，图片模型改用 `lampstage_standard`（创境·标准画质）/ `lampstage_hifi`（创境·高保真）。0.11.4 及更早为**旧版**，服务器对旧模型名兼容到 2026-12-20。本地视频试用 0.1.x **仅限内部和少量可信用户**，不对外分发；S3 去 Hypit 完成后由平台版替代。
+
+| 在 WorkBuddy 本地准备素材、抽帧/编排/后期，调用 Lampstage 模型 API（**仅限内部**） | **本地视频试用 0.1.7**：[ZIP](lampstage-local-video-trial-0.1.7.zip)、[SHA256](lampstage-local-video-trial-0.1.7.sha256)、[文件清单](lampstage-local-video-trial-0.1.7.manifest.json)、[其他电脑安装步骤](其他电脑安装步骤-本地视频试用0.1.7.md) | 2026-10-19 本机实核专家与工具均 0.1.7、认证成功；52 项 Node、9 项包测试及类型检查为当次结果。目标粉花视频仍未通过，不等于内容交付完成 |
+| 使用 Creative Expert 的平台工作流 | **Creative 0.12.0 候选**：[ZIP](lampstage-creative-expert-0.12.0.zip)、[发布说明](lampstage-creative-expert-0.12.0.release.md)、[验证记录](lampstage-creative-expert-0.12.0.validation.json) | 离线校验通过；需配合含 S6 改动的服务器版本使用（新模型名要服务器先上线才认）。宿主安装与实际生成未验收 |
+| （旧版）Creative 0.11.4 | [ZIP](lampstage-creative-expert-0.11.4.zip)、[发布说明](lampstage-creative-expert-0.11.4.release.md) | 旧版，包内含供应商名，不再对外分发；冻结字节不变 |
 
 ## 本地试用包在其他电脑怎么用
 
