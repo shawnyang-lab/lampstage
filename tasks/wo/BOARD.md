@@ -4,12 +4,13 @@
 
 | 工单 | 目标 | 风险 | 状态 | 尝试次数 | 备注 |
 | --- | --- | --- | --- | --- | --- |
-| [WO-001](WO-001.md) | 桥接脚本补 `image_size`（试点单，用来摸清执行模型的水平） | 低 | 待派 | 0 | 前置条件：S6 已提交到 master |
+| [WO-001](WO-001.md) | 桥接脚本补 `image_size`（试点单，用来摸清执行模型的水平） | 低 | 执行中（第 2 次派） | 1 | 第 1 次正确停手：WorkBuddy 禁读 `.git/`、`scripts/`，流程已改为草稿副本放在仓库内 `wo-drafts/`、由统管代提交。见 [报告](WO-001.report-attempt1.md) |
 
 ## 统管验收流程
 
+0. 派单前：统管运行 `node scripts/wo.mjs start WO-xxx`，开出草稿副本 `wo-drafts/WO-xxx/`。
 1. 用户转达执行者回复"WO-xxx 完成"。
-2. 统管在主仓库运行 `node scripts/wo.mjs check WO-xxx`，以自己重跑的结果为准，不采信执行者贴的输出。
+2. 统管在主仓库运行 `node scripts/wo.mjs check WO-xxx --autocommit`（把执行者的改动代为提交，再做验收），以自己重跑的结果为准，不采信执行者贴的输出。
 3. 按风险等级决定看多少：
    - 低风险：PASS 即可。
    - 中风险：再看改动摘要（`git diff master...wo/WO-xxx --stat`，再看关键文件）。

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // 工单（Work Order）工具：给执行 agent 开草稿副本、自动验收、回退。只用 Node 内置模块。
 //
-//   node scripts/wo.mjs start  WO-001   执行者：从 master 开草稿副本 ../lamp-wo/WO-001（分支 wo/WO-001）
-//   node scripts/wo.mjs check  WO-001   执行者/统管：在草稿副本里自动验收，输出 PASS / FAIL
+//   node scripts/wo.mjs start  WO-001   统管：从 master 开草稿副本 wo-drafts/WO-001（分支 wo/WO-001）
+//   node scripts/wo.mjs check  WO-001 [--autocommit]   统管：自动验收，输出 PASS / FAIL
+//        --autocommit：执行者无法使用 git 时（WorkBuddy 安全规则禁读 .git），由统管把草稿里的改动代为提交后再验收
 //   node scripts/wo.mjs status WO-001   查看草稿副本位置、分支、提交和改动文件
 //   node scripts/wo.mjs discard WO-001  仅统管：整本扔掉草稿副本和分支（回退）
 //
@@ -12,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, symlinkSync, rmSync
 import { createHash } from "node:crypto";
 import path from "node:path";
 
-const [, , command, id] = process.argv;
+const [, , command, id, ...flags] = process.argv;
 const ID = /^WO-\d{3}[a-z]?$/;
 const fail = (message) => { console.error(`\n✖ ${message}`); process.exit(2); };
 if (!["start", "check", "status", "discard"].includes(command) || !ID.test(id ?? "")) {
@@ -27,7 +28,8 @@ function git(args, cwd = process.cwd(), allowFail = false) {
 // 主仓库根目录（不论当前在主仓库还是草稿副本里）
 const commonDir = path.resolve(git(["rev-parse", "--git-common-dir"]));
 const MAIN = path.dirname(commonDir);
-const WORKTREE = path.resolve(MAIN, "..", "lamp-wo", id);
+// 草稿副本放在仓库内（已 gitignore）：执行者的工作区通常只到仓库根目录。
+const WORKTREE = path.join(MAIN, "wo-drafts", id);
 const STATE_DIR = path.join(MAIN, ".codex-tmp", "wo");
 const STATE = path.join(STATE_DIR, `${id}.json`);
 
@@ -76,14 +78,16 @@ if (command === "start") {
   mkdirSync(path.dirname(WORKTREE), { recursive: true });
   const existing = git(["rev-parse", "--verify", "--quiet", BRANCH], MAIN, true);
   git(existing ? ["worktree", "add", WORKTREE, BRANCH] : ["worktree", "add", "-b", BRANCH, WORKTREE, base], MAIN);
-  linkNodeModules(WORKTREE);
+  // 不建 node_modules 链接：统管沙箱建的链接在 Windows 上无效。工单的执行者检查只用 Node 内置模块。
   mkdirSync(STATE_DIR, { recursive: true });
   writeFileSync(STATE, JSON.stringify({ id, branch: BRANCH, base, worktree: WORKTREE, spec_sha256: opened.sha256, started_at: new Date().toISOString() }, null, 2));
-  console.log(`✔ 已创建草稿副本\n  目录：${WORKTREE}\n  分支：${BRANCH}（起点 master ${base.slice(0, 7)}）\n\n下一步：进入上面的目录改代码、跑测试、commit。\n验收时回到主仓库目录运行：node scripts/wo.mjs check ${id}`);
+  console.log(`✔ 已创建草稿副本\n  目录：${WORKTREE}\n  分支：${BRANCH}（起点 master ${base.slice(0, 7)}）\n\n执行者只在 wo-drafts/${id}/ 里改文件；验收由统管运行：node scripts/wo.mjs check ${id} --autocommit`);
   process.exit(0);
 }
 
 if (!existsSync(STATE)) fail(`没有 ${id} 的开单记录。先运行：node scripts/wo.mjs start ${id}`);
+// 统管的沙箱每次会话路径可能不同，草稿副本里的 git 指针会失效；每次先修复。
+if (existsSync(WORKTREE)) git(["worktree", "repair", WORKTREE], MAIN, true);
 const state = JSON.parse(readFileSync(STATE, "utf8"));
 
 if (command === "discard") {
@@ -98,6 +102,14 @@ if (command === "discard") {
 }
 
 if (!existsSync(WORKTREE)) fail(`草稿副本不存在：${WORKTREE}`);
+if (command === "check" && flags.includes("--autocommit")) {
+  const pending = (git(["status", "--porcelain", "--untracked-files=all"], WORKTREE) || "").split("\n").filter(Boolean);
+  if (pending.length) {
+    git(["add", "-A"], WORKTREE);
+    git(["commit", "-q", "-m", `${id}: 执行者改动（统管代提交）`], WORKTREE);
+    console.log(`（已代为提交 ${pending.length} 项草稿改动）`);
+  }
+}
 const commits = (git(["log", "--format=%h %s", `${state.base}..${BRANCH}`], WORKTREE) || "").split("\n").filter(Boolean);
 const committed = (git(["diff", "--name-status", `${state.base}..${BRANCH}`], WORKTREE) || "").split("\n").filter(Boolean);
 const dirty = (git(["status", "--porcelain", "--untracked-files=all"], WORKTREE) || "").split("\n").filter(Boolean)
@@ -130,6 +142,9 @@ const forbidden = files.filter((f) => matches(f.file, FORBIDDEN));
 add(forbidden.length === 0, "没碰全局禁区", forbidden.map((f) => f.file).join("; "));
 const frozen = files.filter((f) => /^workbuddy-expert\/releases\/.+\.(zip|sha256|manifest\.json|validation\.json)$/.test(f.file) && f.status !== "A");
 add(frozen.length === 0, "没改动已发布的冻结包", frozen.map((f) => f.file).join("; "));
+// 常见错误：执行者改了主仓库里的文件，而不是草稿副本里的
+const mainTouched = spec.allowed.filter((g) => !g.includes("*") && git(["diff", "--quiet", "HEAD", "--", g], MAIN, true) === null);
+add(mainTouched.length === 0, "主仓库里的白名单文件没被直接改动（应只改草稿副本）", mainTouched.join("; "));
 const deleted = files.filter((f) => f.status === "D" && !(spec.may_delete ?? []).includes(f.file));
 add(deleted.length === 0, "没有删除文件（工单未授权）", deleted.map((f) => f.file).join("; "));
 
@@ -170,6 +185,6 @@ const lines = [`# ${id} 自动验收：${passed ? "PASS" : "FAIL"}`, "", `时间
 mkdirSync(STATE_DIR, { recursive: true });
 writeFileSync(path.join(STATE_DIR, `${id}.check.md`), lines.join("\n") + "\n");
 console.log(lines.join("\n"));
-console.log(passed ? `\n✔ 全部通过（结果已自动存到 .codex-tmp/wo/${id}.check.md）。现在告诉用户："${id} 完成，check PASS"。`
-  : `\n✖ 有未通过项。按 ✖ 的提示修正后重新 check；同一项改两次仍不过，就停下，在报告里写明卡在哪里。`);
+console.log(passed ? `\n✔ 全部通过（结果已存到 .codex-tmp/wo/${id}.check.md）。`
+  : `\n✖ 有未通过项（结果已存到 .codex-tmp/wo/${id}.check.md）。`);
 process.exit(passed ? 0 : 1);
