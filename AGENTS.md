@@ -23,6 +23,8 @@ Vercel 已于 2026-10-16 **退役并暂停**（见 `docs/deployment/2026-10-16-v
 - 旧文档里写「Vercel / Supabase / 广州地域 / 未备案被拦截」的段落都是历史快照，与本条冲突时以本条为准。
 - 函数超时、Hobby 套餐限制等 Vercel 约束**不适用**于当前生产（Node 常驻进程）。
 
+> **当前交接（2026-10-22）**：任务状态、未提交改动的归属和需要先问用户的事，见 [`tasks/2026-10-22-HANDOFF-TO-EXECUTOR.md`](tasks/2026-10-22-HANDOFF-TO-EXECUTOR.md)。
+
 ## 1. 坐标
 
 | 项 | 值 |
@@ -77,7 +79,7 @@ Hermes/用户 写 SPEC  →  执行者读 SPEC 并执行  →  在 SPEC 末尾�
 
 ## 5. 通用红线
 
-- **不 commit、不 push、不部署。** 工作区长期存在大量未提交改动，`git status` 基线**必须原样保留**，不得污染。
+- **不 commit、不 push、不部署。** 唯一例外：按 `tasks/wo/` 工单执行时，只能在 `node scripts/wo.mjs start` 开出的草稿分支 `wo/WO-xxx` 上 commit（规则见 `tasks/wo/EXECUTOR.md`），master 由统管合并。 工作区长期存在大量未提交改动，`git status` 基线**必须原样保留**，不得污染。
 - **不改 Prisma schema、不跑 migrate**，除非 SPEC 明确授权。
 - **不动** `apps/web/prisma/`、`.git/`、`.vercel/`、`apps/web/.env.local`、生产部署设置、生产数据。
 - **不读取、不打印、不复制任何密钥值**（含 `RUNNINGHUB_API_KEY_*` 等）。报告里只写「已配置 / 未配置」。

@@ -21,6 +21,8 @@ apps/web/public/suggest-thumbs/
 # node
 node_modules/
 apps/web/node_modules/
+# 草稿副本里 wo.mjs 建的 node_modules 链接（不是目录，上面两条匹配不到）
+node_modules
 
 # os
 .DS_Store

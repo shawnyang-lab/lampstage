@@ -1,5 +1,9 @@
 # HANDOFF
 
+## 2026-10-22：交还原执行 agent
+
+最新交接见 [tasks/2026-10-22-HANDOFF-TO-EXECUTOR.md](tasks/2026-10-22-HANDOFF-TO-EXECUTOR.md)，内容包括：S0–S6 状态、S6 未提交改动清单、Open Design 视觉改动的归属、需要先问用户的 4 件事，以及验证基线。生产在腾讯云香港，不是 Vercel（见 AGENTS.md 第 0 节）。
+
 ## 2026-10-20：文档入口与暂停状态
 
 先读[项目文档索引](项目文档索引.md)，按用途进入下列交接。产品定义仍以 `PROJECT_CARD.md` 顶部为最高优先级；本节只归并已有文档事实，不改变功能或恢复自动跟进。
