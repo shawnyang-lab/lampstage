@@ -2,6 +2,7 @@
 
 本文件取代 [2026-10-21-NEXT-SESSION.md](2026-10-21-NEXT-SESSION.md)，那份是写给前一个对话的，它 §4 的问题都已经答完。接手的执行 agent 先读完本文件，再动手。
 
+> **2026-10-22 晚更新：S6 已提交并合并，本文件部分内容已过时。** 最新进展见文末 §9。
 > **2026-10-22 更新：改为派单制。** 执行 agent 不再直接执行 SPEC，只执行统管（Claude）发出的 `tasks/wo/WO-xxx.md` 工单。流程见 [执行者守则](wo/EXECUTOR.md)，进度见 [工单看板](wo/BOARD.md)。本文件仍作为背景资料。
 
 ## 0. 阅读顺序
@@ -145,3 +146,39 @@
 - 不阅读 `vendor/hypit/node_modules/@hypit/**` 和 `vendor/hypit/packages/**` 的源码（clean-room 规则）。执行记录里要声明"用于复刻目的触碰 Hypit 源码：否"。
 - 不覆盖他人未提交的改动（§3.2）。
 - SPEC 完成后状态改为 `[待验收]`，不要自己标 `[已完成]`。
+
+
+## 9. 2026-10-22 晚进展（最新，以本节为准）
+
+| 项 | 状态 |
+| --- | --- |
+| S6 供应商隐藏 | **已提交** `a1d0871`（44 个路径） |
+| 派单制度 | **已落地**：`scripts/wo.mjs` + `tasks/wo/`（守则、模板、看板、错题本） |
+| WO-001 桥接脚本补 `image_size` | **已验收并合并** `709c6ea`。已知失败清单里那条"image-expert-bridge 缺 image_size"已修复 |
+| 下一个任务 | **S2 号池阶段 A**（离线，不花钱） |
+| 尚未 push 到 GitHub | 是。本地 master 领先远端，用户还没授权 |
+| Open Design 视觉改动 | 仍在工作区未提交，不属于 S6/S2，**不要动** |
+
+### 9.1 执行者的环境限制（重要）
+
+WorkBuddy（DeepSeek V4.1 Flash）**不能读 `.git/`，也不能运行仓库 `scripts/` 下的脚本**（WorkBuddy 安全规则）。所以：
+
+- 统管先跑 `node scripts/wo.mjs start WO-xxx`，在仓库内开出草稿 `wo-drafts/WO-xxx/`；
+- 执行者只改草稿里的文件，报告写主仓库 `tasks/wo/WO-xxx.report.md`；
+- 统管跑 `node scripts/wo.mjs check WO-xxx --autocommit`，代为提交并自动验收。
+
+### 9.2 派单给执行者的原则
+
+- 工单只写"给定原文 → 改成什么"这类**逐字替换**的事，WO-001 已验证它能可靠完成。
+- 更复杂的逻辑（选号算法、并发、事务）**我自己写**，或拆成很多小工单。
+- 硬性禁止：计费、鉴权、迁移、付费调用、部署、Hypit clean-room 边界。
+
+### 9.3 下一步建议（S2 号池阶段 A 的拆法）
+
+SPEC：[2026-10-21-runninghub-account-pool-spec.md](2026-10-21-runninghub-account-pool-spec.md)
+
+1. 先由统管改 Prisma schema + 新迁移（只做加法）。
+2. 再写 `lib/video/account-pool.ts` 选号算法（统管主导）。
+3. 后台"视频账号池"页面和 API：这是**最适合派给执行者**的部分（表单、列表、按钮），但要先有 schema。
+4. 排队不空耗租约（`not_before`）涉及调度，改动面大，统管自己改。
+5. 测试补齐：同一条工单里"补测试"必须配 `may_change_assertions: true` 才允许改断言。
