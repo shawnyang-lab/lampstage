@@ -10,7 +10,11 @@ export interface JobLeaseView { id: string; status: string; phase: string; owner
 export interface RuntimeTransaction {
   now: number; actor: ActorContext; binding: RuntimeBinding; currentData: unknown; core: RunSnapshot;
   materialsValid: boolean; permits: Permit[]; jobs: JobLeaseView[]; effects: SlotEvidence[];
+  /** 账号的并发上限。读不到配置时用 DEFAULT_ACCOUNT_CONCURRENCY，保证 Hypit 旧行为不变。 */
+  accountLimit?: number;
 }
+/** 账号读不到 max_concurrency 时的兜底值，与历史硬编码一致。 */
+export const DEFAULT_ACCOUNT_CONCURRENCY = 3;
 export function checkLease(t: RuntimeTransaction, token: VideoLease): void {
   const b = t.binding;
   if (token.userId !== b.userId || token.jobId !== b.jobId || token.owner !== b.lease?.owner || token.fence !== b.fence
@@ -85,7 +89,7 @@ export function gate(t: RuntimeTransaction, token: VideoLease, intent: VideoSubm
   if (s.state !== "prepared") return "already_claimed";
   if (!authorized(t)) return "not_authorized";
   quarantineOrphans(t);
-  if (t.permits.some(p => p.status === "unknown") || t.permits.filter(p => p.status === "active").length >= 3) return "not_authorized";
+  if (t.permits.some(p => p.status === "unknown") || t.permits.filter(p => p.status === "active").length >= (t.accountLimit ?? DEFAULT_ACCOUNT_CONCURRENCY)) return "not_authorized";
   if (t.permits.some(p => p.attemptId === s.permitAttemptId)) fail("permit_conflict");
   t.permits.push({ attemptId: s.permitAttemptId, accountId: t.binding.accountId, jobId: t.binding.jobId,
     segmentIndex: s.index, maxCoins: s.maxCoins, status: "active" });

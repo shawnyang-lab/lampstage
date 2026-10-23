@@ -473,6 +473,8 @@ model VideoJob {
   error            String?
   lease_owner      String?
   lease_until      DateTime?
+  /// 排队调度：到点之前不被工作进程领取（例如等待视频生成名额）。
+  not_before       DateTime?
   revision         Int       @default(0)
   created_at       DateTime  @default(now())
   updated_at       DateTime  @updatedAt
@@ -566,10 +568,31 @@ model VideoWorker {
 
 /// Stable provider account identity, independent of a rotating API key.
 /// Every permit state change updates this row inside a transaction to serialize writers.
+/// S2 号池：多账号登记、并发上限、健康状态与密钥引用名（只存环境变量名，不存密钥值）。
 model VideoPermitAccount {
   id           String        @id
   lock_version Int           @default(0)
+  provider     String        @default("runninghub")
+  label        String?
+  /// 环境变量名（例如 RUNNINGHUB_API_KEY_03）。为空表示未配置密钥，该账号不会被选中。
+  credential_ref String?
+  /// 本平台在该账号上同时最多运行的任务数；官方上限 5。
+  max_concurrency Int         @default(5)
+  enabled      Boolean       @default(false)
+  /// ok / quarantined / insufficient_funds / cooling / auth_failed
+  health       String        @default("ok")
+  cooldown_until DateTime?
+  last_error_code String?
+  last_error_at   DateTime?
+  weight       Int           @default(100)
+  /// 该账号可运行的能力，例如 single_call / sixref；空数组表示都不可用。
+  capabilities String[]      @default([])
+  created_at   DateTime      @default(now())
+  updated_at   DateTime      @updatedAt
   permits      VideoPermit[]
+  audits       VideoAccountAudit[]
+
+  @@index([provider, enabled, health])
 }
 
 /// One durable record per paid submission attempt. Released rows remain for audit and
@@ -582,6 +605,8 @@ model VideoPermit {
   reserved_coins Int?
   max_coins      Int
   status         String   @default("active")
+  /// 直连后端身份，供恢复时核对；号池绑定后写入。
+  backend_id     String?
   created_at     DateTime @default(now())
   updated_at     DateTime @updatedAt
   unknown_at     DateTime?
@@ -590,6 +615,20 @@ model VideoPermit {
 
   @@index([account_id, status])
   @@index([job_id, segment_index])
+}
+
+/// 号池操作审计：人工核清 unknown 名额、启用停用、改并发上限等都要留痕。
+model VideoAccountAudit {
+  id         String   @id @default(cuid())
+  account_id String
+  action     String
+  /// 人工填写的核对依据（上游控制台任务号、最终状态、核对时间等），不存密钥。
+  detail     String   @default("")
+  actor      String   @default("")
+  created_at DateTime @default(now())
+  account    VideoPermitAccount @relation(fields: [account_id], references: [id], onDelete: Cascade)
+
+  @@index([account_id, created_at])
 }
 
 model ImageContent {

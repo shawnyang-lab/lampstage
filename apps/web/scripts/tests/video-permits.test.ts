@@ -43,6 +43,9 @@ function database() {
       videoPermitAccount: {
         upsert: async ({ where }: { where: { id: string } }) => { accounts.add(where.id); },
         update: async ({ where }: { where: { id: string } }) => { assert.ok(accounts.has(where.id)); },
+        // 号池登记的并发上限；这个替身没有登记信息，返回 null 表示用历史默认值 3。
+        findUnique: async ({ where }: { where: { id: string } }) =>
+          accounts.has(where.id) ? { id: where.id, max_concurrency: 3 } : null,
       },
     };
     return {

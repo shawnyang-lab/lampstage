@@ -1,7 +1,14 @@
 import type { Prisma, PrismaClient } from "@prisma/client";
 import { prisma } from "../db";
 
+/** 账号读不到 max_concurrency 时的兜底值，与历史硬编码一致（Hypit 路径行为不变）。 */
 const ACCOUNT_VIDEO_LIMIT = 3;
+
+/** 读取账号的并发上限；读不到或为 0 时用兜底值。 */
+async function accountLimit(tx: Prisma.TransactionClient, accountId: string): Promise<number> {
+  const row = await tx.videoPermitAccount.findUnique({ where: { id: accountId }, select: { max_concurrency: true } });
+  return row && row.max_concurrency > 0 ? row.max_concurrency : ACCOUNT_VIDEO_LIMIT;
+}
 
 export type VideoPermitRequest = {
   /** Stable provider account identity, never an API key or key hash. */
@@ -133,7 +140,8 @@ export async function acquireVideoPermit(
     const activeCount = await tx.videoPermit.count({
       where: { account_id: request.accountId, status: "active" },
     });
-    if (activeCount >= ACCOUNT_VIDEO_LIMIT) {
+    const limit = await accountLimit(tx, request.accountId);
+    if (activeCount >= limit) {
       return { acquired: false as const, reason: "busy" as const, activeCount };
     }
     if (!renderingAttempt(await lockJob(tx, request.jobId), request))

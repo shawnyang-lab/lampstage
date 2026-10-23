@@ -6,7 +6,7 @@ import { settleAgentReservationInTransaction } from "../../agent/prisma-settleme
 import { digest } from "../../agent/policy";
 import { originalImageKey, type ImageStorageConfig } from "../../jobs/image-storage-port";
 import { fail, parseBinding, record, rejectLegacy, VideoRuntimeError, type RuntimeBinding } from "./binding";
-import type { JobLeaseView, Permit, RuntimeTransaction } from "./transitions";
+import { DEFAULT_ACCOUNT_CONCURRENCY, type JobLeaseView, type Permit, type RuntimeTransaction } from "./transitions";
 import { validatePreparedJob } from "./preparation";
 
 export interface RuntimeStore {
@@ -83,8 +83,14 @@ export class PrismaVideoRuntimeStore implements RuntimeStore {
           segmentIndex: p.segment_index, maxCoins: p.max_coins, status: p.status as Permit["status"] }));
         if (permits.some(p => !["active", "unknown", "released"].includes(p.status))) fail("invalid_permit");
         const related = await tx.videoJob.findMany({ where: { id: { in: [...new Set(permits.map(p => p.jobId))] } } });
+        // 账号的并发上限来自号池登记；读不到配置时用历史默认值，Hypit 路径行为不变。
+        const accountRow = await tx.videoPermitAccount.findUnique({ where: { id: binding.accountId },
+          select: { max_concurrency: true } });
+        const accountLimit = accountRow && accountRow.max_concurrency > 0
+          ? accountRow.max_concurrency : DEFAULT_ACCOUNT_CONCURRENCY;
         const state: RuntimeTransaction = { now: await databaseNow(tx), actor, binding, currentData: job.data, core,
-          materialsValid: await validateMaterials(tx, job, binding, this.storageConfig), permits, jobs: related.map(jobView), effects: [] };
+          materialsValid: await validateMaterials(tx, job, binding, this.storageConfig), permits, jobs: related.map(jobView),
+          effects: [], accountLimit };
         const result = operation(state);
         for (const p of permits) {
           const old = rows.find(r => r.attempt_id === p.attemptId);

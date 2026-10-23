@@ -174,4 +174,59 @@ acquirePooledPermit({ attemptId, jobId, segmentIndex, capability, reservedCoins,
 
 ## 执行记录
 
-（执行者在此追加：做了什么、改了哪些文件、验证结果的实际输出、未做与限制、需要拍板的问题。注明"用于复刻目的触碰 Hypit 源码：否"。）
+### 2026-10-22 阶段 A（离线）——执行者：Claude（统管）
+
+**分工**：按用户指示，数据库结构、选号算法、排队调度由统管写；后台"视频账号池"页面作为
+第一个正式派给 WorkBuddy 的工单（[WO-002](../tasks/wo/WO-002.md)）。
+
+**做了什么**
+
+1. **数据模型（只做加法）**：`apps/web/prisma/schema.prisma`
+   - `VideoPermitAccount` 增加 `provider` / `label` / `credential_ref` / `max_concurrency` /
+     `enabled` / `health` / `cooldown_until` / `last_error_code` / `last_error_at` / `weight` /
+     `capabilities` / `created_at` / `updated_at`；
+   - `VideoPermit` 增加 `backend_id`；
+   - `VideoJob` 增加 `not_before`（排队调度用）；
+   - 新增 `VideoAccountAudit`（后台操作审计）。
+   - 迁移：`apps/web/prisma/migrations/20261022120000_video_account_pool/migration.sql`。
+     **未在任何真实数据库上执行。**
+   - 已有 `runninghub.account01` 行语义不变（`enabled=false`、`capabilities={}`，号池不会选到它）。
+2. **选号算法**：`apps/web/lib/video/account-pool.ts`（纯函数）+ `apps/web/lib/video/account-pool-store.ts`
+   （持久层，含事务内选号与占用）。
+3. **并发上限来源改造**：`lib/video/permits.ts` 与 `lib/video/backend-runtime/transitions.ts`
+   的硬编码 `3` 改为读账号的 `max_concurrency`；读不到配置时兜底为 3，
+   **Hypit 路径行为不变**。
+4. **排队调度**：`lib/video/queue-scheduler.ts` + `lib/video/repository.ts` 的 `claimJob` 支持
+   `not_before`，避免空耗 Worker 租约。
+5. **后台页面与管理 API**：`app/admin/video-accounts/page.tsx`、
+   `app/api/admin/video-accounts/**`。页面主体派给 WorkBuddy（WO-002）。
+6. **运维手册**：`docs/deployment/2026-10-22-video-account-pool-operations.md`。
+
+**验证结果（实际输出）**
+
+在 Linux 沙箱的 `/tmp` 副本上执行（`prisma generate` 用占位 `DATABASE_URL`）：
+
+| 检查 | 结果 |
+| --- | --- |
+| `npx tsx --test scripts/tests/video-account-pool.test.ts` | `# tests 10 / # pass 10 / # fail 0` |
+| 全部 `scripts/tests/*.test.ts`（990 个） | `# pass 929 / # fail 35` |
+| 同上，在 HEAD 基线副本上跑 | `# fail 35`（逐条名称比对：**新失败 0 条**） |
+| `npx tsc --noEmit` | 无新增错误（基线既有 56 行，集中在 playwright / tailwindcss / 浏览器测试等缺依赖项） |
+
+`video-permits.test.ts` 的测试替身补了一行 `videoPermitAccount.findUnique`（返回 `max_concurrency: 3`），
+**未改动任何断言**。
+
+**未做与限制**
+
+- 阶段 B（真实联调）**未做**：需要用户另行授权预算和次数，且需要用户先准备好至少 2 个账号的密钥。
+- 迁移**未在真实数据库上执行**。
+- 未 commit、未 push、未部署（本条记录的改动由统管在合并 WO-002 后一并提交）。
+- 官方并发上限 `concurrentLimit` 的逐号核对，需要真实账号，在阶段 B 做。
+
+**需要拍板的问题**
+
+1. 阶段 B 的预算与调用次数（用户此前未定）。
+2. 号池账号的官方并发上限是否确实都是 5——阶段 B 用只读接口逐号核对后再定 `max_concurrency`。
+
+**用于复刻目的触碰 Hypit 源码：否。**
+

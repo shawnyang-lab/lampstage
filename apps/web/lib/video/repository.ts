@@ -55,12 +55,16 @@ export async function claimJob(workerId: string, db: RepositoryDb = prisma, opti
     where: { status: { in: ["preparing", "generating", "assembling"] }, lease_until: { lt: now } },
     data: { status: "attention", stage: "处理已中断，请核对已提交的任务", error: "工作进程租约过期；不会自动重复生成。", lease_owner: null, lease_until: null, revision: { increment: 1 } },
   });
-  const candidates = await db.videoJob.findMany({ where: { status: "queued", lease_owner: null, ...(options.recoveryOnly ? { phase: { in: ["reconcile", "assemble"] } } : {}) }, orderBy: { created_at: "asc" }, take: 10 });
+  const candidates = await db.videoJob.findMany({ where: { status: "queued", lease_owner: null,
+    // 排队调度：被推迟的任务到点才可被领取。
+    OR: [{ not_before: null }, { not_before: { lte: now } }],
+    ...(options.recoveryOnly ? { phase: { in: ["reconcile", "assemble"] } } : {}) }, orderBy: { created_at: "asc" }, take: 10 });
   for (const candidate of candidates) {
     const claimed = await db.videoJob.updateMany({
-      where: { id: candidate.id, status: "queued", revision: candidate.revision, lease_owner: null },
+      where: { id: candidate.id, status: "queued", revision: candidate.revision, lease_owner: null,
+        OR: [{ not_before: null }, { not_before: { lte: now } }] },
       data: { status: isVideoPreparation(candidate.phase) ? "preparing" : candidate.phase === "assemble" ? "assembling" : "generating", lease_owner: workerId,
-        lease_until: new Date(Date.now() + LEASE_MS), revision: { increment: 1 }, error: null },
+        lease_until: new Date(Date.now() + LEASE_MS), revision: { increment: 1 }, error: null, not_before: null },
     });
     if (claimed.count === 1) return db.videoJob.findFirst({ where: { id: candidate.id, lease_owner: workerId } });
   }
