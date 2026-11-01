@@ -1,0 +1,58 @@
+"""客户可选重试策略的纯合同回归，不发起真实视频调用。"""
+import sys
+import unittest
+from pathlib import Path
+
+SOURCE = Path(__file__).resolve().parent.parent / 'lampstage-creative-expert/scripts/vrd-customer'
+sys.path.insert(0, str(SOURCE))
+import lampstage_customer_mcp as mcp
+import original_call_contract as original
+from lampstage_call_core import ApiError, CallCore
+
+
+class DeliveryPolicyTests(unittest.TestCase):
+    def test_mcp_policy_is_optional_and_exact(self):
+        schema = mcp.BY_NAME['vrd_prepare_platform_video']['inputSchema']
+        self.assertNotIn('delivery_policy', schema['required'])
+        self.assertEqual(schema['properties']['delivery_policy']['enum'], ['bounded_retry@1'])
+
+    def test_preview_forwards_policy_only_when_selected(self):
+        sent = []
+        def request(method, path, body):
+            sent.append((method, path, body))
+            return {'available': False, 'reasons': []}
+        core = CallCore(type('Transport', (), {'request': staticmethod(request)})(), Path('.'),
+                        original_generation_enabled=True)
+        for mode in ('reference_video', 'original_images'):
+            body = {'input_contract': 'video-call-input@2', 'mode': mode,
+                    'motion_asset_id': 'motion', 'reference_assets': [], 'prompt': 'x',
+                    'duration': 5, 'delivery_policy': 'bounded_retry@1'}
+            with self.assertRaises(ApiError):
+                core._preview(body, [])
+            self.assertEqual(sent[-1][2]['delivery_policy'], 'bounded_retry@1')
+            del body['delivery_policy']
+            with self.assertRaises(ApiError):
+                core._preview(body, [])
+            self.assertNotIn('delivery_policy', sent[-1][2])
+
+    def test_original_policy_changes_input_digest_not_content_digest(self):
+        refs = [{'asset_id': str(i), 'sha256': str(i) * 64, 'mime': 'image/png',
+                 'size_bytes': 1} for i in range(1, 4)]
+        base = {'input_contract': 'video-call-input@2', 'mode': 'original_images',
+                'reference_assets': [{'asset_id': str(i)} for i in range(1, 4)],
+                'prompt': 'x', 'duration': 5}
+        selected = {**base, 'delivery_policy': 'bounded_retry@1'}
+        frozen = original.original_frozen_input_digest(base, refs)
+        self.assertEqual(original.original_frozen_input_digest(selected, refs), frozen)
+        create = {**base, 'request_id': 'r1', 'max_credits': 1,
+                  'review_binding': {'version': 1, 'project_id': 'p', 'revision_id': 'r',
+                    'script_digest': 'a' * 64, 'plan_digest': 'b' * 64,
+                    'frozen_input_digest': frozen}}
+        self.assertNotEqual(original.original_input_digest(create, refs),
+                            original.original_input_digest({**create, 'delivery_policy': 'bounded_retry@1'}, refs))
+        self.assertEqual(list(original.parse_original_input({**create, 'delivery_policy': 'bounded_retry@1'}))[-1],
+                         'delivery_policy')
+
+
+if __name__ == '__main__':
+    unittest.main()

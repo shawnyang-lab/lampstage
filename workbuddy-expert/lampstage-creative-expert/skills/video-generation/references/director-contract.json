@@ -1,0 +1,86 @@
+{
+  "$schema": "https://video-production-director.local/contracts/director-contract.schema.json",
+  "contractVersion": "video-production-director@0.2.6-dev",
+  "expertVersion": "0.12.2-vrd-dev.1",
+  "executionModes": ["offline", "dry-run", "live"],
+  "requiredRecords": [
+    "project",
+    "brief",
+    "reference",
+    "timeline",
+    "components",
+    "provider_snapshot",
+    "pilot_preflight",
+    "qa",
+    "provenance"
+  ],
+  "componentRecord": {
+    "immutableVersions": true,
+    "requiredFields": [
+      "componentId",
+      "version",
+      "kind",
+      "semanticRole",
+      "owner",
+      "rights",
+      "inputHashes",
+      "providerSuitability",
+      "knownLimitations",
+      "provenance"
+    ],
+    "variantRequires": ["changed", "locked", "impacted", "blocked"]
+  },
+  "localEdit": {
+    "mode": "planned_only",
+    "requires": [
+      "immutable_parent",
+      "child_parent_hash",
+      "edit_range",
+      "context_range",
+      "normalized_region",
+      "mask_status",
+      "tracking_status",
+      "product_locked",
+      "clip_hashes",
+      "rollback_ref"
+    ],
+    "performs_media_edit": false
+  },
+  "providerAdapter": {
+    "requiredMethods": [
+      "getCapability",
+      "prepare",
+      "submit",
+      "getStatus",
+      "recover",
+      "download",
+      "cancel",
+      "normalizeResult"
+    ],
+    "transport": "injected_only",
+    "availability": "external-unverified"
+  },
+  "pilotGate": {
+    "selects": "highest_risk_scene",
+    "liveRequires": [
+      "host_native_credentials",
+      "explicit_user_authorization",
+      "verified_provider_capability",
+      "immutable_parent",
+      "rollback_reference",
+      "budget_and_stop_conditions"
+    ],
+    "offlineOutcome": {
+      "network": false,
+      "paid_service": false,
+      "acceptance": "unverified"
+    }
+  },
+  "distribution": {
+    "purpose": "private_review",
+    "nonDistributable": true,
+    "workbuddyOnlineVerified": false,
+    "liveProviderVerified": false,
+    "commercialAcceptance": false
+  }
+}

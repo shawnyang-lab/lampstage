@@ -12,3 +12,5 @@ The current MCP accepts either `asset_id` or a complete ordered `reference_asset
 Creation starts paid image work. Submit once within the user's authorization, save the returned `job_id`, and poll that ID. An uncertain response is not permission to repeat; `list_video_jobs` cannot recover image jobs. Show completed outputs and compare the actual characters, product, scene, text and proportions with the selected sources before using an image as a video state or publishing it.
 
 For an explicit request to save or reuse a person, read [character-library](../character-library/SKILL.md). A generated image output ID is not an uploaded asset ID. Use actual owned assets and the supported upload flow; never regenerate merely to save a character, or treat approval of a person as approval of a full video/template.
+
+For any new video, enter the [customer workflow](../video-generation/references/customer-workflow.md). Remote legacy video tools may still be visible; never use their create/prepare/render/assemble chain for new work or fallback. Check the live remote schema before requesting standard-model 2K; local implementation is not deployment evidence.

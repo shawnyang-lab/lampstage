@@ -8,23 +8,47 @@
       },
       "timeout": 90000,
       "x-workbuddy": {
-        "displayName": { "en": "Lampstage API", "zh": "Lampstage API" },
-        "description": { "en": "Connect image, video and commerce workflows through a personal Lampstage API key.", "zh": "使用个人 Lampstage API Key 连接图片、视频和电商内容工作流。" },
+        "displayName": {
+          "en": "Lampstage API",
+          "zh": "Lampstage API"
+        },
+        "description": {
+          "en": "Remote image, character and account capabilities. Legacy video tools may remain visible; new video work uses the customer connection.",
+          "zh": "远程图片、人物和账户能力。历史视频工具可能仍可见；新视频工作使用客户视频连接。"
+        },
         "auth": {
           "type": "token",
           "tokenSchema": {
-            "title": { "en": "Connect Lampstage API", "zh": "连接 Lampstage API" },
-            "description": { "en": "Create a personal key at lampstage.com/account. The key is sent only as a Bearer credential.", "zh": "请在 lampstage.com/account 创建个人密钥。密钥仅作为 Bearer 凭据发送。" },
-            "docUrl": "https://lampstage.com/account",
-            "docLabel": { "en": "Create an API key", "zh": "创建 API 密钥" },
+            "title": {
+              "en": "Connect Lampstage API",
+              "zh": "连接 Lampstage API"
+            },
+            "description": {
+              "en": "Sign in or register on Lampstage, then create or copy a personal key. Return here to enter it in this native form.",
+              "zh": "先到 Lampstage 登录或注册，再创建或复制个人密钥；返回此原生表单填写。"
+            },
+            "docUrl": "https://lampstage.com/connect/workbuddy",
+            "docLabel": {
+              "en": "Sign in and get an API key",
+              "zh": "登录或注册并获取 API 密钥"
+            },
             "fields": [
               {
                 "key": "LAMPSTAGE_API_KEY",
-                "label": { "en": "Lampstage API key", "zh": "Lampstage API Key" },
-                "placeholder": { "en": "Paste your personal API key", "zh": "粘贴个人 API Key" },
+                "label": {
+                  "en": "Lampstage API key",
+                  "zh": "Lampstage API Key"
+                },
+                "placeholder": {
+                  "en": "Paste your personal API key",
+                  "zh": "粘贴个人 API Key"
+                },
                 "type": "password",
                 "required": true,
-                "description": { "en": "Never share this key or put provider keys in prompts.", "zh": "不要共享此密钥，也不要把供应商密钥写入提示词。" }
+                "description": {
+                  "en": "Never share this key or put provider keys in prompts.",
+                  "zh": "不要共享此密钥，也不要把供应商密钥写入提示词。"
+                }
               }
             ]
           }
@@ -34,31 +58,124 @@
     "lampstage-local-upload": {
       "type": "stdio",
       "command": "node",
-      "args": ["./scripts/lampstage-http.mjs", "--local-upload-only"],
-      "runtime": { "type": "node", "version": "20" },
+      "args": [
+        "./scripts/lampstage-http.mjs",
+        "--local-upload-only"
+      ],
+      "runtime": {
+        "type": "node",
+        "version": "20"
+      },
       "env": {
         "LAMPSTAGE_API_BASE_URL": "https://lampstage.com/api/v1",
         "LAMPSTAGE_API_KEY": "${LAMPSTAGE_API_KEY}"
       },
       "timeout": 90000,
       "x-workbuddy": {
-        "displayName": { "en": "Lampstage Local Upload", "zh": "Lampstage 本地素材上传" },
-        "description": { "en": "Upload the exact local image or video selected by you, using your personal Lampstage account.", "zh": "使用你的 Lampstage 个人账户上传你选定的本机图片或视频。" },
+        "displayName": {
+          "en": "Lampstage Local Upload",
+          "zh": "Lampstage 本地素材上传"
+        },
+        "description": {
+          "en": "Upload the exact local image or video selected by you, using your personal Lampstage account.",
+          "zh": "使用你的 Lampstage 个人账户上传你选定的本机图片或视频。"
+        },
         "auth": {
           "type": "token",
           "tokenSchema": {
-            "title": { "en": "Connect local uploads", "zh": "连接本地素材上传" },
-            "description": { "en": "Use an API key from the same account as Lampstage API. Enter it only in this native form.", "zh": "请使用与 Lampstage API 相同账户的个人密钥，仅在此原生表单中填写。" },
-            "docUrl": "https://lampstage.com/account",
-            "docLabel": { "en": "Get your API key", "zh": "查看个人 API 密钥" },
+            "title": {
+              "en": "Connect local uploads",
+              "zh": "连接本地素材上传"
+            },
+            "description": {
+              "en": "Use a personal key from the same Lampstage account. Sign in or register through the guide, then return here to enter it.",
+              "zh": "使用同一 Lampstage 账户的个人密钥；可先经引导页登录或注册，再返回此表单填写。"
+            },
+            "docUrl": "https://lampstage.com/connect/workbuddy",
+            "docLabel": {
+              "en": "Sign in and get an API key",
+              "zh": "登录或注册并获取 API 密钥"
+            },
             "fields": [
               {
                 "key": "LAMPSTAGE_API_KEY",
-                "label": { "en": "Lampstage API key", "zh": "Lampstage API Key" },
-                "placeholder": { "en": "Enter your personal API key", "zh": "填写个人 API Key" },
+                "label": {
+                  "en": "Lampstage API key",
+                  "zh": "Lampstage API Key"
+                },
+                "placeholder": {
+                  "en": "Enter your personal API key",
+                  "zh": "填写个人 API Key"
+                },
                 "type": "password",
                 "required": true,
-                "description": { "en": "Do not send this value in chat. It is supplied only to the local upload process.", "zh": "不要发送到聊天中。此值仅注入本地上传进程。" }
+                "description": {
+                  "en": "Do not send this value in chat. It is supplied only to the local upload process.",
+                  "zh": "不要发送到聊天中。此值仅注入本地上传进程。"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lampstage-customer-video": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./scripts/vrd-customer/lampstage-customer-stdio.mjs"
+      ],
+      "runtime": {
+        "type": "node",
+        "version": "20"
+      },
+      "env": {
+        "LAMPSTAGE_API_BASE_URL": "https://lampstage.com/api/v1",
+        "LAMPSTAGE_API_KEY": "${LAMPSTAGE_API_KEY}"
+      },
+      "timeout": 90000,
+      "x-workbuddy": {
+        "displayName": {
+          "en": "Lampstage Customer Video",
+          "zh": "Lampstage 客户视频"
+        },
+        "description": {
+          "en": "Fourteen customer video and private analysis tools through the local Node and Python bridge.",
+          "zh": "通过本地 Node 与 Python 桥接提供14项客户视频和分析档案工具。"
+        },
+        "auth": {
+          "type": "token",
+          "tokenSchema": {
+            "title": {
+              "en": "Connect customer video",
+              "zh": "连接客户视频"
+            },
+            "description": {
+              "en": "Sign in or register through the guide, then return to configure this connection in the native form. Never send a key in chat.",
+              "zh": "先经引导页登录或注册，再返回原生表单独立配置此连接；不要在聊天中发送密钥。"
+            },
+            "docUrl": "https://lampstage.com/connect/workbuddy",
+            "docLabel": {
+              "en": "Sign in and get an API key",
+              "zh": "登录或注册并获取 API 密钥"
+            },
+            "fields": [
+              {
+                "key": "LAMPSTAGE_API_KEY",
+                "label": {
+                  "en": "Lampstage API key",
+                  "zh": "Lampstage API Key"
+                },
+                "placeholder": {
+                  "en": "Enter your personal API key",
+                  "zh": "填写个人 API Key"
+                },
+                "type": "password",
+                "required": true,
+                "description": {
+                  "en": "Supplied only to this customer connection; never send it in chat.",
+                  "zh": "仅注入本客户连接，不要发送到聊天中。"
+                }
               }
             ]
           }
