@@ -71,3 +71,9 @@ workbuddy-expert/integration/**/builds/
 workbuddy-expert/integration/**/media/
 workbuddy-expert/integration/**/private-review/
 workbuddy-expert/validation/**/media/
+
+# WorkBuddy host validation and credential-dialog artifacts are retained in external evidence archives
+workbuddy-expert/integration/
+workbuddy-expert/validation/
+workbuddy-expert/scripts/lampstage-key-dialog.cmd
+workbuddy-expert/scripts/lampstage-key-dialog.ps1
