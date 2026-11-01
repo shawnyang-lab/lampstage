@@ -1,5 +1,19 @@
 # 项目 Markdown 分类清单
 
+## 产品与开发的当前入口
+
+- [主PRD](product/2026-10-21-lampstage-platform-prd.md)：通俗说明产品目标、使用流程、CR01–CR11需求与验收；1.3澄清同片复用并新增产品自主带货创作。
+- [SPEC导航](../tasks/README.md)：需求到规格、负责人、当前实施卡和后续批次的对应关系。
+- [同片复用与产品自主创作SPEC](../tasks/2026-10-25-reuse-and-product-creation-spec.md)：A03/A04输入输出、复用规则和验收设计，尚未派发实现。
+- [主PRD历史快照](product/2026-10-25-platform-prd-history.md)、[旧SPEC索引](../tasks/2026-10-25-spec-index-history.md)：保存整理前原文，供查旧章节和历史决定。
+- [本次整理记录](../tasks/2026-10-25-prd-spec-clarity.md)：范围、保全与文档检查结果。
+
+新增归档已在本节登记；下方历史盘点数量不据此滚动增加，避免被误读为当前完整文件统计。
+
+## 当前全局导航（2026-10-25）
+
+全局进度与模块证据统一见[项目文档索引](../项目文档索引.md)；任务/PRD与SPEC修订见[TASKS](../TASKS.md)；决定与待讨论见[DECISIONS](../DECISIONS.md)。[本次接管记录](../tasks/2026-10-25-global-takeover.md)为日期快照。下方283份为10-20整理时的历史计数，不作为当前文档总量。
+
 整理日期：2026-10-20。返回[项目文档索引](../项目文档索引.md)，或阅读[WorkBuddy 视频复刻专题](workbuddy-video-replication/README.md)和[专家安装导航](../workbuddy-expert/releases/README.md)。
 
 本页按目录定位原件，不合并或改写各文件的历史结论。文件日期代表当次记录；具体任务状态、授权和验证范围须打开原文核对。最新暂停要求优先于历史执行指令。
