@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "purpose": "single_call_direct_readonly_and_acceptance",
+  "status": "not_run",
+  "captured_at_utc": null,
+  "executor_alias": null,
+  "authorization_reference": null,
+  "environment_alias": "production-hk-unverified",
+  "candidate": { "commit_sha": null, "manifest_sha256": null, "web_local_image_id": null, "worker_local_image_id": null, "web_registry_digest": null, "worker_registry_digest": null, "rollback_local_image_id": null, "rollback_registry_digest": null },
+  "rules": {
+    "allowed_statuses": ["not_run", "pass", "fail", "blocked", "not_applicable"],
+    "no_secret_values_or_hashes": true,
+    "no_raw_provider_responses_or_signed_urls": true,
+    "no_user_identifiers_or_prompts": true,
+    "failed_checks_do_not_authorize_repairs": true,
+    "readonly_pass_does_not_authorize_deployment": true
+  },
+  "checks": [
+    { "id": "R0", "title": "既有通道、只读执行范围和安全助手", "status": "not_run", "observed_at_utc": null, "method": null, "evidence_ref": null },
+    { "id": "R1", "title": "实际代码来源、web/worker同镜像及回退镜像", "status": "not_run", "observed_at_utc": null, "method": null, "evidence_ref": null },
+    { "id": "R2", "title": "只读SQL、必需表列、迁移和任务/名额库存", "status": "not_run", "observed_at_utc": null, "method": null, "evidence_ref": null },
+    { "id": "R3", "title": "配置存在性/一致性、媒体工具、逐账号认证/schema", "status": "not_run", "observed_at_utc": null, "method": null, "evidence_ref": null },
+    { "id": "R4", "title": "私有存储/共享挂载、结果主机及尺寸来源", "status": "not_run", "observed_at_utc": null, "method": null, "evidence_ref": null },
+    { "id": "R5", "title": "公开health与既有直连心跳的独立判定", "status": "not_run", "observed_at_utc": null, "method": null, "evidence_ref": null },
+    { "id": "R6", "title": "脱敏证据完整性与阻断项汇总", "status": "not_run", "observed_at_utc": null, "method": null, "evidence_ref": null }
+  ],
+  "account_checks": [],
+  "account_check_fields": ["account_alias", "credential_configured", "authenticated_readonly_verified", "schema_matched", "duplicate_credential_detected", "capacity_valid", "health_eligible", "unknown_permits", "observed_at_utc", "evidence_ref"],
+  "configuration_checks": [],
+  "configuration_check_fields": ["variable_name", "web_configured", "worker_configured", "semantic_valid", "same_effective_setting", "status", "evidence_ref"],
+  "release_gates": [
+    { "id": "D0", "status": "not_run", "evidence_ref": null },
+    { "id": "D1", "status": "not_run", "evidence_ref": null },
+    { "id": "D2", "status": "not_run", "evidence_ref": null },
+    { "id": "D3", "status": "not_run", "evidence_ref": null },
+    { "id": "D4", "status": "not_run", "evidence_ref": null },
+    { "id": "D5", "status": "not_run", "evidence_ref": null },
+    { "id": "D6", "status": "not_run", "evidence_ref": null }
+  ],
+  "blockers": [],
+  "decision": "not_evaluated",
+  "execution_attestation": { "production_checked": false, "deployment_performed": false, "configuration_changed": false, "worker_started": false, "business_writes_performed": false, "paid_generation_called": false }
+}

@@ -1,0 +1,1857 @@
+{
+  "version": 1,
+  "status": "candidate-not-release",
+  "basis": "2026-10-25 B05 current-business formal-stage candidate. Existing explicit graph/resources plus six reviewed B03/B04/C06/D09 dependencies; candidate-not-release, not Linux/Next/runtime verification or source/distribution approval.",
+  "inventoryObservedAt": "2026-10-25T15:45:33.944Z",
+  "dockerfile": "infra/tencent/Dockerfile.formal",
+  "forbidden": [
+    "apps/web/lib/video/processor.ts",
+    "apps/web/lib/video/hypit-runner.ts",
+    "apps/web/lib/video/sixref-processor.ts",
+    "apps/web/lib/video/sixref-media.ts",
+    "apps/web/lib/video/image-reference.ts",
+    "apps/web/lib/video/upstream.ts",
+    "apps/web/lib/video-calls/processor.ts",
+    "apps/web/lib/video-calls/engine.ts",
+    "apps/web/scripts/video-worker-legacy.ts",
+    "apps/web/scripts/local-app.ts",
+    "apps/web/scripts/local-profile.ts",
+    "apps/web/scripts/local-control.ts",
+    "apps/web/scripts/local-seed.ts",
+    "apps/web/scripts/video-upstream-check.ts",
+    "apps/web/scripts/video-input-dryrun.ts"
+  ],
+  "runtimeResources": [
+    {
+      "path": "apps/web/brand-kits/quiet-luxury.md",
+      "basis": "lib/brand-kit.ts default on-disk brand kit directory; candidate provenance review remains separate."
+    },
+    {
+      "path": "apps/web/brand-kits/nordic-warm.md",
+      "basis": "lib/brand-kit.ts default on-disk brand kit directory; candidate provenance review remains separate."
+    },
+    {
+      "path": "apps/web/brand-kits/marketplace-bright.md",
+      "basis": "lib/brand-kit.ts default on-disk brand kit directory; candidate provenance review remains separate."
+    },
+    {
+      "path": "apps/web/app/icon.png",
+      "basis": "Next App Router automatic icon convention."
+    },
+    {
+      "path": "apps/web/app/apple-icon.png",
+      "basis": "Next App Router automatic apple icon convention."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_living_room_main_light.jpg",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_hotel_lobby_pendant.jpg",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_floor_lamp_beside_sofa.jpg",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_dining_long_table_pendant.jpg",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_bedside_table_lamp.jpg",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_bedroom_wall_sconce.jpg",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    }
+  ],
+  "files": [
+    {
+      "path": "apps/web/.eslintrc.json",
+      "category": "configuration",
+      "basis": "Existing build configuration or schema required by the dedicated formal input."
+    },
+    {
+      "path": "apps/web/app/account/account.module.css",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/account/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/admin/layout.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/admin/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/admin/video-accounts/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/admin/video-operations/page.tsx",
+      "category": "source",
+      "basis": "现有管理员只读运营诊断入口。"
+    },
+    {
+      "path": "apps/web/app/api/account/api-keys/[id]/activate/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/api-keys/[id]/deactivate/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/api-keys/[id]/reset/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/api-keys/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/api-keys/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/billing/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/character-assets/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/characters/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/characters/[id]/versions/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/characters/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/usage/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/video-jobs/[id]/cancel/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/video-jobs/[id]/close/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/video-jobs/[id]/delivery/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/video-jobs/[id]/feedback/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/video-jobs/[id]/media/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/video-jobs/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/video-templates/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/account/video-templates/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/admin/jobs/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/admin/admins/route.ts",
+      "category": "source",
+      "basis": "总管专用管理员管理接口，沿用现有 User.role 与服务端管理员鉴权。"
+    },
+    {
+      "path": "apps/web/app/api/admin/leads/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/admin/overview/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/admin/tool-logs/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/admin/users/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/admin/video-accounts/permits/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/admin/video-accounts/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/admin/video-operations/route.ts",
+      "category": "source",
+      "basis": "现有管理员只读运营诊断接口。"
+    },
+    {
+      "path": "apps/web/app/api/agent/artifacts/[id]/content/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/agent/assets/[id]/content/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/agent/assets/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/agent/runs/[id]/approve/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/agent/runs/[id]/artifacts/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/agent/runs/[id]/cancel/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/agent/runs/[id]/events/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/agent/runs/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/agent/threads/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/agent/threads/[id]/runs/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/agent/threads/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/auth/lookup/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/auth/register/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/auth/send-code/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/auth/sign-in/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/auth/sign-out/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/auth/verify-code/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/contact-leads/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/cron/weekly-scenes/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/debug/email/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/generation/jobs/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/generation/jobs/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/generation/plan/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/generation/precheck/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/generation/suggest/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/generation/suggest/thumb/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/mcp/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/me/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/my/credits/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/my/jobs/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/output-images/[id]/download/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/recharge/[id]/refresh/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/recharge/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/recharge/create/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/recharge/notify/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/scenes/generate/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/scenes/quality-check/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/scenes/seed/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/templates/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/uploads/[id]/profile/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/uploads/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/account/usage/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/assets/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/capabilities/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/character-assets/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/characters/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/characters/[id]/versions/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/characters/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/health/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/image-jobs/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/jobs/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-assets/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-calls/[id]/output/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-calls/[id]/reconcile/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-calls/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-calls/preview/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-calls/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/assemble/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/cancel/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/close/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/delivery/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/feedback/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/prepare/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/reconcile/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/render/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/[id]/review/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-jobs/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-templates/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/v1/video-templates/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/videos/capabilities/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/videos/projects/[id]/generate/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/videos/projects/[id]/media/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/videos/projects/[id]/prepare/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/videos/projects/[id]/reconcile/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/videos/projects/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/videos/projects/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/videos/uploads/[id]/complete/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/videos/uploads/[id]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/videos/uploads/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/api/well-known/[...path]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/apple-icon.png",
+      "category": "runtime-resource",
+      "basis": "Next App Router automatic apple icon convention."
+    },
+    {
+      "path": "apps/web/app/cases/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/credits/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/debug/email/debug-email-form.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/debug/email/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/developers/developers.module.css",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/developers/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/globals.css",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/help/help.module.css",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/help/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/home.module.css",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/icon.png",
+      "category": "runtime-resource",
+      "basis": "Next App Router automatic icon convention."
+    },
+    {
+      "path": "apps/web/app/layout.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/legal.module.css",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/my/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/privacy/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/terms/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/video-workspace/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/app/workspace/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/brand-kits/marketplace-bright.md",
+      "category": "runtime-resource",
+      "basis": "lib/brand-kit.ts default on-disk brand kit directory; candidate provenance review remains separate."
+    },
+    {
+      "path": "apps/web/brand-kits/nordic-warm.md",
+      "category": "runtime-resource",
+      "basis": "lib/brand-kit.ts default on-disk brand kit directory; candidate provenance review remains separate."
+    },
+    {
+      "path": "apps/web/brand-kits/quiet-luxury.md",
+      "category": "runtime-resource",
+      "basis": "lib/brand-kit.ts default on-disk brand kit directory; candidate provenance review remains separate."
+    },
+    {
+      "path": "apps/web/components/account/AccountBilling.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/account/CharacterLibraryManager.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/account/CharacterSaveDialog.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/account/VideoDeliveryPanel.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/account/VideoJobManager.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/account/VideoTemplateManager.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/account/billing-transaction-view.ts",
+      "category": "source",
+      "basis": "C06: AccountBilling.tsx imports this bounded transaction-association display helper; current account UI runtime closure."
+    },
+    {
+      "path": "apps/web/components/account/character-ui.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/agent-studio/AgentStudio.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/agent-studio/StudioView.module.css",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/agent-studio/StudioView.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/auth/LoginModal.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/auth/session-events.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/auth/useSessionUser.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/brand/BrandLockup.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/brand/BrandMark.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/brand/FluidWordmark.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/credits/LeadCaptureModal.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/credits/RechargeDialog.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/i18n/LangProvider.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/i18n/LangToggle.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/site/SiteFooter.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/site/SiteHeader.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/ui/Dialog.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/workspace/LampProfileCard.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/components/workspace/SceneSelector.tsx",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/account/connection-context.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-client/api.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-client/controller.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-client/events.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-client/observer.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-client/schemas.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-client/studio-types.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-client/types.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-client/upload.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/assets.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/compiler.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/dto.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/http.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/production.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/read/contracts.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/read/http.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/read/media.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/read/pagination.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/read/production.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/read/service.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent-session/service.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent/approvals.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent/business-preparer.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent/contracts.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent/events.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent/policy.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent/prisma-settlement.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent/prisma-state.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent/repository-base.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent/repository.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent/settlement.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/agent/state-machine.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/api-key-http.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/api-key.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/assets/image-content.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/assets/image-upload-http.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/auth-route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/auth.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/billing/associations.ts",
+      "category": "source",
+      "basis": "B03: current account/API billing readers resolve video-call ledger associations through this first-party module."
+    },
+    {
+      "path": "apps/web/lib/billing/catalog.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/billing/config.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/billing/contract.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/billing/credit-snapshot.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/billing/http.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/billing/notifications.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/billing/orders.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/billing/usage.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/brand-kit.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/brand.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/characters/bindings.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/characters/contracts.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/characters/http.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/characters/service.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/credits.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/cron/weekly-scenes.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/db.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/deepseek.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/email.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/generation.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/image-models.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/image-reference-contract.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/image-references.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/jobs/image-business-preparer.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/jobs/image-contracts.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/jobs/image-prisma-references.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/jobs/image-prisma-shared.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/jobs/image-provider-adapter-contracts.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/jobs/image-provider-adapter.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/jobs/image-service.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/jobs/image-storage-port.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/lamp-detect.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/lamp-profile.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/mcp-auth.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/mcp-download.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/mcp-tools.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/prompt-planner.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/provider-errors.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/providers/gemini-response.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/providers/image-diagnostics.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/providers/image-io.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/providers/image-requests.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/providers/index.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/providers/nano-banana.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/providers/openlux-images.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/providers/provider-usage.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/providers/types.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/public-api.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/public-vocabulary.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/s3-config.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/scene-generator.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/scene-quality.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/scene-seed.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/storage.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/suggest-scenes.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/tool-log.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video-calls/assets.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video-calls/contract.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video-calls/http.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video-calls/original-contract.ts",
+      "category": "source",
+      "basis": "B04: current single-call contract/service/assets, direct binding and settlement import original_images v2 validation and frozen-input digest."
+    },
+    {
+      "path": "apps/web/lib/video-calls/public-projection.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video-calls/public-status.ts",
+      "category": "source",
+      "basis": "B02b-R/B04/D09-R01: current public projections, delivery and legacy read/close guards import conservative single-call classification and safe text."
+    },
+    {
+      "path": "apps/web/lib/video-calls/service.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video-calls/settlement.ts",
+      "category": "source",
+      "basis": "B03/B04: video-calls service and direct store/delivery import the shared receipt, ledger and verified v1/v2 settlement contract."
+    },
+    {
+      "path": "apps/web/lib/video/account-pool-constants.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/account-pool-store.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/account-pool.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/asset-hash.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/backend-runtime/collector.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/backends/contracts.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/backends/runninghub-v2-protocol.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/backends/runninghub-v2.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/candidate-quality.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/candidate-review-error.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/candidate-review.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/capacity-policy.ts",
+      "category": "source",
+      "basis": "现有视频容量策略运行依赖。"
+    },
+    {
+      "path": "apps/web/lib/video/consent.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/control.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/delivery-service.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/contracts.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/delivery.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/original-profile.ts",
+      "category": "source",
+      "basis": "B04: direct production config/factory/transport/contracts import the reviewed original three-image mapping and frozen configuration."
+    },
+    {
+      "path": "apps/web/lib/video/direct/output-contract.ts",
+      "category": "source",
+      "basis": "现有视频输出契约运行依赖。"
+    },
+    {
+      "path": "apps/web/lib/video/direct/permit-liveness.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/processor.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/production-config.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/production-factory.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/production-outputs.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/production-profile.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/production-storage.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/production-transport.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/store.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/download-stream.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/execution-policy.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/http.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/job-lifecycle.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/job-capacity.ts",
+      "category": "source",
+      "basis": "现有视频任务容量策略运行依赖。"
+    },
+    {
+      "path": "apps/web/lib/video/job-management-http.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/job-quota.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/legacy-mutations.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/lifecycle-error.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/media.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/projects.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/reference-inputs.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/repository.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/review-token.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/six-reference-plan.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/storage.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/template-contracts.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/template-http.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/template-recipe.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/template-service.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/types.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/worker-loop.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/xunhupay.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/next-env.d.ts",
+      "category": "configuration",
+      "basis": "Existing build configuration or schema required by the dedicated formal input."
+    },
+    {
+      "path": "apps/web/next.config.mjs",
+      "category": "configuration",
+      "basis": "Existing build configuration or schema required by the dedicated formal input."
+    },
+    {
+      "path": "apps/web/package-lock.json",
+      "category": "configuration",
+      "basis": "Existing build configuration or schema required by the dedicated formal input."
+    },
+    {
+      "path": "apps/web/package.json",
+      "category": "configuration",
+      "basis": "Existing build configuration or schema required by the dedicated formal input."
+    },
+    {
+      "path": "apps/web/postcss.config.mjs",
+      "category": "configuration",
+      "basis": "Existing build configuration or schema required by the dedicated formal input."
+    },
+    {
+      "path": "apps/web/prisma/schema.prisma",
+      "category": "configuration",
+      "basis": "Existing build configuration or schema required by the dedicated formal input."
+    },
+    {
+      "path": "apps/web/public/brand-gallery/lampstage-white.svg",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/brand-gallery/study-bottle.webp",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/brand-gallery/study-hands.webp",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/brand-gallery/study-lamp-poster.webp",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/brand-gallery/study-lamp.mp4",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/brand-gallery/study-set.webp",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/brand/lampstage-mark.svg",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/brand/lampstage-wordmark.svg",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/contact/wechat-qr.png",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/fonts/GeistMonoVF.woff",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/fonts/GeistVF.woff",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/scene-refs-v2/_blank_canvas.png",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/scene-refs-v2/bedroom_offcenter_no_lamp.jpg",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/scene-refs-v2/corner_offcenter_no_lamp.jpg",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/scene-refs-v2/dining_offcenter_no_lamp.jpg",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/scene-refs-v2/entryway_offcenter_no_lamp.jpg",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/scene-refs-v2/living_offcenter_no_lamp.jpg",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/scene-refs-v2/study_offcenter_no_lamp.jpg",
+      "category": "public-asset",
+      "basis": "Literal first-party source/CSS resource edge in discovery graph; inclusion is candidate-only, not provenance approval."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_bedroom_wall_sconce.jpg",
+      "category": "public-asset",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_bedside_table_lamp.jpg",
+      "category": "public-asset",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_dining_long_table_pendant.jpg",
+      "category": "public-asset",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_floor_lamp_beside_sofa.jpg",
+      "category": "public-asset",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_hotel_lobby_pendant.jpg",
+      "category": "public-asset",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    },
+    {
+      "path": "apps/web/public/templates/tpl_living_room_main_light.jpg",
+      "category": "public-asset",
+      "basis": "components/workspace/SceneSelector.tsx dynamic /templates/${tpl.id}.jpg resource; candidate source review remains separate."
+    },
+    {
+      "path": "apps/web/scripts/check-formal-stage.mjs",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/scripts/check-video-execution-mode.mjs",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/scripts/video-worker-direct.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/scripts/video-worker.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/tailwind.config.ts",
+      "category": "configuration",
+      "basis": "Existing build configuration or schema required by the dedicated formal input."
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "category": "configuration",
+      "basis": "Existing build configuration or schema required by the dedicated formal input."
+    },
+    {
+      "path": "apps/web/tsconfig.production.json",
+      "category": "configuration",
+      "basis": "Existing build configuration or schema required by the dedicated formal input."
+    }
+  ]
+}

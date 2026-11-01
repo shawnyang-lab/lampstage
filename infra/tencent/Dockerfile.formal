@@ -1,0 +1,28 @@
+# Use only a fresh context produced and verified by stage-formal-build.mjs.
+# The repository's existing Dockerfile/compose entrypoints are unchanged.
+FROM node:22-bookworm-slim
+
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV VIDEO_EXECUTION_MODE=formal
+ENV LAMP_FORMAL_STAGE=1
+ENV NPM_CONFIG_REGISTRY=https://registry.npmjs.org/
+ENV NPM_CONFIG_REPLACE_REGISTRY_HOST=registry.npmmirror.com
+
+WORKDIR /app
+COPY .stage-owner.json stage-status.json Dockerfile .dockerignore ./
+COPY formal-input ./formal-input
+# Pure Node integrity check runs before install hooks or application imports.
+RUN node formal-input/apps/web/scripts/check-formal-stage.mjs --context-root /app
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ffmpeg ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app/formal-input/apps/web
+# tsx and TypeScript are also needed by the worker and formal graph checks.
+RUN npm ci --include=dev
+RUN npm run build
+
+EXPOSE 3000
+CMD ["npm", "run", "start"]

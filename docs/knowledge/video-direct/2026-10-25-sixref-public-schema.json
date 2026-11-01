@@ -1,0 +1,189 @@
+{
+  "appId": "2104148114306322433",
+  "source": "https://www.runninghub.cn/ai-detail/2104148114306322433",
+  "capturedAt": "2026-10-25T00:32:29.917Z",
+  "sourceDigest": "31377fd2b45a06a4c3fb58ad3ff150475052a8a45b01b07ace448b88bcadf20c",
+  "updateTime": "2026-10-13T06:22:18.000+00:00",
+  "name": "（最强一致性Singularity）Minimax H3多参考双采视频编辑-人物替换加动作迁移v1",
+  "nodes": [
+    {
+      "nodeId": "51",
+      "nodeName": "LoadImage",
+      "fieldName": "image",
+      "fieldType": "IMAGE",
+      "description": "image1（图1）",
+      "value": "(omitted)"
+    },
+    {
+      "nodeId": "366",
+      "nodeName": "LoadImage",
+      "fieldName": "image",
+      "fieldType": "IMAGE",
+      "description": "image2（图2）",
+      "value": "None"
+    },
+    {
+      "nodeId": "364",
+      "nodeName": "LoadImage",
+      "fieldName": "image",
+      "fieldType": "IMAGE",
+      "description": "image3（图3）",
+      "value": "None"
+    },
+    {
+      "nodeId": "43",
+      "nodeName": "LoadImage",
+      "fieldName": "image",
+      "fieldType": "IMAGE",
+      "description": "image4（图4）",
+      "value": "None"
+    },
+    {
+      "nodeId": "19",
+      "nodeName": "LoadImage",
+      "fieldName": "image",
+      "fieldType": "IMAGE",
+      "description": "image5（图5）",
+      "value": "None"
+    },
+    {
+      "nodeId": "23",
+      "nodeName": "LoadImage",
+      "fieldName": "image",
+      "fieldType": "IMAGE",
+      "description": "image6（图6）",
+      "value": "None"
+    },
+    {
+      "nodeId": "27",
+      "nodeName": "VHS_LoadVideo",
+      "fieldName": "video",
+      "fieldType": "VIDEO",
+      "description": "video（视频）",
+      "value": "(omitted)"
+    },
+    {
+      "nodeId": "381",
+      "nodeName": "easy int",
+      "fieldName": "value",
+      "fieldType": "INT",
+      "description": "value（加载视频秒数，默认为7秒，大于视频时长全部加载）",
+      "value": "7",
+      "fieldData": [
+        "INT",
+        {
+          "max": 999999,
+          "min": -999999,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "nodeId": "252",
+      "nodeName": "ResolutionSelector",
+      "fieldName": "megapixels",
+      "fieldType": "FLOAT",
+      "description": "megapixels（1采分辨率。默认0.5）",
+      "value": "0.5",
+      "fieldData": [
+        "FLOAT",
+        {
+          "max": 16,
+          "min": 0.1,
+          "step": 0.1,
+          "default": 1,
+          "tooltip": "Target total megapixels. 1.0 MP ≈ 1024x1024 for square."
+        }
+      ]
+    },
+    {
+      "nodeId": "252",
+      "nodeName": "ResolutionSelector",
+      "fieldName": "aspect_ratio",
+      "fieldType": "LIST",
+      "description": "aspect_ratio（视频长宽比）",
+      "value": "9:16 (Portrait Widescreen)",
+      "fieldData": [
+        "COMBO",
+        {
+          "default": "1:1 (Square)",
+          "options": [
+            "1:1 (Square)",
+            "2:3 (Portrait Photo)",
+            "3:2 (Photo)",
+            "3:4 (Portrait Standard)",
+            "4:3 (Standard)",
+            "9:16 (Portrait Widescreen)",
+            "16:9 (Widescreen)",
+            "21:9 (Ultrawide)"
+          ],
+          "tooltip": "The aspect ratio for the output dimensions.",
+          "multiselect": false
+        }
+      ]
+    },
+    {
+      "nodeId": "376",
+      "nodeName": "easy anythingIndexSwitch",
+      "fieldName": "index",
+      "fieldType": "SWITCH",
+      "description": "时长选择（默认0跟随视频时长，1为手动时长）",
+      "value": "0",
+      "fieldData": [
+        {
+          "name": "value1",
+          "index": 1
+        },
+        {
+          "name": "value0",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "nodeId": "259",
+      "nodeName": "PrimitiveFloat",
+      "fieldName": "value",
+      "fieldType": "FLOAT",
+      "description": "value（手动时长生成秒数，上面为0时不生效）",
+      "value": "10",
+      "fieldData": [
+        "FLOAT",
+        {
+          "max": 9223372036854776000,
+          "min": -9223372036854776000,
+          "step": 0.1
+        }
+      ]
+    },
+    {
+      "nodeId": "283",
+      "nodeName": "easy float",
+      "fieldName": "value",
+      "fieldType": "FLOAT",
+      "description": "upscale(二采放大倍数，默认甜点区1.5倍)",
+      "value": "1.5000000000000002",
+      "fieldData": [
+        "FLOAT",
+        {
+          "max": 18446744073709552000,
+          "min": -18446744073709552000,
+          "step": 0.01,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "nodeId": "263",
+      "nodeName": "Text",
+      "fieldName": "text",
+      "fieldType": "STRING",
+      "description": "prompt（提示词，动作迁移需要制作首帧图）",
+      "value": "(omitted)"
+    }
+  ],
+  "submitPath": null,
+  "authenticated": false,
+  "credentialRead": false,
+  "generatedWork": false
+}
