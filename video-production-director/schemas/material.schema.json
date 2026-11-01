@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/material.schema.json",
+  "title": "material",
+  "type": "object",
+  "required": [
+    "materialId",
+    "kind",
+    "uri",
+    "provenance"
+  ],
+  "properties": {
+    "materialId": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "video",
+        "image",
+        "audio",
+        "subtitle",
+        "graphic",
+        "effect",
+        "text",
+        "unknown"
+      ]
+    },
+    "uri": {
+      "type": "string"
+    },
+    "mediaHash": {
+      "$ref": "common.schema.json#/$defs/hash"
+    },
+    "owner": {
+      "enum": [
+        "user",
+        "project",
+        "provider",
+        "derived",
+        "unknown"
+      ]
+    },
+    "license": {
+      "type": "string"
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    }
+  },
+  "additionalProperties": false
+}

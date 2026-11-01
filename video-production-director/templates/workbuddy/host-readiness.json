@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "executionMode": "offline",
+  "projectRoot": null,
+  "skillRoot": null,
+  "manifest": {
+    "path": "adapters/workbuddy/manifest.json",
+    "status": "pending"
+  },
+  "runtime": {
+    "python": "pending",
+    "commands": []
+  },
+  "mediaTools": {
+    "ffmpeg": "pending",
+    "ffprobe": "pending"
+  },
+  "credentialStatus": "unconfigured",
+  "network": "disabled",
+  "secretsSerialized": false
+}

@@ -1,0 +1,17 @@
+# Local projects, generated media, credentials, and reports
+projects/
+outputs/
+runs/
+results/
+*.mp4
+*.mov
+*.m4v
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+.env
+.env.*
+!.env.example
+

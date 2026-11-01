@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/cost.schema.json",
+  "title": "cost",
+  "type": "object",
+  "required": [
+    "costId",
+    "lines",
+    "total",
+    "provenance"
+  ],
+  "properties": {
+    "costId": {
+      "type": "string"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "lineId",
+          "category",
+          "amount",
+          "currency",
+          "unit"
+        ],
+        "properties": {
+          "lineId": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "estimated": {
+            "type": "boolean"
+          },
+          "requestId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "total": {
+      "$ref": "common.schema.json#/$defs/money"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    }
+  },
+  "additionalProperties": false
+}

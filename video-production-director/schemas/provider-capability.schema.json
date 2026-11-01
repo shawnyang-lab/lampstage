@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/provider-capability.schema.json",
+  "title": "provider-capability",
+  "type": "object",
+  "required": [
+    "providerId",
+    "providerName",
+    "mediaKinds",
+    "operations",
+    "provenance"
+  ],
+  "properties": {
+    "providerId": {
+      "type": "string"
+    },
+    "providerName": {
+      "type": "string"
+    },
+    "adapterMode": {
+      "enum": ["offline-fake", "live-unverified", "live-verified"]
+    },
+    "mediaKinds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "pricing": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/money"
+      }
+    },
+    "availability": {
+      "enum": [
+        "available",
+        "degraded",
+        "unavailable",
+        "unknown"
+      ]
+    },
+    "transport": {
+      "type": "object",
+      "properties": {
+        "injected": { "type": "boolean" },
+        "network": { "enum": ["disabled", "unknown", "enabled"] },
+        "paidService": { "enum": ["disabled", "unknown", "enabled"] }
+      },
+      "additionalProperties": false
+    },
+    "verifiedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    }
+  },
+  "additionalProperties": false
+}

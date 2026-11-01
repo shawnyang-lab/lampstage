@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/common.schema.json",
+  "$defs": {
+    "hash": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "enum": [
+            "sha256",
+            "sha512",
+            "md5",
+            "unknown"
+          ]
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ref": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "hash"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "hash": {
+          "$ref": "#/$defs/hash"
+        }
+      },
+      "additionalProperties": false
+    },
+    "money": {
+      "type": "object",
+      "required": [
+        "amount",
+        "currency",
+        "unit"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "unit": {
+          "enum": [
+            "request",
+            "second",
+            "minute",
+            "frame",
+            "token",
+            "asset",
+            "job",
+            "flat",
+            "unknown"
+          ]
+        },
+        "estimated": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "createdAt",
+        "createdBy",
+        "status",
+        "contentHash"
+      ],
+      "properties": {
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "planned",
+            "queued",
+            "running",
+            "succeeded",
+            "failed",
+            "cancelled",
+            "superseded",
+            "accepted",
+            "rejected",
+            "unknown"
+          ]
+        },
+        "parentVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parentHash": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contentHash": {
+          "$ref": "#/$defs/hash"
+        },
+        "immutable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "acceptance": {
+      "type": "object",
+      "properties": {
+        "user": {
+          "enum": [
+            "pending",
+            "accepted",
+            "rejected",
+            "unknown"
+          ]
+        },
+        "technical": {
+          "enum": [
+            "pending",
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        },
+        "action": {
+          "enum": [
+            "pending",
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        },
+        "audio": {
+          "enum": [
+            "pending",
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        },
+        "playback": {
+          "enum": [
+            "pending",
+            "pass",
+            "fail",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "contractVersion": "0.1.0",
+  "requestSchema": "../../schemas/provider-request-job.schema.json",
+  "capabilitySchema": "../../schemas/provider-capability.schema.json",
+  "requiredMethods": [
+    "getCapability",
+    "prepare",
+    "submit",
+    "getStatus",
+    "recover",
+    "download",
+    "cancel",
+    "normalizeResult"
+  ],
+  "rules": [
+    "Requests and parent versions are immutable; retries increment attempt and bind parentHash.",
+    "Unknown capability, status, cost, and output are explicit unknown.",
+    "Dry-run artifacts use an isolated namespace and cannot overwrite accepted results.",
+    "All artifact references carry id, version, and content hash."
+  ]
+}

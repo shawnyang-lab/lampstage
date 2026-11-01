@@ -1,0 +1,43 @@
+{
+  "event": "qa.gate",
+  "projectId": "proj_demo",
+  "candidateId": "cand_demo_001",
+  "layers": {
+    "technical": {
+      "status": "pending"
+    },
+    "visual": {
+      "status": "unknown"
+    },
+    "action": {
+      "status": "unknown"
+    },
+    "audio": {
+      "status": "pending"
+    },
+    "playback": {
+      "status": "pending"
+    },
+    "userAcceptance": {
+      "status": "pending"
+    }
+  },
+  "requiredBeforeAccept": [
+    "technical",
+    "audio",
+    "playback",
+    "userAcceptance"
+  ],
+  "provenance": {
+    "createdAt": "2026-10-30T12:00:00Z",
+    "createdBy": "workbuddy",
+    "status": "draft",
+    "contentHash": {
+      "algorithm": "sha256",
+      "value": "sha256:replace-after-canonicalization"
+    },
+    "parentVersion": null,
+    "parentHash": null,
+    "immutable": true
+  }
+}

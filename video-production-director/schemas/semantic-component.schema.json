@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/semantic-component.schema.json",
+  "title": "semantic-component",
+  "type": "object",
+  "required": [
+    "componentId",
+    "kind",
+    "semanticRole",
+    "provenance"
+  ],
+  "properties": {
+    "componentId": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "script",
+        "caption",
+        "audio",
+        "graphic",
+        "effect",
+        "person",
+        "product",
+        "scene",
+        "broll",
+        "shot",
+        "cta",
+        "unknown"
+      ]
+    },
+    "semanticRole": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rights": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": true
+    },
+    "inputHashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "inputRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/ref"
+      }
+    },
+    "outputRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/ref"
+      }
+    },
+    "providerSuitability": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "knownLimitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "reusable": {
+      "type": "boolean"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    }
+  },
+  "additionalProperties": false
+}

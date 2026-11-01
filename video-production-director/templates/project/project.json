@@ -1,0 +1,104 @@
+{
+  "projectId": "proj_demo",
+  "name": "Demo adaptation",
+  "mode": "adapt",
+  "brief": {
+    "briefId": "brief_demo",
+    "intent": "Adapt reference with new product CTA",
+    "mustKeep": [
+      "timing beats"
+    ],
+    "mustReplace": [
+      "product"
+    ],
+    "allowedAdaptations": [
+      "language"
+    ],
+    "output": {
+      "aspectRatio": "9:16",
+      "durationSeconds": 6,
+      "audio": "voiceover",
+      "publishTargets": [
+        "shorts"
+      ]
+    },
+    "authorization": "granted",
+    "provenance": {
+      "createdAt": "2026-10-30T12:00:00Z",
+      "createdBy": "workbuddy",
+      "status": "draft",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "sha256:replace-after-canonicalization"
+      },
+      "parentVersion": null,
+      "parentHash": null,
+      "immutable": true
+    }
+  },
+  "referenceArchive": {
+    "archiveId": "ref_demo",
+    "source": {
+      "uri": "file:///inputs/reference.mp4",
+      "mediaHash": {
+        "algorithm": "sha256",
+        "value": "sha256:reference"
+      }
+    },
+    "observations": [],
+    "provenance": {
+      "createdAt": "2026-10-30T12:00:00Z",
+      "createdBy": "workbuddy",
+      "status": "draft",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "sha256:replace-after-canonicalization"
+      },
+      "parentVersion": null,
+      "parentHash": null,
+      "immutable": true
+    }
+  },
+  "timeline": {
+    "timelineId": "tl_demo",
+    "frameRate": 30,
+    "durationSeconds": 6,
+    "events": [
+      {
+        "eventId": "evt_001",
+        "kind": "action",
+        "startSeconds": 0,
+        "durationSeconds": 2,
+        "action": "present product",
+        "status": "planned"
+      }
+    ],
+    "provenance": {
+      "createdAt": "2026-10-30T12:00:00Z",
+      "createdBy": "workbuddy",
+      "status": "draft",
+      "contentHash": {
+        "algorithm": "sha256",
+        "value": "sha256:replace-after-canonicalization"
+      },
+      "parentVersion": null,
+      "parentHash": null,
+      "immutable": true
+    }
+  },
+  "materials": [],
+  "components": [],
+  "candidates": [],
+  "provenance": {
+    "createdAt": "2026-10-30T12:00:00Z",
+    "createdBy": "workbuddy",
+    "status": "draft",
+    "contentHash": {
+      "algorithm": "sha256",
+      "value": "sha256:replace-after-canonicalization"
+    },
+    "parentVersion": null,
+    "parentHash": null,
+    "immutable": true
+  }
+}

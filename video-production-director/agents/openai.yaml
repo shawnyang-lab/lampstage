@@ -1,0 +1,5 @@
+interface:
+  display_name: "Video Production Director"
+  short_description: "Create, adapt, repair, and review editable videos"
+  default_prompt: "Use the video-production-director skill to plan and execute a recoverable video production from a brief, reference video, supplied media, or an accepted parent project."
+

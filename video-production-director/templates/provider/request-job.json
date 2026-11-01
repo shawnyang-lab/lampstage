@@ -1,0 +1,38 @@
+{
+  "requestId": "req_demo_001",
+  "providerId": "local-renderer",
+  "operation": "render",
+  "inputRefs": [
+    {
+      "id": "tl_demo",
+      "version": "v1",
+      "hash": {
+        "algorithm": "sha256",
+        "value": "sha256:timeline"
+      }
+    }
+  ],
+  "parameters": {
+    "dryRun": true,
+    "outputNamespace": "candidates/req_demo_001"
+  },
+  "idempotencyKey": "proj_demo:evt_001:v1",
+  "attempt": 1,
+  "job": {
+    "jobId": "job_demo_001",
+    "state": "queued"
+  },
+  "outputRefs": [],
+  "provenance": {
+    "createdAt": "2026-10-30T12:00:00Z",
+    "createdBy": "workbuddy",
+    "status": "draft",
+    "contentHash": {
+      "algorithm": "sha256",
+      "value": "sha256:replace-after-canonicalization"
+    },
+    "parentVersion": null,
+    "parentHash": null,
+    "immutable": true
+  }
+}

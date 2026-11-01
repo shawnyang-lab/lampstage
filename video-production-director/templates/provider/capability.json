@@ -1,0 +1,41 @@
+{
+  "providerId": "local-renderer",
+  "providerName": "Local deterministic renderer",
+  "mediaKinds": [
+    "video",
+    "audio",
+    "image"
+  ],
+  "operations": [
+    "render",
+    "transform"
+  ],
+  "constraints": {
+    "minDurationSeconds": 0.1,
+    "maxDurationSeconds": 120,
+    "supportsStartEndFrames": false,
+    "supportsRegionEdit": false,
+    "supportsResume": true
+  },
+  "pricing": [
+    {
+      "amount": 0,
+      "currency": "USD",
+      "unit": "job",
+      "estimated": false
+    }
+  ],
+  "availability": "unknown",
+  "provenance": {
+    "createdAt": "2026-10-30T12:00:00Z",
+    "createdBy": "workbuddy",
+    "status": "draft",
+    "contentHash": {
+      "algorithm": "sha256",
+      "value": "sha256:replace-after-canonicalization"
+    },
+    "parentVersion": null,
+    "parentHash": null,
+    "immutable": true
+  }
+}

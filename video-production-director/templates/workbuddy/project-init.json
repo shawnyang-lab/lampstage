@@ -1,0 +1,24 @@
+{
+  "event": "project.init",
+  "projectId": "proj_demo",
+  "mode": "adapt",
+  "resumeFrom": null,
+  "dryRun": true,
+  "artifactNamespace": "workbuddy/runs/run_demo_001",
+  "unknowns": [
+    "provider capacity",
+    "user acceptance"
+  ],
+  "provenance": {
+    "createdAt": "2026-10-30T12:00:00Z",
+    "createdBy": "workbuddy",
+    "status": "draft",
+    "contentHash": {
+      "algorithm": "sha256",
+      "value": "sha256:replace-after-canonicalization"
+    },
+    "parentVersion": null,
+    "parentHash": null,
+    "immutable": true
+  }
+}

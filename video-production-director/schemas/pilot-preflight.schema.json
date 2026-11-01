@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/pilot-preflight.schema.json",
+  "title": "pilot-preflight",
+  "type": "object",
+  "required": [
+    "project_id",
+    "execution_mode",
+    "credential_status",
+    "rights_authorized",
+    "budget",
+    "rollback",
+    "stop_conditions",
+    "scenes"
+  ],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "execution_mode": { "enum": ["offline", "dry-run", "live"] },
+    "credential_status": { "enum": ["configured", "unconfigured"] },
+    "live_authorized": { "type": "boolean" },
+    "rights_authorized": { "const": true },
+    "request_hash": { "type": "string", "minLength": 1 },
+    "budget": {
+      "type": "object",
+      "required": ["max_amount", "estimated_amount", "currency"],
+      "properties": {
+        "max_amount": { "type": "number", "minimum": 0 },
+        "estimated_amount": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      },
+      "additionalProperties": false
+    },
+    "rollback": {
+      "type": "object",
+      "required": ["parent_immutable", "restore_ref"],
+      "properties": {
+        "parent_immutable": { "const": true },
+        "restore_ref": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "stop_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "pilot_scene_id": { "type": "string" },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "object", "additionalProperties": true }
+    }
+  },
+  "additionalProperties": true
+}

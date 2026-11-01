@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/candidate-result.schema.json",
+  "title": "candidate-result",
+  "type": "object",
+  "required": [
+    "candidateId",
+    "kind",
+    "artifactRefs",
+    "provenance"
+  ],
+  "properties": {
+    "candidateId": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "candidate",
+        "result"
+      ]
+    },
+    "sourceRequestId": {
+      "type": "string"
+    },
+    "artifactRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/ref"
+      }
+    },
+    "candidateStatus": {
+      "enum": [
+        "draft",
+        "running",
+        "succeeded",
+        "failed",
+        "accepted",
+        "rejected",
+        "unknown"
+      ]
+    },
+    "acceptance": {
+      "$ref": "common.schema.json#/$defs/acceptance"
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "supersedes": {
+      "$ref": "common.schema.json#/$defs/ref"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    }
+  },
+  "additionalProperties": false
+}

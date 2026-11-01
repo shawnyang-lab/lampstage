@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/timeline.schema.json",
+  "title": "timeline",
+  "type": "object",
+  "required": [
+    "timelineId",
+    "events",
+    "provenance"
+  ],
+  "properties": {
+    "timelineId": {
+      "type": "string"
+    },
+    "frameRate": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "durationSeconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "eventId",
+          "kind",
+          "startSeconds",
+          "durationSeconds",
+          "status"
+        ],
+        "properties": {
+          "eventId": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "shot",
+              "action",
+              "audio",
+              "caption",
+              "graphic",
+              "transition",
+              "marker",
+              "unknown"
+            ]
+          },
+          "startSeconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "durationSeconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "action": {
+            "type": "string"
+          },
+          "semanticComponentId": {
+            "type": "string"
+          },
+          "materialIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "running",
+              "succeeded",
+              "failed",
+              "unknown"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    }
+  },
+  "additionalProperties": false
+}

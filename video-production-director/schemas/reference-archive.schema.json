@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/reference-archive.schema.json",
+  "title": "reference-archive",
+  "type": "object",
+  "required": [
+    "archiveId",
+    "source",
+    "provenance"
+  ],
+  "properties": {
+    "archiveId": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "uri"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string"
+        },
+        "mediaHash": {
+          "$ref": "common.schema.json#/$defs/hash"
+        },
+        "license": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "observationId",
+          "kind",
+          "status"
+        ],
+        "properties": {
+          "observationId": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "visual",
+              "audio",
+              "text",
+              "timing",
+              "action",
+              "unknown"
+            ]
+          },
+          "startSeconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "endSeconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "status": {
+            "enum": [
+              "succeeded",
+              "failed",
+              "unknown"
+            ]
+          },
+          "evidenceHash": {
+            "$ref": "common.schema.json#/$defs/hash"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    }
+  },
+  "additionalProperties": false
+}

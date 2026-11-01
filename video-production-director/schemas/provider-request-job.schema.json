@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/provider-request-job.schema.json",
+  "title": "provider-request-job",
+  "type": "object",
+  "required": [
+    "requestId",
+    "providerId",
+    "operation",
+    "inputRefs",
+    "attempt",
+    "provenance"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string"
+    },
+    "providerId": {
+      "type": "string"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "requestHash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parentHash": {
+      "type": ["string", "null"]
+    },
+    "inputRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/ref"
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "idempotencyKey": {
+      "type": "string"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "failureClass": {
+      "enum": ["capability_mismatch", "request_failure", "transport_failure", "unknown"]
+    },
+    "transportState": {
+      "enum": ["disabled", "unknown", "enabled"]
+    },
+    "job": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "outputRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/ref"
+      }
+    },
+    "cost": {
+      "$ref": "common.schema.json#/$defs/money"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    }
+  },
+  "additionalProperties": false
+}

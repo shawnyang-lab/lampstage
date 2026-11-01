@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/local-edit.schema.json",
+  "title": "local-edit-plan",
+  "type": "object",
+  "required": [
+    "kind",
+    "editId",
+    "parent",
+    "child",
+    "timeline",
+    "editRange",
+    "contextRange",
+    "region",
+    "mask",
+    "tracking",
+    "productProtection",
+    "audioPolicy",
+    "reinsertRange",
+    "clipHashes",
+    "provenance"
+  ],
+  "properties": {
+    "kind": { "const": "local_edit_plan" },
+    "editId": { "type": "string", "minLength": 1 },
+    "parent": {
+      "type": "object",
+      "required": ["id", "version", "hash"],
+      "properties": {
+        "id": { "type": "string" },
+        "version": { "type": "integer", "minimum": 1 },
+        "hash": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "child": {
+      "type": "object",
+      "required": ["id", "version", "parentVersion", "parentHash"],
+      "properties": {
+        "id": { "type": "string" },
+        "version": { "type": "integer", "minimum": 2 },
+        "parentVersion": { "type": "integer", "minimum": 1 },
+        "parentHash": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["fps", "duration"],
+      "properties": {
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "editRange": { "$ref": "#/$defs/range" },
+    "contextRange": { "$ref": "#/$defs/range" },
+    "reinsertRange": { "$ref": "#/$defs/range" },
+    "region": {
+      "type": "object",
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "mask": {
+      "type": "object",
+      "required": ["source", "status"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["planned", "review", "blocked"] }
+      },
+      "additionalProperties": false
+    },
+    "tracking": {
+      "type": "object",
+      "required": ["status", "gaps"],
+      "properties": {
+        "status": { "enum": ["verified", "observed", "unknown", "unsupported"] },
+        "gaps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/range" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "productProtection": {
+      "type": "object",
+      "required": ["locked"],
+      "properties": { "locked": { "const": true } },
+      "additionalProperties": true
+    },
+    "audioPolicy": { "type": "string", "minLength": 1 },
+    "clipHashes": {
+      "type": "object",
+      "required": ["parent", "child", "changedClipIds"],
+      "properties": {
+        "parent": { "type": "object", "additionalProperties": { "type": "string" } },
+        "child": { "type": "object", "additionalProperties": { "type": "string" } },
+        "changedClipIds": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "status": { "const": "planned" },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" }
+  },
+  "$defs": {
+    "range": {
+      "type": "object",
+      "required": ["start_s", "end_s", "start_frame", "end_frame"],
+      "properties": {
+        "start_s": { "type": "number", "minimum": 0 },
+        "end_s": { "type": "number", "exclusiveMinimum": 0 },
+        "start_frame": { "type": "integer", "minimum": 0 },
+        "end_frame": { "type": "integer", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

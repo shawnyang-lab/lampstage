@@ -1,0 +1,32 @@
+{
+  "manifestVersion": "1.0.0",
+  "skillName": "video-production-director",
+  "skillVersion": "0.2.6-dev",
+  "entrypoint": "SKILL.md",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "8e34d6fc4e4db591932dc2fe23f3a55c003a3af6085bb49c4503cb03df120bd6"
+    }
+  ],
+  "runtime": {
+    "python": ">=3.11",
+    "commands": ["python"]
+  },
+  "mediaTools": {
+    "ffmpeg": {
+      "command": "ffmpeg",
+      "required": false
+    },
+    "ffprobe": {
+      "command": "ffprobe",
+      "required": false
+    }
+  },
+  "supportedModes": ["offline", "dry-run", "live"],
+  "credentialPolicy": {
+    "source": "host-native",
+    "recordedStates": ["configured", "unconfigured"],
+    "secretsSerialized": false
+  }
+}

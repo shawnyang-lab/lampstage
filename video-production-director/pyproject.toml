@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-production-director"
+version = "0.2.0.dev0"
+description = "Clean-room Agent video production skill with reference adaptation and recoverable local workflows"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools]
+packages = ["scripts", "scripts.media", "scripts.planning", "scripts.project", "scripts.providers", "scripts.review"]

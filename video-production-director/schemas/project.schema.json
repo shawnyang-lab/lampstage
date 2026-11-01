@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/project.schema.json",
+  "title": "project",
+  "type": "object",
+  "required": [
+    "projectId",
+    "name",
+    "mode",
+    "provenance"
+  ],
+  "properties": {
+    "projectId": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "clone",
+        "adapt",
+        "brief-to-video",
+        "variant",
+        "repair",
+        "continuation",
+        "unknown"
+      ]
+    },
+    "brief": {
+      "$ref": "brief.schema.json"
+    },
+    "referenceArchive": {
+      "$ref": "reference-archive.schema.json"
+    },
+    "timeline": {
+      "$ref": "timeline.schema.json"
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "$ref": "material.schema.json"
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "semantic-component.schema.json"
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "candidate-result.schema.json"
+      }
+    },
+    "edl": {
+      "$ref": "edl.schema.json"
+    },
+    "qa": {
+      "$ref": "qa.schema.json"
+    },
+    "cost": {
+      "$ref": "cost.schema.json"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    }
+  },
+  "additionalProperties": false
+}

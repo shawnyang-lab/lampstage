@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-production-director.local/schemas/edl.schema.json",
+  "title": "edl",
+  "type": "object",
+  "required": [
+    "edlId",
+    "timelineId",
+    "clips",
+    "provenance"
+  ],
+  "properties": {
+    "edlId": {
+      "type": "string"
+    },
+    "timelineId": {
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "json",
+        "otio",
+        "fcpxml",
+        "edl",
+        "unknown"
+      ]
+    },
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "clipId",
+          "sourceRef",
+          "startSeconds",
+          "durationSeconds"
+        ],
+        "properties": {
+          "clipId": {
+            "type": "string"
+          },
+          "sourceRef": {
+            "$ref": "common.schema.json#/$defs/ref"
+          },
+          "startSeconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "durationSeconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "inSeconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "outSeconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "track": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/provenance"
+    }
+  },
+  "additionalProperties": false
+}
