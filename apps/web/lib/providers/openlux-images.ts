@@ -1,19 +1,23 @@
 import { createHash } from "node:crypto";
 import { getImageModel, type ImageModelId } from "../image-models";
+import { bindImageOutputMedia, nativePortraitMedia } from "../image-output-media";
 import { logToolCall } from "../tool-log";
 import { extractGeminiImage } from "./gemini-response";
 import { readImageReferences, resolveImageBytes } from "./image-io";
 import { buildImage25Request, buildNano21Request, extractOpenAiImage, IMAGE_25_ENDPOINT, NANO_21_ENDPOINT } from "./image-requests";
 import { extractProviderReportedUsage } from "./provider-usage";
 import { buildSafeImageFailureDiagnostics, classifyImageFailure, type SafeImageFailureDiagnostics } from "./image-diagnostics";
-import type { GenSingleResult, IGenerationProvider, ProviderAttempt, ProviderReportedUsage } from "./types";
+import type { GenSingleResult, IGenerationProvider, NativeImageMedia, ProviderAttempt, ProviderReportedUsage } from "./types";
+
+import { resolveImageAccount, type ImageAccountConfig } from "./image-account";
 
 type Dependencies = {
   fetch: typeof fetch;
   readReferences: typeof readImageReferences;
-  resolveImage: typeof resolveImageBytes;
+  resolveImage: (image: { b64: string } | { url: string }, signal?: AbortSignal) => Promise<{ bytes: Buffer; mime: string; media?: NativeImageMedia }>;
   log: typeof logToolCall;
   apiKey: () => string;
+  account: () => Promise<ImageAccountConfig>;
 };
 
 /** Each job pins one provider. No old model, mixed-model strategy, or automatic retry. */
@@ -31,6 +35,7 @@ export function createOpenLuxImageProvider(id: ImageModelId, overrides: Partial<
       if (!key) throw new Error("Image service is not configured.");
       return key;
     },
+    account: () => resolveImageAccount(id),
     ...overrides,
   };
   return {
@@ -40,42 +45,52 @@ export function createOpenLuxImageProvider(id: ImageModelId, overrides: Partial<
       let httpStatus: number | undefined;
       let result: GenSingleResult;
       let usage: ProviderReportedUsage | undefined;
+      let selectedMedia: NativeImageMedia | undefined;
       let responseDiagnostics: SafeImageFailureDiagnostics | undefined;
       let requestDiagnostics: {
         request_body_bytes?: number;
         request_body_sha256?: string;
+        prompt_bytes: number;
+        prompt_sha256: string;
         reference_count: number;
-        references: { bytes: number; mime: string; width?: number; height?: number }[];
+        references: { bytes: number; mime: string; sha256: string; width?: number; height?: number }[];
       } | undefined;
       const attempt: ProviderAttempt = { status: "not_submitted", http_status: null };
       try {
         if (input.imageSize !== undefined && (!isNano || input.imageSize !== "2K")) throw new Error("Unsupported native image size.");
-        const key = dependencies.apiKey();
+        if (input.aspectRatio !== "1_1" && !(isNano && input.aspectRatio === "9_16")) throw new Error("Unsupported native image aspect.");
+        const account = overrides.apiKey && !overrides.account ? { apiKey: dependencies.apiKey(), apiModel: model.apiModel,
+          endpoint: isNano ? NANO_21_ENDPOINT : IMAGE_25_ENDPOINT } : await dependencies.account();
+        const key = account.apiKey;
         const references = await dependencies.readReferences(input, model.maxReferences);
         // 参考图预处理是异步的，期间租约/授权可能已变；先查取消，再跑调用方给的闸门，
         // 然后才真正发出 HTTP POST —— 这是"付费请求真的发出去"的最后一道门。
         input.signal?.throwIfAborted();
         await input.beforeSend?.();
         input.signal?.throwIfAborted();
-        const body = isNano ? JSON.stringify(buildNano21Request(input.prompt, references, input.imageSize)) : buildImage25Request(input.prompt, references);
+        const body = isNano ? JSON.stringify(buildNano21Request(input.prompt, references, input.imageSize, input.aspectRatio)) : buildImage25Request(input.prompt, references);
+        if (body instanceof FormData) body.set("model", account.apiModel);
         requestDiagnostics = {
           ...(typeof body === "string" ? {
             request_body_bytes: Buffer.byteLength(body, "utf8"),
             request_body_sha256: createHash("sha256").update(body, "utf8").digest("hex"),
           } : {}),
+          prompt_bytes: Buffer.byteLength(input.prompt, "utf8"),
+          prompt_sha256: createHash("sha256").update(input.prompt, "utf8").digest("hex"),
           reference_count: references.length,
           references: references.map(reference => {
             const bytes = reference.bytes;
             // 预处理输出 PNG；只读取已有 IHDR，不增加文件 IO 或解码依赖。
             const isPng = bytes.length >= 24 && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
               && bytes.readUInt32BE(8) === 13 && bytes.toString("ascii", 12, 16) === "IHDR";
-            return { bytes: bytes.length, mime: ["image/png", "image/jpeg", "image/webp"].includes(reference.mime) ? reference.mime : "other",
+            return { bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex"),
+              mime: ["image/png", "image/jpeg", "image/webp"].includes(reference.mime) ? reference.mime : "other",
               ...(isPng ? { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) } : {}) };
           }),
         };
         const deadline = AbortSignal.timeout(input.requestTimeoutMs || 180_000);
         attempt.status = "unknown";
-        const response = await dependencies.fetch(isNano ? NANO_21_ENDPOINT : IMAGE_25_ENDPOINT, {
+        const response = await dependencies.fetch(account.endpoint, {
           method: "POST",
           headers: { Authorization: `Bearer ${key}`, ...(isNano ? { "Content-Type": "application/json" } : {}) },
           body,
@@ -115,8 +130,18 @@ export function createOpenLuxImageProvider(id: ImageModelId, overrides: Partial<
           throw new Error("provider_no_image");
         }
         const verified = await dependencies.resolveImage(image, input.signal);
-        result = { ok: true, ...verified, attempt, ...(usage ? { usage } : {}) };
+        selectedMedia = bindImageOutputMedia(verified.bytes, verified.mime, verified.media) ?? undefined;
+        if (input.aspectRatio === "9_16" && !nativePortraitMedia(selectedMedia)) {
+          attempt.error_category = "output_aspect_mismatch";
+          throw new Error("output_aspect_mismatch");
+        }
+        result = { ok: true, bytes: verified.bytes, mime: verified.mime,
+          ...(selectedMedia ? { media: selectedMedia } : {}), attempt, ...(usage ? { usage } : {}) };
       } catch {
+        if (input.aspectRatio === "9_16" && attempt.status === "response_received" &&
+          !attempt.error_category && httpStatus !== undefined && httpStatus >= 200 && httpStatus < 300) {
+          attempt.error_category = "output_aspect_mismatch";
+        }
         // Provider bodies and download URLs can contain secrets or signed links; never expose them.
         result = { ok: false, error: `${model.name}: image generation did not complete${httpStatus ? ` (HTTP ${httpStatus})` : ""}.`, attempt, ...(usage ? { usage } : {}) };
       }
@@ -125,9 +150,10 @@ export function createOpenLuxImageProvider(id: ImageModelId, overrides: Partial<
         status: result.ok ? "ok" : "failed", httpStatus: httpStatus ?? null,
         durationMs: Date.now() - startedAt, error: result.ok ? null : result.error,
         resultJson: JSON.stringify({ attempt, ...(usage ? { usage } : {}),
-          ...(!result.ok && responseDiagnostics ? { diagnostics: {
+          ...((requestDiagnostics || responseDiagnostics || selectedMedia) ? { diagnostics: {
             ...(requestDiagnostics ? { request: requestDiagnostics } : {}),
             ...(responseDiagnostics ? { response: responseDiagnostics } : {}),
+            ...(selectedMedia ? { output: { media: selectedMedia } } : {}),
           } } : {}) }),
       });
       return result;

@@ -1,3 +1,4 @@
+import { legacyMutationResponse } from "@/lib/video/legacy-mutations";
 import { extractCharacterBindings, requireTemplateBindingSelections, CharacterBindingError } from "@/lib/characters/bindings";
 import { allReferenceImages, SixReferencePlanError } from "@/lib/video/six-reference-plan";
 import { NextRequest } from "next/server";
@@ -23,6 +24,7 @@ export async function GET(request: Request) { return lifecycleHttp(async () => {
 export async function POST(request: NextRequest) { return lifecycleHttp(async () => {
   const auth = await requireApiUser(request);
   if (auth.response) return auth.response;
+  const denied = legacyMutationResponse(); if (denied) return denied;
   let body: Record<string, unknown>;
   try { body = await request.json(); } catch { return apiJson({ error: "invalid_json" }, { status: 400 }); }
   if (!body || typeof body !== "object" || Array.isArray(body)) return apiJson({ error: "invalid_json" }, { status: 400 });

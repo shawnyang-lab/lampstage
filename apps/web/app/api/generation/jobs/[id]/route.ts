@@ -8,6 +8,8 @@ import { prisma } from "@/lib/db";
 import { isProviderMigrationError, publicGenerationFailure } from "@/lib/provider-errors";
 import { recordedPublicImageModel } from "@/lib/image-models";
 import { recordedImageInputs } from "@/lib/image-reference-contract";
+import { fromStoredImageAspect } from "@/lib/image-aspect";
+import { recordedImageOutputMedia } from "@/lib/image-output-media";
 
 export const runtime = "nodejs";
 
@@ -32,7 +34,7 @@ export async function GET(
     stage_hint: job.stage_hint,
     failure_reason: publicGenerationFailure(job.failure_reason),
     failure_code: isProviderMigrationError(job.failure_reason) ? "provider_migration_required" : null,
-    aspect_ratio: job.aspect_ratio,
+    aspect_ratio: fromStoredImageAspect(job.aspect_ratio),
     platform_style: job.platform_style,
     image_model: recordedPublicImageModel(job.metadata),
     ...recordedImageInputs(job.metadata),
@@ -41,6 +43,7 @@ export async function GET(
       image_url: o.image_url,
       thumbnail_url: o.thumbnail_url,
       is_downloaded: o.is_downloaded,
+      media: recordedImageOutputMedia(job.metadata, o.id),
     })),
   });
 }

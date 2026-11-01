@@ -1,12 +1,16 @@
 import { isSingleCallJob } from "../video-calls/contract";
+import { hasSingleCallMarker } from "../video-calls/public-status";
+import { legacyMutationDenial } from "./execution-policy";
 import { validateDraftCharacterBindings, CharacterBindingError, type CharacterSlotSelection, type CharacterSlotPin } from "../characters/bindings";
 import { Prisma, type PrismaClient, type VideoJob } from "@prisma/client";
 import { prisma } from "../db";
 import type { VideoJobData } from "./types";
 import { cleanTemplateRecipe, templateStructureSignature } from "./template-recipe";
-import { VIDEO_ACTIVE_LIMIT, VIDEO_ACTIVE_STATUSES, VIDEO_DRAFT_LIMIT, VIDEO_DRAFT_TTL_SECONDS, VIDEO_TERMINAL_STATUSES,
-  draftCancellationBlock, draftExpiry, summarizeVideoJob, videoQuotaBucket, videoJobClosureBlock,
+import { VIDEO_ACTIVE_LIMIT, VIDEO_DRAFT_LIMIT, VIDEO_DRAFT_TTL_SECONDS, VIDEO_TERMINAL_STATUSES,
+  draftCancellationBlock, draftExpiry, summarizeVideoJob, videoJobClosureBlock, videoJobCapacity,
   type CancellationReason, type VideoJobCancelResponse, type VideoJobList, type VideoJobUsage } from "./job-lifecycle";
+import { readVideoCapacity } from "./job-capacity";
+import { VIDEO_JOB_FILTERS, VIDEO_PROCESSING_STATUSES } from "./capacity-policy";
 
 export type LifecycleResult<T> = { ok: true; value: T } | { ok: false; status: number; body: Record<string, unknown> };
 type Options = { db?: PrismaClient; now?: Date; admissionError?: string };
@@ -33,24 +37,14 @@ async function permitIds(tx: Tx, ids: string[]) {
   return new Set(rows.map(row => row.job_id));
 }
 async function usage(tx: Tx, userId: string, now: Date): Promise<VideoJobUsage> {
-  const groups = await tx.videoJob.groupBy({ by: ["status"], where: { user_id: userId }, _count: { _all: true } });
-  let drafts = 0; let active = 0;
-  for (const row of groups) {
-    if (videoQuotaBucket(row.status) === "draft") drafts += row._count._all;
-    else if (videoQuotaBucket(row.status) === "active") active += row._count._all;
-  }
-  return { observed_at: now.toISOString(),
-    active: { count: active, limit: VIDEO_ACTIVE_LIMIT, remaining: Math.max(0, VIDEO_ACTIVE_LIMIT - active),
-      counted_statuses: [...VIDEO_ACTIVE_STATUSES], includes_unknown_statuses: true },
-    drafts: { count: drafts, limit: VIDEO_DRAFT_LIMIT, remaining: Math.max(0, VIDEO_DRAFT_LIMIT - drafts), ttl_seconds: VIDEO_DRAFT_TTL_SECONDS },
-    terminal_statuses: terminal };
+  return (await readVideoCapacity(tx, userId, now)).usage;
 }
 function quotaDenied(bucket: "draft" | "active", counts: VideoJobUsage): LifecycleResult<never> {
   const count = bucket === "draft" ? counts.drafts : counts.active;
   return fail(429, bucket === "draft" ? "video_draft_limit_reached" : "video_job_limit_reached", {
     scope: "account", quota_bucket: bucket, limit: count.limit, count: count.count, remaining: count.remaining, retryable: false,
-    message: bucket === "draft" ? "草稿已达上限。请查看现有任务，并取消不再需要且允许取消的草稿。" : "同时进行的任务已达上限。请继续现有任务，或关闭不再需要且允许关闭的已停止任务。",
-    usage: counts, actions: bucket === "draft" ? ["list_video_jobs", "cancel_video_job"] : ["list_video_jobs", "continue_existing_job", "close_video_job"],
+    message: bucket === "draft" ? "草稿已达上限。请查看现有任务，并取消不再需要且允许取消的草稿。" : "处理中容量已满。请等待已有任务结束，或核对仍占名额的异常任务；安全停止的待审核任务不占此容量。",
+    usage: counts, actions: bucket === "draft" ? ["list_video_jobs", "cancel_video_job"] : ["list_video_jobs", "continue_existing_job"],
   });
 }
 /** Caller holds the User lock. Retain the raw data and append only cancellation audit. */
@@ -71,8 +65,10 @@ async function expireUserDrafts(tx: Tx, userId: string, now: Date) {
   for (const job of rows) await cancelEligible(tx, job, "draft_expired", now, permits.has(job.id));
 }
 export async function createVideoDraft(userId: string, input: CreateVideoDraftInput, options: Options = {}): Promise<LifecycleResult<VideoJob>> {
+  const denied = legacyMutationDenial(); if (denied) return denied;
   return (options.db ?? prisma).$transaction(async tx => {
     if (!await lockUser(tx, userId)) return fail(404, "not_found");
+    const denied = legacyMutationDenial(); if (denied) return denied;
     const now = await currentTime(tx, options);
     await expireUserDrafts(tx, userId, now);
     const counts = await usage(tx, userId, now);
@@ -102,8 +98,10 @@ export async function createVideoDraft(userId: string, input: CreateVideoDraftIn
   }, transactionOptions);
 }
 export async function prepareVideoDraft(userId: string, jobId: string, options: Options = {}): Promise<LifecycleResult<{ job: VideoJob; queued: boolean }>> {
+  const denied = legacyMutationDenial(); if (denied) return denied;
   return (options.db ?? prisma).$transaction(async tx => {
     if (!await lockUser(tx, userId)) return fail(404, "not_found");
+    const denied = legacyMutationDenial(); if (denied) return denied;
     const now = await currentTime(tx, options);
     let job = await tx.videoJob.findFirst({ where: { id: jobId, user_id: userId } });
     if (!job) return fail(404, "not_found");
@@ -134,6 +132,35 @@ export async function prepareVideoDraft(userId: string, jobId: string, options: 
     return queued ? success({ job: queued, queued: true }) : fail(409, "job_state_changed");
   }, transactionOptions);
 }
+/** 安全暂停任务再入队需重新占额；原回执核对不申请新的付费容量。 */
+export async function queueStoppedVideoJob(userId: string, jobId: string, expectedRevision: number,
+  input: { phase: "render" | "assemble" | "reconcile"; stage: string; data?: VideoJobData }, options: Options = {}): Promise<LifecycleResult<{ queued: true }>> {
+  const denied = legacyMutationDenial(); if (denied) return denied;
+  return (options.db ?? prisma).$transaction(async tx => {
+    if (!await lockUser(tx, userId)) return fail(404, "not_found");
+    const denied = legacyMutationDenial(); if (denied) return denied;
+    const locked = await tx.$queryRaw<{ id: string }[]>`SELECT id FROM "VideoJob" WHERE id = ${jobId} AND user_id = ${userId} FOR UPDATE`;
+    if (locked.length !== 1) return fail(404, "not_found");
+    const job = await tx.videoJob.findFirst({ where: { id: jobId, user_id: userId } });
+    if (!job) return fail(404, "not_found");
+    if (hasSingleCallMarker(job.data)) return fail(409, "single_call_api_required");
+    const recovery = input.phase === "reconcile", expectedStatus = recovery ? "attention" : "review";
+    const now = await currentTime(tx, options);
+    if (job.status !== expectedStatus || job.revision !== expectedRevision ||
+      (recovery ? Boolean(job.lease_until && job.lease_until > now) : job.lease_owner !== null || job.lease_until !== null)) return fail(409, "job_state_changed");
+    if (!recovery) {
+      const permits = await tx.videoPermit.findMany({ where: { job_id: jobId }, select: { attempt_id: true, status: true } });
+      if (!videoJobCapacity(job, permits).counts_toward_limit) {
+        const counts = await usage(tx, userId, now);
+        if (counts.active.count >= VIDEO_ACTIVE_LIMIT) return quotaDenied("active", counts);
+      }
+    }
+    const changed = await tx.videoJob.updateMany({ where: { id: jobId, user_id: userId, status: expectedStatus, revision: expectedRevision },
+      data: { status: "queued", phase: input.phase, stage: input.stage, error: null, lease_owner: null, lease_until: null,
+        revision: { increment: 1 }, ...(input.data ? { data: input.data as unknown as Prisma.InputJsonValue } : {}) } });
+    return changed.count === 1 ? success({ queued: true as const }) : fail(409, "job_state_changed");
+  }, transactionOptions);
+}
 export async function cancelVideoDraft(userId: string, jobId: string, options: Options = {}): Promise<LifecycleResult<VideoJobCancelResponse>> {
   return (options.db ?? prisma).$transaction(async tx => {
     if (!await lockUser(tx, userId)) return fail(404, "not_found");
@@ -156,18 +183,23 @@ export async function cancelVideoDraft(userId: string, jobId: string, options: O
   }, transactionOptions);
 }
 export async function getVideoJobUsage(userId: string, options: Options = {}): Promise<VideoJobUsage> {
-  return usage(options.db ?? prisma, userId, options.now ?? new Date());
+  return (options.db ?? prisma).$transaction(tx => usage(tx, userId, options.now ?? new Date()),
+    { ...transactionOptions, isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
 }
 /** User -> Job lock. Permit insertion also locks Job, preventing a late paid request after closure. */
 export async function closeVideoJob(userId: string, jobId: string, expectedRevision: number, options: Options = {}): Promise<LifecycleResult<VideoJobCancelResponse>> {
   if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0) return fail(400, "invalid_expected_revision");
-  return (options.db ?? prisma).$transaction(async tx => {
+  const db = options.db ?? prisma;
+  const before = await db.videoJob.findFirst({ where: { id: jobId, user_id: userId } });
+  if (!before) return fail(404, "not_found");
+  if (hasSingleCallMarker(before.data)) return fail(409, "single_call_api_required");
+  return db.$transaction(async tx => {
     if (!await lockUser(tx, userId)) return fail(404, "not_found");
     const locked = await tx.$queryRaw<{ id: string }[]>`SELECT id FROM "VideoJob" WHERE id = ${jobId} AND user_id = ${userId} FOR UPDATE`;
     if (locked.length !== 1) return fail(404, "not_found");
     let job = await tx.videoJob.findFirst({ where: { id: jobId, user_id: userId } });
     if (!job) return fail(404, "not_found");
-    if (isSingleCallJob(job.data)) return fail(409, "single_call_api_required");
+    if (hasSingleCallMarker(job.data)) return fail(409, "single_call_api_required");
     const now = await currentTime(tx, options);
     const permits = await tx.videoPermit.findMany({ where: { job_id: jobId }, select: { attempt_id: true, status: true } });
     const audit = (job.data as unknown as VideoJobData)?.cancellation;
@@ -182,7 +214,7 @@ export async function closeVideoJob(userId: string, jobId: string, expectedRevis
       if (changed.count !== 1) return fail(409, "job_state_changed");
       job = await tx.videoJob.findFirst({ where: { id: jobId, user_id: userId } });
       if (!job) return fail(404, "not_found");
-    if (isSingleCallJob(job.data)) return fail(409, "single_call_api_required");
+      if (hasSingleCallMarker(job.data)) return fail(409, "single_call_api_required");
     }
     return success({ id: job.id, status: "cancelled", revision: job.revision, job: summarizeVideoJob(job, permits.length > 0, permits), usage: await usage(tx, userId, now) });
   }, transactionOptions);
@@ -201,13 +233,16 @@ function decodeCursor(value: string): PageCursor | null {
 export async function listVideoJobs(userId: string, query: ListOptions = {}, options: Options = {}): Promise<LifecycleResult<VideoJobList>> {
   const filter = query.status ?? "all";
   const limit = query.limit === undefined ? 20 : Number(query.limit);
-  if (!["all", "draft", "active", "history"].includes(filter) || !Number.isInteger(limit) || limit < 1 || limit > 50 ||
+  if (!(VIDEO_JOB_FILTERS as readonly string[]).includes(filter) || !Number.isInteger(limit) || limit < 1 || limit > 50 ||
     (typeof query.limit === "string" && !/^\d+$/.test(query.limit))) return fail(400, "invalid_video_job_query");
   const cursor = query.cursor === undefined ? null : decodeCursor(query.cursor);
   if (query.cursor !== undefined && !cursor) return fail(400, "invalid_video_job_cursor");
   return (options.db ?? prisma).$transaction(async tx => {
+    const snapshot = await readVideoCapacity(tx, userId, options.now ?? new Date());
     const where: Prisma.VideoJobWhereInput = { user_id: userId,
       ...(filter === "draft" ? { status: "draft" } : filter === "active" ? activeWhere : filter === "history" ? { status: { in: terminal } } : {}),
+      ...(filter === "review" ? { status: "review" } : filter === "attention" ? { status: { notIn: ["draft", "review", ...VIDEO_PROCESSING_STATUSES, ...terminal] } } : {}),
+      ...(filter === "active" && snapshot.inactiveJobIds.length ? { id: { notIn: snapshot.inactiveJobIds } } : {}),
       ...(cursor ? { OR: [{ created_at: { lt: new Date(cursor.created_at) } }, { created_at: new Date(cursor.created_at), id: { lt: cursor.id } }] } : {}) };
     const rows = await tx.videoJob.findMany({ where, orderBy: [{ created_at: "desc" }, { id: "desc" }], take: limit + 1 });
     const page = rows.slice(0, limit);
@@ -215,7 +250,7 @@ export async function listVideoJobs(userId: string, query: ListOptions = {}, opt
     const last = page[page.length - 1];
     return success({ jobs: page.map(job => { const own = permits.filter(permit => permit.job_id === job.id); return summarizeVideoJob(job, own.length > 0, own); }),
       next_cursor: rows.length > limit && last ? Buffer.from(JSON.stringify({ v: 1, created_at: last.created_at.toISOString(), id: last.id })).toString("base64url") : null,
-      usage: await usage(tx, userId, options.now ?? new Date()) });
+      usage: snapshot.usage });
   }, { ...transactionOptions, isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
 }
 export type DraftSweepCursor = { createdAt: string; id: string };

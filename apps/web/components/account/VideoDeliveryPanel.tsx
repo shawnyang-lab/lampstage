@@ -19,23 +19,77 @@ function isFeedback(value: unknown): value is Feedback {
   return Boolean(v && decisions.some(([decision]) => decision === v.decision) && typeof v.notes === "string" &&
     [v.template_id, v.template_version_id].every(id => id === null || typeof id === "string"));
 }
+const isSha = (value: unknown): value is string => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+const nonnegative = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && value >= 0;
+type DisplayMedia = VideoDeliveryMedia & { frame_count?: number | null; has_audio?: boolean | null };
+function isMedia(value: unknown): boolean {
+  if (value === null) return true;
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const media = value as Record<string, unknown>;
+  return ["duration", "width", "height", "fps", "frameCount", "frame_count"].every(key => media[key] == null || nonnegative(media[key])) &&
+    (media.has_audio == null || typeof media.has_audio === "boolean") &&
+    (media.frameCount == null || media.frame_count == null || media.frameCount === media.frame_count);
+}
 function isDelivery(value: unknown, jobId: string): value is VideoDelivery {
   const v = value as VideoDelivery | null;
-  return Boolean(v && v.job_id === jobId && typeof v.title === "string" && typeof v.can_feedback === "boolean" &&
-    typeof v.template_save_supported === "boolean" && v.source && typeof v.source.url === "string" &&
-    (v.output_sha256 === null || typeof v.output_sha256 === "string") &&
-    (v.output === null || (v.output && typeof v.output.url === "string" && typeof v.output.sha256 === "string")) &&
-    Array.isArray(v.segments) && v.segments.every(s => s && Number.isInteger(s.index) && typeof s.accepted === "boolean" && (s.url === null || typeof s.url === "string")) &&
+  return Boolean(v && v.job_id === jobId && typeof v.title === "string" && typeof v.status === "string" && typeof v.can_feedback === "boolean" &&
+    typeof v.template_save_supported === "boolean" && v.source && (v.source.url === null || typeof v.source.url === "string") &&
+    (v.source.sha256 === null || isSha(v.source.sha256)) && (v.source.duration === null || nonnegative(v.source.duration)) &&
+    (v.output_sha256 === null || isSha(v.output_sha256)) &&
+    (v.output === null || (v.output && typeof v.output.url === "string" && typeof v.output.download_url === "string" &&
+      isSha(v.output.sha256) && v.output.sha256 === v.output_sha256 && isMedia(v.output.media))) &&
+    Array.isArray(v.segments) && v.segments.every(s => s && Number.isInteger(s.index) && s.index >= 0 && typeof s.accepted === "boolean" &&
+      (s.url === null || typeof s.url === "string") && (s.download_url === null || typeof s.download_url === "string") && isMedia(s.media)) &&
     (v.feedback === null || isFeedback(v.feedback)) &&
     (v.character_references === undefined || (Array.isArray(v.character_references) && v.character_references.every(isCharacterReference))));
 }
+function deliveryKind(context: unknown, data: VideoDelivery | null): "single_call" | "assembled_video" | "legacy" | "unknown" {
+  const output = data?.output, outputKind = output?.kind;
+  if (outputKind !== undefined && outputKind !== "generated_clip" && outputKind !== "assembled_video") return "unknown";
+  const markers: unknown[] = [context, data?.kind, outputKind === "generated_clip" ? "single_call" : outputKind];
+  if (markers.some(value => value !== undefined && value !== "single_call" && value !== "assembled_video")) return "unknown";
+  const known = markers.filter(value => value !== undefined);
+  if (known.some(value => value !== known[0])) return "unknown";
+  const review = output && "review_state" in output ? output.review_state : undefined;
+  if ((review !== undefined && (review !== "pending_local_review" || known[0] !== "single_call")) ||
+    (outputKind === "generated_clip" && review !== "pending_local_review")) return "unknown";
+  return known[0] === "single_call" ? "single_call" : known[0] === "assembled_video" ? "assembled_video" : "legacy";
+}
+function mediaUrl(value: unknown, jobId: string, kind: "output" | "source" | "candidate", segment?: number): string | null {
+  if (typeof value !== "string" || typeof window === "undefined" || /[\u0000-\u0020\u007f\\]/.test(value) || value.startsWith("//") ||
+    (!value.startsWith("/") && !/^https?:\/\//i.test(value))) return null;
+  let url: URL;
+  try { url = new URL(value, window.location.origin); } catch { return null; }
+  if (url.username || url.password || url.hash) return null;
+  if (url.origin === window.location.origin && url.pathname === `/api/account/video-jobs/${encodeURIComponent(jobId)}/media`) {
+    const params = url.searchParams, allowed = ["kind", "download", ...(kind === "candidate" ? ["segment"] : [])];
+    if ([...params.keys()].some(key => !allowed.includes(key) || params.getAll(key).length !== 1) || params.get("kind") !== kind ||
+      (params.has("download") && params.get("download") !== "1") || (kind === "candidate" && params.get("segment") !== String(segment))) return null;
+    return value;
+  }
+  // 仅消费已鉴权交付服务返回的既有S3私有签名格式；存储域名由服务端配置控制。
+  const params = url.searchParams;
+  return url.protocol === "https:" && /^\/(?:[a-zA-Z0-9_.-]+\/)?videos\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_.-]+)+$/.test(url.pathname) &&
+    params.get("X-Amz-Algorithm") === "AWS4-HMAC-SHA256" && /^[a-f0-9]{64}$/i.test(params.get("X-Amz-Signature") ?? "") &&
+    Boolean(params.get("X-Amz-Credential")) && /^\d{8}T\d{6}Z$/.test(params.get("X-Amz-Date") ?? "") &&
+    params.get("X-Amz-SignedHeaders") === "host" && /^\d+$/.test(params.get("X-Amz-Expires") ?? "") &&
+    Number(params.get("X-Amz-Expires")) > 0 && Number(params.get("X-Amz-Expires")) <= 900 ? value : null;
+}
 
-export function VideoDeliveryPanel({ jobId, onSessionExpired, onBusyChange, onTemplateSaved, onCharacterSaved, disabled = false }: {
-  jobId: string; onSessionExpired: () => void; onBusyChange: (busy: boolean) => void; onTemplateSaved?: () => void; onCharacterSaved?: () => void; disabled?: boolean;
+export function VideoDeliveryPanel({ jobId, kind, onSessionExpired, onBusyChange, onTemplateSaved, onCharacterSaved, disabled = false }: {
+  jobId: string; kind?: unknown; onSessionExpired: () => void; onBusyChange: (busy: boolean) => void; onTemplateSaved?: () => void; onCharacterSaved?: () => void; disabled?: boolean;
 }) {
   const { lang } = useLang();
   const zh = lang === "zh";
   const [data, setData] = useState<VideoDelivery | null>(null);
+  // 列表与交付中的显式标记须一致；全部缺省才沿用旧整片合同。
+  const resolvedKind = deliveryKind(kind, data);
+  const assembled = resolvedKind === "legacy" || resolvedKind === "assembled_video";
+  const singleCall = resolvedKind === "single_call";
+  const outputLabel = singleCall ? (zh ? "生成素材" : "Generated material") : assembled ? (zh ? "完整成片" : "Complete video") : (zh ? "视频输出" : "Video output");
+  const reviewLabel = singleCall ? (zh ? "待本地审阅" : "Awaiting local review") : (zh ? "结果类型待确认" : "Result type unconfirmed");
+  const outputUrl = mediaUrl(data?.output?.url, jobId, "output"), downloadUrl = mediaUrl(data?.output?.download_url, jobId, "output");
+  const sourceUrl = mediaUrl(data?.source.url, jobId, "source");
   const [loading, setLoading] = useState(true);
   const [readError, setReadError] = useState(false);
   const [mediaError, setMediaError] = useState(false);
@@ -57,7 +111,6 @@ export function VideoDeliveryPanel({ jobId, onSessionExpired, onBusyChange, onTe
   const mounted = useRef(false), request = useRef(0), templateRequest = useRef(0), pending = useRef(false);
   const callbacks = useRef({ onSessionExpired, onBusyChange, onTemplateSaved, onCharacterSaved });
   callbacks.current = { onSessionExpired, onBusyChange, onTemplateSaved, onCharacterSaved };
-  const mediaBase = `/api/account/video-jobs/${encodeURIComponent(jobId)}/media`;
   const expire = useCallback(() => {
     request.current++; templateRequest.current++;
     setData(null); setForm(null); setCharacterEditor(false); setTemplates([]); setNotice(null); setLoading(false); setTemplatesLoading(false);
@@ -76,7 +129,7 @@ export function VideoDeliveryPanel({ jobId, onSessionExpired, onBusyChange, onTe
       if (!isDelivery(body, jobId)) throw Error("invalid_delivery");
       setData(body); setMediaError(false); setMediaRevision(value => value + 1);
       return body;
-    } catch { if (mounted.current && sequence === request.current) setReadError(true); }
+    } catch { if (mounted.current && sequence === request.current) { setData(null); setReadError(true); } }
     finally { if (mounted.current && sequence === request.current) setLoading(false); }
   }, [jobId, expire]);
   useEffect(() => {
@@ -106,7 +159,7 @@ export function VideoDeliveryPanel({ jobId, onSessionExpired, onBusyChange, onTe
     } catch { if (mounted.current && sequence === templateRequest.current) setTemplatesError(true); }
     finally { if (mounted.current && sequence === templateRequest.current) setTemplatesLoading(false); }
   }
-  const canFeedback = Boolean(data?.can_feedback && data.output && data.output_sha256 && data.output.sha256 === data.output_sha256 && !loading && !readError);
+  const canFeedback = Boolean(assembled && data?.can_feedback && data.output && outputUrl && downloadUrl && data.output_sha256 && data.output.sha256 === data.output_sha256 && !loading && !readError);
   function open(decision: VideoFeedbackDecision) {
     if (!canFeedback || !data?.output_sha256 || disabled || pending.current ||
       (decision === "satisfied_save_template" && (!data.template_save_supported || data.feedback?.template_id))) return;
@@ -171,10 +224,18 @@ export function VideoDeliveryPanel({ jobId, onSessionExpired, onBusyChange, onTe
       if (refreshed?.feedback?.template_id) callbacks.current.onTemplateSaved?.();
     } finally { pending.current = false; if (mounted.current) { setSubmitting(false); setTemplatesLoading(false); } }
   }
-  function metadata(media: VideoDeliveryMedia | null) {
+  function metadata(media: DisplayMedia | null) {
     if (!media) return zh ? "媒体信息暂不可用" : "Media details unavailable";
-    return `${Number.isFinite(media.duration) ? `${media.duration.toFixed(1)}s` : "—"} · ${media.width} × ${media.height}${media.fps ? ` · ${media.fps} fps` : ""}`;
+    const parts: string[] = [];
+    if (nonnegative(media.duration)) parts.push(`${media.duration.toFixed(1)}s`);
+    if (nonnegative(media.width) && nonnegative(media.height)) parts.push(`${media.width} × ${media.height}`);
+    if (nonnegative(media.fps)) parts.push(`${media.fps} fps`);
+    const frames = media.frame_count ?? media.frameCount;
+    if (nonnegative(frames)) parts.push(zh ? `${frames} 帧` : `${frames} frames`);
+    if (typeof media.has_audio === "boolean") parts.push(media.has_audio ? (zh ? "有音轨" : "Audio track present") : (zh ? "无音轨" : "No audio track"));
+    return parts.join(" · ") || (zh ? "媒体信息暂不可用" : "Media details unavailable");
   }
+  const outputSize = data?.output && "size_bytes" in data.output && Number.isSafeInteger(data.output.size_bytes) && data.output.size_bytes > 0 ? data.output.size_bytes : null;
   const locked = disabled || submitting || form !== null || characterEditor;
   const feedbackLabel = decisions.find(([decision]) => decision === data?.feedback?.decision)?.[zh ? 1 : 2];
   return <div className="mt-6 min-w-0 border-t border-[var(--color-border)] pt-5" aria-label={zh ? "视频成果" : "Video results"}>
@@ -185,21 +246,31 @@ export function VideoDeliveryPanel({ jobId, onSessionExpired, onBusyChange, onTe
     {!data && loading && <p role="status" className="mt-4 text-sm">{zh ? "正在加载成果…" : "Loading results…"}</p>}
     {data && <>
       <div className="mt-4 grid min-w-0 gap-5 sm:grid-cols-2">
-        <div className="min-w-0"><h5 className="mb-2 text-sm font-semibold">{zh ? "完整成片" : "Complete video"}</h5>{data.output ? <><video key={`output-${mediaRevision}`} aria-label={zh ? "完整成片" : "Complete video"} controls playsInline preload="none" src={`${mediaBase}?kind=output`} onError={() => setMediaError(true)} className="aspect-video w-full rounded-lg bg-black" /><p className="mt-2 text-xs text-[var(--color-muted)]">{metadata(data.output.media)}</p><a className="btn btn-outline mt-3 !min-h-0 !py-2" href={`${mediaBase}?kind=output&download=1`}>{zh ? "下载完整成片" : "Download complete video"}</a></> : <p className="rounded-lg bg-[var(--color-bg)] p-5 text-sm text-[var(--color-muted)]">{zh ? "暂无完整成片。下方可查看已生成片段。" : "No complete video yet. Available generated segments appear below."}</p>}</div>
-        <div className="min-w-0"><h5 className="mb-2 text-sm font-semibold">{zh ? "来源视频" : "Source video"}</h5><video key={`source-${mediaRevision}`} aria-label={zh ? "来源视频" : "Source video"} controls playsInline preload="none" src={`${mediaBase}?kind=source`} onError={() => setMediaError(true)} className="aspect-video w-full rounded-lg bg-black" /></div>
+        <div className="min-w-0"><h5 className="mb-2 text-sm font-semibold">{outputLabel}</h5>{!assembled && <p className="mb-3 text-sm text-[var(--color-muted)]">{reviewLabel}</p>}{data.output && (outputUrl || downloadUrl) ? <>
+          {outputUrl && <video key={`output-${mediaRevision}`} aria-label={outputLabel} controls playsInline preload="none" src={outputUrl} onError={() => setMediaError(true)} className="aspect-video w-full rounded-lg bg-black" />}
+          <p className="mt-2 text-xs text-[var(--color-muted)]">{metadata(data.output.media)}{outputSize !== null && ` · ${outputSize.toLocaleString(zh ? "zh-CN" : "en-US")} B`}</p>
+          <details className="mt-2 text-xs text-[var(--color-muted)]"><summary className="cursor-pointer">SHA-256 · {data.output.sha256.slice(0, 12)}…</summary><code className="mt-2 block break-all">{data.output.sha256}</code></details>
+          {downloadUrl && <a className="btn btn-outline mt-3 !min-h-0 !py-2" href={downloadUrl} referrerPolicy="no-referrer">{singleCall ? (zh ? "下载生成素材" : "Download generated material") : assembled ? (zh ? "下载完整成片" : "Download complete video") : (zh ? "下载视频输出" : "Download video output")}</a>}
+        </> : <p className="rounded-lg bg-[var(--color-bg)] p-5 text-sm text-[var(--color-muted)]">{singleCall ? (zh ? "暂无生成素材，请稍后刷新成果。" : "No generated material yet. Refresh results later.") : assembled ? (zh ? "暂无完整成片。下方可查看已生成片段。" : "No complete video yet. Available generated segments appear below.") : (zh ? "暂无可播放输出，请刷新核对结果。" : "No playable output yet. Refresh to check the result.")}</p>}</div>
+        <div className="min-w-0"><h5 className="mb-2 text-sm font-semibold">{zh ? "来源视频" : "Source video"}</h5>{sourceUrl ? <video key={`source-${mediaRevision}`} aria-label={zh ? "来源视频" : "Source video"} controls playsInline preload="none" src={sourceUrl} onError={() => setMediaError(true)} className="aspect-video w-full rounded-lg bg-black" /> : <p className="rounded-lg bg-[var(--color-bg)] p-5 text-sm text-[var(--color-muted)]">{zh ? "暂无可播放的来源视频。" : "No source video is available to play."}</p>}</div>
       </div>
-      <h5 className="mt-6 text-sm font-semibold">{zh ? "生成片段" : "Generated segments"}</h5><div className="mt-3 grid gap-4 sm:grid-cols-2">{[...data.segments].sort((a, b) => a.index - b.index).map(segment => <div key={segment.index} className="min-w-0 rounded-lg border border-[var(--color-border)] p-3"><p className="mb-2 text-sm">{zh ? `片段 ${segment.index + 1}` : `Segment ${segment.index + 1}`} · {segment.accepted ? (zh ? "已接受" : "Accepted") : (zh ? "待验收" : "Awaiting review")}</p>{segment.url ? <><video key={`segment-${segment.index}-${mediaRevision}`} aria-label={zh ? `片段 ${segment.index + 1}` : `Segment ${segment.index + 1}`} controls playsInline preload="none" src={`${mediaBase}?kind=candidate&segment=${segment.index}`} onError={() => setMediaError(true)} className="aspect-video w-full rounded-lg bg-black" /><p className="mt-2 text-xs text-[var(--color-muted)]">{metadata(segment.media)}</p><a className="mt-3 inline-block text-sm underline underline-offset-4" href={`${mediaBase}?kind=candidate&segment=${segment.index}&download=1`}>{zh ? "下载此片段" : "Download segment"}</a></> : <p className="text-sm text-[var(--color-muted)]">{zh ? "此片段暂无可播放文件。" : "No playable file for this segment yet."}</p>}</div>)}</div>
+      <h5 className="mt-6 text-sm font-semibold">{zh ? "生成片段" : "Generated segments"}</h5><div className="mt-3 grid gap-4 sm:grid-cols-2">{[...data.segments].sort((a, b) => a.index - b.index).map(segment => {
+        const url = mediaUrl(segment.url, jobId, "candidate", segment.index), download = mediaUrl(segment.download_url, jobId, "candidate", segment.index);
+        return <div key={segment.index} className="min-w-0 rounded-lg border border-[var(--color-border)] p-3"><p className="mb-2 text-sm">{zh ? `片段 ${segment.index + 1}` : `Segment ${segment.index + 1}`} · {segment.accepted ? (zh ? "已接受" : "Accepted") : (zh ? "待验收" : "Awaiting review")}</p>{url ? <><video key={`segment-${segment.index}-${mediaRevision}`} aria-label={zh ? `片段 ${segment.index + 1}` : `Segment ${segment.index + 1}`} controls playsInline preload="none" src={url} onError={() => setMediaError(true)} className="aspect-video w-full rounded-lg bg-black" /><p className="mt-2 text-xs text-[var(--color-muted)]">{metadata(segment.media)}</p></> : <p className="text-sm text-[var(--color-muted)]">{zh ? "此片段暂无可播放文件。" : "No playable file for this segment yet."}</p>}{download && <a className="mt-3 inline-block text-sm underline underline-offset-4" href={download} referrerPolicy="no-referrer">{zh ? "下载此片段" : "Download segment"}</a>}</div>;
+      })}</div>
       {data.segments.length === 0 && <p className="mt-3 text-sm text-[var(--color-muted)]">{zh ? "暂无生成片段。" : "No generated segments yet."}</p>}
       <div className="mt-6 rounded-lg border border-[var(--color-border)] p-4"><h5 className="font-semibold">{zh ? "保存人物参考" : "Save character references"}</h5><p className="mt-2 text-sm text-[var(--color-muted)]">{zh ? "使用本任务原始人物参考图保存人物，可在其他动作模板中复用。这里的图片不是生成视频的截图；保存人物不会提交反馈或保存模板。" : "Save this job's original character reference images for reuse with other action templates. These are not frames from the generated video; saving a character does not submit feedback or save a template."}</p>
         {(data.character_references ?? []).length > 0 && <div className="mt-3 flex flex-wrap gap-2">{data.character_references.map(reference => <img key={reference.asset_id} src={reference.image_url} alt={reference.label} className="h-16 w-16 rounded object-cover" />)}</div>}
         {(data.character_references ?? []).length === 0 && <p className="mt-2 text-xs text-[var(--color-muted)]">{zh ? "此任务没有可预填的人物参考图，可在保存时选择已有图片或上传。" : "This job has no character references to prefill. Choose an existing image or upload one when saving."}</p>}
         <button type="button" className="btn btn-outline mt-4 !min-h-0 !py-2" disabled={locked || loading || readError} onClick={() => { setNotice(null); setCharacterEditor(true); }}>{zh ? "保存人物参考" : "Save character references"}</button>
       </div>
-      <div className="mt-6 rounded-lg bg-[var(--color-bg)] p-4"><h5 className="font-semibold">{zh ? "这次成片符合预期吗？" : "Does this video meet your expectations?"}</h5><p className="mt-2 text-sm text-[var(--color-muted)]">{zh ? "查看完整视频后选择反馈。只有选择保存，才会加入私人模板。" : "Review the complete video before giving feedback. A private template is created only when you choose to save one."}</p>
+      {assembled ? <div className="mt-6 rounded-lg bg-[var(--color-bg)] p-4"><h5 className="font-semibold">{zh ? "这次成片符合预期吗？" : "Does this video meet your expectations?"}</h5><p className="mt-2 text-sm text-[var(--color-muted)]">{zh ? "查看完整视频后选择反馈。只有选择保存，才会加入私人模板。" : "Review the complete video before giving feedback. A private template is created only when you choose to save one."}</p>
         {data.feedback && <div className="mt-3 text-sm"><p>{zh ? "当前反馈：" : "Current feedback: "}{feedbackLabel}</p>{data.feedback.notes && <p className="mt-1 whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{data.feedback.notes}</p>}{data.feedback.template_id && <p className="mt-1 text-[var(--color-muted)]">{zh ? "此成片已保存为模板，保留原模板及版本关联。" : "This output is already saved as a template; its template and version remain linked."}</p>}</div>}
         <div className="mt-4 flex flex-wrap gap-2">{decisions.map(([decision, cn, en]) => <button key={decision} type="button" className={`btn ${decision === "satisfied_save_template" ? "btn-primary" : "btn-outline"} !min-h-0 !py-2`} disabled={!canFeedback || locked || (decision === "satisfied_save_template" && (!data.template_save_supported || Boolean(data.feedback?.template_id)))} onClick={() => open(decision)}>{decision === "satisfied_save_template" && data.feedback?.template_id ? (zh ? "模板已保存" : "Template already saved") : (zh ? cn : en)}</button>)}</div>
         {!data.can_feedback && <p className="mt-3 text-xs text-[var(--color-muted)]">{zh ? "任务完成且所有片段通过验收后，可提交最终反馈。" : "Final feedback becomes available once the task is complete and all segments are accepted."}</p>}{!data.template_save_supported && <p className="mt-3 text-xs text-[var(--color-muted)]">{zh ? "此任务的制作方式暂不支持保存模板。" : "This task's workflow does not support saving templates yet."}</p>}
-      </div>
+      </div> : <div className="mt-6 rounded-lg bg-[var(--color-bg)] p-4"><h5 className="font-semibold">{reviewLabel}</h5><p className="mt-2 text-sm text-[var(--color-muted)]">{singleCall
+        ? (zh ? "生成素材需在 Expert 中继续剪辑、完整播放和听音审阅。本页保留素材查看与下载，暂不提供整片满意反馈或保存模板。" : "Continue editing, full playback and audio review in Expert. You can view and download this material here; final-video feedback and template saving are unavailable.")
+        : (zh ? "尚未确认此输出的交付类型，不能据此判断整片已验收。请核对原任务；可用的素材入口会显示在上方。" : "The delivery type has not been confirmed, so this output does not establish final-video acceptance. Check the original task; available material appears above.")}</p></div>}
     </>}
     {characterEditor && <CharacterSaveDialog initialReferences={data?.character_references ?? []} onClose={() => setCharacterEditor(false)} onSessionExpired={expire} onRecheck={() => callbacks.current.onCharacterSaved?.()} onSaved={(result: CharacterSaveResponse) => { if (!mounted.current) return; setCharacterEditor(false); setNotice({ error: false, text: characterSavedMessage(result, zh) }); callbacks.current.onCharacterSaved?.(); }} />}
     <Dialog open={form !== null} onClose={close} titleId={`feedback-title-${jobId}`}>

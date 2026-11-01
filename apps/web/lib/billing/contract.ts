@@ -1,4 +1,7 @@
 export type RechargeDisplayMode = "desktop" | "mobile";
+export type BillingAssociation = { state: "resolved" | "none" | "unknown";
+  kind: "video_call" | "video_job" | "image_job" | "recharge" | null;
+  job_id: string | null; call_id: string | null; request_id: string | null };
 export type RechargeOrderView = {
   order_no: string;
   pack: string;
@@ -41,6 +44,8 @@ export type BillingView = {
     type: "grant" | "consume" | "refund" | "manual_adjustment";
     amount: number;
     recharge_order_no: string | null;
+    association: BillingAssociation;
+    refund_of_transaction_id: string | null;
     created_at: string;
   }>;
 };

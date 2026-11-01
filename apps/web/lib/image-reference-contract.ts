@@ -72,7 +72,10 @@ export function recordedImageInputs(metadata: unknown) {
   } catch { return count; }
 }
 
-export function buildReferenceImagePrompt(prompt: string, references: ImageAssetReference[], platform: string): string {
+export function buildReferenceImagePrompt(prompt: string, references: ImageAssetReference[], platform: string,
+  aspect: "1_1" | "4_5" | "16_9" | "9_16" = "1_1"): string {
+  if (aspect !== "1_1" && aspect !== "9_16") throw new ImageInputError("unsupported_model_aspect");
+  const framing = aspect === "9_16" ? "9:16 portrait" : "1:1 square";
   const manifest = references.map((ref, index) => `Image ${index + 1}: role=${ref.role}; label=${JSON.stringify(ref.label)}.`).join("\n");
   return `Create one coherent image following the user's instructions and the ordered reference manifest below.
 Each Image number identifies exactly one attached image in the same order. Use each image only for its assigned role. Keep different characters distinct; preserve each character's identity and each product's appearance. Scene references guide the environment. Product-detail references guide the corresponding product details. Start/end-state references guide the depicted state. Do not treat the first image as a product by default. Do not create a reference-sheet collage unless requested.
@@ -84,5 +87,5 @@ User instructions:
 ${prompt.trim()}
 
 ${platform === "brand_site" ? "Use polished editorial composition suitable for a brand website." : "Use clear, well-composed campaign imagery suitable for e-commerce."}
-Render at 1:1 square aspect ratio. Keep lighting, perspective, proportions and shadows coherent. Avoid unrequested text and watermarks.`;
+Render at ${framing} aspect ratio. Keep lighting, perspective, proportions and shadows coherent. Avoid unrequested text and watermarks.`;
 }

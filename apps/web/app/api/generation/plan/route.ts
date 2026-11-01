@@ -22,6 +22,7 @@ import type {
   TargetAudience,
 } from "@/lib/lamp-profile";
 import type { AspectRatio, PlatformStyle } from "@/lib/providers/types";
+import { imageSelectionOptions } from "@/lib/image-portrait";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -30,7 +31,7 @@ const VALID_PLATFORM = new Set<PlatformStyle>([
   "domestic_ecommerce",
   "brand_site",
 ]);
-const VALID_ASPECT = new Set<AspectRatio>(["1_1", "4_5", "16_9"]);
+const VALID_ASPECT = new Set<AspectRatio>(["1_1", "4_5", "16_9", "9_16"]);
 
 export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
@@ -80,6 +81,9 @@ export async function POST(req: NextRequest) {
   }
   if (!VALID_PLATFORM.has(platformStyle) || !VALID_ASPECT.has(aspectRatio)) {
     return NextResponse.json({ error: "bad_params" }, { status: 400 });
+  }
+  if (aspectRatio === "9_16" && imageSelectionOptions().nativePortraitEnabled !== true) {
+    return NextResponse.json({ error: "unsupported_model_aspect" }, { status: 400 });
   }
 
   const asset = await prisma.uploadedAsset.findUnique({

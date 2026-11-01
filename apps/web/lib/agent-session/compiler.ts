@@ -1,6 +1,7 @@
 import { AgentError, type ActorContext, type JsonObject, type Plan, type RunLimits, type SessionInput } from "../agent/contracts";
 import { digest, makeSessionRequest, normalizeSessionInput, validatePlan, validatePrivateJson } from "../agent/policy";
 import { isImageModelId, type ImageModelId } from "../image-models";
+import { imageSelectionOptions } from "../image-portrait";
 import type { ImageAssetReference } from "../image-reference-contract";
 import type { ImageLocalPricing } from "../jobs/image-business-preparer";
 import { imageInputFromAction } from "../jobs/image-business-preparer";
@@ -11,6 +12,7 @@ export interface SessionCompilerPolicy {
   compilerVersion: string;
   imageModel: ImageModelId;
   platformStyle: "brand_site" | "domestic_ecommerce";
+  aspectRatio?: "1_1" | "9_16";
   maxModelCalls: number;
 }
 /** W3A 只允许离线注入，真实收费 planner 必须先实现持久 claim/预算。 */
@@ -38,6 +40,7 @@ export function createSessionCompiler(deps: SessionCompilerDependencies): Sessio
     const references = await deps.assets.resolve(structuredClone(actor), structuredClone(request.reference_assets));
     if (!Array.isArray(references) || references.length !== request.reference_assets.length || references.some((ref, i) => {
       const { sha256: _sha, ...manifest } = ref;
+      void _sha;
       return digest(manifest) !== digest(request.reference_assets[i]);
     })) throw new AgentError("reference_unavailable");
     let candidate: unknown;
@@ -50,7 +53,9 @@ export function createSessionCompiler(deps: SessionCompilerDependencies): Sessio
       if (!Array.isArray(prompts) || prompts.length !== request.image_count || prompts.some(p => typeof p !== "string" || !p.trim() || p.trim().length > 12000)) throw new Error();
     } catch { throw new AgentError("invalid_planner_reply"); }
     const prompts = (candidate as { prompts: string[] }).prompts;
-    const actionInput = { imageModel: policy.imageModel, aspectRatio: "1_1", platformStyle: policy.platformStyle, prompts: [...prompts], references: structuredClone(references) };
+    const aspectRatio = policy.aspectRatio ?? "1_1";
+    if (!imageSelectionOptions().nativePortraitEnabled && aspectRatio === "9_16") throw new AgentError("capability_unavailable");
+    const actionInput = { imageModel: policy.imageModel, aspectRatio, platformStyle: policy.platformStyle, prompts: [...prompts], references: structuredClone(references) };
     let normalized;
     try { normalized = imageInputFromAction(actionInput); }
     catch { throw new AgentError("reference_unavailable"); }

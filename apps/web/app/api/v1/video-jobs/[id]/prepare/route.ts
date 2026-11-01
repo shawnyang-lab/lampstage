@@ -1,3 +1,4 @@
+import { legacyMutationResponse } from "@/lib/video/legacy-mutations";
 import { isSingleCallJob } from "@/lib/video-calls/contract";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
@@ -15,6 +16,7 @@ export const runtime = "nodejs";
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) { return lifecycleHttp(async () => {
   const auth = await requireApiUser(request);
   if (auth.response) return auth.response;
+  const denied = legacyMutationResponse(); if (denied) return denied;
   const job = await prisma.videoJob.findFirst({ where: { id: params.id, user_id: auth.auth.user.id } });
   if (!job) return apiJson({ error: "not_found" }, { status: 404 });
   if (isSingleCallJob(job.data)) return apiJson({ error: "single_call_api_required" }, { status: 409 });

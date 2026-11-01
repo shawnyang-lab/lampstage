@@ -65,15 +65,26 @@ export interface VideoSubmitRequest {
 /** 查询前调用方须从受归属检查的 job/attempt 读取此引用，不能接模型提供的 taskId。 */
 export interface VideoTaskReference { readonly backendId: string; readonly taskId: string }
 export type VideoReadError = { kind: "read_error"; code: VideoBackendErrorCode; retryable: boolean };
+export interface VideoTerminalFailure {
+  readonly version: 1;
+  readonly provider: "runninghub";
+  readonly taskId: string;
+  readonly reason: "execution_timeout" | "model_timeout";
+  readonly observedAt: string;
+}
 export type VideoStatusResult =
   | { kind: "queued" | "running" | "completed" }
-  | { kind: "failed"; code: "provider_task_failed" }
+  | { kind: "failed"; code: "provider_task_failed"; failure?: VideoTerminalFailure }
   | VideoReadError;
 /** 私有下载描述，不能直接用作 REST/MCP/SSE 返回值或持久化公开事件。 */
 export interface VideoBackendOutput {
   readonly downloadUrl: string;
   readonly mediaType: "video" | "image" | "audio" | "unknown";
-  readonly expiresAt: null;
+  /**
+   * 链接失效时间（ISO 8601）；上游没有说明时保持 null。
+   * 旧版协议文档未承诺有效期，v2 明确 24 小时，所以这里不能写死 null。
+   */
+  readonly expiresAt: string | null;
 }
 export type VideoResultsResult = Exclude<VideoStatusResult, { kind: "queued" | "running" | "completed" }>
   | { kind: "queued" | "running" }

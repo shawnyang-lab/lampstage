@@ -12,6 +12,21 @@ export const IMAGE_MODELS = [
 
 export type ImageModelId = (typeof IMAGE_MODELS)[number]["id"];
 export type PublicImageModelId = (typeof IMAGE_MODELS)[number]["publicId"];
+export type ImageGenerationAspect = "1_1" | "9_16";
+export type ImageSelectionOptions = { nativePortraitEnabled?: boolean };
+export const NATIVE_PORTRAIT_RATIO_TOLERANCE = 0.01;
+const SQUARE_ASPECTS = ["1_1"] as const;
+const STANDARD_PORTRAIT_ASPECTS = ["1_1", "9_16"] as const;
+
+/** 实现支持与发布开关分开；缺省沿用已分发的方图合同。 */
+export function imageModelAspects(model: ImageModelId, options: ImageSelectionOptions = {}): readonly ImageGenerationAspect[] {
+  return model === "nano_banana_21" && options?.nativePortraitEnabled === true
+    ? STANDARD_PORTRAIT_ASPECTS : SQUARE_ASPECTS;
+}
+
+export function imageGenerationAspects(options: ImageSelectionOptions = {}): readonly ImageGenerationAspect[] {
+  return imageModelAspects("nano_banana_21", options);
+}
 /** 对外默认模型（MCP schema、capabilities 使用）。 */
 export const DEFAULT_IMAGE_MODEL: PublicImageModelId = "lampstage_standard";
 /** 内部默认模型（供应商适配器使用）。 */
@@ -57,13 +72,13 @@ export function recordedPublicImageModel(metadata: unknown): PublicImageModelId 
   return id === null ? null : publicImageModelId(id);
 }
 
-/** Only the native square output has been verified for these two new tools. */
-export function validateImageSelection(model: unknown, aspect: unknown, imageSize?: unknown):
+/** 标准竖幅仅由显式开关放行；高保真不继承另一模型的供应商参数。 */
+export function validateImageSelection(model: unknown, aspect: unknown, imageSize?: unknown, options: ImageSelectionOptions = {}):
   | { ok: true; imageModel: ImageModelId; imageSize?: "2K" }
   | { ok: false; reason: "bad_image_model" | "unsupported_model_aspect" | "unsupported_model_image_size" } {
   const normalized = model === undefined ? DEFAULT_INTERNAL_IMAGE_MODEL : normalizeImageModel(model);
   if (normalized === null) return { ok: false, reason: "bad_image_model" };
-  if (aspect !== "1_1") return { ok: false, reason: "unsupported_model_aspect" };
+  if (!imageModelAspects(normalized, options).some(value => value === aspect)) return { ok: false, reason: "unsupported_model_aspect" };
   const imageModel = normalized;
   // 显式2K仅用于已核对原生契约的标准画质；缺省请求保持原有字节形状。
   if (imageSize !== undefined && (imageSize !== "2K" || imageModel !== "nano_banana_21"))

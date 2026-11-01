@@ -6,22 +6,26 @@ import { useLang } from "@/components/i18n/LangProvider";
 import { Dialog } from "@/components/ui/Dialog";
 import { VideoDeliveryPanel } from "@/components/account/VideoDeliveryPanel";
 import type { VideoJobUsage as Usage, VideoJobSummary as Job, VideoJobList as JobList } from "@/lib/video/job-lifecycle";
+import { videoJobMatchesFilter, type VideoJobFilter } from "@/lib/video/capacity-policy";
 
-type Filter = "all" | "draft" | "active" | "history";
+type Filter = VideoJobFilter;
 type Page = { filter: Filter; cursors: (string | null)[]; index: number };
 type Target = { job: Job; action: "cancel" | "close" };
 const firstPage: Page = { filter: "all", cursors: [null], index: 0 };
 const statusLabels: Record<string, [string, string]> = {
   draft: ["草稿", "Draft"], queued: ["排队中", "Queued"], preparing: ["准备中", "Preparing"],
-  review: ["待审阅", "Awaiting review"], generating: ["生成中", "Generating"], assembling: ["合成中", "Assembling"],
+  review: ["待审核", "Awaiting review"], generating: ["生成中", "Generating"], assembling: ["合成中", "Assembling"],
   completed: ["已完成", "Completed"], failed: ["失败", "Failed"], attention: ["需要处理", "Needs attention"], cancelled: ["已取消", "Cancelled"],
 };
-const filters: [Filter, string, string][] = [["all", "全部", "All"], ["draft", "草稿", "Drafts"], ["active", "处理中", "Active"], ["history", "历史", "History"]];
+const filters: [Filter, string, string][] = [["all", "全部", "All"], ["draft", "草稿", "Drafts"], ["active", "处理中", "Processing"],
+  ["review", "待审核", "Awaiting review"], ["attention", "需处理", "Needs attention"], ["history", "历史", "History"]];
 
 function isUsage(value: unknown): value is Usage {
   const usage = value as Usage | undefined;
   return Boolean(usage && typeof usage.observed_at === "string" && [usage.drafts, usage.active].every(bucket =>
-    bucket && [bucket.count, bucket.limit, bucket.remaining].every(n => Number.isInteger(n) && n >= 0)));
+    bucket && [bucket.count, bucket.limit, bucket.remaining].every(n => Number.isInteger(n) && n >= 0)) &&
+    (usage.activity === undefined || (Number.isInteger(usage.activity.processing) && usage.activity.processing >= 0 &&
+      [usage.activity.review, usage.activity.attention].every(bucket => bucket && [bucket.count, bucket.occupying].every(n => Number.isInteger(n) && n >= 0) && bucket.occupying <= bucket.count))));
 }
 function isJob(value: unknown): value is Job {
   const job = value as Job | undefined;
@@ -101,7 +105,7 @@ export function VideoJobManager({ onSessionExpired, disabled = false, onBusyChan
   function quotaMessage(bucket: unknown) {
     return bucket === "draft"
       ? (zh ? "云草稿名额已满。请查看草稿，继续已有任务或放弃可取消的草稿。" : "Cloud draft capacity is full. Continue an existing draft or discard an eligible draft.")
-      : (zh ? "处理中任务名额已满。请继续已有任务，或关闭不再需要且允许关闭的已停止任务。" : "Your active task capacity is full. Continue an existing task or close an eligible stopped task you no longer need.");
+      : (zh ? "处理中容量已满。请等待已有任务结束，或核对仍占名额的异常任务。安全停止的待审核任务不占此容量。" : "Processing capacity is full. Wait for existing tasks to finish or review unresolved tasks that still occupy slots. Safely stopped review tasks use no processing capacity.");
   }
   function blockedReason(job: Job) {
     if (job.status !== "draft") return zh ? "此状态不支持取消。可复制任务 ID，在 Expert 中查询或继续原任务。" : "This status cannot be cancelled. Copy its task ID to check or continue the original task in Expert.";
@@ -142,8 +146,7 @@ export function VideoJobManager({ onSessionExpired, disabled = false, onBusyChan
         body.job.id === job.id && body.job.status === "cancelled" && isUsage(body.usage)) {
         setData(current => current ? { ...current, usage: body.usage, jobs: current.jobs
           .map(item => item.id === job.id ? body.job as Job : item)
-          .filter(item => page.filter === "all" || (page.filter === "draft" ? item.quota_bucket === "draft"
-            : page.filter === "active" ? item.quota_bucket === "active" : item.quota_bucket === null)) } : current);
+          .filter(item => videoJobMatchesFilter(item, page.filter)) } : current);
         setNotice({ text: zh ? "草稿已放弃。已更新草稿名额，历史记录仍保留。" : "Draft discarded. Draft capacity has been updated; its history is retained.", error: false });
       } else {
         setNotice({ error: true, text: response.status === 409
@@ -185,8 +188,7 @@ export function VideoJobManager({ onSessionExpired, disabled = false, onBusyChan
         body.job.id === job.id && body.job.status === "cancelled" && body.job.cancellation_reason === "user_closed" && isUsage(body.usage)) {
         setData(current => current ? { ...current, usage: body.usage, jobs: current.jobs
           .map(item => item.id === job.id ? body.job as Job : item)
-          .filter(item => page.filter === "all" || (page.filter === "draft" ? item.quota_bucket === "draft"
-            : page.filter === "active" ? item.quota_bucket === "active" : item.quota_bucket === null)) } : current);
+          .filter(item => videoJobMatchesFilter(item, page.filter)) } : current);
         setNotice({ text: zh ? "任务已关闭，历史结果和用量已保留，不退费。" : "Task closed. Its past results and usage remain; there is no refund.", error: false });
       } else {
         setNotice({ error: true, text: response.status === 409
@@ -217,7 +219,7 @@ export function VideoJobManager({ onSessionExpired, disabled = false, onBusyChan
       await navigator.clipboard.writeText(job.id);
       if (mounted.current) setNotice({ error: false, text: job.cancellation_reason === "user_closed"
         ? (zh ? "任务 ID 已复制，可用于查询历史记录。" : "Task ID copied. Use it to look up the task history.")
-        : (zh ? "任务 ID 已复制。在 Expert 中粘贴此 ID，查询或继续原任务。" : "Task ID copied. Paste it into Expert to check or continue the original task.") });
+        : (zh ? "任务 ID 已复制。在 Expert 中粘贴此 ID，查询原任务及可用操作。" : "Task ID copied. Paste it into Expert to check the original task and available actions.") });
     } catch {
       if (mounted.current) setNotice({ error: true, text: zh ? "复制失败，请手动选择任务 ID 复制。" : "Copy failed. Select the task ID and copy it manually." });
     } finally { if (mounted.current) setCopying(null); }
@@ -227,10 +229,10 @@ export function VideoJobManager({ onSessionExpired, disabled = false, onBusyChan
   return <section id="video-jobs" aria-labelledby="video-jobs-heading" className="mt-8 border-b border-[var(--color-border)] pb-10">
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div><h2 ref={heading} tabIndex={-1} id="video-jobs-heading" className="text-xl font-semibold">{zh ? "视频任务" : "Video tasks"}</h2>
-        <p className="mt-2 text-sm text-[var(--color-muted)]">{zh ? "查看自己的云草稿、处理中任务和历史记录。" : "Your cloud drafts, active tasks and history."}</p></div>
+        <p className="mt-2 text-sm text-[var(--color-muted)]">{zh ? "查看云草稿、处理中、待审核、需处理任务和历史记录。" : "Your drafts, processing tasks, reviews, tasks needing attention and history."}</p></div>
       <button type="button" className="btn btn-outline !min-h-0 !py-2" disabled={busy} onClick={() => { setNotice(null); void load(page); }}><ArrowClockwise size={16} />{loading ? (zh ? "刷新中…" : "Refreshing…") : (zh ? "刷新任务" : "Refresh tasks")}</button>
     </div>
-    <p className="mt-3 text-sm text-[var(--color-muted)]">{zh ? "草稿与处理中任务分别计算同时数量，不是每天的制作上限。完成、失败或取消的任务保留记录，不占这两类名额。" : "Draft and active limits are separate simultaneous counts, not daily production limits. Completed, failed and cancelled tasks retain their history without using either capacity."}</p>
+    <p className="mt-3 text-sm text-[var(--color-muted)]">{zh ? "草稿与处理中容量分别计算，不是每天的制作上限。处理中包含排队与结果未确认的任务，实际同时生成数量另行限制。已安全停止的待审核、需处理任务不占处理中容量；完成、失败或取消的任务保留历史。" : "Draft and processing capacities are separate, not daily limits. Processing includes queued and unresolved tasks; simultaneous generation has its own limit. Safely stopped review and attention tasks use no processing capacity. Completed, failed and cancelled tasks retain their history."}</p>
     {data && <>
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {([["draft", data.usage.drafts, zh ? "云草稿" : "Cloud drafts"], ["active", data.usage.active, zh ? "处理中" : "Active tasks"]] as const).map(([bucket, quota, title]) => <div key={bucket} className="surface min-w-0 p-5">
@@ -240,6 +242,13 @@ export function VideoJobManager({ onSessionExpired, disabled = false, onBusyChan
             ? `可安全取消的草稿自创建起保留 ${data.usage.drafts.ttl_seconds / 3600} 小时。`
             : `Eligible drafts expire ${data.usage.drafts.ttl_seconds / 3600} hours after creation.`}</p>}
           {quota.remaining === 0 && <p className="mt-3 text-sm text-[var(--color-warning)]">{quotaMessage(bucket)}</p>}
+        </div>)}
+        {data.usage.activity && ([ ["review", data.usage.activity.review, zh ? "待审核" : "Awaiting review"],
+          ["attention", data.usage.activity.attention, zh ? "需处理" : "Needs attention"] ] as const).map(([bucket, count, title]) => <div key={bucket} className="surface min-w-0 p-5">
+          <h3 className="text-sm text-[var(--color-muted)]">{title}</h3><p className="mt-2 text-2xl font-semibold tabular-nums">{count.count}</p>
+          <p className="mt-1 text-sm text-[var(--color-muted)]">{count.occupying > 0
+            ? (zh ? `其中 ${count.occupying} 项仍占处理中名额，需核对执行结果。` : `${count.occupying} still occupy processing slots until their execution is verified.`)
+            : (zh ? "不占处理中名额；已有结果和记录保留。" : "Uses no processing slots; existing results and records are retained.")}</p>
         </div>)}
       </div>
       <p className="mt-3 text-xs text-[var(--color-muted)]">{zh ? "配额统计于" : "Capacity checked"} {date(data.usage.observed_at)}{readError ? (zh ? " · 数据可能已过时" : " · Data may be out of date") : ""}</p>
@@ -257,7 +266,7 @@ export function VideoJobManager({ onSessionExpired, disabled = false, onBusyChan
       {data?.jobs.map(job => <article key={job.id} className="surface min-w-0 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3"><h3 className="min-w-0 break-words font-semibold [overflow-wrap:anywhere]">{job.title || (zh ? "未命名任务" : "Untitled task")}</h3>
           <span className="rounded-full bg-[var(--color-raised)] px-3 py-1 text-xs text-[var(--color-body)]">{job.cancellation_reason === "user_closed" ? (zh ? "已关闭" : "Closed") : statusLabels[job.status]?.[zh ? 0 : 1] ?? (zh ? "状态待核对" : "Status unavailable")}</span></div>
-        <p className="mt-2 text-xs text-[var(--color-muted)]">{job.quota_bucket === "draft" ? (zh ? "占用草稿名额" : "Uses draft capacity") : job.quota_bucket === "active" ? (zh ? "占用处理中名额" : "Uses active capacity") : (zh ? "不占用任务名额" : "Uses no task capacity")}</p>
+        <p className="mt-2 text-xs text-[var(--color-muted)]">{job.quota_bucket === "draft" ? (zh ? "占用草稿名额" : "Uses draft capacity") : job.quota_bucket === "active" ? (zh ? "占用处理中名额" : "Uses processing capacity") : (zh ? "不占用任务名额" : "Uses no task capacity")}</p>
         {job.stage && <p className="mt-2 break-words text-sm text-[var(--color-body)] [overflow-wrap:anywhere]">{job.stage}</p>}
         <dl className="mt-3 grid grid-cols-1 gap-2 text-xs text-[var(--color-muted)] sm:grid-cols-2">
           <div><dt>{zh ? "创建时间" : "Created"}</dt><dd className="mt-1">{date(job.created_at)}</dd></div>
@@ -270,13 +279,13 @@ export function VideoJobManager({ onSessionExpired, disabled = false, onBusyChan
           <button type="button" className="btn btn-outline !min-h-0 !py-2" disabled={busy} aria-expanded={deliveryId === job.id} aria-controls={`delivery-${job.id}`} onClick={() => setDeliveryId(current => current === job.id ? null : job.id)}>{deliveryId === job.id ? (zh ? "收起成果" : "Hide results") : (zh ? "查看成果" : "View results")}</button>
           {job.can_cancel && <button type="button" className="btn btn-outline !min-h-0 !py-2 !text-[var(--color-danger)]" disabled={busy} onClick={() => { setNotice(null); setTarget({ job, action: "cancel" }); }}>{zh ? "放弃草稿" : "Discard draft"}</button>}
           {(job.status === "review" || job.status === "attention") && job.can_close && <button type="button" className="btn btn-outline !min-h-0 !py-2 !text-[var(--color-danger)]" disabled={busy} onClick={() => { setNotice(null); setTarget({ job, action: "close" }); }}>{zh ? "关闭任务" : "Close task"}</button>}</div>
-        {job.can_cancel ? <p className="mt-3 text-xs text-[var(--color-muted)]">{zh ? "复制任务 ID，在 Expert 中继续此任务；无需重新建单。" : "Copy the task ID to continue this task in Expert without creating another."}</p>
+        {job.can_cancel ? <p className="mt-3 text-xs text-[var(--color-muted)]">{zh ? "复制任务 ID，在 Expert 中查询此任务的可用操作；无需重新建单。" : "Copy the task ID to check available actions in Expert without creating another."}</p>
           : (job.status === "review" || job.status === "attention") ? <p className="mt-3 text-xs text-[var(--color-muted)]">{job.can_close
-            ? (zh ? "可在 Expert 中继续此任务，也可关闭并保留历史结果和用量。" : "Continue this task in Expert or close it while keeping past results and usage.")
+            ? (zh ? "任务已安全停止，不占处理中名额。可以查看已有成果，或主动关闭并保留历史结果和用量。" : "This task is safely stopped and uses no processing slot. View existing results, or explicitly close it while retaining results and usage.")
             : closeBlockedReason(job)}</p>
             : job.quota_bucket !== null && <p className="mt-3 text-xs text-[var(--color-muted)]">{blockedReason(job)}</p>}
         {job.cancellation_reason === "user_closed" && <p className="mt-3 text-xs text-[var(--color-muted)]">{zh ? "此任务已关闭，历史结果和用量仍可查看。" : "This task is closed. Its past results and usage remain available."}</p>}
-        {deliveryId === job.id && <div id={`delivery-${job.id}`}><VideoDeliveryPanel key={job.id} jobId={job.id} onSessionExpired={onSessionExpired} onBusyChange={setDeliveryBusy} onTemplateSaved={onTemplateSaved} onCharacterSaved={onCharacterSaved} disabled={disabled || submitting || target !== null} /></div>}
+        {deliveryId === job.id && <div id={`delivery-${job.id}`}><VideoDeliveryPanel key={job.id} jobId={job.id} kind={job.kind} onSessionExpired={onSessionExpired} onBusyChange={setDeliveryBusy} onTemplateSaved={onTemplateSaved} onCharacterSaved={onCharacterSaved} disabled={disabled || submitting || target !== null} /></div>}
       </article>)}
     </div>
     {data && <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><button type="button" className="btn btn-outline !min-h-0 !py-2" disabled={busy || page.index === 0} onClick={() => move({ ...page, index: page.index - 1 })}>{zh ? "上一页" : "Previous page"}</button>

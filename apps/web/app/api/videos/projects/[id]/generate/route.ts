@@ -1,5 +1,6 @@
+import { legacyMutationResponse } from "@/lib/video/legacy-mutations";
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { queueStoppedVideoJob } from "@/lib/video/job-quota";
 import { readVideoJson, requireVideoUser, requireVideoWorker, videoRoute, VideoHttpError } from "@/lib/video/http";
 import { ownedVideoJob, viewVideoJob } from "@/lib/video/projects";
 import { isVideoPreparation, segmentCoinQuote, videoData } from "@/lib/video/types";
@@ -8,6 +9,7 @@ import { reviewToken } from "@/lib/video/review-token";
 import { generationMode } from "@/lib/video/reference-inputs";
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) { return videoRoute(async () => {
   const user = await requireVideoUser(request);
+  const denied = legacyMutationResponse(); if (denied) return denied;
   const job = await ownedVideoJob(params.id, user.id);
   // A repeated HTTP request returns the existing attempt, not a new paid build.
   if (["queued", "generating", "assembling", "completed"].includes(job.status) && !isVideoPreparation(job.phase)) return NextResponse.json({ project: await viewVideoJob(job.id, user.id) });
@@ -24,8 +26,8 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
   data.renderConsent = { at: new Date().toISOString(), maxCoins: consent.maxCoins, estimatedCoins: consent.estimate, perSegmentCoins: consent.quote,
     pricingBasis: consent.pricingBasis, segmentIndices: consent.segmentIndices,
     ...(consent.referenceDigest ? { referenceDigest: consent.referenceDigest } : {}) };
-  const update = await prisma.videoJob.updateMany({ where: { id: job.id, user_id: user.id, status: "review", revision: job.revision },
-    data: { status: "queued", phase: "render", stage: "等待生成商品视频", data: data as object, error: null, revision: { increment: 1 } } });
-  if (update.count !== 1) throw new VideoHttpError(409, "项目已提交，请刷新后查看。");
+  const writeDenied = legacyMutationResponse(); if (writeDenied) return writeDenied;
+  const update = await queueStoppedVideoJob(user.id, job.id, job.revision, { phase: "render", stage: "等待生成商品视频", data });
+  if (!update.ok) return NextResponse.json(update.body, { status: update.status, headers: { "Cache-Control": "private, no-store" } });
   return NextResponse.json({ project: await viewVideoJob(job.id, user.id) }, { status: 202 });
 }); }

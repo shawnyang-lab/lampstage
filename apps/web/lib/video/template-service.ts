@@ -6,6 +6,7 @@ import type { VideoFeedbackDecision, VideoTemplateCreatePayload, VideoTemplateDe
 import { cleanTemplateRecipe, templateStructureSignature, TemplateRecipeError } from "./template-recipe";
 import { ensureVideoAssetSha256 } from "./asset-hash";
 import { privateMediaUrl } from "./storage";
+import { hasSingleCallMarker } from "../video-calls/public-status";
 
 type Result<T> = { ok: true; value: T } | { ok: false; status: number; body: { error: string } };
 const fail = (status: number, error: string): Result<never> => ({ ok: false, status, body: { error } });
@@ -17,17 +18,17 @@ const field = (value: unknown, max: number, required = false): string | null =>
 const notesField = (value: unknown): string | null =>
   typeof value === "string" && value.length <= 2000 && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value) ? value.trim() : null;
 type SummaryRow = VideoTemplate & { versions?: { source_job: { id: string; data: Prisma.JsonValue;
-  source_asset: { storage_key: string; mime: string } } }[] };
+  source_asset: { storage_key: string; mime: string } | null } }[] };
 async function summary(row: SummaryRow): Promise<VideoTemplateSummary> {
   const sourceData = row.versions?.[0] ? videoData(row.versions[0].source_job.data) : null;
   const sourceJob = row.versions?.[0]?.source_job;
-  const sourceFallback = sourceJob ? `/api/account/video-jobs/${encodeURIComponent(sourceJob.id)}/media?kind=source` : null;
+  const sourceFallback = sourceJob?.source_asset ? `/api/account/video-jobs/${encodeURIComponent(sourceJob.id)}/media?kind=source` : null;
   const previewFallback = sourceJob && sourceData?.outputKey ? `/api/account/video-jobs/${encodeURIComponent(sourceJob.id)}/media?kind=output` : null;
   return { id: row.id, code: row.code, name: row.name, category: row.category, archived: row.archived,
     latest_version_id: row.latest_version_id ?? "", version_count: row.version_count,
     source_asset_id: row.source_asset_id, source_sha256: row.source_sha256, source_duration: row.source_duration,
     thumbnail_url: null,
-    source_url: sourceJob ? (await privateMediaUrl(sourceJob.source_asset.storage_key, sourceJob.source_asset.mime)) ?? sourceFallback : null,
+    source_url: sourceJob?.source_asset ? (await privateMediaUrl(sourceJob.source_asset.storage_key, sourceJob.source_asset.mime)) ?? sourceFallback : null,
     preview_url: sourceData?.outputKey ? (await privateMediaUrl(sourceData.outputKey, "video/mp4")) ?? previewFallback : null,
     created_at: row.created_at.toISOString(), updated_at: row.updated_at.toISOString() };
 }
@@ -106,12 +107,15 @@ export async function submitVideoFeedback(userId: string, jobId: string, input: 
     (input.name !== undefined && field(input.name, 80) === null) ||
     (input.category !== undefined && field(input.category, 40) === null) ||
     (input.template_id !== undefined && (!id(input.template_id) || input.decision !== "satisfied_save_template"))) return fail(400, "invalid_video_feedback");
-  const preliminary = await db.videoJob.findFirst({ where: { id: jobId, user_id: userId }, select: { source_asset_id: true } });
+  const preliminary = await db.videoJob.findFirst({ where: { id: jobId, user_id: userId }, select: { source_asset_id: true, source_mode: true, data: true } });
   if (!preliminary) return fail(404, "not_found");
+  if (hasSingleCallMarker(preliminary.data)) return fail(409, "single_call_feedback_unsupported");
+  if (preliminary.source_mode === "original_images" || !preliminary.source_asset_id) return fail(409, "template_mode_unsupported");
   if (input.decision === "satisfied_save_template") {
     const current = await db.videoJob.findFirst({ where: { id: jobId, user_id: userId }, select: {
       status: true, lease_owner: true, lease_until: true, data: true } });
     const currentData = videoData(current?.data);
+    if (current && hasSingleCallMarker(current.data)) return fail(409, "single_call_feedback_unsupported");
     if (!current || current.status !== "completed" || current.lease_owner !== null || current.lease_until !== null ||
       !sha(currentData.outputSha256) || currentData.outputSha256 !== input.output_sha256 || !currentData.outputKey ||
       !currentData.segments.length || currentData.segments.some(s => !s.accepted || !s.candidateKey || !sha(s.candidateSha256)))
@@ -132,6 +136,8 @@ export async function submitVideoFeedback(userId: string, jobId: string, input: 
     if (!locked.length) return fail(404, "not_found");
     const job = await tx.videoJob.findFirst({ where: { id: jobId, user_id: userId } });
     if (!job) return fail(404, "not_found");
+    if (hasSingleCallMarker(job.data)) return fail(409, "single_call_feedback_unsupported");
+    if (job.source_mode === "original_images" || !job.source_asset_id) return fail(409, "template_mode_unsupported");
     const data = videoData(job.data);
     if (job.status !== "completed" || job.lease_owner !== null || job.lease_until !== null ||
       !sha(data.outputSha256) || !data.outputKey || data.outputSha256 !== input.output_sha256 ||

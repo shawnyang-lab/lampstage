@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 
 /** 公共任务元数据只保留固定分类；脱敏摘要仅供内部工具日志使用。 */
 export const IMAGE_ERROR_CATEGORIES = [
-  "invalid_argument", "content_filtered", "request_too_large", "resource_exhausted", "unknown",
+  "invalid_argument", "content_filtered", "request_too_large", "resource_exhausted", "output_aspect_mismatch", "unknown",
 ] as const;
 export type ImageErrorCategory = typeof IMAGE_ERROR_CATEGORIES[number];
 

@@ -1,3 +1,4 @@
+import { legacyMutationResponse } from "@/lib/video/legacy-mutations";
 import { isSingleCallJob } from "@/lib/video-calls/contract";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
@@ -6,11 +7,13 @@ import { videoData } from "@/lib/video/types";
 import { checkReviewToken } from "@/lib/video/consent";
 import { candidateReviewToken } from "@/lib/video/candidate-review";
 import { workerState } from "@/lib/video/http";
+import { queueStoppedVideoJob } from "@/lib/video/job-quota";
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const auth = await requireApiUser(request);
   if ("response" in auth) return auth.response;
+  const denied = legacyMutationResponse(); if (denied) return denied;
   const job = await prisma.videoJob.findFirst({ where: { id: params.id, user_id: auth.auth.user.id } });
   if (!job) return apiJson({ error: "not_found" }, { status: 404 });
   if (isSingleCallJob(job.data)) return apiJson({ error: "single_call_api_required" }, { status: 409 });
@@ -23,8 +26,8 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
   const checked = checkReviewToken(body?.candidate_review_token, candidateReviewToken(job.id, data));
   if (!checked.ok) return apiJson({ error: checked.reason }, { status: checked.status });
   if (!await workerState()) return apiJson({ error: "video_worker_unavailable" }, { status: 503 });
-  const updated = await prisma.videoJob.updateMany({ where: { id: job.id, user_id: auth.auth.user.id, status: "review", revision: job.revision, lease_owner: null },
-    data: { status: "queued", phase: "assemble", stage: "等待合成已审阅片段", error: null, revision: { increment: 1 } } });
-  if (updated.count !== 1) return apiJson({ error: "job_state_changed" }, { status: 409 });
+  const writeDenied = legacyMutationResponse(); if (writeDenied) return writeDenied;
+  const updated = await queueStoppedVideoJob(auth.auth.user.id, job.id, job.revision, { phase: "assemble", stage: "等待合成已审阅片段" });
+  if (!updated.ok) return apiJson(updated.body, { status: updated.status });
   return apiJson({ id: job.id, status: "queued", phase: "assemble" }, { status: 202 });
 }

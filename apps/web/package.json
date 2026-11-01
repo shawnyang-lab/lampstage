@@ -3,26 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
-    "start": "next start",
+    "build": "node scripts/check-video-execution-mode.mjs --graph --complete && node scripts/check-formal-stage.mjs --build-input && prisma generate && next build",
+    "start": "node scripts/check-video-execution-mode.mjs && next start",
+    "video:worker": "node scripts/check-video-execution-mode.mjs && exec tsx scripts/video-worker.ts",
+    "typecheck:formal": "tsc --noEmit --incremental false -p tsconfig.production.json",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit",
-    "video:worker": "tsx scripts/video-worker.ts",
-    "local:start": "tsx scripts/local-app.ts",
-    "local:status": "tsx scripts/local-control.ts status",
-    "local:stop": "tsx scripts/local-control.ts stop",
-    "local:test": "tsx scripts/tests/local-smoke.ts",
-    "video:runtime": "tsx ../../scripts/configure-video-runtime.ts",
-    "video:test": "tsx --test scripts/tests/video-*.test.ts ../../scripts/tests/video-*.test.ts ../../scripts/tests/video-*.test.mjs ../../scripts/tests/configure-video-runtime.test.ts && node --test vendor/hypit/packages/hypit-provider-runninghub-sixref/provider.test.js",
-    "db:generate": "prisma generate",
-    "db:migrate:dev": "prisma migrate dev",
-    "db:migrate:deploy": "prisma migrate deploy",
-    "db:seed": "prisma db seed",
-    "db:studio": "prisma studio"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "db:generate": "prisma generate"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1065.0",
@@ -36,7 +22,7 @@
     "react": "^18",
     "react-dom": "^18",
     "resend": "^6.12.4",
-    "sharp": "^0.34.5"
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
@@ -50,6 +36,6 @@
     "tailwindcss": "^3.4.1",
     "tsx": "^4.22.4",
     "typescript": "^5",
-    "undici": "7.30.0"
+    "undici": "7.30.1"
   }
 }

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { parseOriginalCallInput, type OriginalCallInput, type OriginalSingleCall } from "./original-contract";
 
 export class VideoCallError extends Error {
   constructor(public code: string, public status = 400) { super(code); }
@@ -10,9 +11,17 @@ export interface CallInput {
   prompt: string;
   duration: 4 | 5 | 6 | 8;
   max_credits?: number;
+  delivery_policy?: "bounded_retry@1";
 }
 export interface FrozenAsset { asset_id: string; key: string; sha256: string; size_bytes: number; mime: string }
-export interface SingleCall {
+export type SingleCall = ReferenceSingleCall | OriginalSingleCall;
+export type AnyCallInput = CallInput | OriginalCallInput;
+export const isOriginalInput = (input: AnyCallInput): input is OriginalCallInput => "input_contract" in input && input.input_contract === "video-call-input@2" && input.mode === "original_images";
+export function parseAnyCallInput(value: unknown, preview = false): AnyCallInput {
+  if (value && typeof value === "object" && ("input_contract" in value || "mode" in value)) return parseOriginalCallInput(value, preview);
+  return parseCallInput(value, preview);
+}
+export interface ReferenceSingleCall {
   version: 1;
   kind: "single_call";
   request_id: string;
@@ -37,8 +46,9 @@ export function isSingleCallJob(data: unknown): data is { singleCall: SingleCall
 export function parseCallInput(value: unknown, preview = false): CallInput {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new VideoCallError("invalid_input");
   const b = value as Record<string, unknown>;
-  const allowed = new Set(["motion_asset_id", "reference_assets", "prompt", "duration", ...(preview ? [] : ["request_id", "max_credits"])]);
+  const allowed = new Set(["motion_asset_id", "reference_assets", "prompt", "duration", ...(preview ? [] : ["request_id", "max_credits"]), "delivery_policy"]);
   if (Object.keys(b).some(k => !allowed.has(k))) throw new VideoCallError("unknown_field");
+  if ("delivery_policy" in b && b.delivery_policy !== "bounded_retry@1") throw new VideoCallError("invalid_delivery_policy");
   if (typeof b.motion_asset_id !== "string" || !safeId.test(b.motion_asset_id)) throw new VideoCallError("invalid_motion_asset_id");
   if (typeof b.prompt !== "string" || !b.prompt.trim() || b.prompt.length > 12000 || /[\u0000-\u0009\u000b-\u001f\u007f]/.test(b.prompt)) throw new VideoCallError("invalid_prompt");
   if (![4, 5, 6, 8].includes(b.duration as number)) throw new VideoCallError("invalid_duration");
@@ -53,7 +63,8 @@ export function parseCallInput(value: unknown, preview = false): CallInput {
   if (!preview && (typeof b.request_id !== "string" || !safeKey.test(b.request_id))) throw new VideoCallError("invalid_request_id");
   if (!preview && (!Number.isSafeInteger(b.max_credits) || (b.max_credits as number) < 0 || (b.max_credits as number) > 1_000_000)) throw new VideoCallError("invalid_max_credits");
   return { motion_asset_id: b.motion_asset_id, reference_assets: refs, prompt: b.prompt, duration: b.duration as CallInput["duration"],
-    ...(!preview ? { request_id: b.request_id as string, max_credits: b.max_credits as number } : {}) };
+    ...(!preview ? { request_id: b.request_id as string, max_credits: b.max_credits as number } : {}),
+    ...(b.delivery_policy === "bounded_retry@1" ? { delivery_policy: b.delivery_policy } : {}) };
 }
 export const sha256 = (bytes: Buffer | string) => createHash("sha256").update(bytes).digest("hex");
 export const callIdentity = (userId: string, requestId: string) => `vc_${sha256(JSON.stringify([userId, requestId]))}`;
@@ -65,11 +76,11 @@ export function callQuote(env: Partial<NodeJS.ProcessEnv> = process.env): number
   return Number.isSafeInteger(n) && n <= 100000 ? n : null;
 }
 /** 免扣资格只取服务端账户状态；平台零积分不代表供应商免费。 */
-export function callBillingPolicy(creditsUnlimited: boolean, env: Partial<NodeJS.ProcessEnv> = process.env) {
-  return creditsUnlimited ? { credits: 0, mode: "internal_test" as const } : { credits: callQuote(env), mode: "standard" as const };
+export function callBillingPolicy(creditsUnlimited: boolean, env: Partial<NodeJS.ProcessEnv> = process.env, original = false) {
+  return creditsUnlimited ? { credits: 0, mode: "internal_test" as const } : { credits: callQuote(original ? { VIDEO_SINGLE_CALL_QUOTE_CREDITS: env.VIDEO_ORIGINAL_QUOTE_CREDITS } : env), mode: "standard" as const };
 }
-export function callBillingAuthorized(call: Pick<SingleCall, "quote_credits" | "max_credits" | "billing">, creditsUnlimited: boolean, env: Partial<NodeJS.ProcessEnv> = process.env) {
-  const policy = callBillingPolicy(creditsUnlimited, env);
+export function callBillingAuthorized(call: Pick<SingleCall, "quote_credits" | "max_credits" | "billing"> & { version?: 1 | 2 }, creditsUnlimited: boolean, env: Partial<NodeJS.ProcessEnv> = process.env) {
+  const policy = callBillingPolicy(creditsUnlimited, env, call.version === 2);
   if (policy.credits === null || policy.mode !== call.billing.mode || policy.credits !== call.quote_credits || call.quote_credits > call.max_credits || call.billing.refunded_credits !== 0) return false;
   if (policy.mode === "internal_test") return call.billing.charged_credits === 0 && !call.billing.debit_id && !call.billing.refund_id;
   return call.billing.charged_credits === call.quote_credits;

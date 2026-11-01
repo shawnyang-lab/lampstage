@@ -151,6 +151,17 @@ export const constants = { NEW_USER_GRANT };
 export function videoCallLedgerId(userId: string, callId: string, type: "consume" | "refund") {
   return `video_call_${type}_${createHash("sha256").update(JSON.stringify([userId, callId])).digest("hex")}`;
 }
+/** Call only after the User lock, before Permit/Job/settlement locks. Deleted Keys remain attributable. */
+export async function lockVideoCallKey(tx: Prisma.TransactionClient, userId: string, callId: string, newKey?: string | null) {
+  const debit = newKey === undefined ? await tx.creditTransaction.findUnique({
+    where: { id: videoCallLedgerId(userId, callId, "consume") }, select: { user_id: true, api_key_id: true },
+  }) : null;
+  if (debit && debit.user_id !== userId) throw new Error("video_call_debit_conflict");
+  const keyId = newKey === undefined ? debit?.api_key_id : newKey;
+  if (!keyId) return;
+  const keys = await tx.$queryRaw<{ user_id: string }[]>`SELECT "user_id" FROM "ApiKey" WHERE id = ${keyId} FOR UPDATE`;
+  if (keys.length && keys[0].user_id !== userId) throw new Error("video_call_key_conflict");
+}
 export async function consumeVideoCallCredits(tx: Prisma.TransactionClient, userId: string, callId: string, amount: number, attribution: CreditAttribution = {}) {
   if (!Number.isSafeInteger(amount) || amount < 0 || !/^vc_[A-Za-z0-9_-]+$/.test(callId)) throw new Error("invalid_video_call_debit");
   const rows = await tx.$queryRaw<{ credit_balance: number; credits_unlimited: boolean }[]>`SELECT "credit_balance", "credits_unlimited" FROM "User" WHERE id = ${userId} FOR UPDATE`;
@@ -159,15 +170,20 @@ export async function consumeVideoCallCredits(tx: Prisma.TransactionClient, user
   const id = videoCallLedgerId(userId, callId, "consume");
   const existing = await tx.creditTransaction.findUnique({ where: { id } });
   if (existing) {
-    if (existing.user_id !== userId || existing.amount !== -amount || existing.type !== "consume" || existing.related_job_id !== null) throw new Error("video_call_debit_conflict");
+    if (existing.user_id !== userId || existing.amount !== -amount || existing.type !== "consume" || existing.related_job_id !== null ||
+      existing.related_video_job_id !== callId || existing.refund_of_transaction_id !== null || (existing.api_key_id ?? null) !== (attribution.apiKeyId ?? null)) throw new Error("video_call_debit_conflict");
     return { balanceAfter: rows[0].credit_balance, chargedCredits: amount, billingMode: "standard" as const, transactionId: id };
   }
   if (rows[0].credits_unlimited) return { balanceAfter: rows[0].credit_balance, chargedCredits: 0, billingMode: "internal_test" as const, transactionId: undefined };
   if (rows[0].credit_balance < amount) throw new InsufficientCreditsError();
   const apiKeyId = attribution.apiKeyId ?? null;
-  if (apiKeyId) await claimApiKeyCredits(tx, userId, apiKeyId, amount);
+  if (apiKeyId) {
+    await lockVideoCallKey(tx, userId, callId, apiKeyId);
+    await claimApiKeyCredits(tx, userId, apiKeyId, amount);
+  }
   await tx.user.update({ where: { id: userId }, data: { credit_balance: { decrement: amount } } });
-  await tx.creditTransaction.create({ data: { id, user_id: userId, type: "consume", amount: -amount, related_job_id: null, note: `video_call:${callId}:consume`, api_key_id: apiKeyId } });
+  await tx.creditTransaction.create({ data: { id, user_id: userId, type: "consume", amount: -amount, related_job_id: null,
+    related_video_job_id: callId, refund_of_transaction_id: null, note: `video_call:${callId}:consume`, api_key_id: apiKeyId } });
   return { balanceAfter: rows[0].credit_balance - amount, chargedCredits: amount, billingMode: "standard" as const, transactionId: id };
 }
 export async function refundVideoCallCredits(tx: Prisma.TransactionClient, userId: string, callId: string, amount: number) {
@@ -177,16 +193,23 @@ export async function refundVideoCallCredits(tx: Prisma.TransactionClient, userI
   const id = videoCallLedgerId(userId, callId, "refund");
   const debit = await tx.creditTransaction.findUnique({ where: { id: videoCallLedgerId(userId, callId, "consume") } });
   const existing = await tx.creditTransaction.findUnique({ where: { id } });
+  if (debit && (debit.user_id !== userId || debit.type !== "consume" || debit.related_job_id !== null || debit.amount >= 0 ||
+    debit.related_video_job_id !== callId || debit.refund_of_transaction_id !== null)) throw new Error("video_call_debit_conflict");
+  if (debit && amount === 0) throw new Error("invalid_video_call_refund");
   if (existing) {
-    if (existing.user_id !== userId || existing.type !== "refund" || existing.related_job_id !== null || !debit || existing.amount > -debit.amount) throw new Error("video_call_refund_conflict");
+    if (!debit || existing.user_id !== userId || existing.type !== "refund" || existing.related_job_id !== null || existing.amount <= 0 ||
+      existing.related_video_job_id !== callId || existing.refund_of_transaction_id !== debit.id ||
+      (existing.api_key_id ?? null) !== (debit.api_key_id ?? null) || existing.amount !== Math.min(amount, -debit.amount)) throw new Error("video_call_refund_conflict");
     return { balanceAfter: rows[0].credit_balance, refundedCredits: existing.amount, transactionId: id };
   }
   if (!debit) return { balanceAfter: rows[0].credit_balance, refundedCredits: 0, transactionId: undefined };
-  if (debit.user_id !== userId || debit.type !== "consume" || debit.related_job_id !== null || debit.amount >= 0) throw new Error("video_call_debit_conflict");
-  if (amount === 0) throw new Error("invalid_video_call_refund");
   const refund = Math.min(amount, -debit.amount);
-  if (debit.api_key_id) await releaseApiKeyCredits(tx, userId, debit.api_key_id, refund);
+  if (debit.api_key_id) {
+    await lockVideoCallKey(tx, userId, callId, debit.api_key_id);
+    await releaseApiKeyCredits(tx, userId, debit.api_key_id, refund);
+  }
   await tx.user.update({ where: { id: userId }, data: { credit_balance: { increment: refund } } });
-  await tx.creditTransaction.create({ data: { id, user_id: userId, type: "refund", amount: refund, related_job_id: null, note: `video_call:${callId}:refund`, api_key_id: debit.api_key_id ?? null } });
+  await tx.creditTransaction.create({ data: { id, user_id: userId, type: "refund", amount: refund, related_job_id: null,
+    related_video_job_id: callId, refund_of_transaction_id: debit.id, note: `video_call:${callId}:refund`, api_key_id: debit.api_key_id ?? null } });
   return { balanceAfter: rows[0].credit_balance + refund, refundedCredits: refund, transactionId: id };
 }

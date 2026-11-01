@@ -1,28 +1,29 @@
 import { publicJobText } from "../public-vocabulary";
-export const VIDEO_DRAFT_LIMIT = 10;
-export const VIDEO_ACTIVE_LIMIT = 10;
+import { hasSingleCallMarker, publicSingleCallText } from "../video-calls/public-status";
+import { VIDEO_TERMINAL_STATUSES, videoActivityBucket, type VideoActivityBucket } from "./capacity-policy";
+export { VIDEO_DRAFT_LIMIT, VIDEO_ACTIVE_LIMIT, VIDEO_TERMINAL_STATUSES, VIDEO_ACTIVE_STATUSES } from "./capacity-policy";
 export const VIDEO_DRAFT_TTL_SECONDS = 86400;
-export const VIDEO_TERMINAL_STATUSES = ["completed", "failed", "cancelled"] as const;
-export const VIDEO_ACTIVE_STATUSES = ["queued", "preparing", "review", "generating", "assembling", "attention"] as const;
 export type CancellationReason = "user_cancelled" | "draft_expired" | "user_closed";
 export type VideoJobUsage = {
   observed_at: string;
-  active: { count: number; limit: number; remaining: number; counted_statuses: string[]; includes_unknown_statuses: true };
+  active: { count: number; limit: number; remaining: number; counted_statuses: string[]; includes_unknown_statuses: true; conditional_statuses?: string[] };
   drafts: { count: number; limit: number; remaining: number; ttl_seconds: number };
   terminal_statuses: string[];
+  activity?: { processing: number; review: { count: number; occupying: number }; attention: { count: number; occupying: number } };
 };
 export type VideoJobSummary = {
   kind?: "single_call";
   id: string; title: string; status: string; stage: string; revision: number;
   created_at: string; updated_at: string; progress_updated_at: string | null;
   counts_toward_limit: boolean; quota_bucket: "draft" | "active" | null;
+  activity_bucket?: VideoActivityBucket; quota_reason?: string | null;
   can_cancel: boolean; cancel_blocked_reason: string | null; draft_expires_at: string | null;
   can_close: boolean; close_blocked_reason: string | null;
   cancelled_at: string | null; cancellation_reason: CancellationReason | null;
 };
 export type VideoJobList = { jobs: VideoJobSummary[]; next_cursor: string | null; usage: VideoJobUsage };
 export type VideoJobCancelResponse = { id: string; status: "cancelled"; revision: number; job: VideoJobSummary; usage: VideoJobUsage };
-type GuardJob = { status: string; phase: string; revision: number; lease_owner: string | null; lease_until: Date | null; error: string | null; data: unknown };
+export type GuardJob = { status: string; phase: string; revision: number; lease_owner: string | null; lease_until: Date | null; error: string | null; data: unknown };
 type SummaryJob = GuardJob & { id: string; title: string; stage: string; created_at: Date; updated_at: Date };
 const record = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 const only = (value: Record<string, unknown>, keys: string[]) => Object.keys(value).every(key => keys.includes(key));
@@ -70,7 +71,7 @@ export function draftCancellationBlock(job: GuardJob, hasPermit: boolean): strin
 export type ClosePermit = { attempt_id: string; status: string };
 /** A paused local state is not proof that an upstream request has finished. */
 export function videoJobClosureBlock(job: GuardJob & { id: string }, permits: ClosePermit[]): string | null {
-  if (record(job.data) && "singleCall" in job.data) return "single_call_api_required";
+  if (hasSingleCallMarker(job.data)) return "single_call_api_required";
   if (!["review", "attention"].includes(job.status)) return "not_closable_state";
   if (job.lease_owner !== null || job.lease_until !== null) return "lease_present";
   if (permits.some(permit => permit.status !== "released")) return "unreleased_permit";
@@ -105,6 +106,15 @@ export function videoJobClosureBlock(job: GuardJob & { id: string }, permits: Cl
 export function videoQuotaBucket(status: string): "draft" | "active" | null {
   return status === "draft" ? "draft" : (VIDEO_TERMINAL_STATUSES as readonly string[]).includes(status) ? null : "active";
 }
+/** 只有关闭安全检查证明静止，等待任务才免占额；缺少许可快照时保持保守。 */
+export function videoJobCapacity(job: GuardJob & { id: string }, permits?: ClosePermit[]) {
+  const activity_bucket = videoActivityBucket(job.status);
+  const paused = job.status === "review" || job.status === "attention";
+  const reason = paused ? (permits ? videoJobClosureBlock(job, permits) : "permit_status_unavailable") : null;
+  const quota_bucket = paused && reason === null ? null : videoQuotaBucket(job.status);
+  return { activity_bucket, quota_bucket, counts_toward_limit: quota_bucket === "active",
+    quota_reason: paused ? reason : activity_bucket === "attention" ? "unknown_status" : null };
+}
 export function draftExpiry(job: { created_at: Date }): Date { return new Date(job.created_at.getTime() + VIDEO_DRAFT_TTL_SECONDS * 1000); }
 function iso(value: unknown): string | null {
   return typeof value === "string" && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : null;
@@ -115,12 +125,13 @@ export function summarizeVideoJob(job: SummaryJob, hasPermit = false, permits?: 
   const data = record(job.data) ? job.data : {};
   const audit = record(data.cancellation) ? data.cancellation : {};
   const reason = job.status === "cancelled" && typeof audit.reason === "string" && ["user_cancelled", "draft_expired", "user_closed"].includes(audit.reason) ? audit.reason as CancellationReason : null;
-  const bucket = videoQuotaBucket(job.status);
-  return { id: job.id, title: job.title, status: job.status, stage: publicJobText(job.stage, "stage") ?? "", revision: job.revision,
-    ...(record(job.data) && "singleCall" in job.data ? { kind: "single_call" as const } : {}),
+  const capacity = videoJobCapacity(job, permits);
+  const single = hasSingleCallMarker(job.data);
+  return { id: job.id, title: job.title, status: job.status, stage: (single ? publicSingleCallText(job.stage, "stage") : publicJobText(job.stage, "stage")) ?? "", revision: job.revision,
+    ...(single ? { kind: "single_call" as const } : {}),
     created_at: job.created_at.toISOString(), updated_at: job.updated_at.toISOString(),
     progress_updated_at: record(data.progress) ? iso(data.progress.lastProgressAt) : null,
-    counts_toward_limit: bucket === "active", quota_bucket: bucket, can_cancel: blocked === null, cancel_blocked_reason: blocked,
+    ...capacity, can_cancel: blocked === null, cancel_blocked_reason: blocked,
     can_close: closeBlocked === null, close_blocked_reason: closeBlocked,
     draft_expires_at: blocked === null ? draftExpiry(job).toISOString() : null,
     cancelled_at: reason ? iso(audit.at) : null, cancellation_reason: reason };

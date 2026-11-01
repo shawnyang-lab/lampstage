@@ -2,7 +2,7 @@
 
 /**
  * 管理后台 /admin
- * 4 个 tab：总览 / 用户（加额度）/ 任务 / 留资。
+ * 常规栏目：总览 / 用户（加额度）/ 任务 / 留资；总管另有管理员管理栏目。
  * 非管理员访问任意 API 都会 403 → 页面提示无权限。
  */
 import { useEffect, useState, useCallback, useRef } from "react";
@@ -21,6 +21,14 @@ type AdminUser = {
   role: string;
   created_at: string;
   job_count: number;
+};
+type AdminAccount = {
+  id: string;
+  email: string;
+  role: string;
+  created_at: string;
+  source: "config" | "super_admin" | "database";
+  can_remove: boolean;
 };
 type AdminJob = {
   id: string;
@@ -73,7 +81,7 @@ type SceneSeedStats = {
   }>;
 };
 
-type Tab = "overview" | "users" | "jobs" | "leads" | "logs" | "scenes";
+type Tab = "overview" | "users" | "jobs" | "leads" | "logs" | "scenes" | "admins";
 type LoadState = "loading" | "ready" | "error";
 
 const fmt = (s: string) => new Date(s).toLocaleString("zh-CN", { hour12: false });
@@ -87,7 +95,18 @@ function LoadNotice({ state, retry }: { state: LoadState; retry: () => void }) {
 export default function AdminPage() {
   const [tab, setTab] = useState<Tab>("overview");
   const [forbidden, setForbidden] = useState(false);
+  const [canManageAdmins, setCanManageAdmins] = useState(false);
   const onForbidden = useCallback(() => setForbidden(true), []);
+
+  useEffect(() => {
+    let active = true;
+    void fetch("/api/admin/admins", { cache: "no-store" })
+      .then((response) => {
+        if (active && response.ok) setCanManageAdmins(true);
+      })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
 
   return (
     <main className="page-container min-h-screen py-8 text-[var(--color-text)] md:py-12">
@@ -95,9 +114,13 @@ export default function AdminPage() {
         <h1 className="text-3xl font-semibold tracking-tight">
           Lampstage 管理后台
         </h1>
-        <a href="/" className="text-[13px] font-medium text-[var(--color-accent)] hover:underline">
-          ← 返回首页
-        </a>
+        <div className="flex items-center gap-3">
+          <a href="/admin/video-accounts" className="text-[13px] font-medium text-[var(--color-accent)] hover:underline">帐号池</a>
+          <a href="/admin/video-operations" className="text-[13px] font-medium text-[var(--color-accent)] hover:underline">视频运营诊断</a>
+          <a href="/" className="text-[13px] font-medium text-[var(--color-accent)] hover:underline">
+            ← 返回首页
+          </a>
+        </div>
       </div>
 
       {forbidden ? (
@@ -116,6 +139,7 @@ export default function AdminPage() {
                 ["leads", "留资"],
                 ["logs", "调用日志"],
                 ["scenes", "Scenes"],
+                ...(canManageAdmins ? [["admins", "管理员管理"] as [Tab, string]] : []),
               ] as [Tab, string][]
             ).map(([k, label]) => (
               <button
@@ -141,6 +165,7 @@ export default function AdminPage() {
           {tab === "leads" && <LeadsTab onForbidden={onForbidden} />}
           {tab === "logs" && <LogsTab onForbidden={onForbidden} />}
           {tab === "scenes" && <ScenesTab onForbidden={onForbidden} />}
+          {tab === "admins" && canManageAdmins && <AdminsTab onForbidden={onForbidden} />}
         </>
       )}
     </main>
@@ -315,6 +340,124 @@ function UsersTab({ onForbidden }: { onForbidden: () => void }) {
           </tbody>
         </table>
       </div>)}
+    </div>
+  );
+}
+
+function AdminsTab({ onForbidden }: { onForbidden: () => void }) {
+  const [admins, setAdmins] = useState<AdminAccount[]>([]);
+  const [email, setEmail] = useState("");
+  const [state, setState] = useState<LoadState>("loading");
+  const [busy, setBusy] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    setState("loading");
+    try {
+      const response = await fetch("/api/admin/admins", { cache: "no-store" });
+      if (response.status === 403) { onForbidden(); return; }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!Array.isArray(data.admins)) throw new Error("Invalid response");
+      setAdmins(data.admins);
+      setState("ready");
+    } catch {
+      setState("error");
+    }
+  }, [onForbidden]);
+
+  useEffect(() => { void load(); }, [load]);
+
+  const add = async () => {
+    const value = email.trim().toLowerCase();
+    if (!value) return;
+    setBusy("add");
+    try {
+      const response = await fetch("/api/admin/admins", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: value }),
+      });
+      if (response.status === 403) { onForbidden(); return; }
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        alert("添加失败：" + (data.error || response.status));
+        return;
+      }
+      setEmail("");
+      await load();
+    } catch { alert("添加失败：网络错误"); }
+    finally { setBusy(null); }
+  };
+
+  const remove = async (account: AdminAccount) => {
+    if (!account.can_remove || !window.confirm(`确认撤销 ${account.email} 的管理员权限？`)) return;
+    setBusy(account.email);
+    try {
+      const response = await fetch("/api/admin/admins", {
+        method: "DELETE",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: account.email }),
+      });
+      if (response.status === 403) { onForbidden(); return; }
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        alert("撤销失败：" + (data.error || response.status));
+        return;
+      }
+      await load();
+    } catch { alert("撤销失败：网络错误"); }
+    finally { setBusy(null); }
+  };
+
+  return (
+    <div>
+      <div className="mb-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+        <p className="text-[14px] font-medium">总管专属管理员管理</p>
+        <p className="mt-1 text-[13px] text-[var(--color-muted)]">可新增或撤销数据库中的管理员。服务器配置白名单和总管帐号会被保护，不能在这里撤销。</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <input
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            onKeyDown={(event) => { if (event.key === "Enter") void add(); }}
+            type="email"
+            placeholder="输入管理员邮箱"
+            className="min-w-0 flex-1 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-[14px] outline-none focus:border-[var(--color-accent)] sm:max-w-80"
+          />
+          <button
+            type="button"
+            disabled={busy !== null || !email.trim()}
+            onClick={() => void add()}
+            className="rounded-md bg-[var(--color-accent)] px-4 py-2 text-[14px] font-medium text-[var(--color-on-accent)] disabled:opacity-50"
+          >
+            添加管理员
+          </button>
+        </div>
+      </div>
+      {state !== "ready" && <LoadNotice state={state} retry={() => void load()} />}
+      {state === "ready" && (
+        <div className="overflow-x-auto rounded-xl border border-[var(--color-border)]">
+          <table className="min-w-[680px] w-full text-[13px]">
+            <thead className="bg-[var(--color-raised)] text-left text-[var(--color-muted)]">
+              <tr><th className="px-4 py-3">邮箱</th><th className="px-4 py-3">来源</th><th className="px-4 py-3">加入时间</th><th className="px-4 py-3">操作</th></tr>
+            </thead>
+            <tbody>
+              {admins.map((account) => (
+                <tr key={account.id} className="border-t border-[var(--color-border)]">
+                  <td className="px-4 py-3 font-medium">{account.email}</td>
+                  <td className="px-4 py-3 text-[var(--color-muted)]">{account.source === "super_admin" ? "总管配置" : account.source === "config" ? "服务器白名单" : "后台添加"}</td>
+                  <td className="px-4 py-3 text-[var(--color-muted)]">{fmt(account.created_at)}</td>
+                  <td className="px-4 py-3">
+                    {account.can_remove ? (
+                      <button type="button" disabled={busy === account.email} onClick={() => void remove(account)} className="rounded bg-[var(--color-danger-bg)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--color-danger)] disabled:opacity-50">撤销管理员</button>
+                    ) : <span className="text-[12px] text-[var(--color-muted)]">受保护</span>}
+                  </td>
+                </tr>
+              ))}
+              {admins.length === 0 && <tr><td colSpan={4} className="px-4 py-8 text-center text-[var(--color-muted)]">暂无管理员</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

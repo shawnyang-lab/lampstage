@@ -11,6 +11,7 @@ import { createAndRunGenerationJob } from "@/lib/generation";
 import { prisma } from "@/lib/db";
 import type { AspectRatio, PlatformStyle } from "@/lib/providers/types";
 import { publicImageModelId, validateImageSelection } from "@/lib/image-models";
+import { imageSelectionOptions } from "@/lib/image-portrait";
 import { ImageInputError, imageOutputCount, parseImageReferences } from "@/lib/image-reference-contract";
 
 export const runtime = "nodejs";
@@ -22,7 +23,7 @@ const VALID_PLATFORM = new Set<PlatformStyle>([
   "domestic_ecommerce",
   "brand_site",
 ]);
-const VALID_ASPECT = new Set<AspectRatio>(["1_1", "4_5", "16_9"]);
+const VALID_ASPECT = new Set<AspectRatio>(["1_1", "4_5", "16_9", "9_16"]);
 
 export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
@@ -81,7 +82,7 @@ export async function POST(req: NextRequest) {
   if (!VALID_ASPECT.has(aspectRatio)) {
     return NextResponse.json({ error: "bad_aspect_ratio" }, { status: 400 });
   }
-  const selection = validateImageSelection(body.image_model, aspectRatio, body.image_size);
+  const selection = validateImageSelection(body.image_model, aspectRatio, body.image_size, imageSelectionOptions());
   if (!selection.ok) return NextResponse.json({ error: selection.reason }, { status: 400 });
 
   const result = await createAndRunGenerationJob({
@@ -117,6 +118,7 @@ export async function POST(req: NextRequest) {
     status: job.status,
     credit_balance: account.credit_balance,
     image_model: publicImageModelId(selection.imageModel),
+    requested_aspect_ratio: aspectRatio,
     image_count: imageCount ?? 3,
     ...(referenceAssets ? { reference_count: referenceAssets.length } : {}),
   });

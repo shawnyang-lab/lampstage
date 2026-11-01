@@ -1,10 +1,14 @@
+import { legacyExecutionAllowed } from "@/lib/video/execution-policy";
+import { singleCallRouteUnavailable } from "@/lib/video/direct/route";
 import { SIX_REFERENCE_CAPABILITY } from "@/lib/video/six-reference-plan";
 import { NextResponse } from "next/server";
 import { videoMaintenanceReason } from "@/lib/video/control";
 import { VIDEO_MAX_SECONDS, VIDEO_MIN_SECONDS } from "@/lib/video/types";
 import { DIRECT_REFERENCE_CAPABILITY } from "@/lib/video/reference-inputs";
 import { VIDEO_DRAFT_LIMIT, VIDEO_ACTIVE_LIMIT, VIDEO_DRAFT_TTL_SECONDS, VIDEO_TERMINAL_STATUSES } from "@/lib/video/job-lifecycle";
-import { IMAGE_MODELS, DEFAULT_IMAGE_MODEL, LEGACY_IMAGE_MODEL_IDS_ACCEPTED_UNTIL } from "@/lib/image-models";
+import { VIDEO_JOB_FILTERS } from "@/lib/video/capacity-policy";
+import { IMAGE_MODELS, DEFAULT_IMAGE_MODEL, LEGACY_IMAGE_MODEL_IDS_ACCEPTED_UNTIL, imageModelAspects, imageGenerationAspects, NATIVE_PORTRAIT_RATIO_TOLERANCE } from "@/lib/image-models";
+import { imageSelectionOptions } from "@/lib/image-portrait";
 import { IMAGE_REFERENCE_ROLES, IMAGE_REFERENCE_LIMIT } from "@/lib/image-reference-contract";
 
 const corsHeaders = {
@@ -16,9 +20,11 @@ const corsHeaders = {
 export function GET() {
   // 视频停用时不能继续返回公共缓存：否则维护期间客户端还会看到"可用"。
   const maintenance = videoMaintenanceReason();
+  const legacyAllowed = legacyExecutionAllowed();
+  const imageOptions = imageSelectionOptions();
   const headers = {
     ...corsHeaders,
-    "Cache-Control": maintenance ? "no-store" : "public, max-age=60",
+    "Cache-Control": "no-store",
   };
   return NextResponse.json({
     object: "capability_catalog",
@@ -30,9 +36,13 @@ export function GET() {
       { id: "product.understand", kind: "expert_skill", status: "available", description: "Turn source facts and user context into a reviewable product brief before any generation task." },
       { id: "ecommerce.optimize", kind: "expert_skill", status: "available", description: "Plan channel-aware titles, selling points, keywords and localized product copy." },
       { id: "image.generate", kind: "async_job", status: "available", description: "Generate product or campaign images from one asset or ordered references and instructions. image_count requests output images independently of the number of input references.",
-        limits: { max_reference_images: IMAGE_REFERENCE_LIMIT, max_output_images: 4, supported_aspect_ratios: ["1_1"] },
+        limits: { max_reference_images: IMAGE_REFERENCE_LIMIT, max_output_images: 4, supported_aspect_ratios: imageGenerationAspects(imageOptions) },
         default_model: DEFAULT_IMAGE_MODEL,
-        models: IMAGE_MODELS.map(model => ({ id: model.publicId, name: model.name, max_reference_images: model.maxReferences, reference_limit_basis: "application_policy" })),
+        models: IMAGE_MODELS.map(model => ({ id: model.publicId, name: model.name, max_reference_images: model.maxReferences, reference_limit_basis: "application_policy",
+          supported_aspect_ratios: imageModelAspects(model.id, imageOptions) })),
+        native_portrait: { enabled: imageOptions.nativePortraitEnabled === true, supported_models: ["lampstage_standard"],
+          validation: "documented_not_live_verified", output_acceptance: "measure_original_pixels_and_display_orientation",
+          relative_ratio_tolerance: NATIVE_PORTRAIT_RATIO_TOLERANCE, content_review_required: true },
         // 旧 id 兼容期内仍可提交，响应只回显新 id。不点名旧 id：它们本身就是上游模型名。
         legacy_model_ids: { accepted: true, accepted_until: LEGACY_IMAGE_MODEL_IDS_ACCEPTED_UNTIL, applies_to: "expert_package_0.11_and_earlier", response_echo: "current_id_only" },
         inputs: { reference_assets: { schema_version: 1, ordered: true, min_items: 1, max_items: IMAGE_REFERENCE_LIMIT,
@@ -47,16 +57,19 @@ export function GET() {
         id: "video.replicate",
         kind: "async_job",
         // 只有这里表达"现在能不能用"：暂停/未开放时是 maintenance，不是 available。
-        status: maintenance ? "maintenance" : "available",
-        description: "Prepare a source video and explicit product, character or scene references, then render after reference and budget approval.",
+        status: !legacyAllowed ? "unavailable" : maintenance ? "maintenance" : "available",
+        description: legacyAllowed ? "Prepare a source video and explicit product, character or scene references, then render after reference and budget approval." : "Historical video projects are read-only. Use single-call generation for new material.",
         limits: { min_seconds: VIDEO_MIN_SECONDS, max_seconds: VIDEO_MAX_SECONDS, aspect_ratio: "9:16", resolution: "720P" },
-        default_mode: "six_references",
-        modes: { six_references: SIX_REFERENCE_CAPABILITY, legacy_frames: { generated_endpoint_frames: true }, direct_references: DIRECT_REFERENCE_CAPABILITY },
-        lifecycle: { version: 1, draft_limit: VIDEO_DRAFT_LIMIT, active_limit: VIDEO_ACTIVE_LIMIT, draft_ttl_seconds: VIDEO_DRAFT_TTL_SECONDS, cancellation: "never_started_drafts", closing: "explicitly_abandoned_stopped_review_or_attention", terminal_statuses: VIDEO_TERMINAL_STATUSES },
-        ...(maintenance ? { reason: maintenance } : {}),
+        default_mode: legacyAllowed ? "six_references" : null,
+        modes: legacyAllowed ? { six_references: SIX_REFERENCE_CAPABILITY, legacy_frames: { generated_endpoint_frames: true }, direct_references: DIRECT_REFERENCE_CAPABILITY } : {},
+        lifecycle: { version: 1, draft_limit: VIDEO_DRAFT_LIMIT, active_limit: VIDEO_ACTIVE_LIMIT, draft_ttl_seconds: VIDEO_DRAFT_TTL_SECONDS, cancellation: "never_started_drafts", closing: "explicitly_abandoned_stopped_review_or_attention", terminal_statuses: VIDEO_TERMINAL_STATUSES,
+          active_counting: "nonterminal_except_drafts_and_proven_stopped", conditional_statuses: ["review", "attention"], filters: VIDEO_JOB_FILTERS },
+        ...(!legacyAllowed ? { reason: "legacy_execution_disabled" } : maintenance ? { reason: maintenance } : {}),
       },
       { id: "assets.upload", kind: "asset", status: "available", description: "Store source assets for an authenticated workflow." },
-      { id: "video.single_call", kind: "async_job", status: maintenance ? "maintenance" : "available",
+      { id: "video.single_call", kind: "async_job", status: singleCallRouteUnavailable() ? "unavailable" : maintenance ? "maintenance" : "available",
+        ...(process.env.VIDEO_DIRECT_BOUNDED_RETRY_ENABLED === "true" ? { delivery_policies: [{ id: "bounded_retry@1", max_provider_attempts: 3, backoff_seconds: [30, 120] }] } : {}),
+        capacity: { active_limit: VIDEO_ACTIVE_LIMIT, shared_with_video_jobs: true, draft_limit_independent: true, execution_concurrency_independent: true },
         description: "One model call from a locally prepared motion clip and ordered references; local analysis and editing remain in the client. Check authenticated preview for current readiness and price.",
         limits: { durations_seconds: [4, 5, 6, 8], min_reference_images: 1, max_reference_images: 6, output_aspect_ratio: "9:16", output_resolution: "720P" },
         billing: { authority: "authenticated_account", internal_test_quoted_credits: 0, internal_test_charged_credits: 0, supplier_cost_status: "unknown", standard_price_requires_configuration: true },

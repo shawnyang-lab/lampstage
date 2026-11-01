@@ -1,5 +1,5 @@
 import {
-  ACTIVE_LIMIT_REACHED, generateApiKey, parseCreditLimit, withActiveKeySlot, parseExpiry, parseKeyName, parseUsageLimit, publicApiKey, tryEncryptApiKey,
+  ACTIVE_LIMIT_REACHED, generateApiKey, parseCreditLimit, withActiveKeySlot, parseExpiry, parseKeyName, parseUsageLimit, parseRepeatCopyRequirement, publicApiKey, tryEncryptApiKey,
 } from "@/lib/api-key";
 import { keyJson, keyManagementUser } from "@/lib/api-key-http";
 import { prisma } from "@/lib/db";
@@ -30,11 +30,14 @@ export async function POST(request: Request) {
   const usageLimit = parseUsageLimit(body.usage_limit);
   const expiresAt = parseExpiry(body.expires_at);
   const creditLimit = parseCreditLimit(body.credit_limit);
+  const repeatCopy = parseRepeatCopyRequirement(body.require_repeat_copy);
+  if (repeatCopy.kind === "invalid") return keyJson({ error: "invalid_repeat_copy_requirement" }, 400);
   if (usageLimit.kind === "invalid") return keyJson({ error: "invalid_usage_limit" }, 400);
   if (creditLimit.kind === "invalid") return keyJson({ error: "invalid_credit_limit" }, 400);
   if (expiresAt.kind === "invalid") return keyJson({ error: "invalid_expiry" }, 400);
   const generated = generateApiKey();
   const secretCiphertext = tryEncryptApiKey(generated.secret);
+  if (repeatCopy.kind === "value" && repeatCopy.value && !secretCiphertext) return keyJson({ error: "key_storage_unavailable" }, 503);
   // 锁用户行后计数并创建，严格保证每账号最多 10 个启用中密钥。
   const key = await withActiveKeySlot(userId, tx => tx.apiKey.create({
     data: {

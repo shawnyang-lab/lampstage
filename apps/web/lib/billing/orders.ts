@@ -5,6 +5,7 @@ import { createXunhupayOrder, queryXunhupayOrder } from "../xunhupay";
 import { BillingError, getPack, RECHARGE_PACKS } from "./catalog";
 import { merchantConfig, paymentBaseUrl, rechargeAvailability } from "./config";
 import type { BillingView, RechargeDisplayMode, RechargeOrderView } from "./contract";
+import { billingAssociations, billingTransactionSelect } from "./associations";
 
 const orderIdPattern = /^[a-zA-Z0-9_*-]{1,32}$/;
 const requestKeyPattern = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
@@ -135,9 +136,10 @@ export async function getBilling(userId: string): Promise<BillingView> {
       tx.user.findUnique({ where: { id: userId }, select: { credit_balance: true, credits_unlimited: true } }),
       tx.rechargeOrder.findMany({ where: { user_id: userId }, orderBy: [{ created_at: "desc" }, { id: "desc" }], take: 20 }),
       tx.creditTransaction.findMany({ where: { user_id: userId }, orderBy: [{ created_at: "desc" }, { id: "desc" }], take: 20,
-        select: { id: true, type: true, amount: true, created_at: true, recharge_order: { select: { order_no: true } } } }),
+        select: billingTransactionSelect }),
     ]);
     if (!user) throw new BillingError("not_signed_in", 401);
+    const associations = await billingAssociations(tx, userId, transactions);
     return { balance: user.credit_balance, credits_unlimited: user.credits_unlimited,
       billing_mode: user.credits_unlimited ? "internal_test" : "standard", unit: "Token", recharge: { ...availability,
       packs: availability.enabled ? Object.entries(RECHARGE_PACKS).map(([key, pack]) => ({ key,
@@ -147,7 +149,7 @@ export async function getBilling(userId: string): Promise<BillingView> {
         const view = orderView(order); return { ...view, pay_url: null, qr_code_url: null };
       }),
       transactions: transactions.map(txn => ({ id: txn.id, type: txn.type, amount: txn.amount,
-        recharge_order_no: txn.recharge_order?.order_no ?? null, created_at: txn.created_at.toISOString() })),
+        ...associations.get(txn.id)!, created_at: txn.created_at.toISOString() })),
     };
   }, { isolationLevel: "RepeatableRead" });
 }

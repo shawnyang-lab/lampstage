@@ -5,15 +5,16 @@ import { useLang } from "@/components/i18n/LangProvider";
 import { RechargeDialog } from "@/components/credits/RechargeDialog";
 import type { BillingView, RechargeOrderView, RechargePackView } from "@/lib/billing/contract";
 import type { AccountUsageView } from "@/lib/billing/usage";
+import { billingTransactionView } from "./billing-transaction-view";
 
-type Props = { onSessionExpired: () => void };
+type Props = { onSessionExpired: () => void; active?: boolean; onBusyChange?: (busy: boolean) => void };
 type Selection = { pack: RechargePackView; orderNo?: never } | { pack?: never; orderNo: string };
 function date(value: string, lang: string) {
   const parsed = new Date(value);
   return Number.isNaN(parsed.getTime()) ? "—" : parsed.toLocaleString(lang === "zh" ? "zh-CN" : "en-US");
 }
 
-export function AccountBilling({ onSessionExpired }: Props) {
+export function AccountBilling({ onSessionExpired, active = true, onBusyChange }: Props) {
   const { lang } = useLang();
   const zh = lang === "zh";
   const [billing, setBilling] = useState<BillingView | null>(null);
@@ -35,7 +36,9 @@ export function AccountBilling({ onSessionExpired }: Props) {
     internalAccount: "内部测试账号 · 不扣余额，任务用量照常记录", internalRecharge: "内部测试账号无需充值。",
     usage: "任务用量", imageJobs: "图片任务", deliveredImages: "已交付图片", videoJobs: "视频任务",
     usageLoading: "正在加载用量…", usageUnavailable: "暂时无法获取用量统计。",
-    usageNote: "用量用于后续定价；实际费用仍需结合供应商账单核对。",
+    usageNote: "任务数量与 Token 流水分开展示，费用以平台记录为准。",
+    videoCallId: "视频调用 ID", requestId: "请求 ID", videoJobId: "视频任务 ID", imageJobId: "图片任务 ID",
+    rechargeOrder: "充值订单号", refundOf: "原扣款流水 ID", noAssociation: "无任务关联", unknownAssociation: "关联待核对",
   } : {
     title: "Balance & recharge", balance: "Current balance", recharge: "Recharge Token", unavailable: "Recharge is not open yet.",
     unconfigured: "Recharge is temporarily unavailable.", loading: "Loading balance…", failed: "Could not load your balance.",
@@ -47,7 +50,9 @@ export function AccountBilling({ onSessionExpired }: Props) {
     internalAccount: "Internal test account · No balance deducted; task usage is still recorded.", internalRecharge: "Internal test accounts do not need to recharge.",
     usage: "Task usage", imageJobs: "Image jobs", deliveredImages: "Delivered images", videoJobs: "Video jobs",
     usageLoading: "Loading usage…", usageUnavailable: "Usage statistics are temporarily unavailable.",
-    usageNote: "Usage informs future pricing; actual costs still need to be checked against provider bills.",
+    usageNote: "Task counts and Token activity are shown separately. Check platform records for charges.",
+    videoCallId: "Video call ID", requestId: "Request ID", videoJobId: "Video job ID", imageJobId: "Image job ID",
+    rechargeOrder: "Recharge order", refundOf: "Original debit ID", noAssociation: "No task association", unknownAssociation: "Association pending review",
   };
   const load = useCallback(async () => {
     const current = ++epoch.current;
@@ -74,12 +79,6 @@ export function AccountBilling({ onSessionExpired }: Props) {
           if (mounted.current && current === epoch.current) { setUsage(totals); setUsageState("ready"); }
         } catch { if (mounted.current && current === epoch.current) setUsageState("error"); }
       })();
-      // A return URL is an order lookup hint only. It never creates or proves a payment.
-      if (!returnChecked.current) {
-        returnChecked.current = true;
-        const orderNo = new URL(window.location.href).searchParams.get("recharge_order");
-        if (orderNo && orderNo.length <= 128) setSelection({ orderNo });
-      }
     } catch { if (mounted.current && current === epoch.current) setState("error"); }
   }, []);
   useEffect(() => {
@@ -87,6 +86,17 @@ export function AccountBilling({ onSessionExpired }: Props) {
     void load();
     return () => { mounted.current = false; epoch.current++; };
   }, [load]);
+  useEffect(() => {
+    // 返回参数仅用于查询原订单；面板隐藏时不能打开不可见的模态窗口。
+    if (!active || state !== "ready" || !billing || returnChecked.current) return;
+    returnChecked.current = true;
+    const orderNo = new URL(window.location.href).searchParams.get("recharge_order");
+    if (orderNo && orderNo.length <= 128) setSelection({ orderNo });
+  }, [active, state, billing]);
+  useEffect(() => {
+    onBusyChange?.(selection !== null);
+    return () => onBusyChange?.(false);
+  }, [selection, onBusyChange]);
   const status = (order: RechargeOrderView) => order.status === "paid" ? c.paid : order.status === "pending" ? c.pending : order.status === "expired" ? c.expired : c.failedOrder;
   return <section id="billing" className="mt-10 scroll-mt-24">
     <h2 className="text-xl font-semibold">{c.title}</h2>
@@ -129,9 +139,13 @@ export function AccountBilling({ onSessionExpired }: Props) {
       </div>
       <div className="mt-8"><h3 className="text-lg font-semibold">{c.transactions}</h3>
         {billing.transactions.length === 0 ? <p className="surface mt-3 p-5 text-sm text-[var(--color-muted)]">{c.emptyTransactions}</p> :
-          <div className="surface mt-3 divide-y divide-[var(--color-border)]">{billing.transactions.slice(0, 20).map(item =>
-            <div key={item.id} className="flex items-center justify-between gap-4 p-4 text-sm"><div><p className="font-medium">{c[item.type]}</p><p className="text-xs text-[var(--color-muted)]">{date(item.created_at, lang)}</p></div>
-              <strong className="tabular-nums">{item.amount > 0 ? "+" : ""}{item.amount} Token</strong></div>)}</div>}
+          <ul aria-label={c.transactions} className="surface mt-3 divide-y divide-[var(--color-border)]">{billing.transactions.slice(0, 20).map(item => {
+            const association = billingTransactionView(item);
+            return <li key={item.id} className="flex items-start justify-between gap-4 p-4 text-sm"><div className="min-w-0 flex-1"><p className="font-medium">{c[item.type]}</p><p className="text-xs text-[var(--color-muted)]">{date(item.created_at, lang)}</p>
+              {association.state === "resolved" ? <dl className="mt-2 space-y-2 text-xs">{association.references.map(reference => <div key={reference.label}><dt className="text-[var(--color-muted)]">{c[reference.label]}</dt><dd className="mt-1"><code className="block break-all">{reference.value}</code></dd></div>)}</dl>
+                : <p className="mt-2 text-xs text-[var(--color-muted)]">{association.state === "none" ? c.noAssociation : c.unknownAssociation}</p>}
+            </div><strong className="shrink-0 whitespace-nowrap tabular-nums">{item.amount > 0 ? "+" : ""}{item.amount} Token</strong></li>;
+          })}</ul>}
       </div>
     </>}
     <RechargeDialog open={selection !== null} pack={selection?.pack || null} existingOrderNo={selection?.orderNo}

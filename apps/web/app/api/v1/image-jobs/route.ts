@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
 import { createAndRunGenerationJob } from "@/lib/generation";
 import { publicImageModelId, validateImageSelection } from "@/lib/image-models";
+import { imageSelectionOptions } from "@/lib/image-portrait";
 import { API_KEY_CREDIT_LIMIT_MESSAGE, apiJson, requireApiUser } from "@/lib/public-api";
 import type { AspectRatio, PlatformStyle } from "@/lib/providers/types";
 import { ImageInputError, imageOutputCount, parseImageReferences } from "@/lib/image-reference-contract";
@@ -10,7 +11,7 @@ export const runtime = "nodejs";
 export const maxDuration = 300;
 
 const VALID_PLATFORM = new Set<PlatformStyle>(["domestic_ecommerce", "brand_site"]);
-const VALID_ASPECT = new Set<AspectRatio>(["1_1", "4_5", "16_9"]);
+const VALID_ASPECT = new Set<AspectRatio>(["1_1", "4_5", "16_9", "9_16"]);
 
 export async function POST(request: NextRequest) {
   const auth = await requireApiUser(request);
@@ -41,7 +42,7 @@ export async function POST(request: NextRequest) {
   if (!assetId) return apiJson({ error: "missing_asset_id" }, { status: 400 });
   if (!VALID_PLATFORM.has(platformStyle)) return apiJson({ error: "bad_platform_style" }, { status: 400 });
   if (!VALID_ASPECT.has(aspectRatio)) return apiJson({ error: "bad_aspect_ratio" }, { status: 400 });
-  const selection = validateImageSelection(body.image_model, aspectRatio, body.image_size);
+  const selection = validateImageSelection(body.image_model, aspectRatio, body.image_size, imageSelectionOptions());
   if (!selection.ok) return apiJson({ error: selection.reason }, { status: 400 });
   const result = await createAndRunGenerationJob({
     userId: auth.auth.user.id,
@@ -67,6 +68,6 @@ export async function POST(request: NextRequest) {
   }
   const job = await prisma.generationJob.findUniqueOrThrow({ where: { id: result.jobId }, select: { status: true } });
   return apiJson({ id: result.jobId, job_id: result.jobId, type: "image", status: job.status, image_model: publicImageModelId(selection.imageModel),
-    image_count: imageCount ?? 3, ...(selection.imageSize ? { image_size: selection.imageSize } : {}),
+    image_count: imageCount ?? 3, aspect_ratio: aspectRatio, ...(selection.imageSize ? { image_size: selection.imageSize } : {}),
     ...(referenceAssets ? { reference_count: referenceAssets.length } : {}) }, { status: 202 });
 }

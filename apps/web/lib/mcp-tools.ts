@@ -1,3 +1,5 @@
+import { legacyMutationResponse } from "./video/legacy-mutations";
+import { VIDEO_JOB_FILTERS } from "./video/capacity-policy";
 import { downloadMcpSource } from "@/lib/mcp-download";
 import { GET as healthGet } from "@/app/api/v1/health/route";
 import { GET as capabilitiesGet } from "@/app/api/v1/capabilities/route";
@@ -26,7 +28,8 @@ import { GET as jobsGet } from "@/app/api/v1/jobs/[id]/route";
 import { NextRequest } from "next/server";
 import { logMcpCall } from "@/lib/tool-log";
 import { ImageInputError, imageOutputCount, parseImageReferences, IMAGE_REFERENCE_ROLES } from "@/lib/image-reference-contract";
-import { DEFAULT_IMAGE_MODEL, normalizeImageModel } from "@/lib/image-models";
+import { DEFAULT_IMAGE_MODEL, normalizeImageModel, validateImageSelection } from "@/lib/image-models";
+import { activeImageAspects, imageSelectionOptions } from "@/lib/image-portrait";
 export { safeLifecycleErrorContent } from "@/lib/video/lifecycle-error";
 import { safeLifecycleErrorContent } from "@/lib/video/lifecycle-error";
 import { safeCandidateReviewErrorContent } from "@/lib/video/candidate-review-error";
@@ -45,9 +48,9 @@ export const MCP_TOOLS = [
   { name: "get_job", description: "Read an image or video job", inputSchema: { type: "object", properties: { job_id: { type: "string" } }, required: ["job_id"] } },
   { name: "download_output", description: "Resolve output URLs for a job", inputSchema: { type: "object", properties: { job_id: { type: "string" } }, required: ["job_id"] } },
   { name: "get_account_usage", description: "Read independent draft and active video capacity for the account", inputSchema: { type: "object", properties: {}, additionalProperties: false } },
-  { name: "list_video_jobs", description: "List account video jobs for recovery, with status filter and cursor pagination", inputSchema: { type: "object", properties: { status: { type: "string", enum: ["all", "draft", "active", "history"] }, limit: { type: "integer", minimum: 1, maximum: 50 }, cursor: { type: "string" } }, additionalProperties: false } },
+  { name: "list_video_jobs", description: "List account video jobs with processing-capacity, review, attention or terminal-history filters and cursor pagination", inputSchema: { type: "object", properties: { status: { type: "string", enum: VIDEO_JOB_FILTERS }, limit: { type: "integer", minimum: 1, maximum: 50 }, cursor: { type: "string" } }, additionalProperties: false } },
   { name: "cancel_video_job", description: "Cancel a selected eligible never-started draft", inputSchema: { type: "object", properties: { job_id: { type: "string" } }, required: ["job_id"], additionalProperties: false } },
-  { name: "close_video_job", description: "Close a user-selected stopped review or attention job only after the user explicitly abandons it and list_video_jobs reports can_close=true. This releases active capacity without deleting media. Supply the observed revision; never close jobs automatically to bypass quota.", inputSchema: { type: "object", properties: { job_id: { type: "string", minLength: 1 }, expected_revision: { type: "integer", minimum: 0 } }, required: ["job_id", "expected_revision"], additionalProperties: false } },
+  { name: "close_video_job", description: "Close a user-selected stopped review or attention job only after the user explicitly abandons it and list_video_jobs reports can_close=true. This preserves task history and media; eligible stopped jobs already consume no active capacity, so closing them frees no additional capacity. Supply the observed revision; never close jobs automatically to bypass quota.", inputSchema: { type: "object", properties: { job_id: { type: "string", minLength: 1 }, expected_revision: { type: "integer", minimum: 0 } }, required: ["job_id", "expected_revision"], additionalProperties: false } },
   { name: "get_video_delivery", description: "Read full output and accepted segment delivery for a video job", inputSchema: { type: "object", properties: { job_id: { type: "string", minLength: 1, maxLength: 128 } }, required: ["job_id"], additionalProperties: false } },
   { name: "submit_video_feedback", description: "Submit explicit feedback bound to the exact completed output hash. Only satisfied_save_template saves a private template.", inputSchema: { type: "object", properties: { job_id: { type: "string", minLength: 1, maxLength: 128 }, decision: { type: "string", enum: ["satisfied_save_template", "satisfied", "needs_changes"] }, output_sha256: { type: "string", pattern: "^[a-f0-9]{64}$" }, notes: { type: "string", maxLength: 2000 }, name: { type: "string", maxLength: 80 }, category: { type: "string", maxLength: 40 }, template_id: { type: "string", minLength: 1, maxLength: 128 } }, required: ["job_id", "decision", "output_sha256"], additionalProperties: false } },
   { name: "list_video_templates", description: "List private video templates with optional source match and cursor pagination", inputSchema: { type: "object", properties: { status: { type: "string", enum: ["active", "archived", "all"] }, source_asset_id: { type: "string", minLength: 1, maxLength: 128 }, source_sha256: { type: "string", pattern: "^[a-f0-9]{64}$" }, limit: { type: "integer", minimum: 1, maximum: 50 }, cursor: { type: "string", minLength: 1, maxLength: 512, pattern: "^[A-Za-z0-9_-]+$" } }, additionalProperties: false } },
@@ -60,6 +63,17 @@ export const MCP_TOOLS = [
   { name: "update_character", description: "Rename, categorize, archive or restore an owned character profile", inputSchema: { type: "object", properties: { character_id: { type: "string", minLength: 1, maxLength: 128 }, name: { type: "string", minLength: 1, maxLength: 80 }, category: { type: "string", maxLength: 40 }, archived: { type: "boolean" } }, required: ["character_id"], additionalProperties: false } },
   { name: "list_character_assets", description: "List account-owned original image assets available for explicit character selection", inputSchema: { type: "object", properties: { limit: { type: "integer", minimum: 1, maximum: 50 }, cursor: { type: "string", minLength: 1, maxLength: 512 } }, additionalProperties: false } },
 ] as const;
+
+/** 基础定义保留旧导入接口；每次真实发现按当前发布开关投影画幅。 */
+export function activeMcpTools() {
+  return MCP_TOOLS.map(tool => {
+    if (tool.name !== "create_image_job") return tool;
+    return { ...tool, inputSchema: { ...tool.inputSchema, properties: {
+      ...tool.inputSchema.properties,
+      aspect_ratio: { ...tool.inputSchema.properties.aspect_ratio, enum: [...activeImageAspects()] },
+    } } };
+  });
+}
 
 const MCP_ORIGIN = "https://lampstage.com";
 const videoTemplateRoutes = {
@@ -267,10 +281,11 @@ function imageArgs(args: Record<string, unknown>) {
   catch (error) { if (error instanceof ImageInputError) invalidVideo(`Invalid parameter: ${error.code}`); throw error; }
   if (typeof args.custom_prompt !== "string" || !args.custom_prompt.trim() || args.custom_prompt.trim().length > 12000) invalidVideo("Invalid parameter: custom_prompt");
   if (args.platform_style !== undefined && !["domestic_ecommerce", "brand_site"].includes(String(args.platform_style))) invalidVideo("Invalid parameter: platform_style");
-  if (args.aspect_ratio !== undefined && args.aspect_ratio !== "1_1") invalidVideo("Invalid parameter: aspect_ratio");
+  if (args.aspect_ratio !== undefined && !activeImageAspects().some(value => value === args.aspect_ratio)) invalidVideo("Invalid parameter: aspect_ratio");
   // 兼容期内旧 id（nano_banana_21 / image_25）照常接受，由 image-jobs 路由统一换算。
   if (args.image_model !== undefined && normalizeImageModel(args.image_model) === null) invalidVideo("Invalid parameter: image_model");
   if (args.image_size !== undefined && (args.image_size !== "2K" || normalizeImageModel(args.image_model ?? DEFAULT_IMAGE_MODEL) !== "nano_banana_21")) invalidVideo("Invalid parameter: image_size");
+  if (!validateImageSelection(args.image_model, args.aspect_ratio ?? "1_1", args.image_size, imageSelectionOptions()).ok) invalidVideo("Invalid parameter: aspect_ratio");
   const common = { custom_prompt: args.custom_prompt, image_count: args.image_count, ...(args.image_size === undefined ? {} : { image_size: args.image_size }), ...(args.image_model === undefined ? {} : { image_model: args.image_model }), ...(args.platform_style === undefined ? {} : { platform_style: args.platform_style }), ...(args.aspect_ratio === undefined ? {} : { aspect_ratio: args.aspect_ratio }) };
   if (references) return { ...common, reference_assets: references };
   if (Object.prototype.hasOwnProperty.call(args, "uploaded_asset_id")) invalidVideo("Invalid parameter: uploaded_asset_id");
@@ -362,13 +377,16 @@ function tracingIds(args: Record<string, unknown>) {
 }
 
 export async function invokeMcpTool(name: string, args: Record<string, unknown>, request: Request, routeOverrides: VideoTemplateRouteOverrides = {}) {
+  if (["create_video_job", "prepare_video_job", "render_video_job", "review_video_segments", "assemble_video_job", "reconcile_video_job"].includes(name)) {
+    const denied = legacyMutationResponse(); if (denied) return routeResult(denied);
+  }
   const templateRoutes = { ...videoTemplateRoutes, ...routeOverrides };
   if (name === "health") return routeResult(await healthGet());
   if (name === "capabilities") return routeResult(await capabilitiesGet());
   if (name === "get_account_usage") return routeResult(await accountUsageGet(internalRequest(request, "/account/usage")));
   if (name === "list_video_jobs") {
     const status = args.status === undefined ? undefined : stringArg(args, "status");
-    if (status !== undefined && !["all", "draft", "active", "history"].includes(status)) invalidVideo("Invalid parameter: status");
+    if (status !== undefined && !(VIDEO_JOB_FILTERS as readonly string[]).includes(status)) invalidVideo("Invalid parameter: status");
     const limit = args.limit;
     if (limit !== undefined && (!Number.isInteger(limit) || (limit as number) < 1 || (limit as number) > 50)) invalidVideo("Invalid parameter: limit");
     const cursor = args.cursor === undefined ? undefined : stringArg(args, "cursor");
@@ -458,7 +476,7 @@ export function dispatchMcp(item: McpRpc, request: Request, dependencies: { invo
   }
   if (item.method === "tools/list") {
     logCall({ tool: "tools_list", status: "ok" });
-    return Promise.resolve({ jsonrpc: "2.0", id, result: { tools: MCP_TOOLS } });
+    return Promise.resolve({ jsonrpc: "2.0", id, result: { tools: activeMcpTools() } });
   }
   if (item.method !== "tools/call") return Promise.resolve(rpcError(id, -32601, `Method not found: ${item.method}`));
   const params = item.params && typeof item.params === "object" ? item.params as Record<string, unknown> : {};

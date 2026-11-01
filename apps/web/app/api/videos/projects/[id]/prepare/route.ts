@@ -1,3 +1,4 @@
+import { legacyMutationResponse } from "@/lib/video/legacy-mutations";
 import { NextRequest } from "next/server";
 import { requireVideoUser, requireVideoWorker, videoRoute } from "@/lib/video/http";
 import { apiJson } from "@/lib/public-api";
@@ -8,6 +9,7 @@ import { videoData } from "@/lib/video/types";
 import { assertSixStartStatePlan, SixReferencePlanError } from "@/lib/video/six-reference-plan";
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) { return videoRoute(async () => {
   const user = await requireVideoUser(request);
+  const denied = legacyMutationResponse(); if (denied) return denied;
   const job = await ownedVideoJob(params.id, user.id);
   let admissionError: string | undefined;
   if (job.status === "draft") {

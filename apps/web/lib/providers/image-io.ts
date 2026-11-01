@@ -1,8 +1,9 @@
 import sharp from "sharp";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getObjectBytes } from "@/lib/storage";
-import type { GenInput } from "./types";
+import type { GenInput, NativeImageMedia } from "./types";
 import type { ImageReference } from "./image-requests";
 import { APP_MAX_IMAGE_REFERENCES } from "../image-models";
 
@@ -56,7 +57,7 @@ async function prepareReferences(references: ImageReference[]): Promise<ImageRef
 }
 
 /** Decode downloaded bytes before a request can count as a successful generation. */
-export async function resolveImageBytes(image: { b64: string } | { url: string }, signal?: AbortSignal): Promise<ImageReference> {
+export async function resolveImageBytes(image: { b64: string } | { url: string }, signal?: AbortSignal): Promise<ImageReference & { media: NativeImageMedia }> {
   let bytes: Buffer;
   if ("b64" in image) bytes = Buffer.from(image.b64, "base64");
   else if (image.url.startsWith("data:")) {
@@ -78,5 +79,12 @@ export async function resolveImageBytes(image: { b64: string } | { url: string }
   const info = await sharp(bytes).metadata();
   const mime = info.format === "jpeg" ? "image/jpeg" : info.format === "png" ? "image/png" : info.format === "webp" ? "image/webp" : null;
   if (!mime || !info.width || !info.height) throw new Error("Invalid image bytes.");
-  return { bytes, mime };
+  const orientation = info.orientation ?? null;
+  const swapped = orientation !== null && orientation >= 5 && orientation <= 8;
+  return { bytes, mime, media: {
+    width: info.width, height: info.height,
+    display_width: swapped ? info.height : info.width,
+    display_height: swapped ? info.width : info.height,
+    orientation, byte_length: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex"), mime, full_decode: true,
+  } };
 }

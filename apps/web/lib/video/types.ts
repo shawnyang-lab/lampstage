@@ -1,5 +1,6 @@
 import type { CandidateTiming } from "./candidate-quality";
 import type { SingleCall } from "../video-calls/contract";
+import type { DirectBinding } from "./direct/contracts";
 
 /** Public contracts contain media URLs only; storage keys and provider receipts stay server-side. */
 export type VideoStatus = "draft" | "queued" | "preparing" | "review" | "generating" | "assembling" | "completed" | "failed" | "attention" | "cancelled";
@@ -52,6 +53,11 @@ export interface VideoSegment {
 export interface VideoJobData {
   version: 1;
   singleCall?: SingleCall;
+  backendId?: string;
+  directBinding?: DirectBinding;
+  directAttempts?: import("./direct/attempts").DirectAttempts;
+  /** 服务端原任务只读恢复的持久次数与退避；不表示生成重试授权。 */
+  directRecovery?: import("./direct/recovery").DirectRecoveryProgress;
   /** Soft cancellation retains inputs and records its original timestamp. */
   cancellation?: { at: string; reason: "user_cancelled" | "draft_expired" | "user_closed"; previous_status?: string; previous_revision?: number };
   /** Missing on existing jobs means legacy_frames; never reinterpret old consent. */
@@ -89,7 +95,7 @@ export interface VideoJobView {
   generation_mode: VideoGenerationMode;
   references_ready: boolean;
   reference_assets: { picture: number; asset_id: string; role: VideoReferenceRole; label: string; url: string | null; sha256: string | null }[];
-  source_url: string;
+  source_url: string | null;
   product_url: string;
   source_duration: number | null;
   error: string | null;
@@ -144,7 +150,7 @@ export interface VideoCapabilities {
 export const VIDEO_MIN_SECONDS = 4;
 export const VIDEO_MAX_SECONDS = 30;
 export const VIDEO_MAX_BYTES = 150 * 1024 * 1024;
-export const VIDEO_JOB_LIMIT = 10;
+export { VIDEO_ACTIVE_LIMIT as VIDEO_JOB_LIMIT } from "./capacity-policy";
 export function emptyVideoData(): VideoJobData { return { version: 1, segments: [], imageCalls: 0 }; }
 export function videoData(value: unknown): VideoJobData {
   if (!value || typeof value !== "object" || !Array.isArray((value as VideoJobData).segments)) return emptyVideoData();

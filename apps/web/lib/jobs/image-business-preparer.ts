@@ -10,6 +10,7 @@ import { imageInputDigest, imageQuoteDigest, normalizeImageInput, validateImageQ
 import { imageJson, type ImageRow } from "./image-prisma-shared";
 import { checkImageReferenceRows } from "./image-prisma-references";
 import type { ImageStorageConfig } from "./image-storage-port";
+import { toStoredImageAspect } from "../image-aspect";
 
 /** 仅本地同步规则；不能在事务里调用计费 HTTP、规划器或读取文件。 */
 export interface ImageLocalPricing { quote(input: ImageInput): ImageQuote }
@@ -87,10 +88,10 @@ export function createImageBusinessPreparer(options: ImageBusinessOptions): Busi
     const references = await checkImageReferenceRows(tx, actor.userId, input.references, options.storage ?? {});
     const jobId = randomUUID(), slots = quote.outputCredits.map((amount, index) => ({ slotAttemptId: randomUUID(), amount, index }));
     await allocateReservationSlotsInTransaction(tx, actor, ref, slots);
-    const metadata = { image_model: input.imageModel, provider_model: input.providerModel, image_count: input.prompts.length, reference_schema_version: 1,
+    const metadata = { image_model: input.imageModel, provider_model: input.providerModel, image_count: input.prompts.length, aspect_ratio: input.aspectRatio, reference_schema_version: 1,
       reference_count: input.references.length, reference_assets: input.references };
     await tx.generationJob.create({ data: { id: jobId, user_id: actor.userId, uploaded_asset_id: input.references[0].asset_id,
-      scene_kind: "custom", prompt_text: input.prompts[0], platform_style: input.platformStyle, aspect_ratio: "ratio_1_1",
+      scene_kind: "custom", prompt_text: input.prompts[0], platform_style: input.platformStyle, aspect_ratio: toStoredImageAspect(input.aspectRatio),
       credit_cost: total, status: "created", metadata: imageJson(metadata) } });
     const billing = await consumeCredits(tx, actor.userId, total, jobId, "agent_image_consume");
     const idempotencyKey = `image:${step.attemptId}`;

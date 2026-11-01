@@ -1,4 +1,4 @@
-import { generateApiKey, publicApiKey, tryEncryptApiKey } from "@/lib/api-key";
+import { generateApiKey, parseRepeatCopyRequirement, publicApiKey, tryEncryptApiKey } from "@/lib/api-key";
 import { keyJson, keyManagementUser } from "@/lib/api-key-http";
 import { prisma } from "@/lib/db";
 
@@ -12,13 +12,30 @@ export const dynamic = "force-dynamic";
 export async function POST(request: Request, { params }: { params: { id: string } }) {
   const auth = await keyManagementUser(request);
   if ("response" in auth) return auth.response;
+  let body: Record<string, unknown> = {};
+  try {
+    // Node/Next可能为无请求体POST提供空stream，不能用body!==null判断有JSON。
+    const text = await request.text();
+    if (text.trim()) {
+      const parsed: unknown = JSON.parse(text);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return keyJson({ error: "invalid_body" }, 400);
+      body = parsed as Record<string, unknown>;
+    }
+  } catch { return keyJson({ error: "invalid_body" }, 400); }
+  const repeatCopy = parseRepeatCopyRequirement(body.require_repeat_copy);
+  if (repeatCopy.kind === "invalid") return keyJson({ error: "invalid_repeat_copy_requirement" }, 400);
+  // 先确认本人对象存在；存储异常不得触发旧密钥轮换。
+  const existing = await prisma.apiKey.findFirst({ where: { id: params.id, user_id: auth.user.id } });
+  if (!existing) return keyJson({ error: "not_found" }, 404);
   const generated = generateApiKey();
+  const secretCiphertext = tryEncryptApiKey(generated.secret);
+  if (repeatCopy.kind === "value" && repeatCopy.value && !secretCiphertext) return keyJson({ error: "key_storage_unavailable" }, 503);
   const result = await prisma.apiKey.updateMany({
     where: { id: params.id, user_id: auth.user.id },
     data: {
       key_prefix: generated.prefix,
       key_hash: generated.hash,
-      secret_ciphertext: tryEncryptApiKey(generated.secret),
+      secret_ciphertext: secretCiphertext,
       last_used_at: null,
     },
   });

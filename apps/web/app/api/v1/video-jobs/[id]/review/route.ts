@@ -1,3 +1,4 @@
+import { legacyMutationResponse } from "@/lib/video/legacy-mutations";
 import { isSingleCallJob } from "@/lib/video-calls/contract";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
@@ -12,6 +13,7 @@ export const runtime = "nodejs";
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const auth = await requireApiUser(request);
   if ("response" in auth) return auth.response;
+  const denied = legacyMutationResponse(); if (denied) return denied;
   const job = await prisma.videoJob.findFirst({ where: { id: params.id, user_id: auth.auth.user.id } });
   if (!job) return apiJson({ error: "not_found" }, { status: 404 });
   if (isSingleCallJob(job.data)) return apiJson({ error: "single_call_api_required" }, { status: 409 });
@@ -30,6 +32,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     if (error instanceof SixReferencePlanError) return apiJson({ error: "invalid_candidate_review", message: error.message }, { status: 400 });
     throw error;
   }
+  const writeDenied = legacyMutationResponse(); if (writeDenied) return writeDenied;
   const updated = await prisma.videoJob.updateMany({ where: { id: job.id, user_id: auth.auth.user.id, revision: job.revision, status: job.status, lease_owner: null },
     data: { data: next as object, status: "review", stage: "片段审阅已保存，请核对下一轮动作或合成", error: null, revision: { increment: 1 } } });
   if (updated.count !== 1) return apiJson({ error: "job_state_changed" }, { status: 409 });

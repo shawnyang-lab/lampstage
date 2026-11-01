@@ -5,5 +5,5 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request, { params }: { params: { id: string } }) { return lifecycleHttp(async () => {
   const auth = await requireJobManagementUser(request);
   if (auth.response) return auth.response;
-  return deliveryResponse(auth.user.id, params.id);
+  return deliveryResponse(auth.user.id, params.id, "account");
 }); }

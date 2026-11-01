@@ -5,7 +5,7 @@ import {
 } from "./contracts";
 import { createApprovalRecord } from "./approvals";
 import { projectEvent } from "./events";
-import { assertActor, assertApproval, assertCapacity, assertStepPolicy, budgetUnits, digest,
+import { assertApproval, assertCapacity, assertStepPolicy, budgetUnits, digest,
   validateBudget, validateLimits, validatePlan, validatePrivateJson, reservationUnresolved, assertRevision, assertSessionKey, sessionApprovalValidity } from "./policy";
 import type { AgentRepository, CancelRunResult, CreateRunRequest, SubmissionDecision } from "./repository";
 import { isTerminal, transitionRun } from "./state-machine";

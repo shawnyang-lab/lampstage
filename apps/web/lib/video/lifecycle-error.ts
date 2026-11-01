@@ -11,11 +11,20 @@ function safeUsage(value: unknown): SafeObject | null {
   const { active, drafts } = value;
   if (![active.count, active.limit, active.remaining, drafts.count, drafts.limit, drafts.remaining, drafts.ttl_seconds].every(integer) ||
       !strings(active.counted_statuses) || active.includes_unknown_statuses !== true) return null;
+  const activity = value.activity;
+  const waiting = (v: unknown): v is { count: number; occupying: number } => object(v) && integer(v.count) && integer(v.occupying) && v.occupying <= v.count;
+  const safeActivity = object(activity) && integer(activity.processing) && waiting(activity.review) && waiting(activity.attention)
+    ? { processing: activity.processing, review: { count: activity.review.count, occupying: activity.review.occupying },
+      attention: { count: activity.attention.count, occupying: activity.attention.occupying } } : null;
+  const conditional = Array.isArray(active.conditional_statuses) && active.conditional_statuses.length <= 2 &&
+    active.conditional_statuses.every(item => item === "review" || item === "attention") ? active.conditional_statuses : null;
   return {
     observed_at: value.observed_at,
-    active: { count: active.count, limit: active.limit, remaining: active.remaining, counted_statuses: active.counted_statuses, includes_unknown_statuses: true },
+    active: { count: active.count, limit: active.limit, remaining: active.remaining, counted_statuses: active.counted_statuses, includes_unknown_statuses: true,
+      ...(conditional ? { conditional_statuses: conditional } : {}) },
     drafts: { count: drafts.count, limit: drafts.limit, remaining: drafts.remaining, ttl_seconds: drafts.ttl_seconds },
     terminal_statuses: value.terminal_statuses,
+    ...(safeActivity ? { activity: safeActivity } : {}),
   };
 }
 
@@ -32,6 +41,8 @@ function safeSummary(value: unknown): SafeObject | null {
       (value.close_blocked_reason !== undefined && value.close_blocked_reason !== null && !bounded(value.close_blocked_reason, 120))) return null;
   const keys = ["id", "title", "status", "stage", "revision", "created_at", "updated_at", "progress_updated_at", "counts_toward_limit", "quota_bucket", "can_cancel", "cancel_blocked_reason", "draft_expires_at", "cancelled_at", "cancellation_reason"];
   const optionalKeys = ["can_close", "close_blocked_reason"].filter(key => Object.prototype.hasOwnProperty.call(value, key));
+  if (["draft", "processing", "review", "attention", "history"].includes(value.activity_bucket as string)) optionalKeys.push("activity_bucket");
+  if ([null, "lease_present", "unreleased_permit", "unresolved_submission", "unresolved_image_submission", "invalid_job_data", "permit_status_unavailable", "single_call_api_required", "unknown_status"].includes(value.quota_reason as string | null)) optionalKeys.push("quota_reason");
   return Object.fromEntries([...keys, ...optionalKeys].map(key => [key, value[key]]));
 }
 

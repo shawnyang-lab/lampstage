@@ -14,16 +14,19 @@ function checkReferences(references: ImageReference[], max: number) {
 }
 
 /** Match AI-media-tools' verified minimal native request; do not add unverified options. */
-export function buildNano21Request(prompt: string, references: ImageReference[], imageSize?: "2K") {
+export function buildNano21Request(prompt: string, references: ImageReference[], imageSize?: "2K", aspectRatio: "1_1" | "9_16" = "1_1") {
   checkReferences(references, getImageModel("nano_banana_21").maxReferences);
   if (imageSize !== undefined && imageSize !== "2K") throw new Error("Unsupported native image size.");
+  if (aspectRatio !== "1_1" && aspectRatio !== "9_16") throw new Error("Unsupported native image aspect.");
   return {
     contents: [{ role: "user", parts: [
       { text: prompt },
       ...references.map(reference => ({ inlineData: { mimeType: reference.mime, data: reference.bytes.toString("base64") } })),
     ] }],
     generationConfig: { responseModalities: ["TEXT", "IMAGE"],
-      ...(imageSize === "2K" ? { imageConfig: { aspectRatio: "1:1", imageSize } } : {}) },
+      ...(imageSize === "2K" || aspectRatio === "9_16" ? { imageConfig: {
+        aspectRatio: aspectRatio === "9_16" ? "9:16" : "1:1", ...(imageSize === "2K" ? { imageSize } : {}),
+      } } : {}) },
   };
 }
 

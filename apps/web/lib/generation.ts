@@ -28,12 +28,15 @@ import {
 import { putGeneratedImage } from "@/lib/storage";
 import { getProvider } from "@/lib/providers";
 import { getImageModel, validateImageSelection, type ImageModelId } from "@/lib/image-models";
+import { imageSelectionOptions } from "@/lib/image-portrait";
+import { toStoredImageAspect } from "@/lib/image-aspect";
+import { bindImageOutputMedia, nativePortraitMedia } from "@/lib/image-output-media";
 import { buildReferenceImagePrompt, imageOutputCount, ImageInputError, parseImageReferences, type ImageAssetReference } from "@/lib/image-reference-contract";
 import { prepareImageReferences, recheckImageReferences, type PreparedImageReferences } from "@/lib/image-references";
 import { ImageContentError } from "@/lib/assets/image-content";
 import { generateScene } from "@/lib/scene-generator";
 import { selectSceneSeed } from "@/lib/scene-seed";
-import type { AspectRatio, PlatformStyle } from "@/lib/providers/types";
+import type { AspectRatio, PlatformStyle, NativeImageMedia } from "@/lib/providers/types";
 import type {
   ColorTemp,
   LampType,
@@ -620,7 +623,7 @@ export async function createAndRunGenerationJob(args: {
       status?: number;
     }
 > {
-  const selection = validateImageSelection(args.imageModel, args.aspectRatio, args.imageSize);
+  const selection = validateImageSelection(args.imageModel, args.aspectRatio, args.imageSize, imageSelectionOptions());
   if (!selection.ok) return selection;
   const imageModel = selection.imageModel;
   const model = getImageModel(imageModel);
@@ -693,7 +696,7 @@ export async function createAndRunGenerationJob(args: {
       let templateId: string | null = null;
 
       if (preparedReferences) {
-        finalPrompt = buildReferenceImagePrompt(args.customPrompt!, preparedReferences.snapshots, args.platformStyle);
+        finalPrompt = buildReferenceImagePrompt(args.customPrompt!, preparedReferences.snapshots, args.platformStyle, args.aspectRatio);
         promptList = Array.from({ length: imageCount }, () => finalPrompt);
       } else if (!args.sceneKind) {
         // 新流程：档案驱动
@@ -821,12 +824,7 @@ export async function createAndRunGenerationJob(args: {
             ...(preparedReferences ? { reference_schema_version: 1, reference_count: preparedReferences.snapshots.length,
               reference_assets: preparedReferences.snapshots } : {}) },
           platform_style: args.platformStyle,
-          aspect_ratio:
-            args.aspectRatio === "1_1"
-              ? "ratio_1_1"
-              : args.aspectRatio === "4_5"
-                ? "ratio_4_5"
-                : "ratio_16_9",
+          aspect_ratio: toStoredImageAspect(args.aspectRatio),
           credit_cost: creditCost,
           status: "generating",
           stage_hint: "analyzing",
@@ -998,6 +996,17 @@ async function runGenerationPipeline(args: {
       }).finally(() => { durations[idx] = Date.now() - callStartedAt; });
     });
     const settled = await Promise.allSettled(calls);
+    // 解码器测量必须仍绑定即将保存的原字节，原生竖幅不可由缺失/陈旧测量放行。
+    for (const item of settled) {
+      if (item.status !== "fulfilled" || !item.value.ok || !item.value.bytes || !item.value.mime) continue;
+      const current = item.value;
+      const media = bindImageOutputMedia(current.bytes!, current.mime!, current.media);
+      if (args.aspectRatio === "9_16" && !nativePortraitMedia(media)) {
+        item.value = { ok: false, error: "output_aspect_mismatch", attempt: {
+          ...(current.attempt ?? { status: "unknown", http_status: null }), error_category: "output_aspect_mismatch",
+        }, ...(current.usage ? { usage: current.usage } : {}) };
+      } else item.value = { ...current, media: media ?? undefined };
+    }
     await recordImageUsage(jobId, { ...usageBase, elapsed_ms: Date.now() - startedAt,
       provider_attempts: settled.map((result, index) => ({ index,
         status: result.status === "fulfilled" ? result.value.attempt?.status ?? "unknown" : "unknown",
@@ -1011,10 +1020,10 @@ async function runGenerationPipeline(args: {
     const successes = settled
       .map((r) =>
         r.status === "fulfilled" && r.value.ok && r.value.bytes && r.value.mime
-          ? { bytes: r.value.bytes, mime: r.value.mime }
+          ? { bytes: r.value.bytes, mime: r.value.mime, media: r.value.media ?? null }
           : null,
       )
-      .filter((x): x is { bytes: Buffer; mime: string } => x !== null);
+      .filter((x): x is { bytes: Buffer; mime: string; media: NativeImageMedia | null } => x !== null);
 
     if (successes.length === 0) {
       const firstError = settled.find(
@@ -1036,23 +1045,27 @@ async function runGenerationPipeline(args: {
 
     // 阶段 5：写存储 + DB
     await setStage(jobId, "finalizing");
-    const outputs: { image_url: string; thumbnail_url: string }[] = [];
+    const outputs: { image_url: string; thumbnail_url: string; media: NativeImageMedia | null }[] = [];
     for (let i = 0; i < successes.length; i++) {
       const img = successes[i];
       const url = await putGeneratedImage(`${jobId}/${i + 1}`, img.bytes, img.mime);
-      outputs.push({ image_url: url, thumbnail_url: url });
+      outputs.push({ image_url: url, thumbnail_url: url, media: img.media });
     }
-    await prisma.outputImage.createMany({
-      data: outputs.map((o) => ({
-        job_id: jobId,
-        image_url: o.image_url,
-        thumbnail_url: o.thumbnail_url,
-      })),
-    });
-
-    await prisma.generationJob.update({
-      where: { id: jobId },
-      data: { status: "completed", stage_hint: null },
+    // 存储IO已在事务外完成；结果ID、测量和完成状态一同发布，保持其他metadata键。
+    await prisma.$transaction(async tx => {
+      const measured: { output_id: string; media: NativeImageMedia | null }[] = [];
+      for (const output of outputs) {
+        const saved = await tx.outputImage.create({ data: { job_id: jobId, image_url: output.image_url,
+          thumbnail_url: output.thumbnail_url }, select: { id: true } });
+        measured.push({ output_id: saved.id, media: output.media });
+      }
+      const updated = await tx.$executeRaw`
+        UPDATE "GenerationJob" SET "metadata" = jsonb_set(COALESCE("metadata", '{}'::jsonb),
+          '{image_output_media}', ${JSON.stringify({ schema_version: 1, outputs: measured })}::jsonb),
+          "updated_at" = CURRENT_TIMESTAMP WHERE "id" = ${jobId} AND "user_id" = ${userId}
+      `;
+      if (updated !== 1) throw new Error("image_output_owner_mismatch");
+      await tx.generationJob.update({ where: { id: jobId }, data: { status: "completed", stage_hint: null } });
     });
   } catch (err) {
     const reason = err instanceof Error ? err.message : String(err);

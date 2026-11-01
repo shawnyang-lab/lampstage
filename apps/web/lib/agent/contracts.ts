@@ -59,7 +59,7 @@ export interface Approval {
   revokedAt: number | null;
   revision: number;
 }
-export interface ApprovalRequest extends Omit<Approval, "id" | "userId" | "revokedAt" | "revision"> {}
+export type ApprovalRequest = Omit<Approval, "id" | "userId" | "revokedAt" | "revision">;
 export interface SessionApprovalRequest { runId: string; clientRequestId: string; expectedRevision: number; planDigest: string }
 export type ApprovalValidity = "active" | "expired" | "revoked" | "plan_changed" | "run_closed" | "permission_missing" | "scope_insufficient";
 export interface SessionApprovalResult { approval: Approval; created: boolean; validity: ApprovalValidity }

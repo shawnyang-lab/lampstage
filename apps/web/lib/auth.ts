@@ -218,15 +218,40 @@ export async function getCurrentUser() {
   return session.user;
 }
 
-/** 当前用户是否为管理员（基于 ADMIN_EMAILS 环境变量白名单，逗号分隔）。 */
-export async function isAdmin(): Promise<boolean> {
-  const user = await getCurrentUser();
-  if (!user?.email) return false;
-  const list = (process.env.ADMIN_EMAILS || "")
+function configuredEmails(name: string): string[] {
+  return (process.env[name] || "")
     .split(",")
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
-  return list.includes(user.email.toLowerCase());
+}
+
+/** 当前用户是否为管理员（数据库角色或启动配置白名单）。 */
+export function isAdminUser(
+  user: { email?: string | null; role?: string | null; admin_revoked?: boolean } | null | undefined,
+): boolean {
+  if (!user?.email) return false;
+  const email = user.email.toLowerCase();
+  const isSuperAdmin = configuredEmails("SUPER_ADMIN_EMAILS").includes(email);
+  if (user.admin_revoked && !isSuperAdmin) return false;
+  if (user.role === "ADMIN") return true;
+  // 总管必须始终能进入管理后台，即使部署时没有重复配置到 ADMIN_EMAILS。
+  return configuredEmails("ADMIN_EMAILS").includes(email) || isSuperAdmin;
+}
+
+/** 当前用户是否为总管。总管名单只从服务端配置读取，不能由客户端请求覆盖。 */
+export function isSuperAdminUser(
+  user: { email?: string | null } | null | undefined,
+): boolean {
+  if (!user?.email) return false;
+  return configuredEmails("SUPER_ADMIN_EMAILS").includes(user.email.toLowerCase());
+}
+
+export async function isAdmin(): Promise<boolean> {
+  return isAdminUser(await getCurrentUser());
+}
+
+export async function isSuperAdmin(): Promise<boolean> {
+  return isSuperAdminUser(await getCurrentUser());
 }
 
 /** 退出登录。 */

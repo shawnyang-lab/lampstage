@@ -67,7 +67,7 @@ export function VideoTemplateManager({ onSessionExpired, onBusyChange, disabled 
   const busyRef = useRef(onBusyChange);
   expireRef.current = onSessionExpired;
   busyRef.current = onBusyChange;
-  const ownBusy = view === "edit" || view === "archive" || mutating;
+  const ownBusy = view !== null || mutating;
   // The parent may include this component's busy state in `disabled`.
   const unavailable = disabled && !ownBusy;
 

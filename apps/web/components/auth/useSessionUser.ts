@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { SESSION_CHANGE_EVENT, SESSION_LOGOUT_STORAGE_KEY } from "./session-events";
 
-type SessionUser = { id: string; name: string | null; email: string | null; phone: string | null };
+type SessionUser = { id: string; name: string | null; email: string | null; phone: string | null; is_admin: boolean };
 
 // undefined means the session has not been verified; null means signed out.
 export function useSessionUser() {
@@ -40,6 +40,7 @@ export function useSessionUser() {
           name: typeof profile.name === "string" ? profile.name.trim() || null : null,
           email: typeof profile.email === "string" ? profile.email.trim() || null : null,
           phone: typeof profile.phone === "string" ? profile.phone.trim() || null : null,
+          is_admin: profile.is_admin === true,
         });
       } catch {
         if (currentEpoch === epoch) setUser(undefined);

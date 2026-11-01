@@ -1,4 +1,5 @@
 import type { CharacterBindingDisplay, CharacterReference } from "../characters/contracts";
+import type { CallOutput } from "../video-calls/public-projection";
 /** Public, server-neutral contracts for private video templates and delivery. */
 export type VideoFeedbackDecision = "satisfied_save_template" | "satisfied" | "needs_changes";
 
@@ -47,14 +48,15 @@ export type VideoTemplateDetail = {
     workflow_profile: "sixref-v1"; recipe_schema_version: 1 | 2; create_payload: VideoTemplateCreatePayload; character_bindings: CharacterBindingDisplay[] };
 };
 
-export type VideoDeliveryMedia = { duration: number; width: number; height: number; fps?: number; frameCount?: number };
+export type VideoDeliveryMedia = { duration: number; width: number; height: number; fps?: number | null; frameCount?: number | null };
 export type VideoDelivery = {
+  kind?: "single_call" | "assembled_video";
   job_id: string;
   title: string;
   status: string;
   output_sha256: string | null;
-  output: { url: string; download_url: string; sha256: string; media: VideoDeliveryMedia | null } | null;
-  source: { url: string; sha256: string | null; duration: number | null };
+  output: CallOutput | { kind?: "assembled_video"; url: string; download_url: string; sha256: string; media: VideoDeliveryMedia | null } | null;
+  source: { url: string | null; sha256: string | null; duration: number | null };
   segments: { index: number; accepted: boolean; url: string | null; download_url: string | null; sha256: string | null; media: VideoDeliveryMedia | null }[];
   feedback: { decision: VideoFeedbackDecision; notes: string; template_id: string | null; template_version_id: string | null } | null;
   character_references: CharacterReference[];

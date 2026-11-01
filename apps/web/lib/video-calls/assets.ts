@@ -1,12 +1,35 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import path from "node:path";
+import type { PrismaClient } from "@prisma/client";
 import { prisma } from "../db";
 import { getObjectBytes } from "../storage";
 import { inspectOriginalImage, MAX_IMAGE_BYTES, ownedOriginalPath } from "../assets/image-content";
-import { inspectSource, type MediaInfo } from "../video/media";
+import { inspectMotionSource, type MediaInfo } from "../video/media";
 import { privateDownloadTo, privateUploadFile, privateWrite } from "../video/storage";
 import { sha256, VideoCallError, type CallInput, type FrozenAsset } from "./contract";
+import { originalFrozenInputDigest, type OriginalCallInput, type OriginalSingleCall } from "./original-contract";
+
+/** 原创仅读取三张授权图片；没有视频下载、音轨探测或伪造动作源。 */
+export async function inspectOriginalCallAssets(userId: string, input: OriginalCallInput, freezeForJob?: string,
+  deps: { db?: Pick<PrismaClient, "uploadedAsset">; read?: typeof getObjectBytes; write?: typeof privateWrite } = {}) {
+  const refs: OriginalSingleCall["references"] = [];
+  const bytes: Buffer[] = [];
+  const prefix = freezeForJob ? `videos/${freezeForJob}/single-call/${randomUUID()}` : "";
+  for (const [i, ref] of input.reference_assets.entries()) {
+    const asset = await (deps.db ?? prisma).uploadedAsset.findFirst({ where: { id: ref.asset_id, user_id: userId }, include: { image_content: true } });
+    if (!asset || (asset.image_content && asset.image_content.user_id !== userId)) throw new VideoCallError("reference_asset_not_found", 404);
+    const image = await (deps.read ?? getObjectBytes)(ownedOriginalPath(userId, asset.image_url), { maxBytes: MAX_IMAGE_BYTES, timeoutMs: 30000 });
+    const meta = await inspectOriginalImage(image.bytes);
+    if (asset.image_content && asset.image_content.sha256 !== meta.sha256) throw new VideoCallError("reference_content_changed", 409);
+    refs.push({ ...ref, key: freezeForJob ? `${prefix}/reference-${i}.${meta.ext}` : "", sha256: meta.sha256, size_bytes: meta.size_bytes, mime: meta.mime });
+    bytes.push(image.bytes);
+  }
+  const frozen_input_digest = originalFrozenInputDigest(input, refs);
+  if (input.review_binding && input.review_binding.frozen_input_digest !== frozen_input_digest) throw new VideoCallError("review_binding_mismatch", 409);
+  if (freezeForJob) for (const [i, ref] of refs.entries()) await (deps.write ?? privateWrite)(ref.key, bytes[i], ref.mime);
+  return { references: refs, frozen_input_digest };
+}
 
 /** 当前H3工作流会编码参考音频；在免费预检拦截空AUDIO对象，避免收费后才报waveform缺失。 */
 export function assertCallMotionReady(media: MediaInfo) {
@@ -30,7 +53,7 @@ export async function inspectCallAssets(userId: string, input: CallInput, freeze
     const hash = sha256(bytes);
     if (source.sha256 && source.sha256 !== hash) throw new VideoCallError("motion_content_changed", 409);
     // 完整解码核验音视频，不能以容器里有个audio标签冒充可用波形。
-    const media = await inspectSource(file);
+    const media = await inspectMotionSource(file);
     assertCallMotionReady(media);
     const motion: FrozenAsset = { asset_id: source.id, key: freezeForJob ? `${prefix}/motion.mp4` : "", sha256: hash, size_bytes: bytes.length, mime: source.mime };
     if (freezeForJob) await privateUploadFile(motion.key, file, source.mime);

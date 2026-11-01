@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, isAdminUser } from "@/lib/auth";
 
 const headers = { "Cache-Control": "private, no-store" };
 
@@ -21,5 +21,6 @@ export async function GET() {
     credits_unlimited: user.credits_unlimited,
     billing_mode: user.credits_unlimited ? "internal_test" : "standard",
     role: user.role,
+    is_admin: isAdminUser(user),
   }, { headers });
 }

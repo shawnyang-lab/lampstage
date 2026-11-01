@@ -22,7 +22,10 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     return new Response(new Uint8Array(preview), { headers: { "Content-Type": "image/jpeg", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
   }
   let key: string | undefined; let mime = "video/mp4";
-  if (kind === "source") { key = job.source_asset.storage_key; mime = job.source_asset.mime; }
+  if (kind === "source") {
+    if (job.source_mode === "original_images" || !job.source_asset) throw new VideoHttpError(404, "原片不存在。");
+    key = job.source_asset.storage_key; mime = job.source_asset.mime;
+  }
   else if (kind === "output") key = data.outputKey;
   else if (kind === "reference") {
     const raw = request.nextUrl.searchParams.get("segment");

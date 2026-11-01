@@ -1,6 +1,6 @@
 import dns from "node:dns/promises";
 import net from "node:net";
-import { Agent } from "undici";
+import { Agent, fetch, type Response } from "undici";
 
 const REDIRECTS = 3;
 const URL_LIMIT = 2048;
@@ -37,7 +37,7 @@ function pinnedFetch(url: URL, records: Address[]) {
     else callback(null, pinned[0]?.address, pinned[0]?.family);
   } } } as never);
   const close = () => { void dispatcher.close().catch(() => undefined); };
-  const request = fetch(url, { redirect: "manual", dispatcher, signal: AbortSignal.timeout(60_000) } as RequestInit & { dispatcher: Agent }).catch((error) => { void close(); throw error; });
+  const request = fetch(url, { redirect: "manual", dispatcher, signal: AbortSignal.timeout(60_000) }).catch((error) => { void close(); throw error; });
   return { request, close };
 }
 

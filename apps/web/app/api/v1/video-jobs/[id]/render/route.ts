@@ -1,5 +1,6 @@
+import { legacyMutationResponse } from "@/lib/video/legacy-mutations";
 import { NextRequest } from "next/server";
-import { prisma } from "@/lib/db";
+import { queueStoppedVideoJob } from "@/lib/video/job-quota";
 import { apiJson, requireApiUser } from "@/lib/public-api";
 import { requireVideoWorker } from "@/lib/video/http";
 import { ownedVideoJob } from "@/lib/video/projects";
@@ -15,6 +16,7 @@ export const runtime = "nodejs";
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const auth = await requireApiUser(request);
   if ("response" in auth) return auth.response;
+  const denied = legacyMutationResponse(); if (denied) return denied;
   const job = await ownedVideoJob(params.id, auth.auth.user.id).catch(() => null);
   if (!job) return apiJson({ error: "not_found" }, { status: 404 });
   if (["queued", "generating", "assembling", "completed"].includes(job.status) && !isVideoPreparation(job.phase)) {
@@ -41,10 +43,8 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
   data.renderConsent = { at: new Date().toISOString(), maxCoins: consent.maxCoins, estimatedCoins: consent.estimate, perSegmentCoins: consent.quote,
     pricingBasis: consent.pricingBasis, segmentIndices: consent.segmentIndices,
     ...(consent.referenceDigest ? { referenceDigest: consent.referenceDigest } : {}) };
-  const claimed = await prisma.videoJob.updateMany({
-    where: { id: job.id, user_id: auth.auth.user.id, status: "review", revision: job.revision },
-    data: { status: "queued", phase: "render", stage: PUBLIC_TEXT.renderQueued, data: data as object, error: null, revision: { increment: 1 } },
-  });
-  if (claimed.count !== 1) return apiJson({ error: "job_state_changed" }, { status: 409 });
+  const writeDenied = legacyMutationResponse(); if (writeDenied) return writeDenied;
+  const claimed = await queueStoppedVideoJob(auth.auth.user.id, job.id, job.revision, { phase: "render", stage: PUBLIC_TEXT.renderQueued, data });
+  if (!claimed.ok) return apiJson(claimed.body, { status: claimed.status });
   return apiJson({ id: job.id, job_id: job.id, status: "queued", phase: "render", estimated_coins: consent.estimate, pricing_basis: consent.pricingBasis }, { status: 202 });
 }

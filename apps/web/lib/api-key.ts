@@ -61,6 +61,12 @@ export function tryDecryptApiKey(payload: string | null | undefined): string | n
 /** 字段解析结果：absent = 请求未提供该字段；invalid = 提供了但不合法。 */
 export type FieldResult<T> = { kind: "absent" } | { kind: "invalid" } | { kind: "value"; value: T };
 
+/** 新的网页流程可要求持久加密副本，避免生成后才发现不能再次复制。 */
+export function parseRepeatCopyRequirement(value: unknown): FieldResult<boolean> {
+  if (value === undefined) return { kind: "absent" };
+  return typeof value === "boolean" ? { kind: "value", value } : { kind: "invalid" };
+}
+
 export const API_KEY_ACTIVE_LIMIT = 10;
 export const ACTIVE_LIMIT_REACHED = Symbol("api_key_active_limit_reached");
 
@@ -196,6 +202,8 @@ export function publicApiKey(key: {
 }) {
   const expired = Boolean(key.expires_at && key.expires_at <= new Date());
   const exhausted = key.usage_limit != null && (key.usage_count ?? 0) >= key.usage_limit;
+  const copyState = !key.secret_ciphertext ? "not_stored"
+    : process.env.API_KEY_ENCRYPTION_SECRET?.trim() ? "available" : "unavailable";
   return {
     id: key.id,
     name: key.name,
@@ -209,7 +217,8 @@ export function publicApiKey(key: {
     credits_used: key.credits_used ?? 0,
     expires_at: key.expires_at?.toISOString() ?? null,
     // 只告诉前端“能否重复复制”，密文本身永不下发。
-    copyable: Boolean(key.secret_ciphertext),
+    copyable: copyState === "available",
+    copy_state: copyState,
     status: key.revoked_at ? "disabled" : expired ? "expired" : exhausted ? "exhausted" : "active",
   };
 }

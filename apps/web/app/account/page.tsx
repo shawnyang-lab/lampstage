@@ -12,14 +12,24 @@ import { VideoJobManager } from "@/components/account/VideoJobManager";
 import { VideoTemplateManager } from "@/components/account/VideoTemplateManager";
 import { CharacterLibraryManager } from "@/components/account/CharacterLibraryManager";
 import { AccountBilling } from "@/components/account/AccountBilling";
+import styles from "./account.module.css";
 
 type KeyStatus = "active" | "disabled" | "expired" | "exhausted";
 type ApiKey = {
   id: string; name: string; prefix: string; created_at: string; last_used_at: string | null; revoked_at: string | null;
   usage_count: number; usage_limit: number | null; credit_limit: number | null; credits_used: number; expires_at: string | null; copyable: boolean; status: KeyStatus;
+  copy_state?: "available" | "not_stored" | "unavailable";
 };
 type KeyDialog = { kind: "edit" | "reset" | "deactivate" | "delete"; key: ApiKey };
 type Pending = "create" | "copy" | "dialog" | "activate" | null;
+const sectionIds = ["api-keys", "billing", "video-jobs", "characters", "video-templates"] as const;
+type AccountSection = typeof sectionIds[number];
+function sectionFromUrl(url: URL): AccountSection {
+  const hash = url.hash.slice(1);
+  if ((sectionIds as readonly string[]).includes(hash)) return hash as AccountSection;
+  const order = url.searchParams.get("recharge_order");
+  return order && order.length <= 128 ? "billing" : "api-keys";
+}
 
 /** 日期输入框（本地日期）→ 当天 23:59:59 的 ISO 时间；空值表示永久有效。 */
 function dateInputToIso(value: string) {
@@ -50,8 +60,17 @@ export default function AccountPage() {
   const { lang } = useLang();
   const zh = lang === "zh";
   const [keys, setKeys] = useState<ApiKey[]>([]);
-  const [state, setState] = useState<"loading" | "ready" | "unauth" | "error">("loading");
+  const [sessionState, setSessionState] = useState<"loading" | "ready" | "unauth" | "error">("loading");
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [loginOpen, setLoginOpen] = useState(false);
+  const [workbuddySetup, setWorkbuddySetup] = useState(false);
+  const [activeSection, setActiveSection] = useState<AccountSection>("api-keys");
+  const sectionRef = useRef<AccountSection>("api-keys");
+  const navigationLocked = useRef(false);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createAdvancedOpen, setCreateAdvancedOpen] = useState(false);
+  const setupFocused = useRef(false);
+  const createNameInput = useRef<HTMLInputElement>(null);
   const [name, setName] = useState("WorkBuddy");
   const [createLimit, setCreateLimit] = useState("");
   const [createCreditLimit, setCreateCreditLimit] = useState("");
@@ -60,12 +79,16 @@ export default function AccountPage() {
   const [pending, setPending] = useState<Pending>(null);
   const pendingRef = useRef(false);
   const sessionEpoch = useRef(0);
+  const sessionVerified = useRef(false);
+  const sessionRequest = useRef<AbortController | null>(null);
+  const keyRequest = useRef(0);
   const [jobsBusy, setJobsBusy] = useState(false);
   const [templatesBusy, setTemplatesBusy] = useState(false);
   const [charactersBusy, setCharactersBusy] = useState(false);
+  const [billingBusy, setBillingBusy] = useState(false);
   const [characterRefresh, setCharacterRefresh] = useState(0);
   const [templateRefresh, setTemplateRefresh] = useState(0);
-  const accountBusy = jobsBusy || templatesBusy || charactersBusy;
+  const accountBusy = jobsBusy || templatesBusy || charactersBusy || billingBusy;
   const templateSaved = useCallback(() => setTemplateRefresh(value => value + 1), []);
   const characterSaved = useCallback(() => setCharacterRefresh(value => value + 1), []);
   const [notice, setNotice] = useState<{ text: string; error: boolean } | null>(null);
@@ -76,30 +99,30 @@ export default function AccountPage() {
   const [editCreditLimit, setEditCreditLimit] = useState("");
   const [editExpiry, setEditExpiry] = useState("");
   const keysHeading = useRef<HTMLHeadingElement>(null);
+  const sectionSwitchBlocked = useCallback(() => navigationLocked.current || pendingRef.current || Boolean(
+    // 子模块的忙态通知提交前，也不能隐藏已经显示的模态窗口。
+    document.querySelector(`#account-panel-${sectionRef.current} [role="dialog"][aria-modal="true"]`)
+  ), []);
   const activeCount = keys.filter(key => !key.revoked_at).length;
   const today = isoToDateInput(new Date().toISOString());
 
-  const resetPrivateState = useCallback(() => {
-    sessionEpoch.current++; pendingRef.current = false; setPending(null);
-    setKeys([]); setNewKey(null); setDialog(null); setDialogError(""); setNotice(null); setState("unauth");
+  const invalidateSession = useCallback(() => {
+    sessionEpoch.current++; keyRequest.current++; sessionVerified.current = false;
+    sessionRequest.current?.abort();
   }, []);
+  const resetPrivateState = useCallback(() => {
+    invalidateSession(); pendingRef.current = false; setPending(null);
+    setupFocused.current = false;
+    setKeys([]); setNewKey(null); setDialog(null); setDialogError(""); setNotice(null);
+    setState("loading"); setSessionState("unauth"); setLoginOpen(false);
+    setName("WorkBuddy"); setCreateLimit(""); setCreateCreditLimit(""); setCreateExpiry("");
+    setCreateOpen(false); setCreateAdvancedOpen(false);
+    setEditName(""); setEditLimit(""); setEditCreditLimit(""); setEditExpiry("");
+    setJobsBusy(false); setTemplatesBusy(false); setCharactersBusy(false); setBillingBusy(false);
+  }, [invalidateSession]);
   const clearSession = useCallback(() => {
     resetPrivateState();
     notifySessionExpired();
-  }, [resetPrivateState]);
-  useEffect(() => {
-    const onSessionChange = (event: Event) => {
-      if ((event as CustomEvent).detail === "expired") resetPrivateState();
-    };
-    const onStorage = (event: StorageEvent) => {
-      if (event.key === SESSION_LOGOUT_STORAGE_KEY && event.newValue) resetPrivateState();
-    };
-    window.addEventListener(SESSION_CHANGE_EVENT, onSessionChange);
-    window.addEventListener("storage", onStorage);
-    return () => {
-      window.removeEventListener(SESSION_CHANGE_EVENT, onSessionChange);
-      window.removeEventListener("storage", onStorage);
-    };
   }, [resetPrivateState]);
   const jobSessionExpired = useCallback(() => {
     clearSession();
@@ -107,22 +130,116 @@ export default function AccountPage() {
   }, [clearSession, lang]);
 
   const load = useCallback(async () => {
+    if (!sessionVerified.current) return;
     const epoch = sessionEpoch.current;
+    const request = ++keyRequest.current;
+    const current = () => epoch === sessionEpoch.current && request === keyRequest.current;
     setState("loading");
     try {
-      const response = await fetch("/api/account/api-keys", { cache: "no-store" });
-      if (epoch !== sessionEpoch.current) return;
+      const response = await fetch("/api/account/api-keys", { cache: "no-store", credentials: "same-origin" });
+      if (!current()) return;
       if (response.status === 401) { clearSession(); return; }
       if (!response.ok) throw new Error("load failed");
       const data = await response.json();
-      if (epoch !== sessionEpoch.current) return;
-      const loadedKeys: ApiKey[] = Array.isArray(data.keys) ? data.keys.map(normalizeKey) : [];
+      if (!current()) return;
+      if (!Array.isArray(data?.keys)) throw new Error("invalid_key_list");
+      const loadedKeys: ApiKey[] = data.keys.map(normalizeKey);
       setKeys(loadedKeys);
       setNewKey(current => current && !loadedKeys.some(key => key.id === current.id) ? null : current);
       setState("ready");
-    } catch { if (epoch === sessionEpoch.current) setState("error"); }
+    } catch {
+      if (current()) { console.warn("account_keys_load_failed"); setState("error"); }
+    }
   }, [clearSession]);
-  useEffect(() => { void load(); }, [load]);
+
+  const verifySession = useCallback(async () => {
+    // 新登录或重试先清除旧账号状态，再以现有会话接口确认身份。
+    resetPrivateState(); setSessionState("loading");
+    const epoch = sessionEpoch.current;
+    const controller = new AbortController();
+    sessionRequest.current = controller;
+    const timeout = window.setTimeout(() => controller.abort(), 10_000);
+    try {
+      const response = await fetch("/api/me", { cache: "no-store", credentials: "same-origin", signal: controller.signal });
+      if (epoch !== sessionEpoch.current) return;
+      if (response.status === 401) { clearSession(); return; }
+      if (!response.ok) throw new Error("session_unavailable");
+      const data: unknown = await response.json();
+      if (epoch !== sessionEpoch.current) return;
+      if (!data || typeof data !== "object" || !("id" in data) || typeof data.id !== "string" || !data.id) {
+        throw new Error("invalid_session_response");
+      }
+      sessionVerified.current = true; setSessionState("ready");
+      void load();
+    } catch {
+      if (epoch === sessionEpoch.current) { console.warn("account_session_load_failed"); setSessionState("error"); }
+    } finally {
+      window.clearTimeout(timeout);
+      if (sessionRequest.current === controller) sessionRequest.current = null;
+    }
+  }, [clearSession, load, resetPrivateState]);
+  useEffect(() => {
+    const onSessionChange = (event: Event) => {
+      if ((event as CustomEvent).detail === "expired") resetPrivateState();
+      else void verifySession();
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === SESSION_LOGOUT_STORAGE_KEY && event.newValue) resetPrivateState();
+    };
+    window.addEventListener(SESSION_CHANGE_EVENT, onSessionChange);
+    window.addEventListener("storage", onStorage);
+    void verifySession();
+    return () => {
+      invalidateSession();
+      window.removeEventListener(SESSION_CHANGE_EVENT, onSessionChange);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, [invalidateSession, resetPrivateState, verifySession]);
+
+  useEffect(() => {
+    // 只识别固定场景标记，不读取或执行任意returnTo/外部URL。
+    setWorkbuddySetup(new URLSearchParams(window.location.search).get("setup") === "workbuddy");
+  }, []);
+  useEffect(() => {
+    const followLocation = () => {
+      const next = sectionFromUrl(new URL(window.location.href));
+      if (sectionSwitchBlocked() && next !== sectionRef.current) {
+        const url = new URL(window.location.href); url.hash = sectionRef.current;
+        window.history.replaceState(null, "", url);
+        return;
+      }
+      sectionRef.current = next;
+      setActiveSection(next);
+      if (next !== "api-keys") setNewKey(null);
+    };
+    followLocation();
+    window.addEventListener("hashchange", followLocation);
+    window.addEventListener("popstate", followLocation);
+    return () => {
+      window.removeEventListener("hashchange", followLocation);
+      window.removeEventListener("popstate", followLocation);
+    };
+  }, [sectionSwitchBlocked]);
+  useEffect(() => {
+    if (sessionState !== "ready") return;
+    const frame = requestAnimationFrame(() => {
+      const panel = document.getElementById(`account-panel-${activeSection}`);
+      if (window.location.hash === `#${activeSection}`) panel?.scrollIntoView({ block: "start" });
+      panel?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [activeSection, sessionState]);
+  useEffect(() => {
+    if (!workbuddySetup || activeSection !== "api-keys" || sessionState !== "ready" || state !== "ready" || setupFocused.current) return;
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById("api-keys");
+      if (!section) return;
+      setupFocused.current = true;
+      section?.scrollIntoView({ block: "start" });
+      section?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [workbuddySetup, activeSection, sessionState, state]);
 
   const t = (zhText: string, enText: string) => (zh ? zhText : enText);
   const sessionExpiredNotice = () => {
@@ -138,7 +255,9 @@ export default function AccountPage() {
       case "invalid_name": return t("名称不能为空。", "The name cannot be empty.");
       case "invalid_origin": return t("请求来源校验未通过，请直接在 lampstage.com 账号页操作。", "The request origin was rejected. Please use the account page on lampstage.com directly.");
       case "not_found": return t("未找到该密钥，请刷新页面后重试。", "This key could not be found. Refresh the page and try again.");
-      case "secret_unavailable_reset_required": return t("这把密钥创建于旧版本，服务器只保存了校验信息，无法再次复制。请点「重置」生成新密钥。", "This key was created before repeat-copy was available and cannot be copied again. Use Reset to issue a new secret.");
+      case "secret_unavailable_reset_required": return t("这把密钥无法再次复制。可以新建替代密钥，原有连接不变；只有你确认重置时，旧密钥才会失效。", "This key cannot be copied again. Create a replacement to keep existing connections working; the old key is invalidated only if you confirm a reset.");
+      case "key_storage_unavailable": return t("服务器暂时无法保存可再次复制的密钥，未生成或重置密钥；原有密钥保持不变。请稍后重试或联系服务支持。", "Repeat-copy storage is temporarily unavailable. No key was created or reset; existing keys are unchanged. Retry later or contact support.");
+      case "invalid_repeat_copy_requirement": return t("密钥请求参数无效，请刷新后重试。", "The key request is invalid. Refresh and retry.");
       default: return t("操作失败，请稍后重试。", "The action failed. Please try again.");
     }
   };
@@ -149,7 +268,7 @@ export default function AccountPage() {
 
   /** 统一的请求包装：处理会话过期、并发锁、会话切换后的过期响应。 */
   async function run(kind: Exclude<Pending, null>, action: (epoch: number) => Promise<void>, onNetworkError: () => void) {
-    if (pendingRef.current || accountBusy) return;
+    if (!sessionVerified.current || pendingRef.current || accountBusy) return;
     const epoch = sessionEpoch.current;
     pendingRef.current = true; setPending(kind);
     try { await action(epoch); }
@@ -166,7 +285,7 @@ export default function AccountPage() {
     await run("create", async epoch => {
       const response = await fetch("/api/account/api-keys", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, usage_limit: usageLimit, credit_limit: creditLimit, expires_at: dateInputToIso(createExpiry) }),
+        body: JSON.stringify({ name, usage_limit: usageLimit, credit_limit: creditLimit, expires_at: dateInputToIso(createExpiry), require_repeat_copy: true }),
       });
       if (epoch !== sessionEpoch.current) return;
       if (response.status === 401) { sessionExpiredNotice(); return; }
@@ -213,7 +332,10 @@ export default function AccountPage() {
       if (response.status === 401) { sessionExpiredNotice(); return; }
       const data = await response.json();
       if (epoch !== sessionEpoch.current) return;
-      if (!response.ok || typeof data.key !== "string") { setNotice({ text: errorText(data?.error), error: true }); return; }
+      if (!response.ok || typeof data.key !== "string") {
+        if (data?.error === "secret_unavailable_reset_required") setKeys(current => current.map(item => item.id === key.id ? { ...item, copyable: false, copy_state: "unavailable" } : item));
+        setNotice({ text: errorText(data?.error), error: true }); return;
+      }
       try {
         await writeClipboard(data.key);
         if (epoch === sessionEpoch.current) setNotice({ text: t(`已复制「${key.name}」。`, `Copied "${key.name}".`), error: false });
@@ -252,6 +374,17 @@ export default function AccountPage() {
     }
     setDialog({ kind, key });
   }
+  function prepareReplacementKey(key: ApiKey) {
+    if (!sessionVerified.current || pendingRef.current || accountBusy || dialog) return;
+    setName(`${key.name}${zh ? "（替代）" : " (replacement)"}`.slice(0, 80));
+    setCreateLimit(key.usage_limit == null ? "" : String(key.usage_limit));
+    setCreateCreditLimit(key.credit_limit == null ? "" : String(key.credit_limit));
+    setCreateExpiry(isoToDateInput(key.expires_at));
+    setCreateOpen(true); setCreateAdvancedOpen(true);
+    setNewKey(null);
+    setNotice({ text: t("已准备新密钥表单，请核对额度和有效期后点击生成。旧密钥状态不变，不会自动停用或重置。", "A replacement form is ready. Check the limits and expiry before creating it. The existing key's status is unchanged; it is not disabled or reset."), error: false });
+    requestAnimationFrame(() => { createNameInput.current?.scrollIntoView({ block: "center" }); createNameInput.current?.focus(); });
+  }
   function closeDialog() {
     if (pendingRef.current) return;
     setDialog(null); setDialogError("");
@@ -272,7 +405,7 @@ export default function AccountPage() {
       // 有效期未改动时不提交，避免已过期密钥因为“过去时间”校验而无法修改名称。
       if (editExpiry !== isoToDateInput(key.expires_at)) body.expires_at = dateInputToIso(editExpiry);
       request = { url: base, init: { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } };
-    } else if (kind === "reset") request = { url: `${base}/reset`, init: { method: "POST" } };
+    } else if (kind === "reset") request = { url: `${base}/reset`, init: { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ require_repeat_copy: true }) } };
     else if (kind === "deactivate") request = { url: `${base}/deactivate`, init: { method: "POST" } };
     else request = { url: base, init: { method: "DELETE" } };
     setDialogError(""); setNotice(null);
@@ -313,6 +446,14 @@ export default function AccountPage() {
     exhausted: { text: t("次数已用完", "Limit reached"), className: "border-[var(--color-danger-border)] text-[var(--color-danger)]" },
   };
   const busy = pending !== null || accountBusy;
+  navigationLocked.current = busy || dialog !== null;
+  function selectSection(next: AccountSection) {
+    if (sectionSwitchBlocked() || next === sectionRef.current) return;
+    const url = new URL(window.location.href); url.hash = next;
+    window.history.pushState(null, "", url);
+    sectionRef.current = next; setActiveSection(next);
+    if (next !== "api-keys") setNewKey(null);
+  }
   const dialogTitle = dialog && {
     edit: t("修改 API 密钥", "Edit API key"),
     reset: t("重置 API 密钥？", "Reset API key?"),
@@ -330,33 +471,83 @@ export default function AccountPage() {
   }[dialog.kind];
   const dangerous = dialog?.kind === "delete" || dialog?.kind === "reset";
 
-  return <div className="flex min-h-screen flex-col bg-[var(--color-bg)]"><SiteHeader active="account" /><main className="page-container flex-1 py-10 md:py-16">
-    <section className="mx-auto max-w-3xl"><span className="section-kicker">{t("账户中心", "YOUR ACCOUNT")}</span><h1 className="page-heading mt-3">{t("余额、任务与 API 密钥", "Balance, tasks & API keys")}</h1><p className="page-description mt-3">{t("管理云端视频任务，连接你的 WorkBuddy Expert。每个账号拥有独立额度和密钥。", "Manage your cloud video tasks and connect your WorkBuddy Expert. Each account has its own capacity and keys.")}</p>
-      {state === "ready" && <><nav aria-label={t("账户区域", "Account sections")} className="mt-5 flex flex-wrap gap-4 text-sm"><a className="underline underline-offset-4" href="#billing">{t("余额与充值", "Balance & recharge")}</a><a className="underline underline-offset-4" href="#video-jobs">{t("视频任务", "Video tasks")}</a><a className="underline underline-offset-4" href="#characters">{t("人物库", "Characters")}</a><a className="underline underline-offset-4" href="#video-templates">{t("私人模板", "Private templates")}</a><a className="underline underline-offset-4" href="#api-keys">{t("API 密钥", "API keys")}</a></nav><AccountBilling onSessionExpired={jobSessionExpired} /><VideoJobManager onSessionExpired={jobSessionExpired} disabled={pending !== null || dialog !== null || templatesBusy || charactersBusy} onBusyChange={setJobsBusy} onTemplateSaved={templateSaved} onCharacterSaved={characterSaved} /><CharacterLibraryManager onSessionExpired={jobSessionExpired} disabled={pending !== null || dialog !== null || jobsBusy || templatesBusy} onBusyChange={setCharactersBusy} refreshKey={characterRefresh} /><VideoTemplateManager onSessionExpired={jobSessionExpired} disabled={pending !== null || dialog !== null || jobsBusy || charactersBusy} onBusyChange={setTemplatesBusy} refreshKey={templateRefresh} /></>}
-      <h2 id="api-keys" className="mt-8 text-xl font-semibold">{t("API 密钥", "API keys")}</h2>
+  const accountSections: [AccountSection, string][] = [
+    ["api-keys", t("API 密钥", "API keys")],
+    ["billing", t("余额与充值", "Balance & recharge")],
+    ["video-jobs", t("视频任务", "Video tasks")],
+    ["characters", t("人物库", "Characters")],
+    ["video-templates", t("私人模板", "Private templates")],
+  ];
+
+  return <div className="flex min-h-screen flex-col bg-[var(--color-bg)]"><SiteHeader active="account" /><main className="flex-1">
+    <div className={styles.page}>
+      <header className={styles.head}>
+        <span className={`${styles.mono} ${styles.kicker}`}>{t("账户中心", "YOUR ACCOUNT")}</span>
+        <h1>{t("账户中心", "Your account")}</h1>
+        <p>{t("选择需要管理的内容。连接 WorkBuddy，请进入 API 密钥。", "Choose a section to manage. To connect WorkBuddy, open API keys.")}</p>
+      </header>
+      <div className={sessionState === "ready" ? styles.layout : styles.layoutSingle}>
+        {sessionState === "ready" && <nav aria-label={t("账户区域", "Account sections")} className={styles.nav}>
+          {accountSections.map(([id, label], index) => <a key={id} href={`#${id}`} aria-current={activeSection === id ? "page" : undefined}
+            aria-disabled={navigationLocked.current || undefined} onClick={event => { event.preventDefault(); selectSection(id); }}><span>{String(index + 1).padStart(2, "0")}</span>{label}</a>)}
+          <div className={styles.navFoot}><span>{t("账户中心", "ACCOUNT")}</span><a href="/help">{t("遇到问题？查看帮助", "Need help? Read the guide")}</a></div>
+        </nav>}
+        <div className={styles.body}>
+          {sessionState === "ready" && <>
+            <div id="account-panel-billing" tabIndex={-1} className={styles.panel} hidden={activeSection !== "billing"}>
+              <AccountBilling onSessionExpired={jobSessionExpired} active={activeSection === "billing"} onBusyChange={setBillingBusy} />
+            </div>
+            <div id="account-panel-video-jobs" tabIndex={-1} className={styles.panel} hidden={activeSection !== "video-jobs"}>
+              <VideoJobManager onSessionExpired={jobSessionExpired} disabled={pending !== null || dialog !== null || templatesBusy || charactersBusy || billingBusy} onBusyChange={setJobsBusy} onTemplateSaved={templateSaved} onCharacterSaved={characterSaved} />
+            </div>
+            <div id="account-panel-characters" tabIndex={-1} className={styles.panel} hidden={activeSection !== "characters"}>
+              <CharacterLibraryManager onSessionExpired={jobSessionExpired} disabled={pending !== null || dialog !== null || jobsBusy || templatesBusy || billingBusy} onBusyChange={setCharactersBusy} refreshKey={characterRefresh} />
+            </div>
+            <div id="account-panel-video-templates" tabIndex={-1} className={styles.panel} hidden={activeSection !== "video-templates"}>
+              <VideoTemplateManager onSessionExpired={jobSessionExpired} disabled={pending !== null || dialog !== null || jobsBusy || charactersBusy || billingBusy} onBusyChange={setTemplatesBusy} refreshKey={templateRefresh} />
+            </div>
+          </>}
+          <div id="account-panel-api-keys" tabIndex={-1} className={styles.panel} hidden={sessionState === "ready" && activeSection !== "api-keys"}>
+          <section id="api-keys" tabIndex={-1} className={styles.keys}>
+            <div className={styles.sectionHead}><h2>{t("API 密钥", "API keys")}</h2><span className={styles.mono}>BEARER / MCP</span></div>
+      {workbuddySetup && <div className="surface mt-4 p-5">
+        <h3 className="font-semibold">{t("连接 WorkBuddy", "Connect WorkBuddy")}</h3>
+        <p className="mt-2 text-sm text-[var(--color-muted)]">{t("在这里创建或复制你的 API Key，然后返回 WorkBuddy 的原生连接窗口，粘贴并保存。每条连接需要分别配置；不要把密钥发送到聊天。", "Create or copy your API key here, then return to WorkBuddy's native connection form to paste and save it. Configure each connection separately; never send a key in chat.")}</p>
+        <a className="mt-2 inline-block text-sm underline" href="/connect/workbuddy">{t("查看连接步骤", "View connection steps")}</a>
+      </div>}
       {notice && <p role={notice.error ? "alert" : "status"} className={`mt-4 text-sm ${notice.error ? "text-[var(--color-danger)]" : "text-[var(--color-body)]"}`}>{notice.text}</p>}
-      {state === "loading" && <div className="surface mt-8 p-7">{t("正在加载…", "Loading…")}</div>}
-      {state === "unauth" && <div className="surface mt-8 p-7 text-center"><Key size={34} className="mx-auto text-[var(--color-accent)]" /><p className="mt-4 text-[var(--color-muted)]">{t("登录后查看视频任务，生成和管理 API 密钥。", "Sign in to view video tasks and manage API keys.")}</p><button className="btn btn-primary mt-5" type="button" onClick={() => setLoginOpen(true)}>{t("登录 / 注册", "Sign in / Register")}</button></div>}
-      {state === "error" && <div className="surface mt-8 p-7">{t("暂时无法加载，请重试。", "Could not load your keys. Retry shortly.")}<button type="button" className="btn btn-outline ml-3" onClick={() => void load()}>{t("重试", "Retry")}</button></div>}
-      {state === "ready" && <>
-        <div className="surface mt-8 p-7">
+      {(sessionState === "loading" || (sessionState === "ready" && state === "loading")) && <div className={styles.createCard}>{t("正在加载…", "Loading…")}</div>}
+      {sessionState === "unauth" && <div className="surface mt-8 p-7 text-center"><Key size={34} className="mx-auto text-[var(--color-accent)]" /><p className="mt-4 text-[var(--color-muted)]">{t("登录后查看视频任务，生成和管理 API 密钥。", "Sign in to view video tasks and manage API keys.")}</p><button className="btn btn-primary mt-5" type="button" onClick={() => setLoginOpen(true)}>{t("登录 / 注册", "Sign in / Register")}</button></div>}
+      {sessionState === "error" && <div role="alert" className={styles.createCard}>{t("暂时无法确认登录状态，请重试。", "Could not verify your session. Please retry.")}<button type="button" className="btn btn-outline ml-3" onClick={() => void verifySession()}>{t("重试", "Retry")}</button></div>}
+      {sessionState === "ready" && state === "error" && <div role="alert" className={styles.createCard}>{t("暂时无法加载密钥，其他账户功能仍可使用。", "Could not load your keys. Other account sections remain available.")}<button type="button" className="btn btn-outline ml-3" onClick={() => void load()}>{t("重试", "Retry")}</button></div>}
+      {sessionState === "ready" && state === "ready" && <>
+        <div className={styles.keyToolbar}>
+          <p>{t("复制已有密钥即可连接应用，也可以为不同用途单独新建。", "Copy an existing key to connect an app, or create one for a separate purpose.")}</p>
+          <button className="btn btn-primary" type="button" disabled={busy} aria-expanded={createOpen} aria-controls="create-api-key" onClick={() => setCreateOpen(value => !value)}><Plus size={18} />{createOpen ? t("收起新建", "Close form") : t("新建密钥", "New key")}</button>
+        </div>
+        {createOpen && <div id="create-api-key" className={styles.createCard}>
           <h2 className="text-lg font-semibold">{t("生成新密钥", "Create a key")}</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <label className="flex flex-col gap-1 text-sm sm:col-span-2">{t("名称", "Name")}<input className="input min-w-0" value={name} onChange={event => setName(event.target.value)} maxLength={80} /></label>
+          <div className={styles.createBasic}>
+            <label className="flex flex-col gap-1 text-sm">{t("名称", "Name")}<input ref={createNameInput} className="input min-w-0" value={name} onChange={event => setName(event.target.value)} maxLength={80} /></label>
+            <button className="btn btn-primary" type="button" onClick={() => void createKey()} disabled={busy}><Plus size={18} />{pending === "create" ? "…" : t("生成 API 密钥", "Create API key")}</button>
+          </div>
+          <details className={styles.advanced} open={createAdvancedOpen} onToggle={event => setCreateAdvancedOpen(event.currentTarget.open)}>
+            <summary>{t("高级设置", "Advanced settings")}</summary>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <label className="flex flex-col gap-1 text-sm">{t("Token 额度（选填）", "Token allowance (optional)")}<input className="input min-w-0" inputMode="numeric" placeholder={t("留空 = 不单独限制", "Empty = no per-key cap")} value={createCreditLimit} onChange={event => setCreateCreditLimit(event.target.value.replace(/[^\d]/g, ""))} /></label>
             <label className="flex flex-col gap-1 text-sm">{t("调用次数上限（选填）", "Call limit (optional)")}<input className="input min-w-0" inputMode="numeric" placeholder={t("留空 = 不限", "Empty = unlimited")} value={createLimit} onChange={event => setCreateLimit(event.target.value.replace(/[^\d]/g, ""))} /></label>
             <label className="flex flex-col gap-1 text-sm">{t("有效期至（选填）", "Expires on (optional)")}<input className="input min-w-0" type="date" min={today} value={createExpiry} onChange={event => setCreateExpiry(event.target.value)} /></label>
-            <div className="flex items-end sm:col-span-1"><button className="btn btn-primary w-full" type="button" onClick={() => void createKey()} disabled={busy}><Plus size={18} />{pending === "create" ? "…" : t("生成 API 密钥", "Create API key")}</button></div>
           </div>
-          <p className="mt-3 text-xs text-[var(--color-muted)]">{t("Token 额度：这把密钥最多能花掉账户多少 Token（图片、视频按实际任务扣费，失败退款会还回额度），同时仍受账户余额限制。调用次数：这把密钥成功调用接口的次数，查询类请求也计入。两项都可留空。", "Token allowance caps how many account Tokens this key may spend on image and video tasks (refunds are returned to the allowance); the account balance still applies. Call limit counts every API request made with the key, including read-only ones. Both are optional.")}</p>
+          <p className="mt-3 text-xs text-[var(--color-muted)]">{t("Token 额度限制这把密钥在已接入扣费的任务中可使用的账户 Token，仍受账户余额限制；实际退款会归还相应额度。调用次数统计通过 API Key 鉴权的请求，包含查询，后续业务失败也可能计入。未设置次数上限时为异步尽力记录，不能用于精确账务核算。两项均可留空。", "The Token allowance caps this key's spending on tasks covered by billing, subject to your account balance; actual refunds restore the corresponding allowance. Calls count requests that pass API key authentication, including reads and requests whose business operation later fails. With no call limit, counts are recorded asynchronously on a best-effort basis, not as an exact billing record. Both limits are optional.")}</p>
+          </details>
+        </div>}
           {newKey && <div className="mt-5 rounded-xl border border-[var(--color-success-border)] bg-[var(--color-success-bg)] p-4">
             <p className="text-sm font-semibold">{newKey.reason === "reset" ? t("新密钥（重置后）", "New secret (after reset)") : newKey.reason === "copied" ? t("密钥", "Key") : t("新密钥", "New key")} · {keys.find(key => key.id === newKey.id)?.name}</p>
             <code className="mt-2 block break-all text-xs text-[var(--color-success)]">{newKey.secret}</code>
             <div className="mt-3 flex flex-wrap gap-2"><button type="button" className="btn btn-outline !min-h-0 !py-2" onClick={() => void copyNewKey()} disabled={busy}><Copy size={16} />{t("复制密钥", "Copy key")}</button><button type="button" className="btn btn-outline !min-h-0 !py-2" onClick={() => setNewKey(null)}>{t("隐藏", "Hide")}</button></div>
           </div>}
-        </div>
-        <div className="mt-6 space-y-3">
-          <h2 ref={keysHeading} tabIndex={-1} className="text-lg font-semibold">{t("我的密钥", "Your keys")} ({keys.length}) <span className="text-sm font-normal text-[var(--color-muted)]">· {t(`启用中 ${activeCount}/10`, `${activeCount}/10 enabled`)}</span></h2>
+        <div className={styles.keyList}>
+          <h2 ref={keysHeading} tabIndex={-1} className={styles.keysTitle}>{t("我的密钥", "Your keys")} ({keys.length}) <span className="text-sm font-normal text-[var(--color-muted)]">· {t(`启用中 ${activeCount}/10`, `${activeCount}/10 enabled`)}</span></h2>
           {keys.length === 0 && <div className="surface p-7 text-sm text-[var(--color-muted)]">{t("还没有 API 密钥。", "No API keys yet.")}</div>}
           {keys.map(key => {
             const status = statusLabel[key.status] ?? statusLabel.active;
@@ -373,12 +564,19 @@ export default function AccountPage() {
                     {t("已调用", "Calls")} {key.usage_count.toLocaleString()} / {key.usage_limit == null ? t("不限", "unlimited") : key.usage_limit.toLocaleString()} {t("次", "")}
                     {" · "}{key.expires_at ? `${t("有效期至", "Expires")} ${formatDay(key.expires_at)}` : t("永久有效", "No expiry")}
                   </p>
-                  <p className="mt-1 text-xs text-[var(--color-muted)]">{t("创建于", "Created")} {formatDate(key.created_at)}{key.last_used_at ? ` · ${t("最近使用", "Last used")} ${formatDate(key.last_used_at)}` : ""}</p>
-                  {!key.copyable && <p className="mt-1 text-xs text-[var(--color-muted)]">{t("此密钥不能再次复制，需要时请「重置」。", "This key cannot be copied again; use Reset if you need the secret.")}</p>}
                 </div>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
-                <button type="button" className="btn btn-outline !min-h-0 !py-1.5 text-sm" disabled={busy || !key.copyable} title={key.copyable ? undefined : t("需重置后可复制", "Reset to enable copying")} onClick={() => void copyStoredKey(key)}><Copy size={15} />{t("复制", "Copy")}</button>
+                <button type="button" className="btn btn-outline !min-h-0 !py-1.5 text-sm" disabled={busy || !key.copyable} title={key.copyable ? undefined : t("当前无法再次复制；可新建替代，或在确认影响后重置。", "Repeat-copy unavailable. Create a replacement, or reset after reviewing its impact.")} onClick={() => void copyStoredKey(key)}><Copy size={15} />{t("复制", "Copy")}</button>
+                {!key.copyable && <button type="button" className="btn btn-outline !min-h-0 !py-1.5 text-sm" disabled={busy} onClick={() => prepareReplacementKey(key)}><Plus size={15} />{t("新建替代密钥", "Create a replacement")}</button>}
+              </div>
+              <details className={styles.keyDetails}>
+                <summary>{t("管理与详情", "Manage and details")}</summary>
+                <p className="mt-3 text-xs text-[var(--color-muted)]">{t("创建于", "Created")} {formatDate(key.created_at)}{key.last_used_at ? ` · ${t("最近使用", "Last used")} ${formatDate(key.last_used_at)}` : ""}</p>
+                {!key.copyable && <p className="mt-2 text-xs text-[var(--color-muted)]">{key.copy_state === "not_stored"
+                  ? t("这把旧密钥没有可再次读取的副本，无法还原。可以新建替代密钥，旧密钥状态保持不变。", "This older key has no recoverable copy. Creating a replacement does not change its status.")
+                  : t("此密钥暂时无法再次读取。可稍后重试，或新建替代密钥；已有密钥不会自动失效。", "This key is temporarily unreadable. Retry later or create a replacement; existing keys are not automatically invalidated.")}</p>}
+              <div className="mt-3 flex flex-wrap gap-2">
                 <button type="button" className="btn btn-outline !min-h-0 !py-1.5 text-sm" disabled={busy} onClick={() => openDialog("edit", key)}><PencilSimple size={15} />{t("修改", "Edit")}</button>
                 <button type="button" className="btn btn-outline !min-h-0 !py-1.5 text-sm" disabled={busy} onClick={() => openDialog("reset", key)}><ArrowsClockwise size={15} />{t("重置", "Reset")}</button>
                 {key.revoked_at
@@ -386,11 +584,17 @@ export default function AccountPage() {
                   : <button type="button" className="btn btn-outline !min-h-0 !py-1.5 text-sm" disabled={busy} onClick={() => openDialog("deactivate", key)}><PauseCircle size={15} />{t("停用", "Disable")}</button>}
                 <button type="button" className="btn btn-outline !min-h-0 !py-1.5 text-sm !text-[var(--color-danger)]" disabled={busy} onClick={() => openDialog("delete", key)}><Trash size={15} />{t("删除", "Delete")}</button>
               </div>
+              </details>
             </div>;
           })}
         </div>
       </>}
-    </section></main><SiteFooter /><LoginModal open={loginOpen} onClose={() => setLoginOpen(false)} onSignedIn={() => { setLoginOpen(false); setNotice(null); void load(); }} />
+          </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main><SiteFooter /><LoginModal open={loginOpen} onClose={() => setLoginOpen(false)} onSignedIn={() => { setLoginOpen(false); }} />
     <Dialog open={dialog !== null} onClose={closeDialog} titleId="key-dialog-title">
       <h2 id="key-dialog-title" className="text-xl font-semibold">{dialogTitle}</h2>
       {dialog && dialog.kind !== "edit" && <p className="mt-4 break-words font-semibold">{dialog.key.name}</p>}
@@ -411,3 +615,4 @@ export default function AccountPage() {
       </div>
     </Dialog></div>;
 }
+

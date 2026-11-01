@@ -9,6 +9,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { recordedPublicImageModel } from "@/lib/image-models";
 import { publicGenerationFailure } from "@/lib/provider-errors";
+import { fromStoredImageAspect } from "@/lib/image-aspect";
+import { recordedImageOutputMedia } from "@/lib/image-output-media";
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -38,7 +40,7 @@ export async function GET() {
       scene_kind: j.scene_kind,
       prompt_text: j.prompt_text,
       platform_style: j.platform_style,
-      aspect_ratio: j.aspect_ratio,
+      aspect_ratio: fromStoredImageAspect(j.aspect_ratio),
       image_model: recordedPublicImageModel(j.metadata),
       input_image_url: j.uploaded_asset.image_url,
       output_images: j.outputs.map((o) => ({
@@ -46,6 +48,7 @@ export async function GET() {
         image_url: o.image_url,
         thumbnail_url: o.thumbnail_url,
         is_downloaded: o.is_downloaded,
+        media: recordedImageOutputMedia(j.metadata, o.id),
       })),
     })),
   });

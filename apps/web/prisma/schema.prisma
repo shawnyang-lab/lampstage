@@ -33,6 +33,7 @@ enum AspectRatio {
   ratio_1_1
   ratio_4_5
   ratio_16_9
+  ratio_9_16
 }
 
 enum SceneKind {
@@ -67,7 +68,7 @@ model User {
   credit_balance Int      @default(0)
   credits_unlimited Boolean @default(false)
   role           Role     @default(USER)
-  /// 总管撤销普通管理员后，旧环境白名单不再授予权限。
+  /// admin revoke
   admin_revoked  Boolean  @default(false)
   created_at     DateTime @default(now())
   updated_at     DateTime @updatedAt
@@ -608,7 +609,7 @@ model VideoWorker {
 model VideoPermitAccount {
   id           String        @id
   lock_version Int           @default(0)
-  /// 软删除保留历史任务和原凭据；新任务不得使用。
+  /// soft delete
   deleted_at   DateTime?
   account_type String        @default("video")
   provider     String        @default("runninghub")

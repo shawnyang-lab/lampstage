@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { List, UserCircle, X } from "@phosphor-icons/react";
-import { FluidWordmark } from "@/components/brand/FluidWordmark";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 import { LangToggle } from "@/components/i18n/LangToggle";
 import { useLang } from "@/components/i18n/LangProvider";
 import { useSessionUser } from "@/components/auth/useSessionUser";
@@ -11,6 +12,7 @@ import { notifySessionExpired } from "@/components/auth/session-events";
 
 export function SiteHeader({ active }: { active?: "cases" | "help" | "credits" | "my" | "video" | "developers" | "account" }) {
   const { t, lang } = useLang();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -25,6 +27,10 @@ export function SiteHeader({ active }: { active?: "cases" | "help" | "credits" |
     (lang === "zh" ? "我的账户" : "My account")
   );
   const accountTitle = user ? `${lang === "zh" ? "账户" : "Account"}: ${accountLabel}` : accountLabel;
+  useEffect(() => {
+    const manual = /^\/(developers|help|account|privacy|terms)/.test(pathname);
+    document.documentElement.dataset.theme = manual ? "manual" : "studio";
+  }, [pathname]);
   useEffect(() => {
     if (!accountOpen) return;
     const closeOutside = (event: Event) => {
@@ -66,15 +72,16 @@ export function SiteHeader({ active }: { active?: "cases" | "help" | "credits" |
   }
   // Keep the public navigation focused on API setup and WorkBuddy integration.
   const links = [
-    { href: "/developers", label: t("gallery_guide"), key: "developers" },
-    { href: "/account", label: lang === "zh" ? "API 密钥" : "API keys", key: "account" },
+    { href: "/developers", label: lang === "zh" ? "开发者" : "Developers", key: "developers" },
+    { href: "/account", label: lang === "zh" ? "账户" : "Account", key: "account" },
     { href: "/help", label: t("nav_help"), key: "help" },
+    ...(user?.is_admin ? [{ href: "/admin/video-operations", label: lang === "zh" ? "运营诊断" : "Operations", key: "admin" }] : []),
   ];
   return (
     <header className="site-header">
       <div className="site-header-inner">
         <Link href="/" className="brand-link" aria-label={lang === "zh" ? "创境首页" : "Lampstage home"}>
-          <FluidWordmark />
+          <BrandLockup />
         </Link>
         <nav className="site-nav" aria-label={lang === "zh" ? "主导航" : "Main navigation"}>
           {links.map((link) => <Link key={link.href} href={link.href} aria-current={active === link.key ? "page" : undefined}>{link.label}</Link>)}

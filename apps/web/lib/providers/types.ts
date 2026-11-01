@@ -55,12 +55,25 @@ export interface GenSingleResult {
   /** PNG/JPEG 二进制 */
   bytes?: Buffer;
   mime?: string;
+  media?: NativeImageMedia;
   /** 失败原因（人类可读，发给前端展示） */
   error?: string;
   /** Only the provider's reported token counts; absent when none were reported. */
   usage?: ProviderReportedUsage;
   /** What is known about submission to the provider, independent of image delivery. */
   attempt?: ProviderAttempt;
+}
+
+export interface NativeImageMedia {
+  width: number;
+  height: number;
+  display_width: number;
+  display_height: number;
+  orientation: number | null;
+  byte_length: number;
+  sha256: string;
+  mime: string;
+  full_decode: true;
 }
 
 export interface ProviderAttempt {

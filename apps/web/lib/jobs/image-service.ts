@@ -3,12 +3,13 @@ import { getImageModel, validateImageSelection } from "../image-models";
 import { ImageInputError, parseImageReferences } from "../image-reference-contract";
 import { ImageJobError, type ImageActor, type ImageCreateCommand, type ImageCreateIntent, type ImageInput,
   type ImageInputDraft, type ImagePricingPort, type ImageQuote, type ImageRepositoryPort } from "./image-contracts";
+import { imageSelectionOptions } from "../image-portrait";
 
 export function assertImageKey(value: unknown): asserts value is string {
   if (typeof value !== "string" || !/^[A-Za-z0-9_.:-]{1,160}$/.test(value)) throw new ImageJobError("bad_image_key", 400);
 }
 export function normalizeImageInput(draft: ImageInputDraft): ImageInput {
-  const selection = validateImageSelection(draft.imageModel, draft.aspectRatio);
+  const selection = validateImageSelection(draft.imageModel, draft.aspectRatio, undefined, imageSelectionOptions());
   if (!selection.ok) throw new ImageJobError(selection.reason, 400);
   if (!["domestic_ecommerce", "brand_site"].includes(draft.platformStyle)) throw new ImageJobError("bad_platform", 400);
   if (!Array.isArray(draft.prompts) || draft.prompts.length < 1 || draft.prompts.length > 4 ||
@@ -19,6 +20,7 @@ export function normalizeImageInput(draft: ImageInputDraft): ImageInput {
   try {
     references = parseImageReferences({ reference_assets: draft.references.map(ref => {
       const { sha256: _hash, ...manifest } = ref;
+      void _hash;
       return manifest;
     }), custom_prompt: draft.prompts[0], image_count: draft.prompts.length })!;
   } catch (error) {
@@ -35,7 +37,7 @@ export function normalizeImageInput(draft: ImageInputDraft): ImageInput {
   if (draft.brandVersion) { assertImageKey(draft.brandVersion.slug); assertImageKey(draft.brandVersion.version); }
   return { imageModel: selection.imageModel, providerModel: getImageModel(selection.imageModel).apiModel,
     // 最终 prompt 已由旧规划器生成，保留首尾空白以满足品牌关闭时逐字节兼容。
-    aspectRatio: "1_1", platformStyle: draft.platformStyle, prompts: [...draft.prompts],
+    aspectRatio: draft.aspectRatio as "1_1" | "9_16", platformStyle: draft.platformStyle, prompts: [...draft.prompts],
     references: references.map((ref, i) => ({ ...ref, sha256: draft.references[i].sha256 })),
     ...(draft.brandVersion ? { brandVersion: { slug: draft.brandVersion.slug, version: draft.brandVersion.version } } : {}) };
 }

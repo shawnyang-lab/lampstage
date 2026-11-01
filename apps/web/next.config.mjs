@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: { optimizePackageImports: ["@phosphor-icons/react"] },
+  images: { unoptimized: true },
+  ...(process.env.LAMP_FORMAL_STAGE === "1"
+    ? { typescript: { tsconfigPath: "tsconfig.production.json" } }
+    : {}),
 
   async rewrites() {
     return [

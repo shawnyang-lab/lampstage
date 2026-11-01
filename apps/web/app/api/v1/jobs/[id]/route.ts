@@ -1,3 +1,4 @@
+import { legacyExecutionAllowed } from "@/lib/video/execution-policy";
 import { readySixSegments, effectiveSixReferences } from "@/lib/video/six-reference-plan";
 import { candidateReviewToken } from "@/lib/video/candidate-review";
 import { assessCandidateTiming } from "@/lib/video/candidate-quality";
@@ -7,13 +8,16 @@ import { apiJson, requireApiUser } from "@/lib/public-api";
 import { isProviderMigrationError, publicGenerationFailure } from "@/lib/provider-errors";
 import { recordedPublicImageModel } from "@/lib/image-models";
 import { recordedImageInputs } from "@/lib/image-reference-contract";
+import { fromStoredImageAspect } from "@/lib/image-aspect";
+import { recordedImageOutputMedia } from "@/lib/image-output-media";
 import { recordedImageDiagnostics } from "@/lib/providers/image-diagnostics";
 import { privateMediaUrl } from "@/lib/video/storage";
 import { isVideoPreparation, segmentCoinQuote, videoData } from "@/lib/video/types";
 import { generationMode, preparedReferencesReady } from "@/lib/video/reference-inputs";
 import { reviewToken } from "@/lib/video/review-token";
-import { isSingleCallJob } from "@/lib/video-calls/contract";
-import { callView } from "@/lib/video-calls/service";
+import { VideoCallError } from "@/lib/video-calls/contract";
+import { hasSingleCallMarker } from "@/lib/video-calls/public-status";
+import { readVideoCallView } from "@/lib/video-calls/service";
 import { imageUsageMetadata } from "@/lib/billing/usage";
 import { publicJobText } from "@/lib/public-vocabulary";
 
@@ -33,10 +37,12 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     error: publicGenerationFailure(imageJob.failure_reason),
     error_code: isProviderMigrationError(imageJob.failure_reason) ? "provider_migration_required" : null,
     image_model: recordedPublicImageModel(imageJob.metadata),
+    aspect_ratio: fromStoredImageAspect(imageJob.aspect_ratio),
     billing: imageUsageMetadata(imageJob.metadata).billing,
     ...recordedImageInputs(imageJob.metadata),
     ...recordedImageDiagnostics(imageJob.metadata),
-    outputs: imageJob.outputs.map((output) => ({ id: output.id, url: output.image_url, thumbnail_url: output.thumbnail_url, is_downloaded: output.is_downloaded })),
+    outputs: imageJob.outputs.map((output) => ({ id: output.id, url: output.image_url, thumbnail_url: output.thumbnail_url,
+      is_downloaded: output.is_downloaded, media: recordedImageOutputMedia(imageJob.metadata, output.id) })),
     created_at: imageJob.created_at.toISOString(), updated_at: imageJob.updated_at.toISOString(),
   });
 
@@ -45,10 +51,14 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     include: { source_asset: true },
   });
   if (!videoJob) return apiJson({ error: "not_found" }, { status: 404 });
-  if (isSingleCallJob(videoJob.data)) return apiJson(callView(videoJob));
+  if (hasSingleCallMarker(videoJob.data)) {
+    try { return apiJson(await readVideoCallView(auth.auth.user.id, videoJob.id)); }
+    catch (error) { if (error instanceof VideoCallError && error.status === 404) return apiJson({ error: "not_found" }, { status: 404 }); throw error; }
+  }
   const data = videoData(videoJob.data);
   const mode = generationMode(data);
-  const quote = segmentCoinQuote(mode);
+  const allowExecution = legacyExecutionAllowed();
+  const quote = allowExecution ? segmentCoinQuote(mode) : null;
   const references = await Promise.all((data.referenceImages ?? []).map(async (ref, i) => ({
     picture: i + 1, asset_id: ref.assetId, role: ref.role, label: ref.label,
     url: ref.key ? await privateMediaUrl(ref.key, "image/png") : null, sha256: ref.sha256 ?? null,
@@ -79,11 +89,11 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     phase: isVideoPreparation(videoJob.phase) ? "prepare" : videoJob.phase, error: publicJobText(videoJob.error), output_url: outputUrl, output_sha256: data.outputSha256 ?? null, output_media: data.outputMedia ?? null, segments,
     estimate: { segments: data.segments.length, image_calls: data.imageCalls, video_coins: quote === null ? null : data.segments.length ? quote * (mode === "six_references" ? readySixSegments(data).length : data.segments.filter(s => !s.candidateKey).length) : null },
     workflow_profile: data.workflowProfile ?? null,
-    ready_segment_indices: mode === "six_references" ? readySixSegments(data).map(s => s.index) : data.segments.filter(s => !s.candidateKey).map(s => s.index),
-    candidate_review_token: ["review", "attention"].includes(videoJob.status) ? candidateReviewToken(videoJob.id, data) : null,
+    ready_segment_indices: !allowExecution ? [] : mode === "six_references" ? readySixSegments(data).map(s => s.index) : data.segments.filter(s => !s.candidateKey).map(s => s.index),
+    candidate_review_token: allowExecution && ["review", "attention"].includes(videoJob.status) ? candidateReviewToken(videoJob.id, data) : null,
     pricing_basis: quote === null ? "unpriced_technical_cap" : "configured_quote",
     // 渲染前必须回传该标识；它绑定参考快照、动作窗口、待生成片段与展示报价。
-    review_token: videoJob.status === "review" ? reviewToken({ jobId: videoJob.id, data, quote }) : null,
+    review_token: allowExecution && videoJob.status === "review" ? reviewToken({ jobId: videoJob.id, data, quote }) : null,
     created_at: videoJob.created_at.toISOString(), updated_at: videoJob.updated_at.toISOString(),
   });
 }

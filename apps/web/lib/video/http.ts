@@ -1,3 +1,4 @@
+import { assertLegacyMutation, legacyExecutionAllowed, legacyMutationDenial, VideoExecutionPolicyError } from "./execution-policy";
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -31,6 +32,7 @@ export async function workerState() {
   return prisma.videoWorker.findFirst({ where: { heartbeat_at: { gt: new Date(Date.now() - 60000) } }, orderBy: { heartbeat_at: "desc" } });
 }
 export async function requireVideoWorker(video = false, requireImages = true, mode?: VideoGenerationMode) {
+  assertLegacyMutation();
   // 运维暂停 / 付费开关关闭时统一在入口拦下：不写意图、不领任务、不产生付费调用。
   const maintenance = videoMaintenanceReason();
   if (maintenance) throw new VideoHttpError(503, maintenance);
@@ -49,6 +51,12 @@ export async function videoCapabilities(): Promise<VideoCapabilities> {
     paused, maintenance,
     limits: { min_seconds: VIDEO_MIN_SECONDS, max_seconds: VIDEO_MAX_SECONDS, max_bytes: VIDEO_MAX_BYTES, aspect_ratio: "9:16", resolution: "768P" },
     pricing: { per_segment_coins: segmentCoinQuote(), pricing_basis: segmentCoinQuote() === null ? "unpriced_technical_cap" as const : "configured_quote" as const, image_billing: "internal_beta" } };
+  if (!legacyExecutionAllowed()) {
+    result.pricing.per_segment_coins = null;
+    result.pricing.pricing_basis = "unpriced_technical_cap";
+    result.reason = legacyMutationDenial()!.body.error;
+    return result;
+  }
   try {
     const user = await getCurrentUser();
     result.signed_in = Boolean(user); result.eligible = betaEligible(user);
@@ -70,6 +78,7 @@ export async function videoCapabilities(): Promise<VideoCapabilities> {
 export async function videoRoute(action: () => Promise<Response>): Promise<Response> {
   try { return await action(); }
   catch (error) {
+    if (error instanceof VideoExecutionPolicyError) return NextResponse.json({ error: error.code }, { status: error.status });
     if (error instanceof VideoHttpError) return NextResponse.json({ error: error.message }, { status: error.status });
     // Provider/database diagnostics can contain credentials. They do not belong in HTTP output.
     console.error("[video-api] operation failed", error instanceof Error ? error.name : "UnknownError");

@@ -1,4 +1,5 @@
-import { isSingleCallJob } from "@/lib/video-calls/contract";
+import { legacyMutationResponse } from "@/lib/video/legacy-mutations";
+import { hasSingleCallMarker } from "@/lib/video-calls/public-status";
 import { extractCharacterBindings } from "@/lib/characters/bindings";
 import { allReferenceImages, SixReferencePlanError } from "@/lib/video/six-reference-plan";
 import { NextRequest, NextResponse } from "next/server";
@@ -12,10 +13,11 @@ export const dynamic = "force-dynamic";
 export async function GET() { return videoRoute(async () => {
   const user = await requireVideoUser();
   const jobs = await prisma.videoJob.findMany({ where: { user_id: user.id }, orderBy: { created_at: "desc" }, take: 20, select: { id: true, data: true } });
-  return NextResponse.json({ projects: await Promise.all(jobs.filter(job => !isSingleCallJob(job.data)).map(job => viewVideoJob(job.id, user.id))) }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ projects: await Promise.all(jobs.filter(job => !hasSingleCallMarker(job.data)).map(job => viewVideoJob(job.id, user.id))) }, { headers: { "Cache-Control": "no-store" } });
 }); }
 export async function POST(request: NextRequest) { return videoRoute(async () => {
   const user = await requireVideoUser(request);
+  const denied = legacyMutationResponse(); if (denied) return denied;
   const body = await readVideoJson(request);
   body.generation_mode ??= "six_references";
   const sourceId = textField(body.source_asset_id, 100);

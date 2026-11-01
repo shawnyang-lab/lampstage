@@ -7,7 +7,7 @@ export type PinnedImageReference = ImageAssetReference & { sha256: string };
 export type ImageInput = {
   imageModel: ImageModelId;
   providerModel: string;
-  aspectRatio: "1_1";
+  aspectRatio: "1_1" | "9_16";
   platformStyle: "domestic_ecommerce" | "brand_site";
   /** 已完成规划/品牌注入的最终提示词，每项对应一张输出。 */
   prompts: string[];

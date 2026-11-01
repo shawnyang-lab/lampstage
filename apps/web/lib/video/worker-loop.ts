@@ -8,7 +8,8 @@
  *   - processor 返回 needs_review（租约丢失 / 终态保存失败 / 付费结果不明）
  *   - processor 自己抛错（异常本身就是"结果不明"）
  */
-import type { VideoJobOutcome } from "./processor";
+// Shared result contract must not pull the legacy executor into formal type inputs.
+export type VideoJobOutcome = "safe" | "needs_review";
 
 export function paidWorkerReady(state: { runtimeReady: boolean; halted: boolean; paused: boolean; stopping: boolean }): boolean {
   return state.runtimeReady && !state.halted && !state.paused && !state.stopping;

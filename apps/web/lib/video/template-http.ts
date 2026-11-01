@@ -1,9 +1,10 @@
 import { apiJson } from "../public-api";
 import { getVideoDelivery } from "./delivery-service";
+import type { DeliveryAudience } from "../video-calls/public-projection";
 import { getVideoTemplate, listVideoTemplates, submitVideoFeedback, updateVideoTemplate, type FeedbackInput } from "./template-service";
 
-export async function deliveryResponse(userId: string, jobId: string) {
-  const result = await getVideoDelivery(userId, jobId);
+export async function deliveryResponse(userId: string, jobId: string, audience: DeliveryAudience = "account") {
+  const result = await getVideoDelivery(userId, jobId, undefined, audience);
   return result.ok ? apiJson(result.value) : apiJson(result.body, { status: result.status });
 }
 export async function listTemplatesResponse(userId: string, request: Request) {
