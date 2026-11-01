@@ -62,3 +62,12 @@ __pycache__/
 
 # 桌面端独立项目（另有私有仓库 lampstage-desktop-handoff-2026-10-20）
 apps/desktop-harness/
+
+# 历史交付与 WorkBuddy 宿主/项目媒体：保留已有归档与索引，不纳入源码提交
+deliverables/
+workbuddy-expert/.workbuddy/memory/
+workbuddy-expert/projects/
+workbuddy-expert/integration/**/builds/
+workbuddy-expert/integration/**/media/
+workbuddy-expert/integration/**/private-review/
+workbuddy-expert/validation/**/media/
