@@ -67,6 +67,8 @@ model User {
   credit_balance Int      @default(0)
   credits_unlimited Boolean @default(false)
   role           Role     @default(USER)
+  /// 总管撤销普通管理员后，旧环境白名单不再授予权限。
+  admin_revoked  Boolean  @default(false)
   created_at     DateTime @default(now())
   updated_at     DateTime @updatedAt
 
@@ -310,6 +312,8 @@ model CreditTransaction {
   type           CreditTxType
   amount         Int
   related_job_id String?
+  related_video_job_id String?
+  refund_of_transaction_id String?
   note           String?
   /// 经哪把 API Key 发起的扣费／退款；网页或桌面端发起、以及历史记录为 null。
   /// 不设外键：删除 Key 后账本仍保留归属以便核对。
@@ -319,6 +323,15 @@ model CreditTransaction {
   user User           @relation(fields: [user_id], references: [id], onDelete: Cascade)
   job  GenerationJob? @relation(fields: [related_job_id], references: [id])
   recharge_order RechargeOrder? @relation("RechargeCredit")
+  video_job VideoJob? @relation(fields: [user_id, related_video_job_id], references: [user_id, id], onDelete: NoAction, onUpdate: NoAction, map: "CreditTransaction_video_owner_fk")
+  refund_of CreditTransaction? @relation("VideoRefund", fields: [user_id, related_video_job_id, refund_of_transaction_id], references: [user_id, related_video_job_id, id], onDelete: NoAction, onUpdate: NoAction, map: "CreditTransaction_video_refund_fk")
+  refunds CreditTransaction[] @relation("VideoRefund")
+  debit_settlements VideoCallSettlement[] @relation("VideoSettlementDebit")
+  refund_settlements VideoCallSettlement[] @relation("VideoSettlementRefund")
+
+  @@unique([user_id, related_video_job_id, id], map: "CreditTransaction_video_identity_key")
+  @@unique([user_id, related_video_job_id, type], map: "CreditTransaction_video_type_key")
+  @@index([user_id, created_at, id], map: "CreditTransaction_user_created_id_idx")
 
   @@index([user_id, created_at])
   @@index([api_key_id, created_at])
@@ -460,7 +473,8 @@ model VideoAsset {
 model VideoJob {
   id               String    @id @default(cuid())
   user_id          String
-  source_asset_id  String
+  source_asset_id  String?
+  source_mode      String @default("reference_video")
   template_version_id String?
   product_asset_id String
   title            String
@@ -479,14 +493,36 @@ model VideoJob {
   created_at       DateTime  @default(now())
   updated_at       DateTime  @updatedAt
   user             User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  source_asset     VideoAsset @relation(fields: [source_asset_id], references: [id])
+  source_asset     VideoAsset? @relation(fields: [source_asset_id], references: [id])
   template_version VideoTemplateVersion? @relation("VideoJobTemplateVersion", fields: [template_version_id], references: [id], onDelete: Restrict)
   template_sources VideoTemplateVersion[] @relation("VideoTemplateSourceJob")
   character_bindings VideoJobCharacterBinding[]
   feedback         VideoJobFeedback[]
+  credit_txs       CreditTransaction[]
+  settlement       VideoCallSettlement?
+  @@unique([user_id, id], map: "VideoJob_user_id_id_key")
   @@index([user_id, created_at])
   @@index([status, created_at])
   @@index([template_version_id])
+}
+
+/// Current platform Token facts. Revision changes only when the fact tuple changes.
+model VideoCallSettlement {
+  video_job_id String @id
+  user_id String
+  revision Int
+  billing_mode String?
+  state String
+  charged Int?
+  refunded Int?
+  debit_id String?
+  refund_id String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  job VideoJob @relation(fields: [user_id, video_job_id], references: [user_id, id], onDelete: NoAction, onUpdate: NoAction, map: "VideoCallSettlement_owner_fk")
+  debit CreditTransaction? @relation("VideoSettlementDebit", fields: [user_id, video_job_id, debit_id], references: [user_id, related_video_job_id, id], onDelete: NoAction, onUpdate: NoAction, map: "VideoCallSettlement_debit_fk")
+  refund CreditTransaction? @relation("VideoSettlementRefund", fields: [user_id, video_job_id, refund_id], references: [user_id, related_video_job_id, id], onDelete: NoAction, onUpdate: NoAction, map: "VideoCallSettlement_refund_fk")
+  @@unique([user_id, video_job_id], map: "VideoCallSettlement_user_job_key")
 }
 
 /// Account-private replication template. Its code is allocated under the User row lock.
@@ -572,10 +608,17 @@ model VideoWorker {
 model VideoPermitAccount {
   id           String        @id
   lock_version Int           @default(0)
+  /// 软删除保留历史任务和原凭据；新任务不得使用。
+  deleted_at   DateTime?
+  account_type String        @default("video")
   provider     String        @default("runninghub")
   label        String?
   /// 环境变量名（例如 RUNNINGHUB_API_KEY_03）。为空表示未配置密钥，该账号不会被选中。
   credential_ref String?
+  /// 管理员在原生密码字段填写的供应商密钥，AES-256-GCM 加密，永不回显。
+  secret_ciphertext String?
+  api_base_url String?
+  model        String?
   /// 本平台在该账号上同时最多运行的任务数；官方上限 5。
   max_concurrency Int         @default(5)
   enabled      Boolean       @default(false)
@@ -592,6 +635,7 @@ model VideoPermitAccount {
   permits      VideoPermit[]
   audits       VideoAccountAudit[]
 
+  @@index([account_type, provider, enabled, health])
   @@index([provider, enabled, health])
 }
 

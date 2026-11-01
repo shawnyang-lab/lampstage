@@ -11,7 +11,7 @@ type Row = {
 
 // The shared state models a persisted database; separate facades model worker restarts.
 // Its transaction lock deliberately yields once so four acquisitions actually contend.
-function database() {
+function database(maxConcurrency: number | null = 3) {
   const rows = new Map<string, Row>();
   const accounts = new Set<string>();
   let tail = Promise.resolve();
@@ -43,9 +43,9 @@ function database() {
       videoPermitAccount: {
         upsert: async ({ where }: { where: { id: string } }) => { accounts.add(where.id); },
         update: async ({ where }: { where: { id: string } }) => { assert.ok(accounts.has(where.id)); },
-        // 号池登记的并发上限；这个替身没有登记信息，返回 null 表示用历史默认值 3。
+        // 默认测试显式配置 3；null/0 专门覆盖读不到有效配置时的默认值。
         findUnique: async ({ where }: { where: { id: string } }) =>
-          accounts.has(where.id) ? { id: where.id, max_concurrency: 3 } : null,
+          accounts.has(where.id) && maxConcurrency !== null ? { id: where.id, max_concurrency: maxConcurrency } : null,
       },
     };
     return {
@@ -69,7 +69,7 @@ function request(attemptId: string, accountId = "runninghub-account-01") {
   return { accountId, attemptId: `job-${attemptId}:0:0`, jobId: `job-${attemptId}`, segmentIndex: 0, reservedCoins: 650, maxCoins: 700 };
 }
 
-test("four simultaneous paid attempts on one account acquire exactly three durable slots", async () => {
+test("explicit limit three admits exactly three of four simultaneous attempts", async () => {
   const db = database();
   const workers = Array.from({ length: 4 }, () => db.facade());
   const results = await Promise.all(workers.map((client, i) => acquireVideoPermit(request(`a${i}`), client)));
@@ -79,6 +79,20 @@ test("four simultaneous paid attempts on one account acquire exactly three durab
   assert.deepEqual(await acquireVideoPermit(request("a0"), db.facade()),
     { acquired: true, alreadyAcquired: true, attemptId: "job-a0:0:0" });
   assert.equal((await acquireVideoPermit(request("a4", "another-account"), db.facade())).acquired, true);
+});
+
+test("default and configured limit five admit five of six competing attempts and keep retries idempotent", async () => {
+  for (const configuredLimit of [null, 0, 5]) {
+    const db = database(configuredLimit);
+    const results = await Promise.all(Array.from({ length: 6 }, (_, i) => acquireVideoPermit(request(`default-${i}`), db.facade())));
+    assert.equal(results.filter(result => result.acquired).length, 5, `configured=${configuredLimit}`);
+    assert.equal(results.filter(result => !result.acquired && result.reason === "busy").length, 1);
+    assert.equal(db.rows.size, 5);
+    const acquired = results.findIndex(result => result.acquired);
+    assert.deepEqual(await acquireVideoPermit(request(`default-${acquired}`), db.facade()),
+      { acquired: true, alreadyAcquired: true, attemptId: `job-default-${acquired}:0:0` });
+    assert.equal(db.rows.size, 5);
+  }
 });
 
 test("uncertain outcome survives a worker restart and blocks new account submissions until terminal release", async () => {

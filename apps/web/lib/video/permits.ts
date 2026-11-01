@@ -1,8 +1,9 @@
 import type { Prisma, PrismaClient } from "@prisma/client";
 import { prisma } from "../db";
+import { liveDirectPermit } from "./direct/permit-liveness";
 
-/** 账号读不到 max_concurrency 时的兜底值，与历史硬编码一致（Hypit 路径行为不变）。 */
-const ACCOUNT_VIDEO_LIMIT = 3;
+/** 账号读不到 max_concurrency 时默认 5，与号池默认值及 2026-10-25 用户确认一致。 */
+const ACCOUNT_VIDEO_LIMIT = 5;
 
 /** 读取账号的并发上限；读不到或为 0 时用兜底值。 */
 async function accountLimit(tx: Prisma.TransactionClient, accountId: string): Promise<number> {
@@ -98,6 +99,8 @@ async function quarantineOrphanPermits(tx: Prisma.TransactionClient, accountId: 
   const now = new Date();
   for (const permit of active) {
     const job = jobs.find(j => j.id === permit.job_id);
+    if (liveDirectPermit(job ? { id: job.id, status: job.status, phase: job.phase, owner: job.lease_owner, until: job.lease_until?.getTime() ?? null, data: job.data } : undefined,
+      { attemptId: permit.attempt_id, accountId: permit.account_id, jobId: permit.job_id, segmentIndex: permit.segment_index, backendId: permit.backend_id }, now.getTime())) continue;
     const value = job?.data as { segments?: { index: number; attempt?: number }[] } | undefined;
     const segment = Array.isArray(value?.segments) ? value.segments.find(s => s.index === permit.segment_index) : undefined;
     if (!job || job.status !== "generating" || job.phase !== "render" || !job.lease_owner || !job.lease_until || job.lease_until <= now ||

@@ -11,7 +11,7 @@
  */
 
 /** 上游能力标签。号池只按标签匹配，不绑定具体供应商实现。 */
-export type VideoPoolCapability = "single_call" | "sixref" | "multi_reference";
+export type VideoPoolCapability = "single_call" | "original_images" | "sixref" | "multi_reference" | "image_generation" | "image_edit";
 
 export type VideoPoolHealth =
   | "ok"
@@ -22,10 +22,15 @@ export type VideoPoolHealth =
 
 export interface VideoPoolAccount {
   id: string;
+  deletedAt?: Date | null;
+  accountType?: string;
   provider: string;
   label: string | null;
   /** 环境变量名；为空表示未配置密钥。算法只看"是否有值"，不读值。 */
   credentialRef: string | null;
+  credentialConfigured?: boolean;
+  apiBaseUrl?: string | null;
+  model?: string | null;
   enabled: boolean;
   health: VideoPoolHealth;
   cooldownUntil: Date | null;
@@ -57,9 +62,16 @@ export type VideoPoolSkipReason =
   | "no_free_slot"
   | "unresolved_permit";
 
+/** 冷却是否已经到期。到期后 health 仍是 "cooling" 的账号自动恢复可用。 */
+export function cooldownExpired(account: VideoPoolAccount, now: Date): boolean {
+  return account.health === "cooling" && Boolean(account.cooldownUntil) &&
+    (account.cooldownUntil as Date).getTime() <= now.getTime();
+}
+
 export function skipReason(account: VideoPoolAccount, capability: VideoPoolCapability, now: Date): VideoPoolSkipReason | null {
-  if (!account.enabled) return "disabled";
-  if (account.health !== "ok") return "health_not_ok";
+  if (account.deletedAt || !account.enabled) return "disabled";
+  // 冷却到期的账号视为正常；其他健康状态（人工隔离/余额不足/密钥失效）不会自动恢复。
+  if (account.health !== "ok" && !cooldownExpired(account, now)) return "health_not_ok";
   if (account.cooldownUntil && account.cooldownUntil.getTime() > now.getTime()) return "cooling";
   if (!account.credentialRef) return "credential_missing";
   if (!account.capabilities.includes(capability)) return "capability_missing";

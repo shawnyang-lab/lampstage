@@ -105,6 +105,18 @@ async function isolatedPostgres() {
       for (const statement of permitOnly.split(";").map(sql => sql.trim()).filter(Boolean)) {
         await schemaClient.$executeRawUnsafe(statement);
       }
+      // S2 号池迁移给 VideoPermitAccount/VideoPermit 加了列（max_concurrency、backend_id 等），
+      // Prisma 客户端按新 schema 读写，测试库必须同样执行到最新。
+      const pool = await readFile(path.join(process.cwd(), "prisma", "migrations",
+        "20261022120000_video_account_pool", "migration.sql"), "utf8");
+      for (const statement of pool.split(";").map(sql => sql.trim()).filter(Boolean)) {
+        await schemaClient.$executeRawUnsafe(statement);
+      }
+      // 本测试验证的是"行锁让并发不超过账号上限"，断言按上限 3 写。
+      // 号池迁移后新账号默认上限为 5，所以这里显式登记这些测试账号的上限为 3。
+      for (const id of ["runninghub-account-01", "separate-account", "adopt-full-account", "another-account"]) {
+        await schemaClient.$executeRaw`INSERT INTO "VideoPermitAccount" ("id", "max_concurrency") VALUES (${id}, 3)`;
+      }
     } finally { await schemaClient.$disconnect(); }
     return { url, cleanup };
   } catch (error) {
