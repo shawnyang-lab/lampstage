@@ -12,3 +12,5 @@
 **/test-results
 .codex-tmp
 AI_AGENT_HUB
+apps/web/vendor
+apps/web/scripts/video-worker-legacy.ts

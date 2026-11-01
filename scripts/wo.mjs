@@ -22,12 +22,26 @@ if (!["start", "check", "status", "discard"].includes(command) || !ID.test(id ??
 const BRANCH = `wo/${id}`;
 
 function git(args, cwd = process.cwd(), allowFail = false) {
-  try { return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(); }
+  // 每个工作区必须用它自己的 git dir：
+  //  - 主仓库（MAIN）：用 GIT_DIR 指向可写的 git 目录（某些挂载不允许 unlink，锁文件删不掉）；
+  //  - 草稿副本（WORKTREE）：必须让 git 按 cwd 解析 .git 文件，否则会把草稿改动提交到 master 上。
+  const env = { ...process.env };
+  delete env.GIT_INDEX_FILE;
+  delete env.GIT_WORK_TREE;
+  if (cwd === MAIN_REF.value) {
+    // 主仓库：保留 GIT_DIR（外部指定时）
+  } else {
+    delete env.GIT_DIR;
+  }
+  try { return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env }).trim(); }
   catch (error) { if (allowFail) return null; fail(`git ${args.join(" ")} 失败：${error.stderr || error.message}`); }
 }
 // 主仓库根目录（不论当前在主仓库还是草稿副本里）
+// 用可变引用，避免 git() 在 MAIN 初始化前被调用时触发 TDZ 错误。
+const MAIN_REF = { value: "" };
 const commonDir = path.resolve(git(["rev-parse", "--git-common-dir"]));
 const MAIN = path.dirname(commonDir);
+MAIN_REF.value = MAIN;
 // 草稿副本放在仓库内（已 gitignore）：执行者的工作区通常只到仓库根目录。
 const WORKTREE = path.join(MAIN, "wo-drafts", id);
 const STATE_DIR = path.join(MAIN, ".codex-tmp", "wo");

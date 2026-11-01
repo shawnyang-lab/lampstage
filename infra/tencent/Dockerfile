@@ -2,6 +2,7 @@ FROM node:22-bookworm-slim
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV VIDEO_EXECUTION_MODE=formal
 
 # Mainland-China CVMs can reach the upstream Debian and npm hosts, but far too
 # slowly to be practical. Measured on a Tencent CVM in this project's VPC:
@@ -38,8 +39,7 @@ RUN if [ -n "$DEBIAN_MIRROR" ]; then \
 # npm's default replace-registry-host=npmjs rewrites the registry.npmjs.org
 # hosts recorded in the lockfiles to whatever registry is configured, so
 # `npm ci` follows NPM_REGISTRY as well.
-RUN if [ -n "$NPM_REGISTRY" ]; then npm config set registry "$NPM_REGISTRY"; fi \
-  && npm install --global --omit=dev @hypit/hypit@0.2.17
+RUN if [ -n "$NPM_REGISTRY" ]; then npm config set registry "$NPM_REGISTRY"; fi
 
 WORKDIR /app
 COPY apps/web/package.json apps/web/package-lock.json ./apps/web/
@@ -47,7 +47,7 @@ COPY apps/web/package.json apps/web/package-lock.json ./apps/web/
 # tsx (currently a devDependency). Keep those packages in the runtime image.
 RUN cd apps/web && npm ci --include=dev
 COPY apps/web ./apps/web
-RUN cd apps/web/vendor/hypit && npm ci --omit=dev --ignore-scripts
+RUN cd apps/web && node scripts/check-video-execution-mode.mjs --graph
 RUN cd apps/web && npm run build
 
 WORKDIR /app/apps/web
