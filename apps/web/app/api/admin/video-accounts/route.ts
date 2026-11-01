@@ -3,19 +3,19 @@
  *
  * 这是后台页面的唯一数据来源：页面只负责表单与展示，不含选号逻辑。
  * 约定：
- * - 只登记密钥的**环境变量名**，永远不接受也不返回密钥值。
+ * - 原生密码字段只写密钥，加密保存，响应永不返回密钥或密文。
  * - 供应商名不出现��接口返回的标签里，只给中性名称。
  * - 人工核清 unknown 名额必须带核对依据，写进审计日志。
  */
 import { NextResponse } from "next/server";
-import { isAdmin } from "@/lib/auth";
+import { getCurrentUser, isAdminUser, isAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import {
   CAPABILITY_LABELS, HEALTH_LABELS, PROVIDER_LABELS, SKIP_LABELS,
 } from "@/lib/video/account-pool-constants";
 import {
   AccountPoolError, poolSnapshot, resolvePoolPermit, restoreAccountHealth,
-  setAccountEnabled, upsertPoolAccount, validCredentialRef,
+  setAccountEnabled, upsertPoolAccount, validCredentialRef, deletePoolAccount,
 } from "@/lib/video/account-pool-store";
 
 export const runtime = "nodejs";
@@ -24,11 +24,15 @@ export const dynamic = "force-dynamic";
 function view(row: Awaited<ReturnType<typeof poolSnapshot>>["accounts"][number]) {
   return {
     id: row.id,
+    account_type: row.accountType ?? "video",
+    account_type_label: row.accountType === "image" ? "图片生成账号" : "视频生成账号",
     provider: row.provider,
-    provider_label: PROVIDER_LABELS[row.provider] ?? "上游视频账号",
+    provider_label: PROVIDER_LABELS[row.provider] ?? row.provider,
     label: row.label,
     credential_ref: row.credentialRef,
-    credential_configured: Boolean(row.credentialRef),
+    credential_configured: row.credentialConfigured === true,
+    api_base_url: row.apiBaseUrl,
+    model: row.model,
     enabled: row.enabled,
     health: row.health,
     health_label: HEALTH_LABELS[row.health] ?? row.health,
@@ -82,20 +86,34 @@ export async function POST(req: Request) {
   try { body = await req.json() as Record<string, unknown>; }
   catch { return NextResponse.json({ error: "invalid_json" }, { status: 400 }); }
 
+  if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  if (body.mode !== undefined && body.mode !== "create" && body.mode !== "update") return NextResponse.json({ error: "bad_request" }, { status: 400 });
   const id = typeof body.id === "string" ? body.id.trim() : "";
   if (!id) return NextResponse.json({ error: "bad_request" }, { status: 400 });
 
-  // 密钥只登记环境变量名，绝不接受密钥值本身。
+  const accountType = typeof body.account_type === "string" ? body.account_type : "video";
+  const provider = typeof body.provider === "string" ? body.provider : "runninghub";
+
+  if (body.api_key !== undefined && typeof body.api_key !== "string") {
+    return NextResponse.json({ error: "invalid_api_key" }, { status: 400 });
+  }
+  // 旧环境引用继续兼容；原生 Key 在持久层加密后保存。
   const credentialRef = typeof body.credential_ref === "string" ? body.credential_ref.trim() : "";
-  if (credentialRef && !validCredentialRef(credentialRef)) {
+  if (credentialRef && !validCredentialRef(credentialRef, provider)) {
     return NextResponse.json({ error: "invalid_credential_ref" }, { status: 400 });
   }
 
   try {
     const row = await upsertPoolAccount({
       id,
+      mode: body.mode as "create" | "update" | undefined,
+      accountType,
+      provider,
       label: typeof body.label === "string" ? body.label.trim() : null,
       credentialRef: credentialRef || null,
+      apiKey: typeof body.api_key === "string" ? body.api_key : undefined,
+      apiBaseUrl: typeof body.api_base_url === "string" ? body.api_base_url.trim() : null,
+      model: typeof body.model === "string" ? body.model.trim() : null,
       maxConcurrency: typeof body.max_concurrency === "number" ? Math.trunc(body.max_concurrency) : 5,
       weight: typeof body.weight === "number" ? Math.trunc(body.weight) : 100,
       enabled: body.enabled === true,
@@ -145,6 +163,25 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "unknown_action" }, { status: 400 });
   } catch (error) {
     if (error instanceof AccountPoolError) return NextResponse.json({ error: error.code }, { status: 400 });
+    throw error;
+  }
+}
+
+/** DELETE /api/admin/video-accounts —— 删除空闲账号，历史记录保留。 */
+export async function DELETE(req: Request) {
+  const actor = await getCurrentUser();
+  if (!actor || !isAdminUser(actor)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  let body: unknown;
+  try { body = await req.json(); } catch { return NextResponse.json({ error: "invalid_json" }, { status: 400 }); }
+  const id = body && typeof body === "object" && "account_id" in body ? body.account_id : null;
+  if (typeof id !== "string" || !id.trim()) return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  try {
+    await deletePoolAccount(id.trim(), prisma, { actor: actor.id });
+    return NextResponse.json({ ok: true });
+  } catch (error) {
+    if (error instanceof AccountPoolError) return NextResponse.json({ error: error.code }, {
+      status: error.code === "account_not_found" ? 404 : error.code === "account_in_use" ? 409 : 400,
+    });
     throw error;
   }
 }
