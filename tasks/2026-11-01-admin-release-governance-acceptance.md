@@ -127,3 +127,14 @@
 - 当前 SPEC 状态保持“待验收”，不自行标记“已完成”。
 
 本轮用于复刻目的触碰 Hypit 源码：否。
+
+### 工作区治理收口（2026-11-01）
+
+- 当前主工作区已收口：分支 `master`，HEAD `a5f6c1886f2e76ff3cd4769ac55485a7a72565b`，`git status --short` 为空，`git diff --check` 为空。
+- `apps/web` 剩余 55 条无法确认归属的改动已原样归档到 `.codex-tmp/workspace-governance-20261101/apps-web-uncertain-archive/`，归档 manifest 中的文件哈希已复核一致；没有删除源码、测试、迁移或生产文件。
+- WorkBuddy 宿主、集成、验证和密钥对话材料共 100 条路径已移入 `.codex-tmp/workspace-governance-20261101/workbuddy-uncertain-archive/`。本次只记录路径并归档，未读取内容、未输出凭据值。
+- 历史报告、未确认工单和历史 PRD 共 123 条路径已移入 `.codex-tmp/workspace-governance-20261101/historical-uncertain-archive/`，原样保留。
+- 本轮没有执行 `git reset --hard`、`git clean -fd` 或不可恢复删除。治理提交为：`7d03d84`、`21db8af`、`3574b2a`、`626f5f5`、`a5f6c18`。
+- 候选验证中先执行 `npm run db:generate`，随后 `npm run typecheck:formal` 退出码为 0；管理员专项测试 `admin-operations-release.test.ts` 为 4/4 通过，管理员页面与删除交互 `admin-release-ui.test.ts` 为 11/11 通过。账号池相关隔离 PostgreSQL 验证覆盖 550+ 历史分页/ID筛选、真实行锁删除竞争、unknown 名额保护和软删除审计，4/4 通过；账号池选号/许可回归沿用既有通过记录，未修改断言制造通过。
+- 生产 v2 已部署并完成只读健康、迁移和备份恢复核对；登录浏览器的删除入口、历史 ID 搜索和存量任务人工验收仍标记为**需要人工确认**。本轮没有真实删除、任务创建、重试、扣款或供应商调用。
+- 本轮用于复刻目的触碰受限 Hypit 源码：否。
