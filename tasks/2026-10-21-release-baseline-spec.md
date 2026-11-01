@@ -2,8 +2,10 @@
 # SPEC S0：版本基线与发布流程
 
 日期：2026-10-21
-对应 PRD：[Lampstage 商业化下一阶段](../docs/product/2026-10-21-lampstage-platform-prd.md) §1.4 第 5 条
+对应 PRD：[主PRD](../docs/product/2026-10-21-lampstage-platform-prd.md) CR10、§5商用验收。旧§1.4第5条见主PRD历史快照。
 前置：无。这是 S1–S5 上线的共同前置。
+
+> 当前执行入口见[SPEC导航](README.md)。下方10-21版本号、未提交数量和迁移数量是历史基线；今天的现场情况需按[现场清单](../docs/deployment/2026-10-25-direct-readonly-and-acceptance.md)核实。本文保留原发布规则，不因整理而授权提交、迁移或部署。
 
 ## 0. 现状
 

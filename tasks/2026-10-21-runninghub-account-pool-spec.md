@@ -1,10 +1,18 @@
-[待执行]
+[执行中]
 # SPEC S2：RunningHub 号池（多账号并发与自动选号）
 
+> 2026-10-25 最新：[生产工厂接线](2026-10-25-direct-production-factory.md)已完成单次调用装配，认证成功且 schema 匹配的账号才可新提交；同一凭据重复登记禁止分派，账号锁内再次核验并发为整数 1–5。未部署、未真实账号验收，整体状态保持执行中。
+
+> 2026-10-25 后续接线：单次调用直连适配已在离线条件下使用本号池；新增可选事务绑定回调、崩溃名额隔离和持久恢复。19 项新测试及完整验证记录见[本轮执行记录](2026-10-25-direct-pool-offline-wiring.md)。真实生产工厂仍未装配，未部署/付费；下方“尚未接线”为之前执行时的历史状态。
+
+> 2026-10-25 用户确认：默认账号并发为 5，旧路径无配置兜底也统一为 5；显式账号配置仍优先。本次确认覆盖下文历史的“读不到配置保持 3”约定，其余 Claude 的 S2 成果保留。执行及验证见[契约对齐记录](2026-10-25-contract-alignment.md)。
+
 日期：2026-10-21
-对应 PRD：[Lampstage 商业化下一阶段](../docs/product/2026-10-21-lampstage-platform-prd.md) §3
+对应 PRD：[主PRD](../docs/product/2026-10-21-lampstage-platform-prd.md) CR08/CR09、§9决定1–3。旧§3技术背景保留于主PRD历史快照。
 前置：[S0 版本基线](2026-10-21-release-baseline-spec.md)；阶段 B 还依赖 [S3 直连后端](2026-10-21-video-direct-backend-spec.md) 阶段 B
 执行规则：先读 `AGENTS.md`；本 SPEC 未授权的动作一律不做
+
+> 本规格定义账号调度，正式新任务准入及旧入口隔离由[B02](2026-10-25-b02-contract-spec.md)和[当前实施卡](2026-10-25-round02-implementation.md)补充。单次直连已接线不等于真实账号或全部视频路径通过；现场状态以证据为准。
 
 ## 0. 背景与现状（2026-10-21 只读核对）
 
@@ -230,3 +238,70 @@ acquirePooledPermit({ attemptId, jobId, segmentIndex, capability, reservedCoins,
 
 **用于复刻目的触碰 Hypit 源码：否。**
 
+### 2026-10-25 后续执行记录：直连离线接线
+
+新增 `PoolBindingHooks` 可选接口，在单账号锁事务内完成凭据配置状态复核、精确 backendId、permit 与 job JSON 绑定。新直连 gate 和选号前扫描会把失效提交中的名额原子转为 unknown 并隔离账号；正常 accepted 的排队轮询态保留。旧调用不传 hooks，原行为保留；`hypit-runner.ts` 未改。
+
+实际通过 2 账号各 2 名额/10 并发只占 4 槽、绑定失败回滚、unknown 不重投、其他账号继续、旧扫描兼容等测试。文件与最终回归数字见[本轮执行记录](2026-10-25-direct-pool-offline-wiring.md)。本轮成果待验收，生产部分仍受 S3 映射/工厂条件限制。不新增依赖、不改 schema、不读取凭据、不部署或付费。用于复刻目的触碰 Hypit 源码：**否**。
+
+
+### 2026-10-23 WO-002 验收通过（执行者：WorkBuddy）
+
+后台"视频账号池"页面 3 个标记块全部完成（`+292` 行），合并 `c89822e`。
+
+统管复核结论：
+
+- 6 个 `WO-002:` 标记齐全；供应商名出现 **0** 次；
+- 页面调用的 4 个动作（`enable` / `disable` / `restore` / `resolve_permit`）与
+  `app/api/admin/video-accounts/route.ts` 逐条对上；`resolve_permit` 的 `note` 为空时前端先拦、
+  后端再拦（`note_required`）；
+- 页面类型（`PoolAccount` / `UnresolvedPermit`）与接口返回结构一致；
+- 自动验收 19 项全过：类型检查（本文件无错误）、号池选号 10 项、视频许可与运行时回归 31 项。
+
+**执行者如实交代的 2 个限制**（暂不处理，记入 backlog）：
+
+1. `act()` 没有返回值，后端报错（如 `note_required`）时"核清名额"对话框**也会关闭**，
+   用户要回到页面顶部的提示条看错误。要做到"失败不关"得改 `act` 的返回类型——
+   工单禁止改 `act`，未动。建议另开工单。
+2. 表单没有 `weight` 字段，保存时固定发 `weight: 100`（后端缺省也是 100）。
+
+**S2 阶段 A 完成。** 下一步是阶段 B（真实联调），等用户准备好账号密钥并授权预算。
+
+### 2026-10-23 修复选号超卖 + 补真实 PostgreSQL 并发测试（执行者：Claude 统管）
+
+**发现的严重缺陷**：`selectAndBindAccount` 先不加锁读账号和名额数，再写名额。并发下
+多个事务读到同一个旧快照，各自判断"还有空位"后都写入。真实 PostgreSQL 探针实测：
+**上限 2 的账号被 10 个并发请求塞进了 10 个 active 名额（超卖 5 倍），而且全挤在同一个账号上**。
+上线后这会直接导致向上游超额提交付费任务。
+
+**修复**（`lib/video/account-pool-store.ts`）：
+- 每个事务**只锁一个账号**（`SELECT ... FOR UPDATE`），在锁内重新统计 active/unknown 再判断；
+  不合格就整体回滚、换下一个候选重试。任何时刻一个事务只持有一把账号锁，所以不会死锁（SPEC §3.2 第 4 条）。
+- 新增 SPEC §3.2 定义的入口 `acquirePooledPermit`，池满返回 `pool_busy`，无可用账号返回 `pool_unavailable`（不抛异常）。
+- 有未核清名额的账号在选号前统一置为 `quarantined` 并写审计（SPEC §3.2 第 6 条）。
+- `lib/video/account-pool.ts`：冷却到期（`health=cooling` 且已过 `cooldown_until`）自动视为可用；
+  人工隔离 / 余额不足 / 密钥失效不会自动恢复。
+
+**验证（实际输出，Linux 沙箱 + 真实 PostgreSQL 18.4）**：
+
+| 检查 | 结果 |
+| --- | --- |
+| 修复前探针：2 账号各上限 2，10 并发 | active 总数 **10**，`{"probe.A":10}` —— 超卖 |
+| 修复后探针 | active 总数 **4**，`{"probe.A":2,"probe.B":2}`，6 个被拒 |
+| `video-account-pool-postgres.test.ts`（新增，4 项） | `# pass 4 / # fail 0` |
+| 并发测试连跑 5 轮 | 5 通过 / 0 失败（无抖动、无死锁） |
+| `video-account-pool.test.ts`（新增 3 项，共 13） | `# pass 13 / # fail 0` |
+| `video-permits.test.ts`（回归） | 通过 |
+| `tsc --noEmit` | 改动文件 0 错误；全仓 55 个均为既有基线（缺 playwright/tailwind） |
+
+运行并发测试：`RUN_VIDEO_DATABASE_TESTS=1 npx tsx --test scripts/tests/video-account-pool-postgres.test.ts`。
+测试原来只在 Windows 跑，现在 Linux 也能跑（自动补 embedded-postgres 的动态库软链）。
+
+**阶段 A 验收第 3 项（真实 PostgreSQL 并发测试）现已完成。**
+
+**没做、以及为什么**：号池**没有**接进任务提交链路。SPEC §0 和 §6 写明"号池只建在直连后端（S3）上"、
+"不改 `hypit-runner.ts` 对 account01 的校验"。现在生产三条视频路径全走 Hypit，直连后端（S3）是 `[待执行]`，
+生产代码里没有任何地方引用它。硬把号池接到 Hypit 路径上会违反 SPEC 和 clean-room 边界。
+所以接线要等 S3 阶段 A 完成后一起做。
+
+**用于复刻目的触碰 Hypit 源码：否。**

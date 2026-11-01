@@ -2,8 +2,10 @@
 # SPEC S6：供应商隐藏（RunningHub / OpenLux 藏在 Lampstage Key 后面）
 
 日期：2026-10-21
-对应 PRD：[Lampstage 商业化下一阶段](../docs/product/2026-10-21-lampstage-platform-prd.md)
+对应 PRD：[主PRD](../docs/product/2026-10-21-lampstage-platform-prd.md) CR09、§4客户信息和费用边界。
 沿用并更新：[2026-10-13 对外信息防火墙清单](../docs/product/2026-10-13-vendor-name-scrubbing.md)（当时状态是"待你确认措辞后执行"，**至今没有执行**）
+
+> 上一行“至今没有执行”为当时记录，后续实现/候选检查见本规格执行记录；生产状态另验。当前客户Token和内部供应商成本必须分权限，普通API、网站、专家包都不能泄露上游信息；credits_unlimited不赋予管理员权限。新增合同见[B02](2026-10-25-b02-contract-spec.md)，执行范围见[SPEC导航](README.md)。
 
 ## 0. 三者的关系（用户确认的产品原则）
 

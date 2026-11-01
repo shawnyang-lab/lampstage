@@ -2,8 +2,10 @@
 # SPEC S5：视觉优化协同（Open Design 产出的合入规则）
 
 日期：2026-10-21
-对应 PRD：[Lampstage 商业化下一阶段](../docs/product/2026-10-21-lampstage-platform-prd.md) §1.4 第 6 条
+对应 PRD：[主PRD](../docs/product/2026-10-21-lampstage-platform-prd.md) §1网站职责、§6保留已有设计；账户可靠使用关联CR08。
 背景：用户正在本机用 Open Design 做网站视觉优化。本对话的 API Key 改动（S1）和另一个对话框的视频工作都还没提交，三方可能会同时改同一批文件。
+
+> 上述为10-21背景。当前[C02](2026-10-25-c02-account-spec.md)已由[第二轮派单](2026-10-25-round02-dispatch.md)明确把account/developers/help三个页面的限定业务与文案修补交给04窗口；以该特定分派覆盖下方旧归属，不扩大到样式重写或其他文件。其他已有视觉成果继续保全。
 
 ## 1. 文件归属（避免互相覆盖）
 
