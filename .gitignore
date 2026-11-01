@@ -77,3 +77,10 @@ workbuddy-expert/integration/
 workbuddy-expert/validation/
 workbuddy-expert/scripts/lampstage-key-dialog.cmd
 workbuddy-expert/scripts/lampstage-key-dialog.ps1
+
+# Historical reports and unconfirmed work-order material retained in evidence archive
+tasks/reports/
+docs/product/2026-10-25-platform-prd-history.md
+tasks/wo/WO-002.report.md
+tasks/wo/WO-003.md
+tasks/wo/WO-003.report.md
