@@ -80,6 +80,8 @@ export interface CandidateCollectorDependencies {
     maxBytes: number;
     timeoutMs: number;
     durationToleranceSeconds: number;
+    /** 仅直连输出启用；其他运行时继续冻结尺寸和0.5秒上限。 */
+    portraitOutput?: boolean;
   };
 }
 
@@ -117,7 +119,7 @@ function validatePolicy(policy: CandidateCollectorDependencies["policy"]): void 
   if (!policy.allowedHosts.length || !Number.isSafeInteger(policy.maxBytes) || policy.maxBytes <= 0
     || !Number.isSafeInteger(policy.timeoutMs) || policy.timeoutMs <= 0
     || !Number.isFinite(policy.durationToleranceSeconds) || policy.durationToleranceSeconds < 0
-    || policy.durationToleranceSeconds > MAX_CANDIDATE_DURATION_DRIFT_SECONDS)
+    || policy.durationToleranceSeconds > (policy.portraitOutput === true ? 1 : MAX_CANDIDATE_DURATION_DRIFT_SECONDS))
     throw new CollectorError("collector_url_rejected");
 }
 
@@ -137,9 +139,11 @@ async function withinDeadline<T>(operation: (signal: AbortSignal, guard: <R>(pro
   finally { if (timer) clearTimeout(timer); if (onAbort) outer?.removeEventListener("abort", onAbort); controller.abort(); }
 }
 
-function checkedMedia(info: { duration: number; width: number; height: number }, identity: CollectorIdentity, tolerance: number): void {
-  if (!Number.isFinite(info.duration) || info.duration <= 0 || Math.abs(info.duration - identity.requestedDuration) > tolerance
-    || info.width !== identity.width || info.height !== identity.height) throw new CollectorError("collector_media_invalid");
+function checkedMedia(info: { duration: number; width: number; height: number }, identity: CollectorIdentity, policy: CandidateCollectorDependencies["policy"]): void {
+  const portrait = policy.portraitOutput === true && identity.outputPolicy === undefined;
+  if (!Number.isFinite(info.duration) || info.duration <= 0 || Math.abs(info.duration - identity.requestedDuration) > policy.durationToleranceSeconds
+    || (portrait ? !Number.isSafeInteger(info.width) || !Number.isSafeInteger(info.height) || info.width <= 0 || info.height <= info.width ||
+      info.width > 8192 || info.height > 8192 || info.width * info.height > 16 * 1024 * 1024 : info.width !== identity.width || info.height !== identity.height)) throw new CollectorError("collector_media_invalid");
 }
 
 export type DownloadedCandidate = { bytes: Uint8Array; info: Awaited<ReturnType<CandidateMediaProbe["inspect"]>> };
@@ -203,7 +207,7 @@ export function createCandidateCollector(deps: CandidateCollectorDependencies): 
     let info: Awaited<ReturnType<CandidateMediaProbe["inspect"]>>;
     try { info = await withinDeadline((signal, guard) => guard(media.inspect(bytes, signal)), policy.timeoutMs, deps.signal); }
     catch { throw new CollectorError("collector_receipt_invalid"); }
-    try { checkedMedia(info, identity, policy.durationToleranceSeconds); }
+    try { checkedMedia(info, identity, policy); }
     catch { throw new CollectorError("collector_receipt_invalid"); }
     if (receipt.duration !== info.duration || receipt.width !== info.width || receipt.height !== info.height)
       throw new CollectorError("collector_receipt_invalid");
@@ -231,7 +235,7 @@ export function createCandidateCollector(deps: CandidateCollectorDependencies): 
     let info: Awaited<ReturnType<CandidateMediaProbe["inspect"]>>;
     try {
       ({ bytes, info } = await downloadCandidateMedia(deps, downloadUrl));
-      checkedMedia(info, identity, policy.durationToleranceSeconds);
+      checkedMedia(info, identity, policy);
     } catch (error) {
       // 签名链接过期或响应丢失时，本方可能已有完整、可读的候选。
       const existing = await read(identity);
@@ -266,7 +270,7 @@ export function createCandidateCollector(deps: CandidateCollectorDependencies): 
     let info: DownloadedCandidate["info"];
     try { info = await withinDeadline((signal, guard) => guard(media.inspect(bytes, signal)), policy.timeoutMs, deps.signal); }
     catch (error) { if (error instanceof CollectorError) throw error; throw new CollectorError("collector_media_invalid"); }
-    checkedMedia(info, identity, policy.durationToleranceSeconds);
+    checkedMedia(info, identity, policy);
     return persist(identity, bytes, info, source);
   };
   return { collect, recover, collectBytes };

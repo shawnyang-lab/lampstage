@@ -134,8 +134,8 @@ export async function normalizeDirectOutput(source: string, output: string, sign
   catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
   const original = await inspectVideoOutput(source, signal);
   if ((original.sampleAspectRatio !== 1 && !(original.sampleAspectRatio === undefined && original.unspecifiedSquarePixels === true)) ||
-    original.geometryConflict === true || original.rotation !== 0 || original.width < 720 || original.height < 1280 ||
-    original.width > 8192 || original.height > 8192 || Math.abs(original.width / original.height - 9 / 16) >= 0.025)
+    original.geometryConflict === true || original.rotation !== 0 || original.height <= original.width ||
+    original.width > 8192 || original.height > 8192)
     throw new VideoPipelineError("原片几何信息不符合标准化契约。");
   await run(ffmpeg(), ["-nostdin", "-n", "-v", "error", "-xerror", "-threads", "2", "-filter_threads", "2", "-filter_complex_threads", "2",
     "-protocol_whitelist", "file,pipe", "-i", source,

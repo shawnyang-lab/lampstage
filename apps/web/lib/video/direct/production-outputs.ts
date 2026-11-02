@@ -9,7 +9,7 @@ export interface DirectOutputDependencies extends CandidateCollectorDependencies
   normalize?: (bytes: Uint8Array, signal: AbortSignal) => Promise<Uint8Array>;
 }
 
-/** 全部原片完整验证后唯一选取；新契约保留原件再补边，旧契约仍严格按冻结尺寸交付。 */
+/** 全部原片完整验证后唯一选取；接受合理竖屏与±1秒，补边模式保留原件再标准化。 */
 export async function collectDirectOutputs(deps: DirectOutputDependencies, identity: CollectorIdentity,
   outputs: readonly VideoBackendOutput[], cancel: () => void) {
   if (!outputs.length || outputs.length > 8) throw new Error("direct_outputs_invalid");
@@ -20,7 +20,7 @@ export async function collectDirectOutputs(deps: DirectOutputDependencies, ident
   let timer: ReturnType<typeof setTimeout> | undefined;
   const check = () => { if (signal.aborted) throw new Error("direct_output_selection_timeout"); };
   // 每次 IO 启动前重验总截止；下层生产存储也接收同一取消信号。
-  const bounded = { ...deps, signal, storage: {
+  const bounded = { ...deps, signal, policy: { ...deps.policy, portraitOutput: true }, storage: {
     read: async (key: string) => { check(); return deps.storage.read(key); },
     putIfAbsent: async (...args: Parameters<typeof deps.storage.putIfAbsent>) => { check(); return deps.storage.putIfAbsent(...args); },
   } };

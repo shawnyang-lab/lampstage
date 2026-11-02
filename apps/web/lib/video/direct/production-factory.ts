@@ -154,7 +154,7 @@ export async function createProductionDirectState(deps: DirectProductionDependen
     return readFile(output, { signal: combined });
   }));
   const collectorDeps = { storage, media, normalize, signal: deps.signal, transport: deps.download ?? directDownloadTransport(deps.signal),
-    policy: { allowedHosts: config.hosts, allowAddress: directPublicAddress, maxBytes: MAX_BYTES, timeoutMs: 120_000, durationToleranceSeconds: 0.5 } };
+    policy: { allowedHosts: config.hosts, allowAddress: directPublicAddress, maxBytes: MAX_BYTES, timeoutMs: 120_000, durationToleranceSeconds: 1, portraitOutput: true } };
   const runtime: DirectRuntime = {
     cancel: () => cancel.abort(),
     env, mode, configuration: id => original ? originalConfiguration(id, config.width, config.height) : directConfiguration(id, config.width, config.height, config.outputPolicy ?? null),

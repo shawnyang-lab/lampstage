@@ -1,3 +1,4 @@
+import { matchesDirectOutput } from "./output-contract";
 import type { VideoJob } from "@prisma/client";
 import { videoData } from "../types";
 import { candidateKey } from "../backend-runtime/collector";
@@ -32,7 +33,9 @@ export function singleCallDeliveryKey(job: Pick<VideoJob, "id" | "user_id" | "st
     (call.provider_task_id !== undefined && call.provider_task_id !== b.taskId) ||
     attempt === null || b.attemptId !== `${job.id}:0:${attempt}` || b.inputDigest !== call.input_digest || output.asset_id !== job.id ||
     !/^[a-f0-9]{64}$/.test(output.sha256) || output.size_bytes < 1 || output.mime !== "video/mp4" ||
-    output.width !== b.width || output.height !== b.height || !call.input || !Number.isFinite(call.input.duration) || Math.abs(output.duration - call.input.duration) > 0.5) return null;
+    !call.input || !matchesDirectOutput({ userId: job.user_id, jobId: job.id, segmentIndex: 0, attempt, inputDigest: b.inputDigest,
+      requestedDuration: call.input.duration, width: b.width, height: b.height, outputPolicy: b.outputPolicy }, output) ||
+    (b.outputPolicy !== undefined && (output.width !== b.width || output.height !== b.height))) return null;
   const key = candidateKey({ userId: job.user_id, jobId: job.id, inputDigest: b.inputDigest, segmentIndex: 0, attempt,
     requestedDuration: call.input.duration, width: b.width, height: b.height, ...(b.outputPolicy ? { outputPolicy: b.outputPolicy } : {}) });
   return output.key === key && data.outputKey === key && data.outputSha256 === output.sha256 ? privateCandidateKey(key) : null;

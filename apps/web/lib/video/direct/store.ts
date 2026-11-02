@@ -304,7 +304,7 @@ export class DirectCallStore {
       if (receipt) {
         const identity = this.identity();
         if (!b.taskId || receipt.identityDigest !== candidateIdentityDigest(identity) || receipt.key !== candidateKey(identity) ||
-          !/^[a-f0-9]{64}$/.test(receipt.sha256) || receipt.sizeBytes <= 0 || Math.abs(receipt.duration - call.input.duration) > 0.5 || receipt.width !== b.width || receipt.height !== b.height) fail();
+          !/^[a-f0-9]{64}$/.test(receipt.sha256) || receipt.sizeBytes <= 0 || !matchesDirectOutput(identity, receipt) || (b.outputPolicy !== undefined && (receipt.width !== b.width || receipt.height !== b.height))) fail();
         call.output = { asset_id: this.job.id, key: receipt.key, sha256: receipt.sha256, size_bytes: receipt.sizeBytes, mime: "video/mp4", duration: receipt.duration, width: receipt.width, height: receipt.height };
         data.outputKey = receipt.key; data.outputSha256 = receipt.sha256; b.state = "completed";
       } else {
