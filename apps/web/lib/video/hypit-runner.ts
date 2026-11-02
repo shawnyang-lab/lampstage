@@ -1,3 +1,5 @@
+import { isStoredVideoDuration } from "./duration";
+import type { StoredVideoDuration } from "./duration";
 import { execFile } from 'node:child_process';
 import { createReadStream, existsSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
@@ -145,7 +147,7 @@ export function createHypitRunner(options: { env?: NodeJS.ProcessEnv; process?: 
   }
   async function submitH3(input: {
     workspace: string; sourcePath: string;
-    prompt: string; duration: 4 | 5 | 6 | 8; onBuildId: (id: string) => Promise<void>;
+    prompt: string; duration: StoredVideoDuration; onBuildId: (id: string) => Promise<void>;
     /**
      * 付费提交前的最后一道闸门：读**当前数据库状态**核对开关、租约、revision 与已保存的
      * renderConsent。放在 intent 落库之前——一旦写了 intent 就进入"意图已持久化"的模糊区，
@@ -156,8 +158,8 @@ export function createHypitRunner(options: { env?: NodeJS.ProcessEnv; process?: 
     { productPath: string; openingPath: string; endingPath: string; referencePaths?: never } |
     { referencePaths: readonly string[]; productPath?: never; openingPath?: never; endingPath?: never }
   )): Promise<{ buildId: string }> {
-    if (!(route === 'sixref-v1' ? [4, 5, 6, 8].includes(input.duration) : [4, 5].includes(input.duration)))
-      throw new Error(route === 'sixref-v1' ? 'H3 requires a 4, 5, 6 or 8 second source window.' : 'H3 requires a 4 or 5 second source window.');
+    if (!(route === 'sixref-v1' ? isStoredVideoDuration(input.duration) : [4, 5].includes(input.duration)))
+      throw new Error(route === 'sixref-v1' ? 'H3 requires an integer 5–15 second source window; stored 4 second windows remain supported.' : 'H3 requires a 4 or 5 second source window.');
     if (!input.prompt.trim() || input.prompt.length > 20000) throw new Error('Invalid H3 prompt.');
     const direct = 'referencePaths' in input;
     if (direct && ('productPath' in input || 'openingPath' in input || 'endingPath' in input))

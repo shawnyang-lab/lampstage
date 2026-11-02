@@ -1,3 +1,4 @@
+import type { StoredVideoDuration } from "./duration";
 import type { CandidateTiming } from "./candidate-quality";
 import type { SingleCall } from "../video-calls/contract";
 import type { DirectBinding } from "./direct/contracts";
@@ -21,7 +22,7 @@ export interface VideoReferenceImage {
 export interface VideoSegment {
   index: number;
   start: number;
-  duration: 4 | 5 | 6 | 8;
+  duration: StoredVideoDuration;
   trimStart: number;
   /** Six-reference semantic window, independent of the upstream requested duration. */
   sourceWindowDuration?: number;

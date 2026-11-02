@@ -1,3 +1,4 @@
+import { isStoredVideoDuration } from "../duration";
 import { createHash } from "node:crypto";
 import type { RunningHubV2Application } from "../backends/runninghub-v2-protocol";
 import type { DirectOutputPolicy } from "./output-contract";
@@ -50,18 +51,21 @@ export function matchingPublishedSchema(value: unknown): boolean {
   if (find("252", "aspect_ratio").fieldType !== "LIST" || !Array.isArray(aspect) || aspect[0] !== "COMBO" || !Array.isArray(record(aspect[1])?.options) || !(record(aspect[1])!.options as unknown[]).includes(DIRECT_ASPECT_RATIO)) return false;
   const mode = fieldData(find("376", "index"));
   if (find("376", "index").fieldType !== "SWITCH" || !Array.isArray(mode) || !mode.some(v => record(v)?.index === 1)) return false;
-  for (const [id, name, minimum, maximum] of [["381", "value", 1, 31], ["259", "value", 4, 8], ["252", "megapixels", 0.5, 0.5], ["283", "value", 1.5, 1.5]] as const) {
+  for (const [id, name, minimum, maximum] of [["381", "value", 1, 31], ["259", "value", 5, 15], ["252", "megapixels", 0.5, 0.5], ["283", "value", 1.5, 1.5]] as const) {
     const data = fieldData(find(id, name)), range = Array.isArray(data) ? record(data[1]) : undefined;
     const type = id === "381" ? "INT" : "FLOAT";
     if (find(id, name).fieldType !== type || !Array.isArray(data) || data[0] !== type || !range ||
       typeof range.min !== "number" || typeof range.max !== "number" || !Number.isFinite(range.min) || !Number.isFinite(range.max) || range.min > minimum || range.max < maximum) return false;
+    // 连续整数秒要求步长能够表示每一秒；不能只验证两个端点。
+    if (id === "259" && (typeof range.step !== "number" || !Number.isFinite(range.step) || range.step <= 0 ||
+      !Number.isSafeInteger(1 / range.step) || 1 / range.step < 1 || !Number.isInteger(range.min / range.step))) return false;
   }
   return true;
 }
 
 export function directValues(input: { references: string[]; video: string; prompt: string; sourceSeconds: number; duration: number }) {
   if (input.references.length < 1 || input.references.length > 6 || input.references.some(v => !v) || !input.video ||
-    !input.prompt.trim() || !Number.isSafeInteger(input.sourceSeconds) || input.sourceSeconds < 1 || input.sourceSeconds > 31 || ![4, 5, 6, 8].includes(input.duration)) throw new Error("direct_input_invalid");
+    !input.prompt.trim() || !Number.isSafeInteger(input.sourceSeconds) || input.sourceSeconds < 1 || input.sourceSeconds > 31 || !isStoredVideoDuration(input.duration)) throw new Error("direct_input_invalid");
   return { ...Object.fromEntries(imageNodes.map((_, i) => [`image${i + 1}`, input.references[i] ?? "None"])),
     video: input.video, prompt: input.prompt, sourceSeconds: String(input.sourceSeconds), megapixels: "0.5", aspectRatio: DIRECT_ASPECT_RATIO,
     durationMode: "1", durationSeconds: String(input.duration), upscale: "1.5" };

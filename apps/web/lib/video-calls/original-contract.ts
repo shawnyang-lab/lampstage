@@ -1,3 +1,4 @@
+import { isVideoDuration, type VideoDuration } from "../video/duration";
 import { sha256, VideoCallError, type FrozenAsset, type ReferenceSingleCall } from "./contract";
 
 export interface ReviewBinding {
@@ -13,7 +14,7 @@ export interface OriginalCallInput {
   mode: "original_images";
   reference_assets: { asset_id: string; role?: string; label?: string }[];
   prompt: string;
-  duration: 5 | 6 | 8;
+  duration: VideoDuration;
   request_id?: string;
   max_credits?: number;
   review_binding?: ReviewBinding;
@@ -35,7 +36,7 @@ export function parseOriginalCallInput(value: unknown, preview = false): Origina
   if ("delivery_policy" in value && value.delivery_policy !== "bounded_retry@1") return fail("invalid_delivery_policy");
   if (value.input_contract !== "video-call-input@2" || value.mode !== "original_images") return fail();
   if (typeof value.prompt !== "string" || !value.prompt.trim() || value.prompt.length > 10000 || /[\u0000-\u0009\u000b-\u001f\u007f]/.test(value.prompt)) return fail("invalid_prompt");
-  if (![5, 6, 8].includes(value.duration as number)) return fail("invalid_duration");
+  if (!isVideoDuration(value.duration)) return fail("invalid_duration");
   if (!Array.isArray(value.reference_assets) || value.reference_assets.length !== 3) return fail("invalid_references");
   const refs = [...value.reference_assets].map(r => {
     if (!record(r) || Object.keys(r).some(k => !["asset_id", "role", "label"].includes(k)) || !id(r.asset_id)) return fail("invalid_reference");
@@ -43,7 +44,7 @@ export function parseOriginalCallInput(value: unknown, preview = false): Origina
     return { asset_id: r.asset_id, ...(r.role !== undefined ? { role: r.role as string } : {}), ...(r.label !== undefined ? { label: r.label as string } : {}) };
   });
   if (new Set(refs.map(r => r.asset_id)).size !== 3) return fail("duplicate_references");
-  const base = { input_contract: "video-call-input@2" as const, mode: "original_images" as const, reference_assets: refs, prompt: value.prompt, duration: value.duration as 5 | 6 | 8 };
+  const base = { input_contract: "video-call-input@2" as const, mode: "original_images" as const, reference_assets: refs, prompt: value.prompt, duration: value.duration };
   if (preview) return { ...base, ...(value.delivery_policy === "bounded_retry@1" ? { delivery_policy: value.delivery_policy } : {}) };
   if (typeof value.request_id !== "string" || !/^[A-Za-z0-9._:-]{1,128}$/.test(value.request_id)) return fail("invalid_request_id");
   if (!Number.isSafeInteger(value.max_credits) || (value.max_credits as number) < 0 || (value.max_credits as number) > 1000000) return fail("invalid_max_credits");

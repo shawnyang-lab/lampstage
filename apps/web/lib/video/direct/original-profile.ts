@@ -1,3 +1,4 @@
+import { isVideoDuration, VIDEO_DURATIONS } from "../duration";
 import { createHash } from "node:crypto";
 import type { RunningHubV2Application } from "../backends/runninghub-v2-protocol";
 
@@ -50,7 +51,7 @@ export function originalValues(input: { references: string[]; prompt: string; du
     [...input.references].some(ref => typeof ref !== "string" || !ref.trim() || ref.trim() === "None" ||
       ref.length > 500 || /[\r\n]/.test(ref)) || new Set(input.references).size !== 3 ||
     typeof input.prompt !== "string" || !input.prompt.trim() || input.prompt.length > 10_000 ||
-    ![5, 6, 8].includes(input.duration) || !validDimensions(input.width, input.height)) {
+    !isVideoDuration(input.duration) || !validDimensions(input.width, input.height)) {
     throw new Error("original_input_invalid");
   }
   return Object.freeze({ image1: input.references[0], image2: input.references[1], image3: input.references[2],
@@ -116,7 +117,7 @@ export function matchingOriginalPublishedSchema(value: unknown): boolean {
   const options = Array.isArray(data) && Array.isArray(data[0]) ? data[0]
     : Array.isArray(data) && data[0] === "COMBO" ? record(data[1])?.options : undefined;
   if (aspect.fieldType !== "LIST" || !Array.isArray(options) || !options.includes(ORIGINAL_ASPECT_RATIO)) return false;
-  return supportsNumbers(find("6", "duration_seconds")!, "FLOAT", [5, 6, 8]) &&
+  return supportsNumbers(find("6", "duration_seconds")!, "FLOAT", VIDEO_DURATIONS) &&
     // Adjacent grid points prove the stride; the last point proves the upper bound.
     supportsNumbers(find("6", "height")!, "INT", [32, 64, 4096]) &&
     supportsNumbers(find("6", "width")!, "INT", [32, 64, 4096]);

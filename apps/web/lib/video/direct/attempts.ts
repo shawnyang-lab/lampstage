@@ -1,4 +1,4 @@
-import { inputDigest, parseCallInput } from "../../video-calls/contract";
+import { inputDigest, parseStoredCallInput } from "../../video-calls/contract";
 import { originalInputDigest } from "../../video-calls/original-contract";
 import type { VideoTerminalFailure } from "../backends/contracts";
 import type { VideoJobData } from "../types";
@@ -24,7 +24,7 @@ export function directAttemptIndex(value: unknown, jobId: string): number | null
   const data = value as unknown as VideoJobData, call = data.singleCall, h = data.directAttempts;
   if (call?.input.delivery_policy !== "bounded_retry@1") return h === undefined ? 0 : null;
   try {
-    if ((call.version === 2 ? originalInputDigest(call.input, call.references) : inputDigest(parseCallInput(call.input))) !== call.input_digest) return null;
+    if ((call.version === 2 ? originalInputDigest(call.input, call.references) : inputDigest(parseStoredCallInput(call.input))) !== call.input_digest) return null;
     if (h === undefined) return data.directBinding && data.directBinding.attemptId !== `${jobId}:0:0` ? null : 0;
     if (!record(h) || Object.keys(h).sort().join(",") !== "current,failures,nextAttemptAt,version" || h.version !== 1 ||
       !Number.isSafeInteger(h.current) || h.current < 1 || h.current >= DIRECT_MAX_ATTEMPTS ||

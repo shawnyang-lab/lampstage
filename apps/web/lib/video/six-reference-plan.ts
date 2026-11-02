@@ -1,3 +1,4 @@
+import { isVideoDuration, VIDEO_DURATIONS } from "./duration";
 import { validateReferenceBinding, CharacterBindingError } from "../characters/bindings";
 import { createHash } from "node:crypto";
 import type { VideoJobData, VideoReferenceImage, VideoReferenceRole, VideoSegment } from "./types";
@@ -7,7 +8,7 @@ export const SIX_REFERENCE_DIRECTION_VERSION = "target-appearance-v2";
 
 export const SIX_REFERENCE_CAPABILITY = {
   reference_image_min: 1, reference_image_max: 6, semantic_segment_plan_required: true,
-  segment_durations: [4, 5, 6, 8], generated_endpoint_frames: false,
+  segment_durations: VIDEO_DURATIONS, generated_endpoint_frames: false,
   reference_roles: ["product", "character", "scene", "product_detail", "start_state", "end_state"],
   start_state: { required: true, picture: 1, unique: true, meaning: "complete_scene_at_action_start", dependency: "accepted_previous_tail_replaces_slot_1" },
   candidate_timing_check: "actual_media_and_30fps_delivery",
@@ -48,8 +49,8 @@ export function parseSixReferencePlan(body: Record<string, unknown>): VideoJobDa
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return fail("动作分段格式无效。");
     const { start, source_duration: sourceDuration, duration, start_from_segment: dependency } = raw;
     if (typeof start !== "number" || !Number.isFinite(start) || start < 0 || typeof sourceDuration !== "number" || !Number.isFinite(sourceDuration) ||
-      sourceDuration <= 0 || start + sourceDuration > 30.12 || !(SIX_REFERENCE_CAPABILITY.segment_durations as readonly unknown[]).includes(duration) ||
-      sourceDuration / duration < 1 / 1.15 || sourceDuration / duration > 1.15) return fail("分段需提供有效起点、完整原片动作时长和 4/5/6/8 秒生成时长；变速不得超过 15%。");
+      sourceDuration <= 0 || start + sourceDuration > 30.12 || !isVideoDuration(duration) ||
+      sourceDuration / duration < 1 / 1.15 || sourceDuration / duration > 1.15) return fail("分段需提供有效起点、完整原片动作时长和 5–15 秒整数生成时长；变速不得超过 15%。");
     const selected = raw.reference_assets === undefined ? structuredClone(refs) : parseSixReferences(raw.reference_assets);
     assertSixStartStateReferences(selected);
     if (dependency !== undefined && (!Number.isInteger(dependency) || dependency < 0 || dependency >= index))

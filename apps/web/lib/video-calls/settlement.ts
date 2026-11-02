@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import type { Prisma, VideoCallSettlement, VideoJob } from "@prisma/client";
 import { refundVideoCallCredits, videoCallLedgerId } from "../credits";
 import { videoData } from "../video/types";
-import { callIdentity, inputDigest, parseCallInput, type SingleCall } from "./contract";
+import { callIdentity, inputDigest, parseStoredCallInput, type SingleCall } from "./contract";
 import { originalInputDigest } from "./original-contract";
 import { FORMAL_ORIGINAL_BACKEND } from "../video/execution-policy";
 
@@ -31,7 +31,7 @@ export function verifiedSingleCall(job: Pick<VideoJob, "id" | "user_id" | "data"
     return call;
   }
   if (data.backendId === FORMAL_ORIGINAL_BACKEND || (job.source_mode !== undefined && (job.source_mode !== "reference_video" || !job.source_asset_id))) return conflict();
-  const input = parseCallInput(call.input);
+  const input = parseStoredCallInput(call.input);
   if (callIdentity(job.user_id, call.request_id) !== job.id || input.request_id !== call.request_id ||
     input.max_credits !== call.max_credits || inputDigest(input) !== call.input_digest ||
     !integer(call.quote_credits) || !integer(call.max_credits) || call.quote_credits > call.max_credits ||

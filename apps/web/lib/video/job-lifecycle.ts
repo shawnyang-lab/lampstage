@@ -1,3 +1,4 @@
+import { isStoredVideoDuration } from "./duration";
 import { publicJobText } from "../public-vocabulary";
 import { hasSingleCallMarker, publicSingleCallText } from "../video-calls/public-status";
 import { VIDEO_TERMINAL_STATUSES, videoActivityBucket, type VideoActivityBucket } from "./capacity-policy";
@@ -50,7 +51,7 @@ function initialData(value: unknown): boolean {
   return value.segments.every((s, index) => {
     if (!record(s) || !only(s, ["index", "start", "duration", "trimStart", "sourceWindowDuration", "attempt", "instructions", "beforeState", "afterState", "referenceImages", "startFromSegment"]) ||
       s.index !== index || typeof s.start !== "number" || !Number.isFinite(s.start) || s.start < 0 || Math.abs(s.start - end) > 0.001 ||
-      typeof s.duration !== "number" || ![4, 5, 6, 8].includes(s.duration) || s.trimStart !== 0 || s.attempt !== 0 ||
+      typeof s.duration !== "number" || !isStoredVideoDuration(s.duration) || s.trimStart !== 0 || s.attempt !== 0 ||
       typeof s.sourceWindowDuration !== "number" || !Number.isFinite(s.sourceWindowDuration) || s.sourceWindowDuration <= 0 ||
       s.start + s.sourceWindowDuration > 30.12 || s.sourceWindowDuration / s.duration < 1 / 1.15 || s.sourceWindowDuration / s.duration > 1.15 ||
       !label(s.instructions, 1600) || !label(s.beforeState, 400) || !label(s.afterState, 400) || !initialReferences(s.referenceImages)) return false;

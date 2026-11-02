@@ -1,3 +1,4 @@
+import { VIDEO_DURATIONS } from "@/lib/video/duration";
 import { legacyExecutionAllowed } from "@/lib/video/execution-policy";
 import { singleCallRouteUnavailable } from "@/lib/video/direct/route";
 import { SIX_REFERENCE_CAPABILITY } from "@/lib/video/six-reference-plan";
@@ -71,7 +72,11 @@ export function GET() {
         ...(process.env.VIDEO_DIRECT_BOUNDED_RETRY_ENABLED === "true" ? { delivery_policies: [{ id: "bounded_retry@1", max_provider_attempts: 3, backoff_seconds: [30, 120] }] } : {}),
         capacity: { active_limit: VIDEO_ACTIVE_LIMIT, shared_with_video_jobs: true, draft_limit_independent: true, execution_concurrency_independent: true },
         description: "One model call from a locally prepared motion clip and ordered references; local analysis and editing remain in the client. Check authenticated preview for current readiness and price.",
-        limits: { durations_seconds: [4, 5, 6, 8], min_reference_images: 1, max_reference_images: 6, output_aspect_ratio: "9:16", output_resolution: "720P" },
+        limits: { durations_seconds: VIDEO_DURATIONS, min_reference_images: 1, max_reference_images: 6, output_aspect_ratio: "9:16", output_resolution: "720P" },
+        modes: {
+          reference_video: { omitted_request_fields: ["input_contract", "mode"], durations_seconds: VIDEO_DURATIONS, min_reference_images: 1, max_reference_images: 6 },
+          original_images: { input_contract: "video-call-input@2", durations_seconds: VIDEO_DURATIONS, min_reference_images: 3, max_reference_images: 3, review_binding_required: true },
+        },
         billing: { authority: "authenticated_account", internal_test_quoted_credits: 0, internal_test_charged_credits: 0, supplier_cost_status: "unknown", standard_price_requires_configuration: true },
         recovery: { request_id_lookup: true, reconcile_existing_receipt: true, unknown_submission_resubmit: false },
         endpoint_constraints: { reference_images: "soft_guidance", hard_first_last_frame_lock: false },

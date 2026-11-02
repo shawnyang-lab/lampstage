@@ -1,3 +1,4 @@
+import { isStoredVideoDuration } from "../video/duration";
 import { FORMAL_SINGLE_CALL_BACKEND, FORMAL_ORIGINAL_BACKEND } from "../video/execution-policy";
 import { originalInputDigest, type OriginalSingleCall } from "./original-contract";
 
@@ -26,7 +27,7 @@ export function hasPublicSingleCallShape(value: unknown): boolean {
     typeof value.input_digest !== "string" || !/^[a-f0-9]{64}$/.test(value.input_digest) || !record(value.input) ||
     !record(value.billing) || !record(value.motion) || !Array.isArray(value.references)) return false;
   const input = value.input, billing = value.billing, motion = value.motion;
-  return assetId(input.motion_asset_id) && text(input.prompt) && [4, 5, 6, 8].includes(input.duration as number) &&
+  return assetId(input.motion_asset_id) && text(input.prompt) && isStoredVideoDuration(input.duration) &&
     Array.isArray(input.reference_assets) && input.reference_assets.length >= 1 && input.reference_assets.length <= 6 &&
     input.reference_assets.every(ref => record(ref) && assetId(ref.asset_id)) &&
     assetId(motion.asset_id) && text(motion.key) && typeof motion.sha256 === "string" && /^[a-f0-9]{64}$/.test(motion.sha256) &&

@@ -1,3 +1,4 @@
+import { isVideoDuration } from "../video/duration";
 import type { Prisma, PrismaClient, VideoJob } from "@prisma/client";
 import { prisma } from "../db";
 import { consumeVideoCallCredits, lockVideoCallKey, type CreditAttribution } from "../credits";
@@ -76,6 +77,7 @@ export async function callAvailability(creditsUnlimited = false, original = fals
   return { available: reasons.length === 0, reasons, quote: credits === null ? null : { credits, unit: "platform_credits" as const } };
 }
 export async function previewVideoCall(userId: string, input: AnyCallInput) {
+  if (!isVideoDuration(input.duration)) throw new VideoCallError("invalid_duration");
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { credits_unlimited: true } });
   if (!user) throw new VideoCallError("not_found", 404);
   const availability = await callAvailability(user.credits_unlimited, isOriginalInput(input));
@@ -120,6 +122,7 @@ export async function acceptVideoCall(tx: Prisma.TransactionClient, userId: stri
   const users = await tx.$queryRaw<{ credits_unlimited: boolean }[]>`SELECT "credits_unlimited" FROM "User" WHERE id = ${userId} FOR UPDATE`;
   const existing = await tx.videoJob.findFirst({ where: { id, user_id: userId } });
   if (existing) return { job: matchExistingCall(existing, call.input_digest, call.version), reused: true };
+  if (!isVideoDuration(call.input.duration)) throw new VideoCallError("invalid_duration");
   if (call.input?.delivery_policy && !deliveryPolicyAvailable()) throw new VideoCallError("delivery_policy_unavailable", 503);
   const backendId = call.version === 2 ? configuredOriginalCallRoute() : configuredSingleCallRoute();
   if (call.input?.delivery_policy && backendId !== DIRECT_SINGLE_CALL_ROUTE && backendId !== ORIGINAL_SINGLE_CALL_ROUTE) throw new VideoCallError("delivery_policy_unavailable", 503);
@@ -152,6 +155,7 @@ export async function acceptVideoCall(tx: Prisma.TransactionClient, userId: stri
   return { job, reused: false };
 }
 export async function createVideoCall(userId: string, input: AnyCallInput, attribution: CreditAttribution = {}) {
+  if (!isVideoDuration(input.duration)) throw new VideoCallError("invalid_duration");
   const id = callIdentity(userId, input.request_id!);
   const existing = await prisma.videoJob.findFirst({ where: { id, user_id: userId } });
   if (existing) {

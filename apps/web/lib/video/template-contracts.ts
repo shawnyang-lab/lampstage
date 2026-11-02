@@ -1,3 +1,4 @@
+import type { StoredVideoDuration } from "./duration";
 import type { CharacterBindingDisplay, CharacterReference } from "../characters/contracts";
 import type { CallOutput } from "../video-calls/public-projection";
 /** Public, server-neutral contracts for private video templates and delivery. */
@@ -32,7 +33,7 @@ export type VideoTemplateCreatePayload = {
   segment_plan: {
     start: number;
     source_duration: number;
-    duration: 4 | 5 | 6 | 8;
+    duration: StoredVideoDuration;
     instructions: string;
     before_state: string;
     after_state: string;

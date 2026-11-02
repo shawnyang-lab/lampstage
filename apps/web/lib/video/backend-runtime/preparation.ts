@@ -1,3 +1,4 @@
+import { isStoredVideoDuration } from "../duration";
 import { digest } from "../../agent/policy";
 import { preparedReferencesReady } from "../reference-inputs";
 import { segmentTimeline } from "../media";
@@ -34,7 +35,7 @@ export function validatePreparedJob(job: PreparedJobView, p: VideoPreparation, r
   const ownKey = (v: unknown) => typeof v === "string" && v.startsWith(`videos/${job.id}/`) && !/[?%\\]/.test(v)
     && v.split("/").every(part => part && part !== "." && part !== "..");
   for (const s of segments) {
-    if (!Number.isSafeInteger(s.index) || Number(s.index) < 0 || seen.has(Number(s.index)) || ![4, 5, 6, 8].includes(Number(s.duration))
+    if (!Number.isSafeInteger(s.index) || Number(s.index) < 0 || seen.has(Number(s.index)) || !isStoredVideoDuration(s.duration)
       || !Number.isFinite(s.start) || Number(s.start) < 0 || !Number.isFinite(s.trimStart) || Number(s.trimStart) < 0 || !ownKey(s.clipKey)) return false;
     seen.add(Number(s.index));
     if (p.mode === "legacy_frames" && (!ownKey(s.openingKey) || !ownKey(s.endingKey))) return false;

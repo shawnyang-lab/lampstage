@@ -1,3 +1,4 @@
+import { isVideoDuration, isStoredVideoDuration, type StoredVideoDuration } from "../video/duration";
 import { createHash } from "node:crypto";
 import { parseOriginalCallInput, type OriginalCallInput, type OriginalSingleCall } from "./original-contract";
 
@@ -9,7 +10,7 @@ export interface CallInput {
   motion_asset_id: string;
   reference_assets: { asset_id: string; role?: string; label?: string }[];
   prompt: string;
-  duration: 4 | 5 | 6 | 8;
+  duration: StoredVideoDuration;
   max_credits?: number;
   delivery_policy?: "bounded_retry@1";
 }
@@ -44,6 +45,13 @@ export function isSingleCallJob(data: unknown): data is { singleCall: SingleCall
   return !!data && typeof data === "object" && "singleCall" in data;
 }
 export function parseCallInput(value: unknown, preview = false): CallInput {
+  return parseReferenceInput(value, preview, false);
+}
+/** 仅用于已持久化任务身份核验；不供预览或创建入口使用。 */
+export function parseStoredCallInput(value: unknown): CallInput {
+  return parseReferenceInput(value, false, true);
+}
+function parseReferenceInput(value: unknown, preview: boolean, stored: boolean): CallInput {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new VideoCallError("invalid_input");
   const b = value as Record<string, unknown>;
   const allowed = new Set(["motion_asset_id", "reference_assets", "prompt", "duration", ...(preview ? [] : ["request_id", "max_credits"]), "delivery_policy"]);
@@ -51,7 +59,7 @@ export function parseCallInput(value: unknown, preview = false): CallInput {
   if ("delivery_policy" in b && b.delivery_policy !== "bounded_retry@1") throw new VideoCallError("invalid_delivery_policy");
   if (typeof b.motion_asset_id !== "string" || !safeId.test(b.motion_asset_id)) throw new VideoCallError("invalid_motion_asset_id");
   if (typeof b.prompt !== "string" || !b.prompt.trim() || b.prompt.length > 12000 || /[\u0000-\u0009\u000b-\u001f\u007f]/.test(b.prompt)) throw new VideoCallError("invalid_prompt");
-  if (![4, 5, 6, 8].includes(b.duration as number)) throw new VideoCallError("invalid_duration");
+  if (!(stored ? isStoredVideoDuration(b.duration) : isVideoDuration(b.duration))) throw new VideoCallError("invalid_duration");
   if (!Array.isArray(b.reference_assets) || b.reference_assets.length < 1 || b.reference_assets.length > 6) throw new VideoCallError("invalid_references");
   const refs = b.reference_assets.map((v: unknown) => {
     if (!v || typeof v !== "object" || Array.isArray(v)) throw new VideoCallError("invalid_reference");

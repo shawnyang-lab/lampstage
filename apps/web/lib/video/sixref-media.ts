@@ -1,3 +1,4 @@
+import { isStoredVideoDuration } from "./duration";
 import { spawn } from "node:child_process";
 import { stat, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -56,7 +57,7 @@ async function run(executable: string, args: string[], signal?: AbortSignal): Pr
 function sourceWindow(segment: VideoSegment): number {
   const window = segment.sourceWindowDuration;
   if (!Number.isFinite(window) || !window || window <= 0 || !Number.isFinite(segment.start) || segment.start < 0 ||
-      ![4, 5, 6, 8].includes(segment.duration)) {
+      !isStoredVideoDuration(segment.duration)) {
     throw new VideoPipelineError("六参考片段缺少有效的源动作窗口。");
   }
   return window;
