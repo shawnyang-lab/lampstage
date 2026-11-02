@@ -6,6 +6,8 @@
 
 **生产 = 腾讯云香港单台服务器，docker compose（`db` / `web` / `worker` / `edge`=Caddy），配置在 `infra/tencent/`。不是 Vercel。**
 
+> **2026-11-02 输出验收（当前有效生产）**：web/worker为`20261102-output-acceptance-01`，同digest `sha256:b49c1883…`，源码`24ff8da`。目标时长±1秒含边界，合理竖屏不限定精确比例/尺寸；保留完整解码与资源校验，横屏/方形拒收。无迁移，无8次重试；回滚到20261101-admin-operations-v2。以下旧发布标注保留为历史原文，当前生产以本条及[发布记录](docs/deployment/2026-11-02-output-acceptance-release.md)为准。
+
 > **2026-10-30 管理员软删除与短动作补丁（当前生产）**：web/worker 已切换到 `20261030-admin-short-motion-01`，镜像 `lampstage-formal-release:admin-short-motion-20261030-01`（`sha256:da6a4580…`），迁移 `20261029120000_admin_account_management` 已应用。健康 200、web/worker 同镜像且 RestartCount=0；未创建任务、未扣款、未调用供应商生成。详见 [发布记录](docs/deployment/2026-10-30-admin-short-motion-release.md)。
 
 > **2026-10-28 17:50 有限重试发布（当前生产）**：web/worker 已切换到 `20261028-video-bounded-retry-01`，正式定义 `/srv/lampstage/releases/20261028-video-bounded-retry-01/compose.yml`，镜像 `lampstage-formal-release:video-bounded-retry-20261028-01`（`sha256:fe65ac1c…`），释放收据 `release.json` 状态 `deployed-awaiting-workbuddy-acceptance`。可选 `delivery_policy: "bounded_retry@1"`（最多三次、退避 30/120 秒）；开关 `VIDEO_DIRECT_BOUNDED_RETRY_ENABLED=true`，原任务自动恢复保留。健康 200、两模式认证只读就绪、公开 capabilities 已暴露该策略、图片竖屏能力保留；历史 `req-20261028-val02` 仍 failed/rev5、`vc_15b38ae0…` 仍 completed/rev167。本轮无付费生成。详见 [上线与宿主验收](docs/deployment/2026-10-28-video-bounded-retry-acceptance.md)。**已产生策略记录后不要回退到旧代码**，改为关闭新生成后人工核查。
