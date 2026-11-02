@@ -4,11 +4,11 @@
 
 当前方向与清理判据统一见 [PROJECT_GUARDRAILS.md](../../PROJECT_GUARDRAILS.md)。现行四对话框身份与路径归属见 [THREAD-COORDINATION.md](../THREAD-COORDINATION.md)；下方 10 月 29 日职责说明保留历史背景，名称及数量以现行四对话框规则为准。用户本轮已授权两个后台功能发布后由统筹判断提交或移除未提交改动；明确判定并有可恢复证据的清理可继续执行，无需重复向用户确认。不明归属和无法判断的产品取舍仍须先解决。
 
-## 当前职责
+## 职责说明（当前ID/角色以全局表为准）
 
 - **Lampstage｜项目统筹与验收**（thread `01a18812-e080-7762-af86-076dbd40a3ff`）负责需求裁决、范围优先级、验收、生产风险、发布批准和最终报告。没有归属结论时，不批量改动或清理工作区。
 - **Lampstage｜工作区清理与代码执行**（当前执行线程，由上方统筹对话派发）负责工作区盘点、归档、路径归属审计、最小代码修复、离线验证和可审查清理方案。执行对话不部署专家包，不创建真实视频任务，不重试、不扣款、不调用供应商生成。
-- **Lampstage｜专家执行与证据**（thread `01a18862-a7ac-7e32-adf3-687a587a8dc8`）只处理 `workbuddy-expert/`：接收专家材料、分析步骤、执行专家包构建/验证、保存证据并回报统筹；不决定网站发布，不修改 `apps/web`、Prisma、`infra/tencent` 或生产数据。
+- **Lampstage｜专家执行与证据**（thread `01a197b0-feb2-7241-9f5c-df8669ba630e`）只处理 `workbuddy-expert/`：接收专家材料、分析步骤、执行专家包构建/验证、保存证据并回报统筹；不决定网站发布，不修改 `apps/web`、Prisma、`infra/tencent` 或生产数据。
 - **WorkBuddy**只负责专家包、专家宿主和 WorkBuddy expert 的部署与宿主验收，不负责 Lampstage 网站、API、worker 或数据库发布。
 - **Desktop Harness** 属于同事 Y 的独立范围，不是 Lampstage 网站或专家建设的前置条件。Lampstage 只保留必要的兼容接口；只有同事 Y 提出明确、可审查的接口协助请求时，才由统筹决定是否派发短期协助任务。
 - Lampstage 网站、API、worker 和数据库迁移由维护负责人按发布流程处理；发布必须使用可追溯 commit 或构建产物。

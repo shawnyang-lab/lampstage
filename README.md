@@ -1,3 +1,5 @@
+> **当前入口（2026-11-02）**：[产品定义](PROJECT_CARD.md) · [当前状态](docs/STATUS.md) · [交接](HANDOFF.md) · [SPEC](tasks/README.md)。生产为腾讯云香港 Compose；正式平台/专家不依赖受限 Hypit。以下旧日期的Supabase/Vercel、版本、暂停和制作通道仅供历史追溯，不能用来判断现状或自动恢复任务。本地启动/实际测试见[维护协议](docs/maintenance/CONTEXT_MAINTENANCE.md)。
+
 # Lampstage · WorkBuddy Expert API 平台
 
 > Connect WorkBuddy to reusable image, video and commerce workflows.
@@ -7,7 +9,7 @@
 
 从[项目文档索引](项目文档索引.md)开始：按用途查看产品现状、开发交接、专家安装、视频复刻与费用记录；全部已盘点文件见[分类文档清单](docs/README.md)。
 
-- [给接手开发人员的说明](output/handoff/发给接手开发人员的说明-2026-10-20.md)：桌面项目仍是开发交接资料，完整真实联调和产品安装包未完成。
+- [新设备恢复与接管步骤](docs/RECOVERY.md)：当前迁移入口；旧桌面交接原文已随原始备份保留。
 - [专家版本与安装导航](workbuddy-expert/releases/README.md)：区分 Creative 0.11.4 候选与本地视频试用 0.1.7，不混用版本和验收结果。
 - [视频复刻专题](docs/workbuddy-video-replication/README.md)：本次粉花童装单段仍拒收，R18 已结束并暂停；不能把技术检查或生成 completed 当成内容通过。
 

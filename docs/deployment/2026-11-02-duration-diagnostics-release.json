@@ -1,0 +1,145 @@
+{
+  "release": "20261102-duration-diagnostics-01",
+  "commit": "142f7280aaf0ff7984d27c70727e327cdcf9a061",
+  "base_image": "sha256:b49c1883b6098de12cbce8a60d2162e379dadd0d32f5f09d9c9367a08e025dd1",
+  "files": [
+    {
+      "path": "apps/web/app/api/v1/capabilities/route.ts",
+      "sha256": "4ba5e4b06875348c0f9a65563cc6791aa06c29564840874bbf3900e6633be4a7"
+    },
+    {
+      "path": "apps/web/lib/mcp-tools.ts",
+      "sha256": "e1d97c72b1df17c5c564d622978f0067fe4190599faffd29c038cd01a4a66e50"
+    },
+    {
+      "path": "apps/web/lib/video-calls/contract.ts",
+      "sha256": "78a88a21faf1888bc08cd13b735ff7c22658240e55775cf5a5ac2d38c8279ceb"
+    },
+    {
+      "path": "apps/web/lib/video-calls/original-contract.ts",
+      "sha256": "108d1574befef802f107bb1058be1f80e06ea6e66ba0f95fa773a795dfed4ccc"
+    },
+    {
+      "path": "apps/web/lib/video-calls/public-status.ts",
+      "sha256": "ae60cf6631591a7db2179a41ec83899c2ef43895af3757e33165af04193fc1ae"
+    },
+    {
+      "path": "apps/web/lib/video-calls/service.ts",
+      "sha256": "cdd74ac1bd4898b2d70b0bf3d702d2d79d0115f67c25e46c90e2c40e4750e6af"
+    },
+    {
+      "path": "apps/web/lib/video-calls/settlement.ts",
+      "sha256": "7f2bc615f66843bd265064aa31c561f2cbfd921126f60401994486d2fa74cca7"
+    },
+    {
+      "path": "apps/web/lib/video/backend-runtime/preparation.ts",
+      "sha256": "9b913e536fbfb4e457bc1db243e3ab706eee6ef8acdd448fcdf464d816daae2b"
+    },
+    {
+      "path": "apps/web/lib/video/direct/attempts.ts",
+      "sha256": "4f79aa45894264ad263641ed685a50287c9b56778fdd09f5d0ad0f6191e1e9f8"
+    },
+    {
+      "path": "apps/web/lib/video/direct/original-profile.ts",
+      "sha256": "f571f5fd62139f16f27801efa66ae763af628a483b302fa3a84854c8bfb8ab51"
+    },
+    {
+      "path": "apps/web/lib/video/direct/production-profile.ts",
+      "sha256": "feff22a0fe8a1b3cd130b8a30768b122f6af4d252cc8d8df4e3948e2d995fbd3"
+    },
+    {
+      "path": "apps/web/lib/video/job-lifecycle.ts",
+      "sha256": "b3da7ee5153992642fc3012d1c82de328e4adad19b6e48308d1e363ab0985da4"
+    },
+    {
+      "path": "apps/web/lib/video/six-reference-plan.ts",
+      "sha256": "d957e3ea18fa15f2b2b5028df554381d1cd10ff1c6ee7c71c426d148cff32c2c"
+    },
+    {
+      "path": "apps/web/lib/video/template-contracts.ts",
+      "sha256": "1ee3cebc9cde3079af7aa58372b78afee938d88c70ef4540eacf45db82b6768c"
+    },
+    {
+      "path": "apps/web/lib/video/types.ts",
+      "sha256": "c90427a4badbf34dc2a2fa2324168e961df1e09006d4ec66d56e281299032909"
+    },
+    {
+      "path": "apps/web/lib/video/duration.ts",
+      "sha256": "12ff48a3f6e0cefe5f55e0a5b9744ebc06aa80a570ce43783dd5850ed7f0a72a"
+    },
+    {
+      "path": "apps/web/app/admin/video-operations/page.tsx",
+      "sha256": "1e114ba42820c6fc219d4e013343a383e613f803da9c5099acd1c02b8c9f5a37"
+    }
+  ],
+  "policy_sha256": "c55d89ff217c3db221099a759326cc52f04cb5f67ddeef828655acaaec7b805a",
+  "migrations": [],
+  "archive_sha256": "b818886ff2c791cc43d3051fcdeec9ac1d4f37a7555f5939699c34c391583a13",
+  "archive_roundtrip": true,
+  "status": "deployed-readonly-verified-awaiting-business-acceptance",
+  "api_version": "v1",
+  "image": "lampstage-formal-release:duration-diagnostics-20261102-01",
+  "image_digest": "sha256:48b9f4c6105d44726890571a0355a827f2bcdb5e202413036b97b4f917239911",
+  "started_at": "2026-11-02T08:18:03Z",
+  "initial_containers_started_at": "2026-11-02T08:18:08Z",
+  "completed_readonly_verification_at": "2026-11-02T08:22:11Z",
+  "instances": [
+    "20261102-duration-diagnostics-01-web-1",
+    "20261102-duration-diagnostics-01-worker-1"
+  ],
+  "rollback_release": "20261102-output-acceptance-01",
+  "rollback_image_digest": "sha256:b49c1883b6098de12cbce8a60d2162e379dadd0d32f5f09d9c9367a08e025dd1",
+  "health_http_status": 200,
+  "reference_and_original_workers_ready": true,
+  "new_tasks": 0,
+  "provider_generation_calls": 0,
+  "old_task_retries": 0,
+  "billing_writes": 0,
+  "new_migrations": [],
+  "backup_path": "/srv/lampstage/backups/lampstage-20261102-duration-diagnostics-080702.dump",
+  "backup_sha256": "fc09bda629d75b948b5766cf124f5d4ac6735f27e1b97328598062781bc523d2",
+  "backup_restore_verified": true,
+  "backup_restore_counts": {
+    "VideoJob": 108,
+    "User": 2,
+    "migrations": 21
+  },
+  "validation": {
+    "focused_tests_passed": 36,
+    "capabilities_tests_passed": 3,
+    "live_rule_checks_per_container": 49,
+    "runtime_hashes_verified_per_container": 17,
+    "formal_typecheck": true,
+    "changed_files_lint": true,
+    "capabilities_all_modes_5_to_15": true,
+    "production_browser_search_copy_mobile": true
+  },
+  "cutover_issue": {
+    "description": "initial script old compose pointer equalled new; previous instances remained running briefly; stopped explicitly and verified exited",
+    "evidence": "stop-previous.log",
+    "inflight_generation_jobs": 0,
+    "database_comparison_unchanged": true
+  },
+  "recovery": {
+    "tasks": [
+      "r1",
+      "r2",
+      "r3"
+    ],
+    "revisions": [
+      58,
+      92,
+      61
+    ],
+    "completed": true,
+    "deliverable_readback": true,
+    "source_and_output_local_hashes_verified": 6,
+    "billing": "unchanged:no_charge",
+    "provider_cost": "unknown"
+  },
+  "remaining_unreleased": [
+    "bounded_retry@2 same-account3 plus other-account5",
+    "administrator urgent in-app alert"
+  ],
+  "expert_deployment": "WorkBuddy; not performed"
+}

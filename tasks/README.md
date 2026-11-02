@@ -1,6 +1,22 @@
+# SPEC 导航：当前执行入口
+
+更新：2026-11-02。产品需求仍用[现有主 PRD](../docs/product/2026-10-21-lampstage-platform-prd.md)；任务事实只在 [STATUS](../docs/STATUS.md)，当前职责看[四对话框分工](../docs/THREAD-COORDINATION.md)。不另建第二份总 SPEC。
+
+| 当前主题 | 执行规格/技术资料 | 使用边界 |
+|---|---|---|
+| 后台发布与治理 | [11-01验收卡](2026-11-01-admin-release-governance-acceptance.md)、[发布runbook](../docs/deployment/release-runbook.md) | 发布状态以最新收据为准，原文的旧生产/旧阻塞是历史 |
+| 单次任务、恢复、输出/客户隔离 | [B02契约](2026-10-25-b02-contract-spec.md)、[S3](2026-10-21-video-direct-backend-spec.md)、[S6](2026-10-21-vendor-concealment-spec.md) | 输出±1/竖屏、连续5–15的最新决定覆盖相应旧项，旧4秒读兼容保留；当前专项卡由网站维护 |
+| 自有Skill/Pilot | [子模块SPEC](../video-production-director/docs/SPEC.md)、[架构](../video-production-director/docs/ARCHITECTURE.md)、[集成](../video-production-director/docs/INTEGRATION.md) | 46项离线证据与真实transport/宿主/Pilot分开；来源和费用边界不变 |
+| 同片复用与产品自主创作 | [CR10/11规格](2026-10-25-reuse-and-product-creation-spec.md) | 实现/实际提速/内容与转化分别验收 |
+| 上下文交接 | [维护协议](../docs/maintenance/CONTEXT_MAINTENANCE.md)、[根交接](../HANDOFF.md) | 统筹单写全局，开发者写自己的实施卡/报告 |
+
+## 历史规格映射（2026-10-26快照）
+
+以下保留 CR 与 S0–S6 技术索引；其中“当前/未部署/未实施/阻塞/负责人编号”均限于记录当日，不代表今天。下文以代码格式显示的历史报告路径已归档，仅为原路径查找键，并非当前仓库链接；先查仓库 Git 和 `.codex-tmp/workspace-governance-20261101/historical-uncertain-archive/manifest.json`，不把缺链接当能力不存在。
+
 # SPEC 导航：开发与验收怎么做
 
-更新：2026-10-26。先读[主 PRD](../docs/product/2026-10-21-lampstage-platform-prd.md)了解产品，再按本页定位执行规格。最新进度看[任务看板](../TASKS.md)顶部及[COORD11](reports/coordination-20261025/COORD11-original-pipeline-and-customer-integration.md)。
+更新：2026-10-26。先读[主 PRD](../docs/product/2026-10-21-lampstage-platform-prd.md)了解产品，再按本页定位执行规格。最新进度看[任务看板](../TASKS.md)顶部及COORD11（历史归档键：`reports/coordination-20261025/COORD11-original-pipeline-and-customer-integration.md`）。
 
 **PRD 说明要什么；SPEC 说明怎么做、改哪里、怎么验；实施卡明确这一批允许执行什么；报告记录实际做了什么。** 有规格或报告，不等于整份方案已经获准实施，也不等于已经上线。
 
@@ -8,18 +24,18 @@
 
 | 你要做的事 | 先读 | 用途与边界 |
 | --- | --- | --- |
-| 核对当前技能批次 | [A04原创实施卡](2026-10-25-round08-original-skill.md)、[D16收口](reports/coordination-20261025/D16-original-pipeline-review.md) | A04-v3本地完整链已接受；真实内容、宿主及客户适配另验 |
+| 核对当前技能批次 | [A04原创实施卡](2026-10-25-round08-original-skill.md)、D16收口（历史归档键：`reports/coordination-20261025/D16-original-pipeline-review.md`） | A04-v3本地完整链已接受；真实内容、宿主及客户适配另验 |
 | 核对当前构建输入批次 | [B07正式构建卡](2026-10-26-b07-linux-formal-build.md) | 阶段A新stage已限定接受，镜像安装和构建仍未执行 |
-| 核对本地修订与复用接受 | [COORD09](reports/coordination-20261025/COORD09-revision-and-integration-review.md)、[COORD10](reports/coordination-20261025/COORD10-original-stage-and-final-recovery.md) | D13/D14/D15问题逐项修补复验，最终两文件已写回S；不代表真实内容/身份通过 |
-| 核对第二轮代码交付 | [第二轮实施卡](2026-10-25-round02-implementation.md)、[统筹汇总](reports/coordination-20261025/COORD03-status-and-plan.md) | A02c/B02a代码已交，仍有收尾/补证；C02限定本地修补已接受 |
+| 核对本地修订与复用接受 | COORD09（历史归档键：`reports/coordination-20261025/COORD09-revision-and-integration-review.md`）、COORD10（历史归档键：`reports/coordination-20261025/COORD10-original-stage-and-final-recovery.md`） | D13/D14/D15问题逐项修补复验，最终两文件已写回S；不代表真实内容/身份通过 |
+| 核对第二轮代码交付 | [第二轮实施卡](2026-10-25-round02-implementation.md)、统筹汇总（历史归档键：`reports/coordination-20261025/COORD03-status-and-plan.md`） | A02c/B02a代码已交，仍有收尾/补证；C02限定本地修补已接受 |
 | 查此前页面修补与规格任务范围 | [第二轮原始派单](2026-10-25-round02-dispatch.md) | A02/B02规格、C02页面修补、D02交叉审查；后续增量按实施卡 |
 | 开发自有技能 | [A02 技能与专家规格](2026-10-25-a02-skill-spec.md) | 源片绑定、修改工程、严格交付、客户专家合流设计；实际范围以各后续卡和COORD接受记录为准 |
 | 同片复用与自主带货创作 | [CR10/CR11补充规格](2026-10-25-reuse-and-product-creation-spec.md) | 同片本地复用已限定接受，原创完整集成正实施；宿主观察、真实提速和生成质量另验 |
-| 开发视频后台 | [B02 接口与执行规格](2026-10-25-b02-contract-spec.md)、[COORD08](reports/coordination-20261025/COORD08-platform-and-builder-review.md) | 正式执行、单次/原创合同、账本及隔离平台夹具已有本地证据，生产和真实费用未验 |
-| 查看网站已接受修补 | [C02规格](2026-10-25-c02-account-spec.md)、[COORD07](reports/coordination-20261025/COORD07-A03-C06-acceptance.md)、[COORD08](reports/coordination-20261025/COORD08-platform-and-builder-review.md) | 账户会话、结果/费用关联及说明页的各批本地接受；未部署 |
+| 开发视频后台 | [B02 接口与执行规格](2026-10-25-b02-contract-spec.md)、COORD08（历史归档键：`reports/coordination-20261025/COORD08-platform-and-builder-review.md`） | 正式执行、单次/原创合同、账本及隔离平台夹具已有本地证据，生产和真实费用未验 |
+| 查看网站已接受修补 | [C02规格](2026-10-25-c02-account-spec.md)、COORD07（历史归档键：`reports/coordination-20261025/COORD07-A03-C06-acceptance.md`）、COORD08（历史归档键：`reports/coordination-20261025/COORD08-platform-and-builder-review.md`） | 账户会话、结果/费用关联及说明页的各批本地接受；未部署 |
 | 执行当前客户集成 | [A02d-1](2026-10-25-customer-adapter-integration.md)、[A02d-2](2026-10-25-customer-expert-assembly.md) | A02d-1已实际派原生customer_integration实施14工具/可信归属/平台离线联调；A02d-2仍待冻结和D17复验，不提前宣布宿主可用 |
-| 检查本轮结果 | [报告目录](reports/coordination-20261025) | A/B/C/D报告和验证证据；不能用报告自行扩大修改范围 |
-| 准备WorkBuddy现场核验 | [分阶段交接草稿](reports/coordination-20261025/WORKBUDDY-STAGED-CHECKLIST.md)、[现场清单](../docs/deployment/2026-10-25-direct-readonly-and-acceptance.md) | 最终候选值待填；区分安装/原生表单/只读/非付费写入/付费，用户手动交接，不据此操作生产 |
+| 检查本轮结果 | 报告目录（历史归档键：`reports/coordination-20261025`） | A/B/C/D报告和验证证据；不能用报告自行扩大修改范围 |
+| 准备WorkBuddy现场核验 | 分阶段交接草稿（历史归档键：`reports/coordination-20261025/WORKBUDDY-STAGED-CHECKLIST.md`）、[现场清单](../docs/deployment/2026-10-25-direct-readonly-and-acceptance.md) | 最终候选值待填；区分安装/原生表单/只读/非付费写入/付费，用户手动交接，不据此操作生产 |
 
 现有窗口分工见[责任表](2026-10-25-chat-responsibilities.md)。01统筹维护需求、范围和验收；02/03/04各自写业务源；05只读检查。同一文件只交一个窗口修改。
 
@@ -100,7 +116,7 @@ A02a/b/d、B02b/c/B03及C03的后续设计不是本轮执行许可。新验收�
 
 ## 7. PRD 旧章节怎么查
 
-主PRD路径及原CR编号保留；1.3按用户澄清修正CR10为同片快速复用，并新增CR11自主带货创作。整理前全文见[历史快照](../docs/product/2026-10-25-platform-prd-history.md)；历史执行记录中的旧章节号按下表理解。
+主PRD路径及原CR编号保留；1.3按用户澄清修正CR10为同片快速复用，并新增CR11自主带货创作。整理前全文见历史快照（归档键：`docs/product/2026-10-25-platform-prd-history.md`，按[恢复步骤](../docs/RECOVERY.md)取回）；历史执行记录中的旧章节号按下表理解。
 
 | 原PRD章节 | 当前阅读位置 |
 | --- | --- |

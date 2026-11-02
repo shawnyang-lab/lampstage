@@ -1,7 +1,7 @@
 # HANDOFF — Video Production Director
 
 - 版本：0.2.6-dev（P0/P1 offline engine）
-- 更新时间：2026-10-31（Asia/Shanghai）
+- 更新时间：2026-11-02（Asia/Shanghai）
 - 项目根目录：C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp\video-production-director
 - 当前状态：P0 生产决策与执行质量、P1 Hypit 风格生产系统的离线契约、本地引擎、可复用语义组件记录层、局部编辑计划层、WorkBuddy 离线包 manifest 验收、Lampstage 注入式 offline adapter 和单镜头 Pilot preflight 已实现并通过测试；Provider adapter 合同 harness、Mock 可恢复闭环和宿主 readiness 检查已补齐；P2 商业独立引擎的 clean-room、凭据和发行骨架已完成，正式 WorkBuddy 安装/连接器、真实 Provider transport、live Pilot 和商业验收仍待完成。
 
@@ -79,19 +79,21 @@ C:\Users\boss0\WorkBuddy\2026-10-28-21-49-40\validation-v4\REPORT-全过程执�
 
 因此，当前问题是实际生产质量和系统能力不足，不是没有跑过任务。
 
-### 3.3 当前真实失败模式
+### 3.3 历史真实失败观察（2026-10-28 至 2026-10-30）
 
 已观察到：
 
 - 模型无法稳定表现细粒度的逐臂穿衣动作；
 - 参考动作理解错误会被写进提示词并放大为生成错误；
-- 6 秒时长档位多次失败，4 秒窗口在部分情况下被上游拒绝；
-- 5 秒窗口可用但会造成分段和时间映射压力；
+- 当时记录为 6 秒时长档位多次失败，4 秒窗口在部分情况下被上游拒绝；其中六秒失败归因已被 2026-11-02 新证据取代，见下文更正；
+- 当时 5 秒窗口可用但造成分段和时间映射压力；这不是当前 Provider 时长能力上限；
 - 模型会遗漏中间动作、改变商品状态或提前完成动作；
 - H3 能复现大结构，但不能稳定保证商品和手部动作的精确关系；
 - 下载代理 fake-IP 和短时 token 过期会干扰执行判断；
 - 一次 dry-run 写入正式输出目录并覆盖了正式成片；
-- 当前系统缺少稳定的 Provider 能力矩阵和生成前 pilot gate。
+- 当时缺少稳定的 Provider 能力矩阵和生成前 pilot gate；本目录现已补齐离线 registry 和 gate，真实能力仍待运行时验收。
+
+2026-11-02 统筹证据更正：三片均为 6.583333 秒、有效竖屏，六秒失败来自旧输出校验 ±0.5 秒门槛；旧“最多 5.17 秒”判断撤回。输出 ±1 秒容差和有效竖屏校验已上线，三条原结果已恢复 `completed`。这是历史原结果恢复，不能算作本 Skill 的新 live Pilot 或真实 Provider transport 验收；这些旧视频也不再构成 Skill 离线验证阻塞。连续 5–15 秒与诊断 UI 的网站发布正在进行，取得发布收据前不记为上线。
 
 ### 3.4 本轮新目录实现
 
@@ -240,7 +242,7 @@ C:\Users\boss0\WorkBuddy\2026-10-28-21-49-40\validation-v4\REPORT-全过程执�
 
 当前版本应定义为：
 
-> 已完成 clean-room 项目边界、P0/P1 离线契约和本地执行骨架，已通过 21 项离线测试；真实 Provider 生成质量、正式 WorkBuddy 专家宿主和商业发行仍未验收。
+> 已完成 clean-room 项目边界、P0/P1 离线契约和本地执行骨架；2026-11-02 最近一次离线核验为 46 项测试通过。真实 Provider transport、live Pilot、正式 WorkBuddy 专家宿主和商业发行仍待验收。
 
 旧版 Skill 的测试结果不能直接作为新 Skill 的质量证明。旧 Hypit 研究结果只能作为公开工作流思想、失败经验和产品要求的输入，不能直接作为新实现的代码或运行依赖。
 
@@ -484,7 +486,7 @@ C:\Users\boss0\WorkBuddy\2026-10-28-21-49-40\validation-v4\REPORT-全过程执�
 
 ## 13. 下一轮执行计划
 
-可执行计划已保存至 `docs/superpowers/plans/2026-10-31-next-phase.md`。建议顺序是：语义组件记录 → 局部编辑/修复计划 → WorkBuddy 离线包验收 → 选择并搭建一个真实 Provider adapter → 获得明确授权后执行单镜头 Pilot。真实 Provider 和商业验收仍未开始。
+可执行计划见 `docs/superpowers/plans/2026-10-31-next-phase.md`。Task 1–4 的离线实现及 Task 5 preflight 已完成；下一步由当前专家对话进行宿主验收，真实 Provider transport、live Pilot 和商业验收仍待。离线测试、fake transport 和 preflight 不依赖两条旧六秒视频。
 
 ## 14. Task 1 执行记录（2026-10-31）
 
@@ -522,11 +524,13 @@ C:\Users\boss0\WorkBuddy\2026-10-28-21-49-40\validation-v4\REPORT-全过程执�
 本轮未读取、修改、复制或执行 Hypit 源码、Runtime、CLI、私有接口或凭据。
 
 
-## 对话框分工（2026-10-31）
+## 对话框导航（2026-11-02）
 
-四线程职责与文件边界见 [docs/THREAD-COORDINATION.md](docs/THREAD-COORDINATION.md)。主统筹线程负责裁决和验收；Skill 主研发只改 `video-production-director/`；专家线程只改 `workbuddy-expert/`；网站发布线程只改网站与发布治理范围。
+唯一全局角色表见 [根 docs/THREAD-COORDINATION.md](../docs/THREAD-COORDINATION.md)；本目录专属边界见 [docs/THREAD-COORDINATION.md](docs/THREAD-COORDINATION.md)。当前专家为“WorkBuddy 专家｜执行与证据（新对话）”，thread `01a197b0-feb2-7241-9f5c-df8669ba630e`；旧 `01a18862-a7ac-7e32-adf3-687a587a8dc8` 已不可用，不再作为执行入口。
 
 ## 工作区去留审计（2026-11-01）
+
+以下为 2026-11-01 审计时点记录，未跟踪状态和归档判断不代表当前 Git 状态。
 
 - 已完成只读内容审计，报告见 `docs/2026-11-01-workspace-disposition.md`；
 - 当前整个 `video-production-director/` 仍是未跟踪目录，建议作为独立 Skill 包整体保留；
@@ -534,4 +538,12 @@ C:\Users\boss0\WorkBuddy\2026-10-28-21-49-40\validation-v4\REPORT-全过程执�
 - 未发现偏离 reference adaptation、brief-to-video、variant、repair、continuation、组件复用、Provider 路由和可恢复交付方向的实现；
 - 现有 `.codex-tmp/workspace-snapshot-20261101` 只含未跟踪路径清单，不含本目录文件内容，清理前仍需完整归档或纳入版本控制；
 - 本轮未开发、删除、提交、部署或调用真实服务，未触碰 Hypit 源码或凭据。
+
+## 上下文治理记录（2026-11-02）
+
+- 仅更正本 HANDOFF 和目录协调文档的事实与导航，未修改实现或全局根文档；
+- 更新专家对话入口，根协调表为唯一全局角色表；保留历史观察并标注六秒失败新归因及已恢复状态；
+- 校验方式：审查两份文档 diff、链接和状态措辞；文档小改未重跑测试，最近实际离线验证仍为 46/46；
+- 连续 5–15 秒与诊断 UI 尚待网站发布收据；本 Skill 的真实 Provider transport、live Pilot 和商业验收仍待；
+- 未创建任务、未生成、未调用供应商、未产生费用，未读取 Hypit 源码或密钥。
 

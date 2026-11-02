@@ -1,0 +1,234 @@
+{
+  "schema": "lampstage-expert-recovery-acceptance-preparation@1",
+  "observed_at": "2026-11-02T15:44:56.404822+08:00",
+  "project_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101",
+  "project_id": "project-486df5dfb4d6494ca1c69be391d8c903",
+  "revision_id": "revision-36eae35114dc4ec09135de33fb994398",
+  "production_recovery_owner": "website_thread_only",
+  "recovery_authorization": "retrieve_original_results_no_generation_or_rebilling",
+  "source_evidence": {
+    "path": ".codex-tmp/output-acceptance-evidence-20261102/recovery-readonly.json",
+    "sha256": "c9c21357a513f04fa46563c45393e926a5e20035d3b4b934ac088da7edea435a",
+    "observed_at": "2026-11-02T07:09:52.511Z"
+  },
+  "historical_calls": [
+    {
+      "request_id": "kids-cloth-20261101-seg1-r1",
+      "lampstage_id": "vc_8334606bb417dc3370e515413c7b4520ec15318577927406e455b7e912e774b3",
+      "provider_task_id": "2116818159154712577",
+      "segment_id": "seg-1",
+      "project_id": "project-486df5dfb4d6494ca1c69be391d8c903",
+      "revision_id": "revision-36eae35114dc4ec09135de33fb994398",
+      "request_sha256": "ad8855a3ebca5ca8c6b46b4e822ee4245bba412d133a44ef4c52c85c7c09eb9c",
+      "plan_context_sha256": "4ee223a2eea978ad7514a51585b3f852516918855c3420db776e33b45d7be156",
+      "source_sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f",
+      "guide_manifest_entry_sha256": "6e944c6de20a1e3d37f51e2285ab17da11f8e38558171bd392609a74ef9aef8f",
+      "requested_duration_seconds": 6,
+      "historical_source_candidate": {
+        "sha256": "503846d0081c5b7a5a2b91cb436cd706e01e80b8fd5d73fa3214e7da9dae642d",
+        "sizeBytes": 6784707,
+        "duration": 6.583333,
+        "width": 832,
+        "height": 1440,
+        "fullDecodeVerified": true
+      },
+      "server_snapshot_status": "failed",
+      "server_snapshot_revision": 57,
+      "platform_storage_checks": [
+        {
+          "exists": false,
+          "httpStatus": 404
+        },
+        {
+          "exists": false,
+          "httpStatus": 404
+        },
+        {
+          "exists": false,
+          "httpStatus": 404
+        }
+      ],
+      "local_checks": {
+        "project_matches_current_plan": true,
+        "revision_matches_current_plan": true,
+        "body_canonical_sha_matches_record": true,
+        "request_matches_plan": true,
+        "input_file_count": 7,
+        "all_input_sha_matches": true
+      },
+      "current_recovery_delivery": "pending_website_owner_handoff",
+      "expert_acceptance": "not_performed"
+    },
+    {
+      "request_id": "kids-cloth-20261101-seg1-r2",
+      "lampstage_id": "vc_413a55146d55737f67b2f533e0009e904ab0e1375252fb5418ae7ba8ce1abcd4",
+      "provider_task_id": "2116843077879693313",
+      "segment_id": "seg-1",
+      "project_id": "project-486df5dfb4d6494ca1c69be391d8c903",
+      "revision_id": "revision-36eae35114dc4ec09135de33fb994398",
+      "request_sha256": "113fb11f41cf1579bc516643bcd4bc9f007da3d6ae6a44f53d55f574ac880741",
+      "plan_context_sha256": "4ee223a2eea978ad7514a51585b3f852516918855c3420db776e33b45d7be156",
+      "source_sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f",
+      "guide_manifest_entry_sha256": "6e944c6de20a1e3d37f51e2285ab17da11f8e38558171bd392609a74ef9aef8f",
+      "requested_duration_seconds": 6,
+      "historical_source_candidate": {
+        "sha256": "10b641741cffc33cc19ee13f5308b9a2aa1f295841b38ce8fc68a73ab413c35f",
+        "sizeBytes": 6588445,
+        "duration": 6.583333,
+        "width": 832,
+        "height": 1440,
+        "fullDecodeVerified": true
+      },
+      "server_snapshot_status": "failed",
+      "server_snapshot_revision": 91,
+      "platform_storage_checks": [
+        {
+          "exists": false,
+          "httpStatus": 404
+        },
+        {
+          "exists": false,
+          "httpStatus": 404
+        },
+        {
+          "exists": false,
+          "httpStatus": 404
+        }
+      ],
+      "local_checks": {
+        "project_matches_current_plan": true,
+        "revision_matches_current_plan": true,
+        "body_canonical_sha_matches_record": true,
+        "request_matches_plan": true,
+        "input_file_count": 7,
+        "all_input_sha_matches": true
+      },
+      "current_recovery_delivery": "pending_website_owner_handoff",
+      "expert_acceptance": "not_performed"
+    },
+    {
+      "request_id": "kids-cloth-20261101-seg1-r3",
+      "lampstage_id": "vc_fa7ce8012386f7c4226e33027396df840bdd1dc2af28791d2b00a5fb5f5b9e06",
+      "provider_task_id": "2117123519786741761",
+      "segment_id": "seg-1",
+      "project_id": "project-486df5dfb4d6494ca1c69be391d8c903",
+      "revision_id": "revision-36eae35114dc4ec09135de33fb994398",
+      "request_sha256": "bf83f110c744a7620483fa4db4d947b5d283b19e7cf1e673b8e3f2f0d2917a54",
+      "plan_context_sha256": "4ee223a2eea978ad7514a51585b3f852516918855c3420db776e33b45d7be156",
+      "source_sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f",
+      "guide_manifest_entry_sha256": "6e944c6de20a1e3d37f51e2285ab17da11f8e38558171bd392609a74ef9aef8f",
+      "requested_duration_seconds": 6,
+      "historical_source_candidate": {
+        "sha256": "e93ba2c4885eb4a370b05f9b04e02a943f3b518222268972ad07d513dd7a1c3e",
+        "sizeBytes": 6222790,
+        "duration": 6.583333,
+        "width": 832,
+        "height": 1440,
+        "fullDecodeVerified": true
+      },
+      "server_snapshot_status": "failed",
+      "server_snapshot_revision": 60,
+      "platform_storage_checks": [
+        {
+          "exists": false,
+          "httpStatus": 404
+        },
+        {
+          "exists": false,
+          "httpStatus": 404
+        },
+        {
+          "exists": false,
+          "httpStatus": 404
+        }
+      ],
+      "local_checks": {
+        "project_matches_current_plan": true,
+        "revision_matches_current_plan": true,
+        "body_canonical_sha_matches_record": true,
+        "request_matches_plan": true,
+        "input_file_count": 7,
+        "all_input_sha_matches": true
+      },
+      "current_recovery_delivery": "pending_website_owner_handoff",
+      "expert_acceptance": "not_performed"
+    }
+  ],
+  "local_project_status": {
+    "command_exit_code": 0,
+    "stderr_empty": true,
+    "result": {
+      "ok": true,
+      "errors": [],
+      "segments": [
+        {
+          "segment_id": "seg-1",
+          "next_action": "diagnose_failed_call"
+        },
+        {
+          "segment_id": "seg-2",
+          "next_action": "review_plan_change"
+        }
+      ],
+      "legacy_read_only": false,
+      "analysis_status": "complete",
+      "input_status": [
+        {
+          "segment_id": "seg-1",
+          "plan": "reviewed",
+          "guide": "verified",
+          "request": "existing"
+        },
+        {
+          "segment_id": "seg-2",
+          "plan": "reviewed",
+          "guide": "verified",
+          "request": "existing"
+        }
+      ],
+      "generation_authorized": false
+    }
+  },
+  "protected_file_hashes": {
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/project.json": "49db81126babea7353207f92a1a5bb763e05c663fdb29260f845164494f54b10",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/edit/production-plan.json": "32a3a2e4cc6a9f61e4a33a65c3c0e27c86556c77c7ec1fc4ed0ecfe707c7f2fb",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/edit/segment-plan.json": "a07db48e743becae62d26bba773237d9f1722b7de71fd99966cb613593b1c896",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/edit/guide-manifest.json": "5b5e51be24179f6235820c0531d58932688ce81e8448d64396b1bfb0f407f380",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/requests/lampstage/kids-cloth-20261101-seg1-r1.json": "f86ec2fd96e5a05e72feab095dec55145eb4bf580b30361556334865716fb069",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/requests/lampstage/kids-cloth-20261101-seg1-r2.json": "30fcbae2c60f46db6c27c9ea12594998a60760a196763da841cff8886b03cf5d",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/requests/lampstage/kids-cloth-20261101-seg1-r3.json": "0526f807ec0299e3604cc856fd2f6c52b373fb6a03705b787377e1c589c11d81",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/requests/lampstage/kids-cloth-20261101-seg2-r1.json": "477ec36a2f25a7779fd9f9b8ee3b2c484a35d698a7229a41ad727392fd000d01",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/requests/lampstage/kids-cloth-20261101-seg2-r2.json": "516b1bacc9ce24469035253d8622f83e6b7b0f27efc9f7c4309ca721408d6a7d",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/records/assets.jsonl": "dcd91ade4705ad5ea6f8af42568637681d92da51e8b578ca816bf5871a209f58",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/records/cost.jsonl": "4eca63b97992c2ecea6701a7ab0ad1c5ef1df3e5806dc82d9b5d138378a74190",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/records/jobs.jsonl": "a034b12e53f8c23d9f1b757653104471e8a4f5ed8ce699296e0b537b1f16d12a",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/records/plan_reviews.jsonl": "135af079122ca8a9e1de6833b790102d656443989e4fe0fba6c396fcf5e7ed1c",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/records/qa.jsonl": "ac3eff47b271e832ec8b26fdb2db3fec52cd70cecc50564b7b1ad4645fcb6211",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/prompts/seg-1-r2.txt": "0edc0733051d478daca035cd77e8bab15429e3808cac156d47ae5f9a85381838",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/prompts/seg-1.txt": "a794f110fef88f6a4a1239da6eccb982bfc91edde048e705fe4ce75afa08cbe1",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/prompts/seg-2-r2.txt": "316401238929ec5319a389e68daa72e9c9aad75495bc4e5127efe82a843df11f",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/prompts/seg-2-r3.txt": "c1ed9366c85d81fd577f365de35fbe6b8f1c5ebf73924ea8fe9f5a4edb456455",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/prompts/seg-2.txt": "ec83fdd70682fac32343160cba005a39f761ea6867e67baa4757406c462894cc",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/candidates/seg-2/kids-cloth-20261101-seg2-r1_beb302ac43cb.mp4": "beb302ac43cb2baabeca4f48c505b3f3e6f3aaf1d5870d4506e3a720eb199654",
+    "workbuddy-expert/projects/kids-clothing-trad-20261101/candidates/seg-2/kids-cloth-20261101-seg2-r2_3c143242c640.mp4": "3c143242c6408dee64fb0e27503515148116162e720c33d9180f2ea32a705800"
+  },
+  "protected_files_unchanged": true,
+  "modified_protected_files": [],
+  "runtime_commands_used": {
+    "network": false,
+    "supplier_calls": false,
+    "reconcile": false,
+    "new_generation": false,
+    "local_recover": false,
+    "local_download": false,
+    "budget_or_ledger_writes": false
+  },
+  "current_generated_request_duration_5_to_15_status": "website_owner_to_confirm_production_separately_from_output_tolerance",
+  "new_acceptance_rules": {
+    "for_target_6_seconds_min_inclusive": 5,
+    "for_target_6_seconds_max_inclusive": 7,
+    "portrait_and_valid_media": true,
+    "full_decode_required": true
+  },
+  "final_delivery": "not_claimed"
+}

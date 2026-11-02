@@ -1,0 +1,83 @@
+{
+  "purpose": "治理前文档原文保全，仅供历史追溯，不代表当前状态",
+  "source_commit": "3a4fa77920508604fc50e8c3989c274cf691bb41",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 13053,
+      "sha256": "349be58bb49cf20238132e1a76483cb54de4b60b3024886e4d38502205a3dcd1"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 30998,
+      "sha256": "282deb48662d322bd1503a85e363672708e368657cc93131b73c63ccda09f939"
+    },
+    {
+      "path": "CODEX_HANDOFF.md",
+      "bytes": 7485,
+      "sha256": "9a824c1f619ba5dc51c8785e70ebb70c3714dcc422ee2776d8b5f31bdf27a559"
+    },
+    {
+      "path": "PROJECT_CARD.md",
+      "bytes": 11736,
+      "sha256": "e8b2e1cfc3d3fa46fe5d74e790243eac23cc65b284121ad1a75b96a2b79f78c1"
+    },
+    {
+      "path": "PROJECT_GUARDRAILS.md",
+      "bytes": 8977,
+      "sha256": "8292502db85f4bbaec071084e1f051cd460e9b8804ea8f4c0638f837aec5a261"
+    },
+    {
+      "path": "TASKS.md",
+      "bytes": 52169,
+      "sha256": "2f9546f36e6ddc56c142df4ccdd21b6a422b1f5780dbb0bdf5a2b5407c21d781"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 20033,
+      "sha256": "185890d5707b25f90f35fc8a27b6cd60af42e1be8596fea1dc5ea0ad4ce9fd8f"
+    },
+    {
+      "path": "项目文档索引.md",
+      "bytes": 17857,
+      "sha256": "0b0974478c133bdfcc05c3ad6e279d1774f4083df4caf830655c64444958a9a2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6611,
+      "sha256": "a477f350348c72d516dbc2402c5e457b14bc2a75077a8c79149296bdfd2cb26f"
+    },
+    {
+      "path": "tasks/README.md",
+      "bytes": 13706,
+      "sha256": "f2170337c20c896481ce964caef86de15fbd91425abcf6211c5ff45288c7f039"
+    },
+    {
+      "path": "docs/THREAD-COORDINATION.md",
+      "bytes": 1343,
+      "sha256": "53703a77449f63fed32604f641228789a899f9923f90d2b0233425ae88ed0322"
+    },
+    {
+      "path": "docs/product/2026-10-21-lampstage-platform-prd.md",
+      "bytes": 16569,
+      "sha256": "2b0ade7126ae5b1dbfe929802ba655108b67e9ff5e5a994e2a91094f8cb2ce04"
+    },
+    {
+      "path": "docs/maintenance/WORKSPACE_GOVERNANCE.md",
+      "bytes": 5463,
+      "sha256": "fdae581ec19ae45ca83c9f01b100ec0f69f02817b1289200888ccd0cf3eaea68"
+    },
+    {
+      "path": "video-production-director/HANDOFF.md",
+      "bytes": 25868,
+      "sha256": "dca690435b9365cedcbefc12b898dc607e12223e19a92e6e0561f0fd6c31da82"
+    },
+    {
+      "path": "video-production-director/docs/THREAD-COORDINATION.md",
+      "bytes": 4115,
+      "sha256": "83700cfbfb3b7de47918b336f25998b2f7802fd67935af84a18b60be9ecde2ad"
+    }
+  ],
+  "byte_roundtrip_verified": true,
+  "secrets_or_env_archived": false
+}
