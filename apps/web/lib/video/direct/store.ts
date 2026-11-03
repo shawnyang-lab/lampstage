@@ -298,9 +298,14 @@ export class DirectCallStore {
       return { status: "failed", stage: "生成结果不符合约定，实际扣款已退款，不会自动重投", error: "single_call_output_quality_failed", lease_owner: null, lease_until: null };
     }, true);
   }
-  async finish(receipt?: CandidateReceipt) {
+  async finish(receipt?: CandidateReceipt, providerFailure?: { taskId: string; reason: NonNullable<DirectBinding["failedObservedReason"]> }) {
     await this.mutate(async (tx, data, job) => {
       const b = data.directBinding!, call = data.singleCall!;
+      // 失败观测与退款、释放原子提交；未提交或查询异常不能伪装成供应商终态。
+      if (providerFailure && (receipt || b.state !== "accepted" || b.taskId !== providerFailure.taskId ||
+        directObservationTaskId(data, job.id) !== providerFailure.taskId ||
+        !["provider_task_failed", "execution_timeout", "model_timeout"].includes(providerFailure.reason) ||
+        !b.intentAt || !Number.isFinite(Date.parse(b.intentAt)) || Date.parse(b.intentAt) > Date.now())) fail();
       if (receipt) {
         const identity = this.identity();
         if (!b.taskId || receipt.identityDigest !== candidateIdentityDigest(identity) || receipt.key !== candidateKey(identity) ||
@@ -311,6 +316,10 @@ export class DirectCallStore {
         if (b.completedObservedAt !== undefined) fail();
         call.billing = await refundAndSettleVideoCallLocked(tx, job);
         call.terminal_failure = true; b.state = "failed";
+        if (providerFailure) {
+          b.failedObservedAt = new Date().toISOString();
+          b.failedObservedReason = providerFailure.reason;
+        }
       }
       const released = await tx.videoPermit.updateMany({ where: { attempt_id: b.attemptId, account_id: b.accountId, job_id: this.job.id, backend_id: b.backendId, status: { in: ["active", "unknown"] } }, data: { status: "released", released_at: new Date() } });
       if (released.count !== 1) fail();

@@ -31,6 +31,9 @@ export interface DirectBinding extends DirectConfiguration {
   taskId?: string;
   /** 已明确观察到完成后禁止重新生成，跨重启保留终态冲突证据。 */
   completedObservedAt?: string;
+  /** 管理员诊断专用；仅当前供应商明确失败的结算事务写入，不授权重试。 */
+  failedObservedAt?: string;
+  failedObservedReason?: "provider_task_failed" | "execution_timeout" | "model_timeout";
 }
 /** 生产和离线测试共用的装配端口。 */
 export interface DirectRuntime {

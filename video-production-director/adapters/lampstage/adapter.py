@@ -66,9 +66,9 @@ class LampstageAdapter:
             media_type="video",
             operations=frozenset({"generate", "reference_generate"}),
             input_kinds=frozenset({"reference_video", "reference_image", "guide_video", "prompt"}),
-            min_duration=4.0,
-            max_duration=8.0,
-            duration_options=frozenset({4.0, 5.0, 6.0}),
+            min_duration=5.0,
+            max_duration=15.0,
+            duration_options=frozenset(float(value) for value in range(5, 16)),
             max_resolution=(1536, 2752),
             aspect_ratios=frozenset({"9:16", "16:9", "1:1"}),
             supports_reference=True,
@@ -76,8 +76,8 @@ class LampstageAdapter:
             metadata={
                 "transport": "injected",
                 "live_transport": "unverified",
-                "observed_unreliable_durations": [4.0, 6.0],
-                "observed_stable_duration": 5.0,
+                "historical_observed_unreliable_durations": [4.0, 6.0],
+                "historical_observed_stable_duration": 5.0,
             },
         )
 

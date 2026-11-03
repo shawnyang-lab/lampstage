@@ -15,12 +15,12 @@ class EngineQualityTests(unittest.TestCase):
     def test_provider_route_prefers_local_and_detects_duration(self):
         local = route({"operation": "reverse", "input_kinds": ["video"]})
         self.assertEqual(local.provider, "local.ffmpeg")
-        five = route({"operation": "generate", "duration": 5, "input_kinds": ["reference_video"], "requires_reference": True})
-        self.assertEqual(five.provider, "lampstage.video")
-        six = route({"operation": "generate", "duration": 6, "input_kinds": ["reference_video"], "requires_reference": True})
-        # 6 s is represented in the registry for compatibility, but the observed risk is surfaced.
-        self.assertTrue(six.ok)
-        self.assertIn(6.0, six.capability.duration_options)
+        for duration in range(5, 16):
+            decision = route({"operation": "generate", "duration": duration, "input_kinds": ["reference_video"], "requires_reference": True})
+            self.assertEqual(decision.provider, "lampstage.video")
+        for duration in (4, 16, 5.5, -1, float("nan"), float("inf"), True, "5"):
+            decision = route({"operation": "generate", "duration": duration, "input_kinds": ["reference_video"], "requires_reference": True})
+            self.assertFalse(decision.ok)
 
     def test_pilot_gate_duration_input_and_capability(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -63,8 +63,11 @@ class EngineQualityTests(unittest.TestCase):
             output = write_placeholder_manifest(Path(tmp) / "placeholder.json", operation="cut", inputs=[])
             self.assertTrue(inspect_media(output, use_ffprobe=False).exists)
             report = run_qa(output)
-            self.assertEqual(report.overall, "unknown")
-            self.assertEqual({layer.layer for layer in report.layers}, {"technical", "visual", "action", "audio", "playback", "acceptance"})
+            # placeholder不是视频；探针失败须保留技术失败，其余内容无证据仍未知。
+            self.assertEqual(report.overall, "fail")
+            self.assertNotEqual(next(layer.status for layer in report.layers if layer.layer == "technical"), "pass")
+            self.assertTrue(all(layer.status == "unknown" for layer in report.layers if layer.layer != "technical"))
+            self.assertEqual({layer.layer for layer in report.layers}, {"technical", "visual", "action", "audio", "playback", "userAcceptance"})
 
 if __name__ == "__main__": unittest.main(verbosity=2)
 

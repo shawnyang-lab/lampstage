@@ -2,6 +2,7 @@
 from __future__ import annotations
 from dataclasses import dataclass, field
 import json
+import math
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -41,7 +42,7 @@ class RouteRequest:
     @classmethod
     def from_dict(cls, value: Mapping[str, Any]) -> "RouteRequest":
         resolution = value.get("resolution")
-        return cls(media_type=str(value.get("media_type", "video")), operation=str(value["operation"]), duration=_float_or_none(value.get("duration")), input_kinds=frozenset(value.get("input_kinds", [])), aspect_ratio=value.get("aspect_ratio"), resolution=tuple(resolution) if resolution else None, requires_reference=bool(value.get("requires_reference", False)), requires_audio=bool(value.get("requires_audio", False)))
+        return cls(media_type=str(value.get("media_type", "video")), operation=str(value["operation"]), duration=_duration_or_invalid(value.get("duration")), input_kinds=frozenset(value.get("input_kinds", [])), aspect_ratio=value.get("aspect_ratio"), resolution=tuple(resolution) if resolution else None, requires_reference=bool(value.get("requires_reference", False)), requires_audio=bool(value.get("requires_audio", False)))
 
 @dataclass(frozen=True)
 class RouteDecision:
@@ -54,11 +55,19 @@ class RouteDecision:
 
 DEFAULT_REGISTRY: tuple[ProviderCapability, ...] = (
     ProviderCapability(provider="local.ffmpeg", media_type="video", operations=frozenset({"inspect", "cut", "concat", "reverse", "transcode"}), input_kinds=frozenset({"video", "audio", "image"}), deterministic=True),
-    ProviderCapability(provider="lampstage.video", media_type="video", operations=frozenset({"generate", "reference_generate"}), input_kinds=frozenset({"reference_video", "reference_image", "guide_video", "prompt"}), min_duration=4.0, max_duration=8.0, duration_options=frozenset({4.0, 5.0, 6.0}), max_resolution=(1536, 2752), aspect_ratios=frozenset({"9:16", "16:9", "1:1"}), supports_reference=True, availability="external-unverified", metadata={"observed_unreliable_durations": [4.0, 6.0], "observed_stable_duration": 5.0}),
+    ProviderCapability(provider="lampstage.video", media_type="video", operations=frozenset({"generate", "reference_generate"}), input_kinds=frozenset({"reference_video", "reference_image", "guide_video", "prompt"}), min_duration=5.0, max_duration=15.0, duration_options=frozenset(float(value) for value in range(5, 16)), max_resolution=(1536, 2752), aspect_ratios=frozenset({"9:16", "16:9", "1:1"}), supports_reference=True, availability="external-unverified", metadata={"historical_observed_unreliable_durations": [4.0, 6.0], "historical_observed_stable_duration": 5.0}),
     ProviderCapability(provider="minimax.h3", media_type="video", operations=frozenset({"generate", "reference_generate"}), input_kinds=frozenset({"reference_image", "prompt"}), min_duration=1.0, max_duration=11.0, duration_options=frozenset({11.0}), max_resolution=(768, 1376), aspect_ratios=frozenset({"9:16"}), supports_reference=True, availability="external-unverified", metadata={"observed_output_may_exceed_requested_duration": True}),
 )
 
 def _float_or_none(value: Any) -> float | None: return None if value is None else float(value)
+
+
+def _duration_or_invalid(value: Any) -> float | None:
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return math.nan
+    return float(value) if math.isfinite(value) else math.nan
 
 def load_registry(source: str | Path | Mapping[str, Any] | Iterable[Mapping[str, Any]] | None = None) -> tuple[ProviderCapability, ...]:
     if source is None: return DEFAULT_REGISTRY
@@ -73,6 +82,9 @@ def _mismatches(cap: ProviderCapability, request: RouteRequest) -> list[str]:
     missing = request.input_kinds - cap.input_kinds
     if missing: reasons.append("missing_input:" + ",".join(sorted(missing)))
     if request.duration is not None:
+        if not math.isfinite(request.duration):
+            reasons.append("duration_invalid")
+            return reasons
         if cap.min_duration is not None and request.duration < cap.min_duration: reasons.append("duration_below_min")
         if cap.max_duration is not None and request.duration > cap.max_duration: reasons.append("duration_above_max")
         if cap.duration_options and request.duration not in cap.duration_options: reasons.append("duration_option_unavailable")
@@ -94,4 +106,3 @@ def route(request: RouteRequest | Mapping[str, Any], registry: Iterable[Provider
     return RouteDecision(None, None, tuple(failures), tuple(considered))
 
 __all__ = ["ProviderCapability", "RouteRequest", "RouteDecision", "DEFAULT_REGISTRY", "load_registry", "route"]
-

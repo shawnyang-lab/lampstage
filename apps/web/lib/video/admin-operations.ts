@@ -3,6 +3,21 @@ export const activeOperationStatuses = ["queued", "preparing", "generating", "as
 export const record = (v: unknown): Record<string, unknown> => v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {};
 const id = (v: unknown): string | null => typeof v === "string" && /^[A-Za-z0-9._:-]{1,256}$/.test(v) ? v : null;
 const time = (v: unknown): string | null => typeof v === "string" && Number.isFinite(Date.parse(v)) ? new Date(v).toISOString() : null;
+const providerFailureLabels: Record<string, string> = {
+  provider_task_failed: "供应商任务明确失败，具体原因未记录",
+  execution_timeout: "供应商执行超时",
+  model_timeout: "供应商模型运行超时",
+};
+function currentProviderFailure(binding: Record<string, unknown>, call: Record<string, unknown>) {
+  const taskId = id(binding.taskId), attemptId = id(binding.attemptId);
+  const observedAt = time(binding.failedObservedAt), intentAt = time(binding.intentAt);
+  const reason = binding.failedObservedReason;
+  if (!taskId || !attemptId || binding.state !== "failed" || !observedAt ||
+    (binding.intentAt !== undefined && (!intentAt || Date.parse(observedAt) < Date.parse(intentAt))) ||
+    id(call.provider_task_id) !== taskId ||
+    time(binding.completedObservedAt) || typeof reason !== "string" || !Object.hasOwn(providerFailureLabels, reason)) return null;
+  return { observedAt, reason };
+}
 export function adminTaskIdentity(data: unknown) {
   const root = record(data), call = record(root.singleCall), binding = record(root.directBinding ?? call.directBinding);
   const providerTaskId = id(binding.taskId) ?? id(call.provider_task_id);
@@ -21,12 +36,14 @@ export function adminAttempts(data: unknown) {
     const b = entry.binding, taskId = id(b.taskId) ?? (entry.current ? id(call.provider_task_id) : null);
     const completedAt = time(b.completedObservedAt);
     const failureAt = time(entry.failure.observedAt);
+    const currentFailure = entry.current ? currentProviderFailure(b, call) : null;
+    const historicalFailure = Boolean(taskId && entry.failure.taskId === taskId && failureAt);
     return { source: "direct", segment_index: null as number | null, attempt_number: null as number | null, build_id: null as string | null,
       current: entry.current, attempt_id: id(b.attemptId), account_id: id(b.accountId), provider_task_id: taskId,
       submitted_at: time(b.intentAt) ?? (entry.current ? time(call.submission_intent_at) : null),
       state: ["bound", "submitting", "accepted", "unknown", "completed", "failed"].includes(String(b.state)) ? String(b.state) : "unrecorded",
-      provider_observation: completedAt ? "completed_observed" : taskId && entry.failure.taskId === taskId && failureAt ? "failed_observed" : "unverified",
-      observed_at: completedAt ?? failureAt };
+      provider_observation: completedAt ? "completed_observed" : currentFailure || historicalFailure ? "failed_observed" : "unverified",
+      observed_at: completedAt ?? currentFailure?.observedAt ?? (historicalFailure ? failureAt : null) };
   });
   const integer = (v: unknown): number | null => typeof v === "number" && Number.isSafeInteger(v) && v >= 0 ? v : null;
   // 旧直连、六参考等流程均持久化在 segments；buildId 只标构建，不能当供应商 ID。
@@ -73,15 +90,18 @@ export function safeCollectionFailure(error: unknown): string {
   return typeof code === "string" && Object.hasOwn(collectionFailureLabels, code) ? code : "collection_unknown";
 }
 export function adminDiagnosis(data: unknown, status: string) {
-  const root = record(data), b = record(root.directBinding ?? record(root.singleCall).directBinding), rejection = record(root.directOutputRejection), failure = record(root.directAdminDiagnostic);
+  const root = record(data), call = record(root.singleCall), b = record(root.directBinding ?? call.directBinding), rejection = record(root.directOutputRejection), failure = record(root.directAdminDiagnostic);
   const identity = adminTaskIdentity(data);
   const quality = Boolean(identity.provider_task_id) && rejection.taskId === identity.provider_task_id && time(rejection.observedAt) && ["no_matching_output", "ambiguous_outputs"].includes(String(rejection.reason));
   const diagnostic = Boolean(identity.provider_task_id && identity.attempt_id) && failure.taskId === identity.provider_task_id && failure.attemptId === identity.attempt_id && time(failure.observedAt) && failure.providerCompleted === true;
+  const providerFailure = currentProviderFailure(b, call);
   const completed = Boolean(time(b.completedObservedAt) || quality || diagnostic);
-  if (status === "completed") return { code: "platform_completed", label: "平台记录为已完成", provider_completed_observed: completed, severity: "info" as const };
+  if (status === "completed") return { code: "platform_completed", label: "平台记录为已完成", provider_completed_observed: completed, provider_failed_observed: false, severity: "info" as const };
   const qualityLabel = String(rejection.reason) === "ambiguous_outputs" ? "多个候选无法唯一选择，平台已拒收" : "产物与约定不匹配，平台已拒收";
   const label = quality ? qualityLabel : diagnostic ? collectionFailureLabels[String(failure.code)] ?? collectionFailureLabels.collection_unknown : null;
-  return { code: quality ? "output_contract_rejected" : diagnostic ? safeCollectionFailure({ code: failure.code }) : "needs_evidence",
-    label: label ?? "证据不足，请按原任务号核查；不会自动重投",
-    provider_completed_observed: completed, severity: "warning" as const };
+  return { code: quality ? "output_contract_rejected" : diagnostic ? safeCollectionFailure({ code: failure.code }) : status === "failed" && providerFailure ? "provider_failed" : "needs_evidence",
+    label: label ?? (status === "failed" && providerFailure ? providerFailureLabels[providerFailure.reason] : status === "failed"
+      ? "平台已记录失败；供应商终态与细因未留存，请按原任务号核查；不会自动重投"
+      : "证据不足，请按原任务号核查；不会自动重投"),
+    provider_completed_observed: completed, provider_failed_observed: Boolean(status === "failed" && providerFailure && !quality && !diagnostic), severity: "warning" as const };
 }

@@ -6,6 +6,7 @@ import { directIntent, directObservationTaskId } from "./contracts";
 import { DirectCallStore } from "./store";
 import { DirectOutputQualityError } from "./output-errors";
 import { safeCollectionFailure } from "../admin-operations";
+import { validRetryableFailure } from "./failure";
 
 /** 单次有限轮询；等待时释放 worker 租约，保留供应商名额与原 taskId。 */
 export async function processDirectSingleCall(initial: VideoJob, owner: string,
@@ -78,7 +79,8 @@ export async function processDirectSingleCall(initial: VideoJob, owner: string,
     }
     if (status.kind === "failed") {
       if (store.binding.completedObservedAt !== undefined) await store.attention(true);
-      else if (!await store.retryFailed(status.failure)) await store.finish();
+      else if (!await store.retryFailed(status.failure)) await store.finish(undefined, { taskId: reference.taskId,
+        reason: validRetryableFailure(status.failure, reference.taskId) ? status.failure.reason : "provider_task_failed" });
       return "safe";
     }
     if (status.kind === "queued" || status.kind === "running" || (status.kind === "read_error" && status.retryable)) {
@@ -90,7 +92,8 @@ export async function processDirectSingleCall(initial: VideoJob, owner: string,
     if (results.kind === "read_error" && store.data.directRecovery) { await store.attention(true); return "safe"; }
     if (results.kind === "failed") {
       if (store.binding.completedObservedAt !== undefined) await store.attention(true);
-      else if (!await store.retryFailed(results.failure)) await store.finish();
+      else if (!await store.retryFailed(results.failure)) await store.finish(undefined, { taskId: reference.taskId,
+        reason: validRetryableFailure(results.failure, reference.taskId) ? results.failure.reason : "provider_task_failed" });
       return "safe";
     }
     if (results.kind === "queued" || results.kind === "running" || (results.kind === "read_error" && results.retryable)) {

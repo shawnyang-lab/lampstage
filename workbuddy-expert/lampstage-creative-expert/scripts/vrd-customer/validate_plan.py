@@ -19,10 +19,16 @@ import source_bindings
 
 ROLES = {'product', 'character', 'scene', 'product_detail', 'start_state', 'end_state'}
 TAIL_BINDING_FIELDS = {'asset_id', 'file', 'sha256', 'review', 'tail_source'}
+OUTPUT_DURATIONS = frozenset(range(5, 16))
 
 
 def number(value):
     return source_bindings.number(value)
+
+
+def valid_output_duration(value):
+    """Accept each platform-contract integer, including JSON numbers such as 5.0."""
+    return number(value) and int(value) == value and int(value) in OUTPUT_DURATIONS
 
 
 def nonempty(value):
@@ -302,7 +308,7 @@ def _validate(plan, base_dir: Path):
                 fail('source_coverage', loc)
             cursor = source[1]
             output = seg.get('request_duration_s')
-            if not number(output) or output not in (4, 5, 6, 8):
+            if not valid_output_duration(output):
                 fail('output_duration', loc)
             elif max((source[1] - source[0]) / output, output / (source[1] - source[0])) > 1.15 + 1e-9:
                 fail('retiming_ratio', loc)
