@@ -19,10 +19,9 @@
 
 ## D3：跨进程恢复
 
-- retry PG 回归现在真实启动两个独立 Node 子进程。
-- 第一个 PID 通过持久调度/claim写入 nextAttemptAt 后退出；第二个 PID 在 lease/时间到期后从同一 embedded PG 恢复 claim。
-- 同一测试保留 read_error、completed+收取失败、不重投、容量失败、退款/告警幂等保护。
-- 实际结果：retry PG `11/11` 子测试通过（本次 D 新增时间边界和双PID恢复）。
+- retry PG 已真实启动两个独立 Node 子进程，证明持久 `claimDirectRecovery/nextAttemptAt` 恢复；该既有子测试 `11/11` 通过。
+- 另做了真实 `processDirectSingleCall → directAttempts.nextAttemptAt → 新PID claim/process` 尝试；第一阶段在 `DirectCallStore.locked/finish` 进入 `direct_state_conflict`，日志保存在 `.codex-tmp/processor-retry-debug.log`，因此本轮**没有把真正retry processor恢复写成通过**。
+- read_error、completed+收取失败、不重投、容量失败、退款/告警幂等保护仍通过；真正跨进程 retry 调度仍是唯一未闭合的本地 D3 缺口。
 
 ## D4：成果处置与日志
 
