@@ -23,8 +23,8 @@ import { claimDirectRecovery } from "../../lib/video/direct/recovery";
 import { claimJob } from "../../lib/video/repository";
 
 const owner = "offline-bounded-retry";
-const proof = (taskId: string, reason: VideoTerminalFailure["reason"] = "execution_timeout"): VideoTerminalFailure =>
-  ({ version: 1, provider: "runninghub", taskId, reason, observedAt: new Date().toISOString() });
+const proof = (taskId: string, reason: VideoTerminalFailure["reason"] = "execution_timeout", observedAt = new Date().toISOString()): VideoTerminalFailure =>
+  ({ version: 1, provider: "runninghub", taskId, reason, observedAt });
 
 function childClaim(url: string, jobId: string, ownerId: string, now: Date, mode = "reference_video"): Promise<{ claimed: boolean; revision: number | null }> {
   return new Promise((resolve, reject) => {
@@ -88,7 +88,7 @@ async function fixture(db: PrismaClient, options: { policy?: "bounded_retry@1" |
   await db.videoPermit.create({ data: { attempt_id: binding.attemptId, account_id: accountId, job_id: id,
     segment_index: 0, status: "active", backend_id: binding.backendId, max_coins: 0 } });
   const io = { submits: 0, queries: [] as string[], prepares: 0, mode: "failed" as "failed" | "completed" | "running" | "read_error",
-    resultsMode: "completed" as "completed" | "failed", failure: proof(taskId) as VideoTerminalFailure | undefined };
+    resultsMode: "completed" as "completed" | "failed", failure: proof(taskId) as VideoTerminalFailure | undefined, failureOverride: false };
   const configuration = (id: string) => original ? originalConfiguration(id, 576, 1024) : directConfiguration(id, 704, 1280);
   const runtime: DirectRuntime = { mode: original ? "original_images" : "reference_video", env: { NODE_ENV: "test", VIDEO_EXECUTION_MODE: "formal",
     VIDEO_PAID_GENERATION_ENABLED: "true", VIDEO_WORKER_PAUSED: "false", VIDEO_SINGLE_CALL_QUOTE_CREDITS: "10", VIDEO_ORIGINAL_QUOTE_CREDITS: "10",
@@ -108,7 +108,7 @@ async function fixture(db: PrismaClient, options: { policy?: "bounded_retry@1" |
       },
       status: async task => {
         io.queries.push(task.taskId);
-        if (io.mode === "failed") return { kind: "failed", code: "provider_task_failed", ...(io.failure ? { failure: proof(task.taskId, io.failure.reason) } : {}) };
+        if (io.mode === "failed") return { kind: "failed", code: "provider_task_failed", ...(io.failure ? { failure: io.failureOverride ? { ...io.failure, taskId: task.taskId } : proof(task.taskId, io.failure.reason) } : {}) };
         if (io.mode === "read_error") return { kind: "read_error", code: "provider_transport_unavailable", retryable: true };
         return { kind: io.mode };
       },
@@ -224,6 +224,18 @@ test("新策略真实PG：固定A三次再B五次，退款及紧急告警一次�
       assert.equal(f.io.submits, 0);
       await processDirectSingleCall(after.job, owner, { db, runtime: f.runtime });
       assert.equal((await f.snapshot()).ledger.filter(x => x.type === "refund").length, 1);
+    });
+    for (const observedAt of [new Date(Date.now() + 60_000).toISOString(), new Date(Date.now() - 6 * 60_000).toISOString()]) await t.test("容量失败证明时间越界不得退款", async () => {
+      const f = await fixture(db, { policy: "bounded_retry@1" });
+      f.io.failure = proof(f.taskId, "model_capacity", observedAt);
+      f.io.failureOverride = true;
+      const before = await f.snapshot();
+      await processDirectSingleCall(before.job, owner, { db, runtime: f.runtime });
+      const after = await f.snapshot();
+      assert.equal(after.job.status, "attention");
+      assert.equal(after.user.credit_balance, 90);
+      assert.equal(after.ledger.filter(x => x.type === "refund").length, 0);
+      assert.equal(after.permits[0].status, "unknown");
     });
     await t.test("隔离worker子进程退出后新PID从持久nextAttemptAt恢复claim", async () => {
       const f = await fixture(db);

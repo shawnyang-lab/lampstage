@@ -156,6 +156,9 @@ class LampstageAdapter:
             return {"status": "rejected", "failure_class": "request_failure", "error_code": "invalid_prepared_request", "network": False, "paid_service": "unknown"}
         operation = str(prepared.get("operation", "")).strip()
         payload = prepared.get("payload")
+        payload_operation = str(payload.get("operation", "")).strip() if isinstance(payload, Mapping) else ""
+        if operation in {"generate", "reference_generate"} and payload_operation != operation:
+            return {"status": "rejected", "failure_class": "request_failure", "error_code": "operation_mismatch", "network": False, "paid_service": "unknown"}
         parameters = payload.get("parameters") if isinstance(payload, Mapping) else None
         duration = payload.get("duration") if isinstance(payload, Mapping) and "duration" in payload else parameters.get("duration") if isinstance(parameters, Mapping) else None
         if operation in {"generate", "reference_generate"} and not is_valid_duration(duration):

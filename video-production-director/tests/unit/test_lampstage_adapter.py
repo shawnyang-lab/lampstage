@@ -94,6 +94,14 @@ class LampstageAdapterTests(unittest.TestCase):
                 assert receipt["error_code"] == "invalid_duration"
         assert transport.calls == []
 
+    def test_submit_rejects_operation_mismatch_before_transport(self):
+        transport = FakeTransport()
+        adapter = LampstageAdapter(transport)
+        prepared = adapter.prepare(self._request())
+        receipt = adapter.submit({**prepared, "payload": {"operation": "inspect", "parameters": {"duration": 5}}, "request_hash": "b" * 64})
+        self.assertEqual(receipt["error_code"], "operation_mismatch")
+        self.assertEqual(transport.calls, [])
+
     def test_provider_rejection_and_download_failure_keep_distinct_classes(self):
         rejected = FakeTransport(
             responses={

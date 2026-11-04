@@ -306,6 +306,10 @@ export class DirectCallStore {
       // 失败观测与退款、释放原子提交；未提交或查询异常不能伪装成供应商终态。
       const retryFailure = validRetryableFailure(providerFailure, b.taskId ?? "");
       const exhausted = !receipt && call.input.delivery_policy === "bounded_retry@2" && this.attempt === 7 && retryFailure;
+      if (providerFailure && "observedAt" in providerFailure) {
+        const observedAt = Date.parse(providerFailure.observedAt), intentAt = Date.parse(b.intentAt ?? ""), now = Date.now();
+        if (!Number.isFinite(observedAt) || !Number.isFinite(intentAt) || observedAt < intentAt || observedAt > now + 5_000 || now - observedAt > 5 * 60_000) fail();
+      }
       if (providerFailure && !exhausted && (receipt || b.state !== "accepted" || b.taskId !== providerFailure.taskId ||
         directObservationTaskId(data, job.id) !== providerFailure.taskId ||
         !["provider_task_failed", "execution_timeout", "model_timeout", "model_capacity"].includes(providerFailure.reason) ||
