@@ -41,7 +41,7 @@
 
 ## C5
 
-- 当前未提交/未跟踪状态逐文件展开清单：`.codex-tmp/opencode-rework-20261104/logs/c5-unsubmitted-manifest.json`，177 个文件项；敏感路径仅记录路径，不读内容。
+- 当前未提交/未跟踪状态逐文件展开清单：`.codex-tmp/opencode-rework-20261104/logs/c5-unsubmitted-manifest.json`，176 个文件项；敏感路径仅记录路径，不读内容。
 - 状态、提交和唯一下一步由本报告、`NEXT-ACTION-CURRENT.md`、C0–C4 日志和新 checkpoint 统一维护。
 - 返工前历史成果保留原路径；不使用 `git add .`、不删除未知成果、不覆盖现用专家。
 
