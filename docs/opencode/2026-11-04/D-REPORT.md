@@ -1,0 +1,38 @@
+# 9977763 后 D1–D4 收尾报告
+
+起点：`9977763` 之后的实际工作树。新增实现提交：`23e5bb9`。之前的 C 结果作为输入引用，不作为 D 完成证明。
+
+## D1：payload operation/duration 与容量失败时间
+
+- `LampstageAdapter.submit` 现在同时校验 prepared operation 与 payload operation 一致；错位 payload 在 transport 前拒绝。
+- 新增 submit operation mismatch 回归。
+- 容量失败 `VideoTerminalFailure.observedAt` 现在必须在 intent 时间之后、当前时间前后 5 秒内、且不超过5分钟；越界只进入保守 attention，不退款。
+- 新增未来时间/过期时间回归；明确容量失败仍是终态失败、一次退款、permit释放、幂等。
+
+## D2：真实宿主接续
+
+- 新文件：`docs/opencode/2026-11-04/D2-WORKBUDDY-HANDOFF.md`
+- 当前完整 candidate 包、批准基线、冻结 project/revision、媒体/guide/prompt SHA、validator/plan-review事实、加载核验、prepare/submit停止条件和回执格式均已写入。
+- 不要求用户重复观看/听音/预算；真实远端 ID 保持 unknown，未造回执。
+
+## D3：跨进程恢复
+
+- retry PG 回归现在真实启动两个独立 Node 子进程。
+- 第一个 PID 通过持久调度/claim写入 nextAttemptAt 后退出；第二个 PID 在 lease/时间到期后从同一 embedded PG 恢复 claim。
+- 同一测试保留 read_error、completed+收取失败、不重投、容量失败、退款/告警幂等保护。
+- 实际结果：retry PG `11/11` 子测试通过（本次 D 新增时间边界和双PID恢复）。
+
+## D4：成果处置与日志
+
+- 普通恢复副本已排除 budget/authorization/ledger/memory/credentials/env/private；1600文件逐项验证，10个批准媒体/图片单独备份验证。
+- 当前逐文件工作区台账：`.codex-tmp/opencode-rework-20261104/logs/c5-unsubmitted-manifest.json`，当前状态展开176项；未知成果保留原路径。
+- D 新增实现仅提交 `23e5bb9`；既有 C 提交 `3c9c63e`、报告 `167f439`、`f50ad4e`、`9977763` 保持原位。
+- 新检查和断点追加到 `.codex-tmp/opencode-rework-20261104/checks.jsonl`、`state.json`、`tasks.json`；旧日志未覆盖。
+
+## 真实边界
+
+- 未调用供应商、未执行真实 WorkBuddy prepare/submit/生成、未生产发布、未产生费用、未读取凭据/env/私密授权/账本/memory。
+- C4 candidate formal policy差异仍需批准；不把 candidate stage 当生产输入。
+- 当前 root 治理文档和历史成果仍有未提交/未跟踪现场，按逐文件台账保留，不用 Git 干净状态替代成果处置。
+
+未触碰受限 Hypit 源码：否。
