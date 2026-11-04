@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
 import { readFile } from "node:fs/promises";
 import type { Prisma, PrismaClient, VideoJob } from "@prisma/client";
 import { startDirectPostgres } from "./helpers/direct-postgres";
@@ -22,6 +25,22 @@ import { claimJob } from "../../lib/video/repository";
 const owner = "offline-bounded-retry";
 const proof = (taskId: string, reason: VideoTerminalFailure["reason"] = "execution_timeout"): VideoTerminalFailure =>
   ({ version: 1, provider: "runninghub", taskId, reason, observedAt: new Date().toISOString() });
+
+function childClaim(url: string, jobId: string, ownerId: string, now: Date, mode = "reference_video"): Promise<{ claimed: boolean; revision: number | null }> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ["--import", "tsx", fileURLToPath(new URL("./helpers/retry-worker-child.ts", import.meta.url)), jobId, ownerId, now.toISOString(), mode], {
+      cwd: path.resolve(process.cwd()), env: { ...process.env, DATABASE_URL: url, VIDEO_EXECUTION_MODE: "formal" }, stdio: ["ignore", "pipe", "pipe"],
+    });
+    let output = "", error = "";
+    child.stdout.on("data", chunk => { output += chunk; });
+    child.stderr.on("data", chunk => { error += chunk; });
+    child.once("error", reject);
+    child.once("exit", code => {
+      if (code !== 0) return reject(new Error(`retry_worker_child_exit_${code}:${error}`));
+      try { resolve(JSON.parse(output) as { claimed: boolean; revision: number | null }); } catch { reject(new Error(`retry_worker_child_output:${output}`)); }
+    });
+  });
+}
 
 async function fixture(db: PrismaClient, options: { policy?: "bounded_retry@1" | "bounded_retry@2"; enabled?: boolean; mode?: "original_images" } = {}) {
   const suffix = randomUUID(), userId = `u_${suffix}`, assetId = `a_${suffix}`, accountId = `q_${suffix}`;
@@ -191,6 +210,38 @@ test("新策略真实PG：固定A三次再B五次，退款及紧急告警一次�
       assert.equal(after.ledger.filter(x => x.type === "refund").length, 0);
       assert.equal(after.job.status, "attention");
       assert.equal(after.permits[0].status, "unknown");
+    });
+    for (const options of [{ policy: "bounded_retry@1" as const }, { policy: "bounded_retry@2" as const, enabled: false }]) await t.test(`明确容量失败${options.policy}在不开重试时终态退款一次`, async () => {
+      const f = await fixture(db, options);
+      f.io.failure = proof(f.taskId, "model_capacity");
+      const before = await f.snapshot();
+      await processDirectSingleCall(before.job, owner, { db, runtime: f.runtime });
+      const after = await f.snapshot();
+      assert.equal(after.job.status, "failed");
+      assert.equal(after.permits[0].status, "released");
+      assert.equal(after.user.credit_balance, 100);
+      assert.equal(after.ledger.filter(x => x.type === "refund").length, 1);
+      assert.equal(f.io.submits, 0);
+      await processDirectSingleCall(after.job, owner, { db, runtime: f.runtime });
+      assert.equal((await f.snapshot()).ledger.filter(x => x.type === "refund").length, 1);
+    });
+    await t.test("隔离worker子进程退出后新PID从持久nextAttemptAt恢复claim", async () => {
+      const f = await fixture(db);
+      const base = await f.snapshot();
+      const now = new Date();
+      await db.videoJob.update({ where: { id: f.id }, data: { status: "attention", phase: "reconcile", lease_owner: null, lease_until: null, not_before: null } });
+      const first = await childClaim((pg as { url: string }).url, f.id, "child-worker-1", now);
+      assert.ok(first.claimed, `child claim failed: ${JSON.stringify(first)}`);
+      const afterFirst = await f.snapshot();
+      const firstProgress = videoData(afterFirst.job.data).directRecovery!;
+      assert.equal(firstProgress.probes, 1);
+      assert.ok(Date.parse(firstProgress.nextProbeAt) > now.getTime());
+      const secondNow = new Date(Math.max(Date.parse(firstProgress.nextProbeAt), afterFirst.job.lease_until!.getTime()) + 1);
+      const second = await childClaim((pg as { url: string }).url, f.id, "child-worker-2", secondNow);
+      assert.equal(second.claimed, true);
+      const afterSecond = await f.snapshot();
+      assert.equal(videoData(afterSecond.job.data).directRecovery!.probes, 2);
+      assert.notEqual(afterSecond.job.lease_owner, base.job.lease_owner);
     });
   } finally { await pg.close(); }
 });

@@ -154,6 +154,12 @@ class LampstageAdapter:
     def submit(self, prepared: Mapping[str, Any]) -> dict[str, Any]:
         if not isinstance(prepared, Mapping) or not prepared.get("prepared") or not prepared.get("request_hash"):
             return {"status": "rejected", "failure_class": "request_failure", "error_code": "invalid_prepared_request", "network": False, "paid_service": "unknown"}
+        operation = str(prepared.get("operation", "")).strip()
+        payload = prepared.get("payload")
+        parameters = payload.get("parameters") if isinstance(payload, Mapping) else None
+        duration = payload.get("duration") if isinstance(payload, Mapping) and "duration" in payload else parameters.get("duration") if isinstance(parameters, Mapping) else None
+        if operation in {"generate", "reference_generate"} and not is_valid_duration(duration):
+            return {"status": "rejected", "failure_class": "request_failure", "error_code": "invalid_duration", "network": False, "paid_service": "unknown"}
         attempt = int(prepared.get("attempt", 1))
         base = {
             "request_hash": str(prepared["request_hash"]),
@@ -167,7 +173,7 @@ class LampstageAdapter:
             receipt = {**base, "status": "rejected", "failure_class": "request_failure", "error_code": "retry_limit_exceeded", "network": False, "paid_service": "unknown"}
             self._receipts[key] = receipt
             return dict(receipt)
-        response, error = self._invoke("submit", {"request": dict(prepared.get("payload", {})), **base, "attempt": attempt})
+        response, error = self._invoke("submit", {"request": dict(payload or {}), **base, "attempt": attempt})
         if error:
             receipt = {**base, "remote_call_id": None, "status": "unknown", "failure_class": "transport_failure", "error_code": type(error).__name__.lower(), "network": "unknown", "paid_service": "unknown"}
         else:

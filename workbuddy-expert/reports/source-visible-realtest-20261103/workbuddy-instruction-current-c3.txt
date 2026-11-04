@@ -1,0 +1,68 @@
+LAMPSTAGE / WORKBUDDY HOST CONTINUATION — CURRENT C3 INSTRUCTION
+Status: local validator and two plan reviews are complete; no prepare/submit/generation has occurred.
+Do not install or overwrite the current expert package. Do not use old create/prepare/render as a substitute for the customer single-call tool.
+
+FROZEN INPUT
+project_id: project-6e5ad373465f46a9bd987c71d8f9d060
+revision_id: revision-02b33c16f36e47b8923f04b41d465315
+project_local_path: C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\projects\kids-clothing-source-visible-test-20261103
+source_review: complete; audio: unknown / audio_not_required for this local scope
+validator: exit 0, ok=true, errors=[], seg-1/seg-2 ready_for_review, generation_authorized=false
+plan_reviews: seg-1 pass; seg-2 pass; latest plan_context must be checked from current project records
+remote project/revision/guide IDs: unknown until the real customer tool verifies them
+
+MEDIA AND PROMPT BYTE BINDINGS
+source inputs/reference.mp4 sha256=031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f
+guide seg-1 inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-1.mp4 sha256=5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c
+guide seg-2 inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-2.mp4 sha256=e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4
+six references, in exact order per each frozen payload: start_state_seg-N.png, identity_01b_closeup.png, identity_01.png, product_01.png, product_02.png, identity_02.png
+prompt seg-1 CRLF sha256=dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d
+prompt seg-2 CRLF sha256=09f02d22ed22b1c9f5ae373e4dafe73a94f8ed3364a7e8978c0d805d0427076f
+
+LOCAL CHECK COMMANDS (read-only)
+C:/Python314/python.exe -X utf8 -B workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/validate_plan.py --project workbuddy-expert/projects/kids-clothing-source-visible-test-20261103 --plan workbuddy-expert/projects/kids-clothing-source-visible-test-20261103/edit/production-plan.json
+C:/Python314/python.exe -X utf8 -B workbuddy-expert/reports/source-visible-realtest-20261103/takeover-20261103/complete-local-review.py
+
+REQUESTS AND STOP CONDITIONS
+seg-1 stable local request_id: kids-source-visible-20261103-seg-1-v1; requested duration: 6; segment cap: 10; total cap: 20
+seg-2 stable local request_id: kids-source-visible-20261103-seg-2-v1; requested duration: 5; segment cap: 10; total cap: 20
+delivery_policy: omitted; no automatic retry; execute seg-1 at most once, then inspect real artifact before seg-2 at most once
+quote/request_sha256/remote task IDs/artifact IDs: unknown until real prepare; never substitute local SHA for a remote receipt
+If the correct authenticated customer tool, guide ownership, rights, or package version is not available, stop before prepare and report the exact missing item. Do not upload, submit, generate, retry, or call alternate HTTP.
+
+PROMPT SEG-1 (PRESERVE EVERY BYTE INCLUDING CRLF)
+DRAFT PROMPT — segment seg-1, 6 seconds. This is the FIRST part, using the unchanged guide_seg-1.mp4 only. Reproduce all visible actions, their order, and the guide's shot changes within this part. Do not turn this part into a full-film summary.
+IDENTITY AND STYLE: Use ONLY the supplied target child character references for the child: round face, full cheeks, small round nose, short soft black hair, clear dark eyes. The child in the motion guide is a different child; use the guide for pose, hand actions, framing and edits. Adult hands follow the supplied adult reference: plain grey short-sleeve T-shirt, bare wrists. Keep these target identities consistent across both segments. Identity correctness must still be reviewed on future output.
+WARDROBE: Preserve the supplied product references: white romper, red sleeves and stand collar, three visible red frog-button bars, dragon/cloud/fret-circle/lightning prints, red knitted tiger hat with gold 福, plain red socks with white fleece cuffs and no printed faces. The presence of three bars describes garment appearance; their fastening process is not an added action.
+SETTING: Keep the existing target light grey-blue matte linen bedsheet with fine bamboo-slub texture, unprinted; keep the reference pillow layout, including the yellow pillows, sunflower where framed, and tiger-head pillow in the later views. Retain the guide's framing changes while preserving the target scene. Photorealistic, natural indoor daylight, vertical 9:16, 720P. No on-screen text, subtitles or logo.
+
+ACTION AND EDIT SCHEDULE (guide-local seconds; cuts are intentional):
+0.000–1.467, E01: overhead view of the child in white underclothes with garments laid flat. Adult hands enter from the right, grasp the selected white/red long-legged ROMPER, lift it and move it above the child's torso. Follow the guide's rapid reframing near 1.2s.
+1.467–1.967, E02: show the romper lying over the child's body as in the guide. At 1.967s, CUT from this covered-body view to the open-front view with the adult supporting the first arm.
+1.967–3.333, E03: follow the first arm/sleeve handling. At 2.733s, CUT to the FIRST red cuff and small hand, with the adult supporting the fingertips. Preserve this visible cuff interaction.
+3.333–4.733, E04: at 3.333s CUT back to the OTHER arm being supported and its sleeve adjusted; at 4.100s CUT to the SECOND red cuff and small hand, in the other spatial position. Keep both visible arm/cuff passages in this order.
+4.733–5.533, E05: at 4.733s CUT to the full-body open-front view, white underclothes visible. Both adult hands bring and smooth the front panels and lower cloth edges inward. The front still has an opening immediately before the next cut.
+5.533–6.000, E06-S1: at 5.533s CUT to the chest detail where the red bars already have their horizontal connected appearance. The pointing finger settles beside the MIDDLE red bar. End at the guide's chest-detail framing, continuing the same downward-pointing gesture into segment 2.
+
+END ANCHOR: chest close-up, clothed torso, red bars visible, pointing fingertip beside the middle bar, the same lying pose and later pillow framing. Keep this endpoint through the final available frames; no final full-body reveal, retreat of both hands, lower inner-flap sequence or finished-film ending in this segment. Do not jump early to this anchor and then return to an open-front view. Do not invent sleeve/leg insertion or three separate fastening actions between the guide's cuts. Preserve each listed cut rather than replacing the sequence with a continuous single shot. Audio handling remains the existing guide source-or-silence policy; no new spoken lines.
+
+
+PROMPT SEG-2 (PRESERVE EVERY BYTE INCLUDING CRLF)
+DRAFT PROMPT — segment seg-2, 5 seconds. This is the SECOND part, using the unchanged guide_seg-2.mp4 only. Start from its first frame and the matching segment-1 chest-detail endpoint; reproduce this part's visible actions, order and edits. All times below are guide-2 LOCAL seconds, not source-video seconds plus six.
+IDENTITY AND STYLE: Use ONLY the supplied target child character references for the child: round face, full cheeks, small round nose, short soft black hair, clear dark eyes. The child in the motion guide is a different child; use the guide for pose, hand actions, framing and edits. Adult hands follow the supplied adult reference: plain grey short-sleeve T-shirt, bare wrists. Keep these target identities consistent across both segments. Identity correctness must still be reviewed on future output.
+WARDROBE: Preserve the supplied product references: white romper, red sleeves and stand collar, three visible red frog-button bars, dragon/cloud/fret-circle/lightning prints, red knitted tiger hat with gold 福, plain red socks with white fleece cuffs and no printed faces. The presence of three bars describes garment appearance; their fastening process is not an added action.
+SETTING: Keep the existing target light grey-blue matte linen bedsheet with fine bamboo-slub texture, unprinted; keep the reference pillow layout, including the yellow pillows, sunflower where framed, and tiger-head pillow in the later views. Retain the guide's framing changes while preserving the target scene. Photorealistic, natural indoor daylight, vertical 9:16, 720P. No on-screen text, subtitles or logo.
+
+ACTION AND EDIT SCHEDULE (guide-local seconds):
+0.000–0.533, E06-S2: start at the chest detail with the pointing fingertip beside the MIDDLE red bar. Continue the gesture downward along the garment toward the lower abdomen; preserve the guide's camera movement. This continues the segment-1 endpoint and does not replay its arm/cuff or front-closing sequence.
+0.533–1.733, E07: adult hands pinch and adjust the white LOWER ABDOMEN/CROTCH front edges around the small round red fastener area, then smooth the cloth as visible in the guide.
+1.733–3.467, E08: in the lower-garment close-up, lift and spread the WHITE INNER LOWER FLAP to show the inside and opening, then bring the edges back together as shown. Maintain that visible unfold/show/bring-back order. These actions are at the lower opening, not three chest frog buttons being fastened one by one. Do not invent a number of fastenings or extra hidden operations.
+At 3.467s, C07: make the guide's DIRECT CUT from lower-flap detail to the dressed full-body view. Do not replace it with a continuous zoom-out.
+3.467–4.733, E09: full-body dressed view with hat, romper, socks and tiger-head pillow framed as in the guide. The adult hand sweeps in front of the face/chest and moves downward out of the frame in the same order.
+4.733–5.000, E10: hold the lying, fully framed outfit display with the adult hands out of the main frame and the child's small natural movements. The guide's final video PTS is about 4.933s; the remainder is only the same display tail, not another action.
+
+BOUNDARIES: retain the starting chest-detail anchor, move downward once, then perform the lower-flap sequence before the final full-body display. No restart from garments laid flat, no repeat of either sleeve passage or the segment-1 open-front arrangement, and no return to lower-flap manipulation after the final cut. Match the guide's shot change instead of requiring an uncut camera move. Audio handling remains the existing guide source-or-silence policy; no new spoken lines.
+
+
+RECEIPT FORMAT
+Return local project/revision; package version and file SHA; verified remote IDs and guide SHA; request_id; request_sha256; exact quote; actual per-segment usage; artifact/version/SHA; technical/action/visual/person-product/end-state evidence; audio=unknown; continue/stop reason. Do not write accepted.

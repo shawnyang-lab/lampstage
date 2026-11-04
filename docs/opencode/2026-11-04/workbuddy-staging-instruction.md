@@ -18,16 +18,16 @@
 
 ## 本地运行包
 
-- 候选 staging manifest：`.codex-tmp/opencode-rework-20261104/r4-staging/MANIFEST.json`
-- 候选包：`.codex-tmp/opencode-rework-20261104/r4-staging/lampstage-rework-staging.zip`
-- 候选包 SHA256：`92ded1f7d721db2071e59349ecbaac3ed4a7241efc5fe275b35dfec10da6ef6a`
-- staging 内文件逐项 SHA 见 manifest；包含 R1/R2 所需专家校验和 evidence helper，未包含媒体、env、凭据、私密授权、账本、memory 或 release ZIP。
-- 当前正式客户包 manifest：`workbuddy-expert/releases/lampstage-creative-expert-0.12.0.manifest.json`。用当前 `workbuddy-expert` 源根验证该历史包返回 `invalid_source`，所以没有把它当作当前安装包，也没有覆盖用户安装。
+- 当前已批准宿主基线：`workbuddy-expert/releases/lampstage-creative-expert-0.12.0.manifest.json` / archive SHA `453a4dbce6452f5face9275322a89ed31edb4dc87a0c3b2c65be3ba2eec84fff`。将 archive 解包到独立目录后，用现有 `validate_expert_release.py` 验证结果为 `verified`、`installed=false`、`online_verified=false`，没有安装。
+- 当前 candidate staging manifest：`.codex-tmp/opencode-rework-20261104/c3-staging-full/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.manifest.json`。
+- 当前 candidate package：`.codex-tmp/opencode-rework-20261104/c3-staging-full/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.zip`，SHA256 `53413fb3715746d42e751ec35b2cdf4c8a056ecb044b289bea1959a0a7b8c3ca`，共 67 文件；由现有 `workbuddy-expert/package_expert.py` 在独立 staging source 生成。
+- 当前 candidate 不是已批准发行包：仓库现有 `validate_expert_release.py` 的 expected-version 白名单只允许到 `0.12.0`，对 `0.12.2-vrd-dev.1` 返回 `invalid_expected_version`；该结果是验证器合同缺口，不能改验证器或冒称商用通过。C3 交付的是可审查的完整 staging、基线/目标 SHA 和回滚路径，不安装、不覆盖现用专家。
+- staging manifest/ZIP 内不包含媒体、env、凭据、私密授权、账本、memory；导入/回滚命令见本文件，不使用当前脏工作区 PYTHONPATH。
 
 ## 真实执行指令
 
 1. 在 WorkBuddy 原生入口确认当前包版本、认证状态、`vrd_prepare_platform_video` 和冻结项目/资产真实归属；公开 health/capabilities 不足以证明凭据有效。
-2. 运行本地 `validate_plan.py` 和现有两条 `plan_review` 检查；当前 source review 仍是 pending，不能把本地结构校验写成内容通过。
+2. 运行本地 `validate_plan.py` 和现有两条 `plan_review` 检查；当前 source review 已 complete、两段 plan review 已 pass，音频保持 unknown/本次非必需。若宿主加载包版本不匹配，先停止，不覆盖安装。
 3. 仅执行一次 prepare：seg-1/seg-2 各最多 10 Token，总计最多 20；缺 quote、request_sha256、真实 guide 归属或输入权利证据即停止。`delivery_policy` 不出现，不自动重试。
 4. 只有 seg-1 技术/动作/人物商品/末态和切镜真实核验通过，且与 guide2 无实质冲突，才允许 seg-2 一次；unknown 只查询原 request/task ID，不重投。
 5. 回执必须包含：本地 project/revision、包版本和 SHA、真实远端 project/revision/guide ID 与 SHA、request ID、request_sha256、准确 quote、每段实际消耗、artifact/version/SHA、六层证据状态、停止原因。没有真实 ID 写 `unknown`，不猜、不补造。

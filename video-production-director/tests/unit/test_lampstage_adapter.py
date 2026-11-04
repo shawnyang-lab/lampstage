@@ -84,6 +84,16 @@ class LampstageAdapterTests(unittest.TestCase):
                 adapter.prepare({**self._request(), "parameters": {"duration": duration}})
         self.assertEqual(transport.calls, [])
 
+    def test_submit_revalidates_external_prepared_duration_before_transport(self):
+        transport = FakeTransport(responses={"submit": {"status": "queued", "remote_call_id": "must-not-exist"}})
+        adapter = LampstageAdapter(transport)
+        prepared = adapter.prepare(self._request())
+        for duration in (4, 16, 5.5, True, "5", None):
+            with self.subTest(duration=duration):
+                receipt = adapter.submit({**prepared, "payload": {"operation": "generate", "parameters": {"duration": duration}}, "request_hash": f"{'a' * 63}{len(transport.calls)}"})
+                assert receipt["error_code"] == "invalid_duration"
+        assert transport.calls == []
+
     def test_provider_rejection_and_download_failure_keep_distinct_classes(self):
         rejected = FakeTransport(
             responses={

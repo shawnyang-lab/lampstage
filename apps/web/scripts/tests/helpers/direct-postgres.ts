@@ -191,7 +191,7 @@ export async function startDirectPostgres(options: { ledgerMigration?: boolean; 
         for (const statement of sql.split(";").map(s=>s.trim()).filter(Boolean)) await db.$executeRawUnsafe(statement);
       }
     }
-    return { db, close };
+    return { db, close, url };
   } catch (error) {
     await close();
     throw error;

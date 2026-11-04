@@ -308,7 +308,7 @@ export class DirectCallStore {
       const exhausted = !receipt && call.input.delivery_policy === "bounded_retry@2" && this.attempt === 7 && retryFailure;
       if (providerFailure && !exhausted && (receipt || b.state !== "accepted" || b.taskId !== providerFailure.taskId ||
         directObservationTaskId(data, job.id) !== providerFailure.taskId ||
-        !["provider_task_failed", "execution_timeout", "model_timeout"].includes(providerFailure.reason) ||
+        !["provider_task_failed", "execution_timeout", "model_timeout", "model_capacity"].includes(providerFailure.reason) ||
         !b.intentAt || !Number.isFinite(Date.parse(b.intentAt)) || Date.parse(b.intentAt) > Date.now())) fail();
       if (exhausted && (b.state !== "accepted" || directObservationTaskId(data, job.id) !== b.taskId ||
         !this.runtime.recoveryConfigured?.(b) || Date.parse((providerFailure as VideoTerminalFailure).observedAt) < Date.parse(b.intentAt!) ||

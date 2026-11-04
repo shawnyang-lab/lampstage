@@ -7,6 +7,7 @@ const providerFailureLabels: Record<string, string> = {
   provider_task_failed: "供应商任务明确失败，具体原因未记录",
   execution_timeout: "供应商执行超时",
   model_timeout: "供应商模型运行超时",
+  model_capacity: "供应商容量不足",
 };
 function currentProviderFailure(binding: Record<string, unknown>, call: Record<string, unknown>) {
   const taskId = id(binding.taskId), attemptId = id(binding.attemptId);
