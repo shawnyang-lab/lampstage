@@ -102,6 +102,14 @@ class LampstageAdapterTests(unittest.TestCase):
         self.assertEqual(receipt["error_code"], "operation_mismatch")
         self.assertEqual(transport.calls, [])
 
+    def test_submit_rejects_outer_inspect_inner_generate_duration_bypass(self):
+        transport = FakeTransport()
+        adapter = LampstageAdapter(transport)
+        prepared = adapter.prepare(self._request())
+        receipt = adapter.submit({**prepared, "operation": "inspect", "payload": {"operation": "generate", "parameters": {"duration": 4}}, "request_hash": "c" * 64})
+        self.assertEqual(receipt["error_code"], "operation_mismatch")
+        self.assertEqual(transport.calls, [])
+
     def test_provider_rejection_and_download_failure_keep_distinct_classes(self):
         rejected = FakeTransport(
             responses={
