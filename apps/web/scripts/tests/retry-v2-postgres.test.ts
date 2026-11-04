@@ -1,0 +1,196 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import type { Prisma, PrismaClient, VideoJob } from "@prisma/client";
+import { startDirectPostgres } from "./helpers/direct-postgres";
+import { callIdentity, inputDigest, parseCallInput, type SingleCall } from "../../lib/video-calls/contract";
+import { parseOriginalCallInput, originalFrozenInputDigest, originalInputDigest } from "../../lib/video-calls/original-contract";
+import { consumeVideoCallCredits } from "../../lib/credits";
+import { directConfiguration } from "../../lib/video/direct/production-profile";
+import { originalConfiguration } from "../../lib/video/direct/original-profile";
+import { frozenCallDigest, DirectCallStore } from "../../lib/video/direct/store";
+import { DIRECT_SINGLE_CALL_ROUTE, ORIGINAL_SINGLE_CALL_ROUTE } from "../../lib/video/direct/route";
+import { candidateIdentityDigest, candidateKey } from "../../lib/video/backend-runtime/collector";
+import type { DirectRuntime } from "../../lib/video/direct/contracts";
+import type { VideoTerminalFailure } from "../../lib/video/backends/contracts";
+import { videoData } from "../../lib/video/types";
+import { processDirectSingleCall } from "../../lib/video/direct/processor";
+import { claimDirectRecovery } from "../../lib/video/direct/recovery";
+import { claimJob } from "../../lib/video/repository";
+
+const owner = "offline-bounded-retry";
+const proof = (taskId: string, reason: VideoTerminalFailure["reason"] = "execution_timeout"): VideoTerminalFailure =>
+  ({ version: 1, provider: "runninghub", taskId, reason, observedAt: new Date().toISOString() });
+
+async function fixture(db: PrismaClient, options: { policy?: "bounded_retry@1" | "bounded_retry@2"; enabled?: boolean; mode?: "original_images" } = {}) {
+  const suffix = randomUUID(), userId = `u_${suffix}`, assetId = `a_${suffix}`, accountId = `q_${suffix}`;
+  const original = options.mode === "original_images";
+  const id = callIdentity(userId, suffix), config = original ? originalConfiguration(accountId, 576, 1024) : directConfiguration(accountId, 704, 1280);
+  const credentialRef = `RUNNINGHUB_API_KEY_OFFLINE_${suffix.replaceAll("-", "_")}`;
+  const taskId = "123456789";
+  await db.user.create({ data: { id: userId, credit_balance: 100 } });
+  await db.videoAsset.create({ data: { id: assetId, user_id: userId, storage_key: assetId, mime: "video/mp4", size_bytes: 10 } });
+  const referenceInput = parseCallInput({ request_id: suffix, motion_asset_id: assetId,
+    reference_assets: [{ asset_id: assetId }], prompt: "offline bounded retry", duration: 8, max_credits: 10,
+    delivery_policy: options.policy ?? "bounded_retry@2" });
+  const asset = { asset_id: assetId, key: assetId, mime: "video/mp4", size_bytes: 10, sha256: "b".repeat(64) };
+  const originalReferences = [0, 1, 2].map(i => ({ asset_id: `image_${i}_${suffix}`, key: `fixture/${suffix}/${i}.png`,
+    sha256: String(i + 1).repeat(64), size_bytes: 128, mime: "image/png", role: i === 0 ? "scene" : "detail", label: `Image ${i}` }));
+  const preview = parseOriginalCallInput({ input_contract: "video-call-input@2", mode: "original_images",
+    reference_assets: originalReferences.map(({ asset_id, role, label }) => ({ asset_id, role, label })),
+    prompt: "offline original retry", duration: 6, delivery_policy: options.policy ?? "bounded_retry@2" }, true);
+  const originalInput = parseOriginalCallInput({ ...preview, request_id: suffix, max_credits: 10,
+    review_binding: { version: 1, project_id: "project_1", revision_id: "revision_1", script_digest: "a".repeat(64),
+      plan_digest: "b".repeat(64), frozen_input_digest: originalFrozenInputDigest(preview, originalReferences) } });
+  const base = { kind: "single_call" as const, request_id: suffix, quote_credits: 10, max_credits: 10,
+    billing: { mode: "standard", charged_credits: 0, refunded_credits: 0 },
+    submission_intent_at: new Date().toISOString(), provider_task_id: taskId } as const;
+  const call: SingleCall = original ? { ...base, version: 2, input: originalInput,
+    input_digest: originalInputDigest(originalInput, originalReferences), references: originalReferences }
+    : { ...base, version: 1, input: referenceInput, input_digest: inputDigest(referenceInput),
+      motion: asset, references: [{ ...asset, mime: "image/png" }] };
+  await db.videoJob.create({ data: { id, user_id: userId, source_asset_id: original ? null : assetId, product_asset_id: assetId,
+    source_mode: original ? "original_images" : "reference_video", title: "offline bounded retry", status: "generating", phase: "reconcile",
+    lease_owner: owner, lease_until: new Date(Date.now() + 90_000),
+    data: { version: 1, generationMode: "single_call", backendId: original ? ORIGINAL_SINGLE_CALL_ROUTE : DIRECT_SINGLE_CALL_ROUTE,
+      segments: [], imageCalls: 0, singleCall: call } as unknown as Prisma.InputJsonValue } });
+  const debit = await consumeVideoCallCredits(db, userId, id, 10);
+  call.billing = { mode: debit.billingMode, charged_credits: debit.chargedCredits, refunded_credits: 0,
+    ...(debit.transactionId ? { debit_id: debit.transactionId } : {}) };
+  const binding = { ...config, version: 1 as const, accountId, credentialRef,
+    attemptId: `${id}:0:0`, inputDigest: call.input_digest, callDigest: frozenCallDigest(call),
+    state: "accepted" as const, intentAt: call.submission_intent_at, taskId };
+  await db.videoJob.update({ where: { id }, data: { data: { version: 1, generationMode: "single_call",
+    backendId: original ? ORIGINAL_SINGLE_CALL_ROUTE : DIRECT_SINGLE_CALL_ROUTE, segments: [], imageCalls: 0, singleCall: call,
+    directBinding: binding } as unknown as Prisma.InputJsonValue } });
+  await db.videoPermitAccount.create({ data: { id: accountId, provider: "runninghub", enabled: true,
+    credential_ref: binding.credentialRef, capabilities: [original ? "original_images" : "single_call"], health: "ok" } });
+  await db.videoPermit.create({ data: { attempt_id: binding.attemptId, account_id: accountId, job_id: id,
+    segment_index: 0, status: "active", backend_id: binding.backendId, max_coins: 0 } });
+  const io = { submits: 0, queries: [] as string[], prepares: 0, mode: "failed" as "failed" | "completed" | "running" | "read_error",
+    resultsMode: "completed" as "completed" | "failed", failure: proof(taskId) as VideoTerminalFailure | undefined };
+  const configuration = (id: string) => original ? originalConfiguration(id, 576, 1024) : directConfiguration(id, 704, 1280);
+  const runtime: DirectRuntime = { mode: original ? "original_images" : "reference_video", env: { NODE_ENV: "test", VIDEO_EXECUTION_MODE: "formal",
+    VIDEO_PAID_GENERATION_ENABLED: "true", VIDEO_WORKER_PAUSED: "false", VIDEO_SINGLE_CALL_QUOTE_CREDITS: "10", VIDEO_ORIGINAL_QUOTE_CREDITS: "10",
+    VIDEO_DIRECT_BOUNDED_RETRY_ENABLED: options.enabled === false ? "false" : "true" },
+    configuration, credentialConfigured: ref => ref.startsWith(credentialRef),
+    recoveryConfigured: current => current.credentialRef.startsWith(credentialRef),
+    prepare: async (_call, current) => { io.prepares++; return { ...configuration(current.accountId), values: { prompt: "offline" } }; },
+    backend: (current, gate) => ({ backendId: current.backendId,
+      capabilities: { submit: true, status: true, results: true, cancel: false, billing: false, enabledModes: [],
+        sixReferences: { enabled: false, verification: "unknown" }, sourceWindow: { enabled: false, verification: "unknown" },
+        audio: { enabled: false, verification: "unknown" } },
+      submit: async request => {
+        const decision = await gate.claim(request.intent, { ...configuration(current.accountId), values: request.values });
+        if (decision !== "claimed") return { kind: "definite_not_submitted", code: "authorization_denied" };
+        io.submits++;
+        return { kind: "accepted", taskId: String(123456789 + io.submits) };
+      },
+      status: async task => {
+        io.queries.push(task.taskId);
+        if (io.mode === "failed") return { kind: "failed", code: "provider_task_failed", ...(io.failure ? { failure: proof(task.taskId, io.failure.reason) } : {}) };
+        if (io.mode === "read_error") return { kind: "read_error", code: "provider_transport_unavailable", retryable: true };
+        return { kind: io.mode };
+      },
+      results: async task => io.resultsMode === "failed"
+        ? { kind: "failed", code: "provider_task_failed", failure: proof(task.taskId) }
+        : { kind: "completed", outputs: [{ downloadUrl: "https://offline.example/video.mp4",
+          mediaType: "video", expiresAt: null }] },
+    }),
+    collector: { recover: async () => null, collect: async () => { throw new Error("unexpected download"); } },
+    collectOutputs: async identity => ({ identityDigest: candidateIdentityDigest(identity), key: candidateKey(identity),
+      sha256: "a".repeat(64), sizeBytes: 1024, duration: original ? 6 : 8,
+      width: original ? 576 : 704, height: original ? 1024 : 1280 }),
+  };
+  const snapshot = async () => ({ job: await db.videoJob.findUniqueOrThrow({ where: { id } }),
+    permits: await db.videoPermit.findMany({ where: { job_id: id }, orderBy: { attempt_id: "asc" } }),
+    ledger: await db.creditTransaction.findMany({ where: { user_id: userId } }),
+    user: await db.user.findUniqueOrThrow({ where: { id: userId } }) });
+  return { id, taskId, runtime, io, snapshot, accountId, credentialRef,
+    addAccount: async (tag: string) => { const next = `${accountId}_${tag}`;
+      await db.videoPermitAccount.create({ data: { id: next, provider: "runninghub", enabled: true,
+        credential_ref: `${credentialRef}_${tag}`, capabilities: [original ? "original_images" : "single_call"], health: "ok" } });
+      return next;
+    } };
+}
+
+
+
+async function reclaim(db: PrismaClient, id: string) {
+  const job = await db.videoJob.findUniqueOrThrow({ where: { id } }), data = videoData(job.data);
+  // 只移动合成夹具时钟，保持完整历史间隔；不等待真实退避、不改生产时间。
+  if (data.directAttempts && !data.directBinding) {
+    const shift = Math.max(0, Date.parse(data.directAttempts.nextAttemptAt) - Date.now() + 10);
+    for (const entry of data.directAttempts.failures) {
+      entry.binding.intentAt = new Date(Date.parse(entry.binding.intentAt!) - shift).toISOString();
+      entry.failure.observedAt = new Date(Date.parse(entry.failure.observedAt) - shift).toISOString();
+    }
+    data.directAttempts.nextAttemptAt = new Date(Date.parse(data.directAttempts.nextAttemptAt) - shift).toISOString();
+  }
+  return db.videoJob.update({ where: { id }, data: { data: data as unknown as Prisma.InputJsonValue,
+    status: "generating", not_before: null, lease_owner: owner, lease_until: new Date(Date.now() + 90_000) } });
+}
+
+test("新策略真实PG：固定A三次再B五次，退款及紧急告警一次，旧策略仍三次", { timeout: 180_000 }, async t => {
+  const pg = await startDirectPostgres(), db = pg.db;
+  try {
+    for (const mode of [undefined, "original_images"] as const) await t.test(mode ?? "reference_video", async () => {
+      const f = await fixture(db, { mode });
+      const b = await f.addAccount("b"); await f.addAccount("c");
+      for (let i = 0; i < 8; i++) {
+        const job = i === 0 ? (await f.snapshot()).job : await reclaim(db, f.id);
+        await processDirectSingleCall(job, owner, { db, runtime: f.runtime });
+        const snap = await f.snapshot();
+        assert.equal(snap.permits.length, i + 1);
+        assert.equal(snap.permits[i].account_id, i < 3 ? f.accountId : b);
+        assert.equal(snap.job.status, i < 7 ? "queued" : "failed");
+        assert.equal(snap.ledger.filter(x => x.type === "refund").length, i < 7 ? 0 : 1);
+      }
+      const done = await f.snapshot();
+      assert.equal(done.job.error, "model_at_capacity");
+      assert.equal(done.job.stage, "模型处于使用高峰期，请耐心等候");
+      assert.equal(done.user.credit_balance, 100);
+      assert.equal(done.ledger.filter(x => x.type === "consume").length, 1);
+      assert.equal(done.permits.filter(x => x.status !== "released").length, 0);
+      assert.equal(f.io.submits, 7);
+      const alerts = await db.videoAccountAudit.findMany({ where: { id: `retry_exhausted:${f.id}` } });
+      assert.equal(alerts.length, 1); assert.equal(JSON.parse(alerts[0].detail).attempts, 8);
+      await processDirectSingleCall(done.job, owner, { db, runtime: f.runtime });
+      assert.equal((await f.snapshot()).ledger.length, 2); assert.equal(f.io.submits, 7);
+      assert.equal(await db.videoAccountAudit.count({ where: { id: alerts[0].id } }), 1);
+    });
+    await t.test("@1保留最多3次", async () => {
+      const f = await fixture(db, { policy: "bounded_retry@1" });
+      for (let i = 0; i < 3; i++) await processDirectSingleCall(i ? await reclaim(db, f.id) : (await f.snapshot()).job, owner, { db, runtime: f.runtime });
+      const done = await f.snapshot();
+      assert.equal(done.job.status, "failed"); assert.equal(done.permits.length, 3); assert.equal(f.io.submits, 2);
+      assert.equal(await db.videoAccountAudit.count({ where: { id: `retry_exhausted:${f.id}` } }), 0);
+    });
+    await t.test("status read_error不重投且保留原任务隔离", async () => {
+      const f = await fixture(db);
+      f.io.mode = "read_error";
+      const before = await f.snapshot();
+      await processDirectSingleCall(before.job, owner, { db, runtime: f.runtime });
+      const after = await f.snapshot();
+      assert.equal(f.io.submits, 0);
+      assert.deepEqual(f.io.queries, [f.taskId]);
+      assert.equal(after.ledger.filter(x => x.type === "refund").length, 0);
+      assert.equal(after.permits[0].status, "active");
+      assert.equal(after.job.status, "queued");
+    });
+    await t.test("供应商completed但收取失败不重投且不退款", async () => {
+      const f = await fixture(db);
+      f.io.mode = "completed";
+      f.runtime.collectOutputs = async () => { throw new Error("unexpected download"); };
+      const before = await f.snapshot();
+      await processDirectSingleCall(before.job, owner, { db, runtime: f.runtime });
+      const after = await f.snapshot();
+      assert.equal(f.io.submits, 0);
+      assert.equal(f.io.queries.length, 1);
+      assert.equal(after.ledger.filter(x => x.type === "refund").length, 0);
+      assert.equal(after.job.status, "attention");
+      assert.equal(after.permits[0].status, "unknown");
+    });
+  } finally { await pg.close(); }
+});

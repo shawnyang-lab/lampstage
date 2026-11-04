@@ -1,3 +1,4 @@
+import { isDeliveryPolicy, type DeliveryPolicy } from "./delivery-policy";
 import { isVideoDuration, type VideoDuration } from "../video/duration";
 import { sha256, VideoCallError, type FrozenAsset, type ReferenceSingleCall } from "./contract";
 
@@ -18,7 +19,7 @@ export interface OriginalCallInput {
   request_id?: string;
   max_credits?: number;
   review_binding?: ReviewBinding;
-  delivery_policy?: "bounded_retry@1";
+  delivery_policy?: DeliveryPolicy;
 }
 export interface OriginalSingleCall extends Omit<ReferenceSingleCall, "version" | "input" | "motion"> {
   version: 2;
@@ -33,7 +34,7 @@ export function parseOriginalCallInput(value: unknown, preview = false): Origina
   if (!record(value)) return fail();
   const allowed = ["input_contract", "mode", "reference_assets", "prompt", "duration", ...(!preview ? ["request_id", "max_credits", "review_binding"] : []), "delivery_policy"];
   if (Object.keys(value).some(k => !allowed.includes(k))) return fail("unknown_field");
-  if ("delivery_policy" in value && value.delivery_policy !== "bounded_retry@1") return fail("invalid_delivery_policy");
+  if ("delivery_policy" in value && !isDeliveryPolicy(value.delivery_policy)) return fail("invalid_delivery_policy");
   if (value.input_contract !== "video-call-input@2" || value.mode !== "original_images") return fail();
   if (typeof value.prompt !== "string" || !value.prompt.trim() || value.prompt.length > 10000 || /[\u0000-\u0009\u000b-\u001f\u007f]/.test(value.prompt)) return fail("invalid_prompt");
   if (!isVideoDuration(value.duration)) return fail("invalid_duration");
@@ -45,7 +46,7 @@ export function parseOriginalCallInput(value: unknown, preview = false): Origina
   });
   if (new Set(refs.map(r => r.asset_id)).size !== 3) return fail("duplicate_references");
   const base = { input_contract: "video-call-input@2" as const, mode: "original_images" as const, reference_assets: refs, prompt: value.prompt, duration: value.duration };
-  if (preview) return { ...base, ...(value.delivery_policy === "bounded_retry@1" ? { delivery_policy: value.delivery_policy } : {}) };
+  if (preview) return { ...base, ...(isDeliveryPolicy(value.delivery_policy) ? { delivery_policy: value.delivery_policy } : {}) };
   if (typeof value.request_id !== "string" || !/^[A-Za-z0-9._:-]{1,128}$/.test(value.request_id)) return fail("invalid_request_id");
   if (!Number.isSafeInteger(value.max_credits) || (value.max_credits as number) < 0 || (value.max_credits as number) > 1000000) return fail("invalid_max_credits");
   const r = value.review_binding;
@@ -53,7 +54,7 @@ export function parseOriginalCallInput(value: unknown, preview = false): Origina
     !id(r.revision_id) || !hash(r.script_digest) || !hash(r.plan_digest) || !hash(r.frozen_input_digest)) return fail("invalid_review_binding");
   return { ...base, request_id: value.request_id, max_credits: value.max_credits as number,
     review_binding: { version: 1, project_id: r.project_id, revision_id: r.revision_id, script_digest: r.script_digest, plan_digest: r.plan_digest, frozen_input_digest: r.frozen_input_digest },
-    ...(value.delivery_policy === "bounded_retry@1" ? { delivery_policy: value.delivery_policy } : {}) };
+    ...(isDeliveryPolicy(value.delivery_policy) ? { delivery_policy: value.delivery_policy } : {}) };
 }
 
 /** JSONB字段顺序无关；图片顺序、角色和服务器实测SHA均为身份的一部分。 */

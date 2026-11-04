@@ -14,7 +14,9 @@ import { configuredSingleCallRoute, configuredOriginalCallRoute, DIRECT_SINGLE_C
 import { directProductionConfig, DIRECT_WORKER_PREFIX, directWorkerDetail, originalProductionConfig, ORIGINAL_WORKER_PREFIX, originalWorkerDetail } from "../video/direct/production-config";
 import { publicCallExecution, publicCallOutput } from "./public-projection";
 import { projectVideoReceipt, readVideoLedger, writeVideoSettlement, type ReceiptProjection } from "./settlement";
-import { directAttemptIndex, DIRECT_MAX_ATTEMPTS } from "../video/direct/attempts";
+import { directAttemptIndex } from "../video/direct/attempts";
+
+import { deliveryPolicy, isDeliveryPolicy } from "./delivery-policy";
 
 const publicLedgerId = (value: unknown) => typeof value === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(value) ? value : null;
 const publicLabel = (value: unknown) => typeof value === "string" && value.length <= 80 && !/[\u0000-\u001f\u007f]/.test(value) ? value : undefined;
@@ -25,7 +27,7 @@ export function callView(job: VideoJob, receipt?: ReceiptProjection) {
   const data = videoData(job.data), call = data.singleCall;
   if (!call || !hasPublicSingleCallShape(call)) throw new VideoCallError("not_found", 404);
   const output = publicCallOutput(job);
-  const attempt = call.input.delivery_policy === "bounded_retry@1" ? directAttemptIndex(data, job.id) : null;
+  const attempt = isDeliveryPolicy(call.input.delivery_policy) ? directAttemptIndex(data, job.id) : null;
   return { contract_version: "video-call@2", revision: Number.isSafeInteger(job.revision) && job.revision >= 0 ? job.revision : null,
     ...(receipt ?? {}),
     execution: publicCallExecution(job, output), output,
@@ -39,8 +41,8 @@ export function callView(job: VideoJob, receipt?: ReceiptProjection) {
     provider_receipt: { submitted_at: publicSubmittedAt(call.submission_intent_at) },
     input_contract: call.version === 2 ? "video-call-input@2" : "video-call-input@1",
     mode: call.version === 2 ? "original_images" : "reference_video",
-    ...(call.input.delivery_policy === "bounded_retry@1" ? { delivery: { policy: "bounded_retry@1" as const,
-      retry_count: attempt, max_provider_attempts: DIRECT_MAX_ATTEMPTS } } : {}),
+    ...(isDeliveryPolicy(call.input.delivery_policy) ? { delivery: { policy: call.input.delivery_policy,
+      retry_count: attempt, max_provider_attempts: deliveryPolicy(call.input.delivery_policy)!.max_provider_attempts } } : {}),
     ...(call.version === 2 ? { review_binding: call.input.review_binding, frozen_input_digest: originalFrozenInputDigest(call.input, call.references) } : {}),
     motion_asset: call.version === 1 ? { asset_id: call.motion.asset_id, sha256: call.motion.sha256 } : null,
     reference_assets: call.references.map((r, i) => ({ picture: i + 1, asset_id: r.asset_id, role: publicLabel(r.role), label: publicLabel(r.label), sha256: publicHash(r.sha256) })),
@@ -93,7 +95,7 @@ export async function previewVideoCall(userId: string, input: AnyCallInput) {
     }
   }
   const policyPreview = policyReady ?
-    { delivery_policy: input.delivery_policy, max_provider_attempts: 3, backoff_seconds: [30, 120] } : {};
+    { delivery_policy: input.delivery_policy, max_provider_attempts: deliveryPolicy(input.delivery_policy)!.max_provider_attempts, backoff_seconds: deliveryPolicy(input.delivery_policy)!.backoff_seconds } : {};
   try {
     if (isOriginalInput(input)) {
       const assets = await inspectOriginalCallAssets(userId, input);

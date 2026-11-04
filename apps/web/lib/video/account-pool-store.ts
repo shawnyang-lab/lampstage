@@ -209,7 +209,7 @@ export async function selectAndBindAccount(
   segmentIndex: number,
   capability: VideoPoolCapability,
   db: PoolDb,
-  options: { maxCoins: number; reservedCoins?: number | null; backendId?: string; exclude?: ReadonlySet<string>; rotation?: number; now?: Date; binding?: PoolBindingHooks } ,
+  options: { maxCoins: number; reservedCoins?: number | null; backendId?: string; exclude?: ReadonlySet<string>; onlyAccountId?: string; rotation?: number; now?: Date; binding?: PoolBindingHooks } ,
 ): Promise<{ accountId: string; reason: string }> {
   const now = options.now ?? new Date();
   const exclude = options.exclude ?? new Set();
@@ -236,7 +236,8 @@ export async function selectAndBindAccount(
   const ranked = selectPoolAccount(snapshot.accounts, capability, now, exclude, options.rotation ?? 0);
   const preferred = ranked ? [ranked.account.id] : [];
   const rest = snapshot.accounts.map(a => a.id).filter(id => !preferred.includes(id) && !exclude.has(id));
-  const candidates = [...preferred.filter(id => !exclude.has(id)), ...rest];
+  const candidates = [...preferred.filter(id => !exclude.has(id)), ...rest]
+    .filter(id => !options.onlyAccountId || id === options.onlyAccountId);
 
   let sawUsableAccount = false;
   for (let index = 0; index < candidates.length; index++) {
@@ -245,7 +246,8 @@ export async function selectAndBindAccount(
       const existing = await tx.videoPermit.findUnique({ where: { attempt_id: attemptId } });
       if (existing) {
         if (existing.status === "active") {
-          if (existing.job_id !== jobId || existing.segment_index !== segmentIndex ||
+          if ((options.onlyAccountId && existing.account_id !== options.onlyAccountId) || exclude.has(existing.account_id) ||
+            existing.job_id !== jobId || existing.segment_index !== segmentIndex ||
             (options.backendId && existing.backend_id !== options.backendId)) poolFail("attempt_conflict");
           if (options.binding) {
             await tx.$queryRaw`SELECT id FROM "VideoPermitAccount" WHERE id = ${existing.account_id} FOR UPDATE`;
@@ -338,6 +340,7 @@ export type PooledPermitRequest = {
   maxCoins: number;
   backendId?: string;
   exclude?: ReadonlySet<string>;
+  onlyAccountId?: string;
   rotation?: number;
 };
 
@@ -363,6 +366,7 @@ export async function acquirePooledPermit(
         maxCoins: request.maxCoins, reservedCoins: request.reservedCoins ?? null,
         ...(request.backendId ? { backendId: request.backendId } : {}),
         ...(request.exclude ? { exclude: request.exclude } : {}),
+        ...(request.onlyAccountId ? { onlyAccountId: request.onlyAccountId } : {}),
         ...(request.rotation === undefined ? {} : { rotation: request.rotation }),
         ...(binding ? { binding } : {}),
       });

@@ -1,3 +1,4 @@
+import { isDeliveryPolicy } from "../../video-calls/delivery-policy";
 import type { PrismaClient, VideoJob } from "@prisma/client";
 import { prisma } from "../../db";
 import { heartbeatLease, patchJob, releaseInterruptedJob } from "../repository";
@@ -79,21 +80,21 @@ export async function processDirectSingleCall(initial: VideoJob, owner: string,
     }
     if (status.kind === "failed") {
       if (store.binding.completedObservedAt !== undefined) await store.attention(true);
-      else if (!await store.retryFailed(status.failure)) await store.finish(undefined, { taskId: reference.taskId,
-        reason: validRetryableFailure(status.failure, reference.taskId) ? status.failure.reason : "provider_task_failed" });
+      else if (!await store.retryFailed(status.failure)) await store.finish(undefined,
+        validRetryableFailure(status.failure, reference.taskId) ? status.failure : { taskId: reference.taskId, reason: "provider_task_failed" });
       return "safe";
     }
     if (status.kind === "queued" || status.kind === "running" || (status.kind === "read_error" && status.retryable)) {
       await store.defer("waiting_result"); return "safe";
     }
     if (status.kind !== "completed") { await store.attention(true); return "safe"; }
-    if (store.call.input.delivery_policy === "bounded_retry@1") await store.observedCompleted(reference.taskId);
+    if (isDeliveryPolicy(store.call.input.delivery_policy)) await store.observedCompleted(reference.taskId);
     const results = await backend.results(reference);
     if (results.kind === "read_error" && store.data.directRecovery) { await store.attention(true); return "safe"; }
     if (results.kind === "failed") {
       if (store.binding.completedObservedAt !== undefined) await store.attention(true);
-      else if (!await store.retryFailed(results.failure)) await store.finish(undefined, { taskId: reference.taskId,
-        reason: validRetryableFailure(results.failure, reference.taskId) ? results.failure.reason : "provider_task_failed" });
+      else if (!await store.retryFailed(results.failure)) await store.finish(undefined,
+        validRetryableFailure(results.failure, reference.taskId) ? results.failure : { taskId: reference.taskId, reason: "provider_task_failed" });
       return "safe";
     }
     if (results.kind === "queued" || results.kind === "running" || (results.kind === "read_error" && results.retryable)) {

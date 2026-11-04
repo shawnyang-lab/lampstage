@@ -1,3 +1,4 @@
+import { isDeliveryPolicy, type DeliveryPolicy } from "./delivery-policy";
 import { isVideoDuration, isStoredVideoDuration, type StoredVideoDuration } from "../video/duration";
 import { createHash } from "node:crypto";
 import { parseOriginalCallInput, type OriginalCallInput, type OriginalSingleCall } from "./original-contract";
@@ -12,7 +13,7 @@ export interface CallInput {
   prompt: string;
   duration: StoredVideoDuration;
   max_credits?: number;
-  delivery_policy?: "bounded_retry@1";
+  delivery_policy?: DeliveryPolicy;
 }
 export interface FrozenAsset { asset_id: string; key: string; sha256: string; size_bytes: number; mime: string }
 export type SingleCall = ReferenceSingleCall | OriginalSingleCall;
@@ -56,7 +57,7 @@ function parseReferenceInput(value: unknown, preview: boolean, stored: boolean):
   const b = value as Record<string, unknown>;
   const allowed = new Set(["motion_asset_id", "reference_assets", "prompt", "duration", ...(preview ? [] : ["request_id", "max_credits"]), "delivery_policy"]);
   if (Object.keys(b).some(k => !allowed.has(k))) throw new VideoCallError("unknown_field");
-  if ("delivery_policy" in b && b.delivery_policy !== "bounded_retry@1") throw new VideoCallError("invalid_delivery_policy");
+  if ("delivery_policy" in b && !isDeliveryPolicy(b.delivery_policy)) throw new VideoCallError("invalid_delivery_policy");
   if (typeof b.motion_asset_id !== "string" || !safeId.test(b.motion_asset_id)) throw new VideoCallError("invalid_motion_asset_id");
   if (typeof b.prompt !== "string" || !b.prompt.trim() || b.prompt.length > 12000 || /[\u0000-\u0009\u000b-\u001f\u007f]/.test(b.prompt)) throw new VideoCallError("invalid_prompt");
   if (!(stored ? isStoredVideoDuration(b.duration) : isVideoDuration(b.duration))) throw new VideoCallError("invalid_duration");
@@ -72,7 +73,7 @@ function parseReferenceInput(value: unknown, preview: boolean, stored: boolean):
   if (!preview && (!Number.isSafeInteger(b.max_credits) || (b.max_credits as number) < 0 || (b.max_credits as number) > 1_000_000)) throw new VideoCallError("invalid_max_credits");
   return { motion_asset_id: b.motion_asset_id, reference_assets: refs, prompt: b.prompt, duration: b.duration as CallInput["duration"],
     ...(!preview ? { request_id: b.request_id as string, max_credits: b.max_credits as number } : {}),
-    ...(b.delivery_policy === "bounded_retry@1" ? { delivery_policy: b.delivery_policy } : {}) };
+    ...(isDeliveryPolicy(b.delivery_policy) ? { delivery_policy: b.delivery_policy } : {}) };
 }
 export const sha256 = (bytes: Buffer | string) => createHash("sha256").update(bytes).digest("hex");
 export const callIdentity = (userId: string, requestId: string) => `vc_${sha256(JSON.stringify([userId, requestId]))}`;

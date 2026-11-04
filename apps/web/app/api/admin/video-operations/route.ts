@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { activeOperationStatuses, adminTaskIdentity, adminAttempts, adminDiagnosis, adminOutputEvidence } from "@/lib/video/admin-operations";
+import { activeOperationStatuses, adminTaskIdentity, adminAttempts, adminDiagnosis, adminOutputEvidence, adminRetryAlert } from "@/lib/video/admin-operations";
 import { operationsQuery } from "@/lib/video/admin-operations-query";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   try { query = operationsQuery(new URL(request.url).searchParams); }
   catch { return NextResponse.json({ error: "invalid_query" }, { status: 400, headers }); }
   const now = Date.now();
-  const [ids, counts, oldest, workers, accounts, permits] = await Promise.all([
+  const [ids, counts, oldest, workers, accounts, permits, alertAudits] = await Promise.all([
     prisma.$queryRaw<{ id: string }[]>(query.sql),
     prisma.videoJob.groupBy({ by: ["status"], where: { status: { in: activeOperationStatuses } }, _count: { _all: true } }),
     prisma.videoJob.findFirst({ where: { status: { in: activeOperationStatuses } }, orderBy: { created_at: "asc" }, select: { created_at: true } }),
@@ -22,6 +22,8 @@ export async function GET(request: Request) {
     prisma.videoPermitAccount.findMany({ where: { deleted_at: null }, orderBy: { id: "asc" }, select: { id: true, label: true, provider: true, enabled: true, health: true,
       cooldown_until: true, max_concurrency: true, capabilities: true, last_error_code: true, last_error_at: true, credential_ref: true } }),
     prisma.videoPermit.groupBy({ by: ["account_id", "status"], _count: { _all: true } }),
+    prisma.videoAccountAudit.findMany({ where: { action: "alert:retry_exhausted" }, orderBy: { created_at: "desc" }, take: 20,
+      select: { id: true, action: true, detail: true } }).catch(() => { console.warn("管理员重试告警读取失败"); return []; }),
   ]);
   const jobs = await prisma.videoJob.findMany({ where: { id: { in: ids.slice(0, 50).map(x => x.id) } }, orderBy: [{ created_at: "desc" }, { id: "desc" }],
     select: { id: true, status: true, phase: true, stage: true, created_at: true, updated_at: true, data: true } });
@@ -39,6 +41,7 @@ export async function GET(request: Request) {
     active_count: counts.reduce((sum, row) => sum+row._count._all, 0), queued_count: counts.find(row => row.status === "queued")?._count._all ?? 0,
     oldest_age_seconds: oldest ? Math.max(0, Math.floor((now-oldest.created_at.getTime())/1000)) : 0 },
     pagination: { page: query.page, has_more: ids.length > 50, scope: query.scope }, jobs: jobViews, workers: workerRows, accounts: accountRows,
+    urgent_alerts: alertAudits.map(adminRetryAlert).filter((alert): alert is NonNullable<typeof alert> => alert !== null),
     worker_summary: { fresh_count: workerRows.filter(w => w.fresh).length, ready_count: workerRows.filter(w => w.fresh && w.video_ready).length,
       readiness_observability_gap: workerRows.some(w => w.fresh && !w.video_ready) } }, { headers });
 }

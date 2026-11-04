@@ -1,3 +1,4 @@
+import { deliveryPolicy, isDeliveryPolicy } from "../../video-calls/delivery-policy";
 import type { Prisma, PrismaClient, VideoJob } from "@prisma/client";
 import { lockVideoCallKey } from "../../credits";
 import { refundAndSettleVideoCallLocked, verifiedSingleCall } from "../../video-calls/settlement";
@@ -13,7 +14,7 @@ import { directIntent, directRecoveryTaskId, directObservationTaskId, directBind
 import { quarantineStalePoolPermits } from "./permit-liveness";
 import { DirectOutputQualityError } from "./output-errors";
 import { matchesDirectOutput } from "./output-contract";
-import { boundedRetryEnabled, directAttemptIndex, retrySubmissionReady, DIRECT_MAX_ATTEMPTS, DIRECT_RETRY_DELAYS } from "./attempts";
+import { boundedRetryEnabled, directAttemptIndex, retrySubmissionReady, retryAccountSelection, retryAccountAllowed } from "./attempts";
 import { validRetryableFailure } from "./failure";
 import { safeCollectionFailure } from "../admin-operations";
 
@@ -95,15 +96,15 @@ export class DirectCallStore {
     }
     if (this.call.submission_intent_at || this.call.build_id || this.call.provider_task_id || this.job.phase === "reconcile") fail();
     let next: VideoJob | undefined;
-    const result = await acquirePooledPermit({ jobId: this.job.id, attemptId: `${this.job.id}:0:${attempt}`, segmentIndex: 0, rotation: attempt,
-      capability: this.call.version === 2 ? "original_images" : "single_call", maxCoins: 0, reservedCoins: null }, this.db, {
+    const result = await acquirePooledPermit({ jobId: this.job.id, attemptId: `${this.job.id}:0:${attempt}`, segmentIndex: 0, rotation: this.call.input.delivery_policy === "bounded_retry@2" ? 0 : attempt,
+      capability: this.call.version === 2 ? "original_images" : "single_call", maxCoins: 0, reservedCoins: null, ...retryAccountSelection(this.data) }, this.db, {
       credentialConfigured: ref => this.runtime.credentialConfigured(ref),
       beforeBind: quarantineStalePoolPermits,
       backendIdForAccount: accountId => this.runtime.configuration(accountId).backendId,
       onBound: async (tx, account, existing) => {
         const { data } = await this.locked(tx);
         // 不收养无法证明来源的旧 permit，亦不覆盖已有绑定。
-        if (existing || data.directBinding || !retrySubmissionReady(data, this.job.id, this.runtime.env) ||
+        if (existing || data.directBinding || !retryAccountAllowed(data, account.id, account.credential_ref!) || !retrySubmissionReady(data, this.job.id, this.runtime.env) ||
           (attempt > 0 && videoWorkerPaused(this.runtime.env)) || account.provider !== "runninghub" || frozenCallDigest(data.singleCall!) !== frozenCallDigest(this.call) ||
           (this.runtime.accountConfigured && !this.runtime.accountConfigured(account.id, account.credential_ref!, account.max_concurrency))) fail();
         data.directBinding = { ...this.runtime.configuration(account.id), version: 1, accountId: account.id, credentialRef: account.credential_ref!,
@@ -138,7 +139,7 @@ export class DirectCallStore {
       const unknown = await tx.videoPermit.count({ where: { account_id: b.accountId, status: "unknown" } });
       const active = await tx.videoPermit.count({ where: { account_id: b.accountId, status: "active" } });
       const poolAccount = toPoolAccount({ ...account, activePermits: Math.max(0, active - 1), unknownPermits: unknown });
-      if (account.provider !== "runninghub" || account.credential_ref !== b.credentialRef || skipReason(poolAccount, data.singleCall!.version === 2 ? "original_images" : "single_call", new Date()) ||
+      if (!retryAccountAllowed(data, b.accountId, b.credentialRef) || account.provider !== "runninghub" || account.credential_ref !== b.credentialRef || skipReason(poolAccount, data.singleCall!.version === 2 ? "original_images" : "single_call", new Date()) ||
         (this.runtime.accountConfigured && !this.runtime.accountConfigured(account.id, b.credentialRef, account.max_concurrency))) return;
       const permit = await tx.videoPermit.findUnique({ where: { attempt_id: b.attemptId } });
       if (!permit || permit.status !== "active" || permit.account_id !== b.accountId || permit.job_id !== this.job.id || permit.segment_index !== 0 || permit.backend_id !== b.backendId) return;
@@ -164,11 +165,12 @@ export class DirectCallStore {
   }
   /** 只消费本轮认证查询的明确超时失败；历史、释放与下一次授权一次提交。 */
   async retryFailed(proof?: VideoTerminalFailure): Promise<boolean> {
-    if (this.call.input.delivery_policy !== "bounded_retry@1" || !boundedRetryEnabled(this.runtime.env) ||
-      !videoPaidGenerationEnabled(this.runtime.env) || videoWorkerPaused(this.runtime.env) || this.attempt + 1 >= DIRECT_MAX_ATTEMPTS ||
+    if (!isDeliveryPolicy(this.call.input.delivery_policy) || !boundedRetryEnabled(this.runtime.env) ||
+      !videoPaidGenerationEnabled(this.runtime.env) || videoWorkerPaused(this.runtime.env) || this.attempt + 1 >= deliveryPolicy(this.call.input.delivery_policy)!.max_provider_attempts ||
       this.binding?.completedObservedAt !== undefined) return false;
     const taskId = this.binding?.taskId;
-    if (!taskId || !validRetryableFailure(proof, taskId)) return false;
+    if (!taskId || !validRetryableFailure(proof, taskId) ||
+      (this.call.input.delivery_policy === "bounded_retry@1" && proof.reason === "model_capacity")) return false;
     let advanced = false;
     await this.mutate(async (tx, data, job) => {
       const b = data.directBinding!, call = verifiedSingleCall(job), index = this.attempt, now = Date.now();
@@ -181,8 +183,8 @@ export class DirectCallStore {
       const permit = await tx.videoPermit.findUnique({ where: { attempt_id: b.attemptId } });
       if (!account || account.provider !== "runninghub" || account.credential_ref !== b.credentialRef || !permit ||
         permit.status !== "active" || permit.job_id !== job.id || permit.account_id !== b.accountId ||
-        permit.segment_index !== 0 || permit.backend_id !== b.backendId || index + 1 >= DIRECT_MAX_ATTEMPTS) fail();
-      const nextAt = new Date(Math.max(now, Date.parse(proof.observedAt)) + DIRECT_RETRY_DELAYS[index]);
+        permit.segment_index !== 0 || permit.backend_id !== b.backendId || index + 1 >= deliveryPolicy(call.input.delivery_policy)!.max_provider_attempts) fail();
+      const nextAt = new Date(Math.max(now, Date.parse(proof.observedAt)) + deliveryPolicy(call.input.delivery_policy)!.backoff_seconds[index] * 1000);
       data.directAttempts = { version: 1, current: index + 1, failures: [...(data.directAttempts?.failures ?? []),
         { binding: { ...b, state: "failed" }, failure: { version: 1, provider: "runninghub", taskId,
           reason: proof.reason, observedAt: proof.observedAt }, providerCost: "unknown" }], nextAttemptAt: nextAt.toISOString() };
@@ -207,7 +209,7 @@ export class DirectCallStore {
     this.completedObservation = { attemptId: this.binding.attemptId, taskId, observedAt };
     await this.mutate(async (_tx, data, job) => {
       const b = data.directBinding!;
-      if (data.singleCall!.input.delivery_policy !== "bounded_retry@1" || b.state !== "accepted" ||
+      if (!isDeliveryPolicy(data.singleCall!.input.delivery_policy) || b.state !== "accepted" ||
         directObservationTaskId(data, job.id) !== taskId || b.callDigest !== frozenCallDigest(verifiedSingleCall(job))) fail();
       if (b.completedObservedAt !== undefined) return false;
       b.completedObservedAt = observedAt;
@@ -248,7 +250,7 @@ export class DirectCallStore {
       }
       // 首次完成落账暂时失败时，保守隔离的同一次写入仍保存该观测，不能丢失后再生成。
       const observed = this.completedObservation;
-      if (b && observed && data.singleCall!.input.delivery_policy === "bounded_retry@1" && b.attemptId === observed.attemptId &&
+      if (b && observed && isDeliveryPolicy(data.singleCall!.input.delivery_policy) && b.attemptId === observed.attemptId &&
         b.taskId === observed.taskId && directObservationTaskId(data, this.job.id) === observed.taskId && b.callDigest === frozenCallDigest(data.singleCall!)) {
         b.completedObservedAt ??= observed.observedAt;
       }
@@ -298,14 +300,19 @@ export class DirectCallStore {
       return { status: "failed", stage: "生成结果不符合约定，实际扣款已退款，不会自动重投", error: "single_call_output_quality_failed", lease_owner: null, lease_until: null };
     }, true);
   }
-  async finish(receipt?: CandidateReceipt, providerFailure?: { taskId: string; reason: NonNullable<DirectBinding["failedObservedReason"]> }) {
+  async finish(receipt?: CandidateReceipt, providerFailure?: { taskId: string; reason: NonNullable<DirectBinding["failedObservedReason"]> } | VideoTerminalFailure) {
     await this.mutate(async (tx, data, job) => {
       const b = data.directBinding!, call = data.singleCall!;
       // 失败观测与退款、释放原子提交；未提交或查询异常不能伪装成供应商终态。
-      if (providerFailure && (receipt || b.state !== "accepted" || b.taskId !== providerFailure.taskId ||
+      const retryFailure = validRetryableFailure(providerFailure, b.taskId ?? "");
+      const exhausted = !receipt && call.input.delivery_policy === "bounded_retry@2" && this.attempt === 7 && retryFailure;
+      if (providerFailure && !exhausted && (receipt || b.state !== "accepted" || b.taskId !== providerFailure.taskId ||
         directObservationTaskId(data, job.id) !== providerFailure.taskId ||
         !["provider_task_failed", "execution_timeout", "model_timeout"].includes(providerFailure.reason) ||
         !b.intentAt || !Number.isFinite(Date.parse(b.intentAt)) || Date.parse(b.intentAt) > Date.now())) fail();
+      if (exhausted && (b.state !== "accepted" || directObservationTaskId(data, job.id) !== b.taskId ||
+        !this.runtime.recoveryConfigured?.(b) || Date.parse((providerFailure as VideoTerminalFailure).observedAt) < Date.parse(b.intentAt!) ||
+        Date.parse((providerFailure as VideoTerminalFailure).observedAt) > Date.now() + 5_000 || Date.now() - Date.parse((providerFailure as VideoTerminalFailure).observedAt) > 5 * 60_000)) fail();
       if (receipt) {
         const identity = this.identity();
         if (!b.taskId || receipt.identityDigest !== candidateIdentityDigest(identity) || receipt.key !== candidateKey(identity) ||
@@ -316,9 +323,16 @@ export class DirectCallStore {
         if (b.completedObservedAt !== undefined) fail();
         call.billing = await refundAndSettleVideoCallLocked(tx, job);
         call.terminal_failure = true; b.state = "failed";
-        if (providerFailure) {
+        if (exhausted) {
+          // 与退款/释放同一事务的持久紧急告警；固定ID确保重放不重复通知。
+          await tx.videoAccountAudit.upsert({ where: { id: `retry_exhausted:${job.id}` }, update: {}, create: {
+            id: `retry_exhausted:${job.id}`, account_id: b.accountId, action: "alert:retry_exhausted", actor: "system",
+            detail: JSON.stringify({ version: 1, code: "model_at_capacity", severity: "urgent", policy: "bounded_retry@2",
+              jobId: job.id, attemptId: b.attemptId, taskId: b.taskId, attempts: 8,
+              reason: (providerFailure as VideoTerminalFailure).reason, observedAt: (providerFailure as VideoTerminalFailure).observedAt }) } });
+        } else if (providerFailure) {
           b.failedObservedAt = new Date().toISOString();
-          b.failedObservedReason = providerFailure.reason;
+          b.failedObservedReason = (providerFailure as { reason: NonNullable<DirectBinding["failedObservedReason"]> }).reason;
         }
       }
       const released = await tx.videoPermit.updateMany({ where: { attempt_id: b.attemptId, account_id: b.accountId, job_id: this.job.id, backend_id: b.backendId, status: { in: ["active", "unknown"] } }, data: { status: "released", released_at: new Date() } });
@@ -331,7 +345,7 @@ export class DirectCallStore {
         if (restored.count) await tx.videoAccountAudit.create({ data: { account_id: b.accountId, action: "recovery:stored_receipt", actor: "system",
           detail: JSON.stringify({ jobId: job.id, attemptId: b.attemptId, taskId: b.taskId, sha256: receipt.sha256 }) } });
       }
-      return { status: receipt ? "completed" : "failed", stage: receipt ? "单次生成完成，等待本地审阅" : "生成未完成，实际扣款已退款", error: null, lease_owner: null, lease_until: null };
+      return { status: receipt ? "completed" : "failed", stage: receipt ? "单次生成完成，等待本地审阅" : exhausted ? "模型处于使用高峰期，请耐心等候" : "生成未完成，实际扣款已退款", error: exhausted ? "model_at_capacity" : null, lease_owner: null, lease_until: null };
     }, !receipt);
   }
 }

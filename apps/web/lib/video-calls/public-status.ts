@@ -41,14 +41,14 @@ const stages = new Set([
   "等待单次视频生成", "单次生成完成，等待本地审阅", "生成未完成，实际扣款已退款",
   "提交或收取状态待核对，不会自动重投", "单次调用待核对", "生成配置待核对",
   "等待生成结果", "等待可用生成名额", "生成状态待核对，不会自动重投", "处理已中断，请核对已提交的任务",
-  "等待查询原视频调用", "处理中",
+  "等待查询原视频调用", "处理中", "模型处于使用高峰期，请耐心等候",
   "生成结果不符合约定，实际扣款已退款，不会自动重投",
   "上次生成超时，等待自动重试",
 ]);
 const errors = new Set([
   "single_call_needs_reconciliation", "single_call_failed", "single_call_backend_unavailable",
   "pool_busy", "pool_unavailable", "waiting_result",
-  "single_call_output_quality_failed",
+  "single_call_output_quality_failed", "model_at_capacity",
 ]);
 /** Exact safe values only; internal free text is never reflected or used to infer execution authority. */
 export function publicSingleCallText(value: unknown, kind: "stage" | "error"): string | null {

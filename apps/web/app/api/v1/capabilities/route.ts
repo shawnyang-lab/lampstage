@@ -1,3 +1,4 @@
+import { DELIVERY_POLICIES } from "@/lib/video-calls/delivery-policy";
 import { VIDEO_DURATIONS } from "@/lib/video/duration";
 import { legacyExecutionAllowed } from "@/lib/video/execution-policy";
 import { singleCallRouteUnavailable } from "@/lib/video/direct/route";
@@ -69,7 +70,7 @@ export function GET() {
       },
       { id: "assets.upload", kind: "asset", status: "available", description: "Store source assets for an authenticated workflow." },
       { id: "video.single_call", kind: "async_job", status: singleCallRouteUnavailable() ? "unavailable" : maintenance ? "maintenance" : "available",
-        ...(process.env.VIDEO_DIRECT_BOUNDED_RETRY_ENABLED === "true" ? { delivery_policies: [{ id: "bounded_retry@1", max_provider_attempts: 3, backoff_seconds: [30, 120] }] } : {}),
+        ...(process.env.VIDEO_DIRECT_BOUNDED_RETRY_ENABLED === "true" ? { delivery_policies: DELIVERY_POLICIES } : {}),
         capacity: { active_limit: VIDEO_ACTIVE_LIMIT, shared_with_video_jobs: true, draft_limit_independent: true, execution_concurrency_independent: true },
         description: "One model call from a locally prepared motion clip and ordered references; local analysis and editing remain in the client. Check authenticated preview for current readiness and price.",
         limits: { durations_seconds: VIDEO_DURATIONS, min_reference_images: 1, max_reference_images: 6, output_aspect_ratio: "9:16", output_resolution: "720P" },

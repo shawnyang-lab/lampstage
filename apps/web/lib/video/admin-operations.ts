@@ -18,6 +18,23 @@ function currentProviderFailure(binding: Record<string, unknown>, call: Record<s
     time(binding.completedObservedAt) || typeof reason !== "string" || !Object.hasOwn(providerFailureLabels, reason)) return null;
   return { observedAt, reason };
 }
+const retryReasons = ["execution_timeout", "model_timeout", "model_capacity"] as const;
+const retryReason = (v: unknown): typeof retryReasons[number] | null => retryReasons.find(reason => reason === v) ?? null;
+
+/** 审计 detail 只用于校验和白名单投影，不能原样返回给页面。 */
+export function adminRetryAlert(row: { id: string; action: string; detail: string }) {
+  if (row.action !== "alert:retry_exhausted") return null;
+  let value: Record<string, unknown>;
+  try { value = record(JSON.parse(row.detail)); } catch { return null; }
+  const jobId = id(value.jobId), attemptId = id(value.attemptId), taskId = id(value.taskId);
+  const reason = retryReason(value.reason), observedAt = time(value.observedAt);
+  if (!jobId || !attemptId || !taskId || !reason || !observedAt ||
+    row.id !== `retry_exhausted:${jobId}` || !attemptId.startsWith(`${jobId}:0:`) ||
+    value.version !== 1 || value.code !== "model_at_capacity" || value.policy !== "bounded_retry@2" ||
+    value.attempts !== 8 || value.severity !== "urgent") return null;
+  return { id: row.id, job_id: jobId, attempt_id: attemptId, task_id: taskId, code: "model_at_capacity" as const,
+    attempts: 8 as const, reason, severity: "urgent" as const, observed_at: observedAt };
+}
 export function adminTaskIdentity(data: unknown) {
   const root = record(data), call = record(root.singleCall), binding = record(root.directBinding ?? call.directBinding);
   const providerTaskId = id(binding.taskId) ?? id(call.provider_task_id);
@@ -43,7 +60,8 @@ export function adminAttempts(data: unknown) {
       submitted_at: time(b.intentAt) ?? (entry.current ? time(call.submission_intent_at) : null),
       state: ["bound", "submitting", "accepted", "unknown", "completed", "failed"].includes(String(b.state)) ? String(b.state) : "unrecorded",
       provider_observation: completedAt ? "completed_observed" : currentFailure || historicalFailure ? "failed_observed" : "unverified",
-      observed_at: completedAt ?? currentFailure?.observedAt ?? (historicalFailure ? failureAt : null) };
+      observed_at: completedAt ?? currentFailure?.observedAt ?? (historicalFailure ? failureAt : null),
+      failure_reason: !entry.current && entry.failure.taskId === taskId && failureAt ? retryReason(entry.failure.reason) : null };
   });
   const integer = (v: unknown): number | null => typeof v === "number" && Number.isSafeInteger(v) && v >= 0 ? v : null;
   // 旧直连、六参考等流程均持久化在 segments；buildId 只标构建，不能当供应商 ID。
@@ -54,7 +72,7 @@ export function adminAttempts(data: unknown) {
       source: "segment", segment_index: integer(segment.index), attempt_number: integer(entry.value.attempt), build_id: id(entry.value.buildId),
       current: entry.current, attempt_id: null, account_id: null, provider_task_id: id(entry.value.providerTaskId),
       submitted_at: entry.current ? time(segment.submissionIntentAt) : null, state: "unrecorded",
-      provider_observation: "unverified", observed_at: null,
+      provider_observation: "unverified", observed_at: null, failure_reason: null,
     }));
   });
   return [...direct, ...legacy];

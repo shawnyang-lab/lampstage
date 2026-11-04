@@ -69,7 +69,7 @@ export interface VideoTerminalFailure {
   readonly version: 1;
   readonly provider: "runninghub";
   readonly taskId: string;
-  readonly reason: "execution_timeout" | "model_timeout";
+  readonly reason: "execution_timeout" | "model_timeout" | "model_capacity";
   readonly observedAt: string;
 }
 export type VideoStatusResult =
