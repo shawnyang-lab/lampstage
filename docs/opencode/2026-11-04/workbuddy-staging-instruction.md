@@ -12,7 +12,7 @@
 - guide seg-2：`inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-2.mp4`，SHA256 `e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4`
 - seg-1 prompt 原 CRLF SHA256 `dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d`
 - seg-2 prompt 原 CRLF SHA256 `09f02d22ed22b1c9f5ae373e4dafe73a94f8ed3364a7e8978c0d805d0427076f`
-- 完整原 prompt、参数、停止条件和回执格式：`staging/workbuddy-instruction.txt`，SHA256 `92aa9c0377ef54358f79f4b4d9d5e0bb90c7a1e4eb7e92b184c8f06040eb9e43`。保持 CRLF 和原字节，不复制到聊天中改写。
+- 完整当前 prompt、参数、停止条件和回执格式：`staging/workbuddy-instruction.txt`，SHA256 `69bef9a7587147d5ed24e0d821dbdac98907ba49bd69648061f35309f4c2763d`。保持每段冻结 prompt 的 CRLF/原字节，不复制到聊天中改写。
 
 六参考顺序按冻结参数保持：`start_state_seg-N.png`、`identity_01b_closeup.png`、`identity_01.png`、`product_01.png`、`product_02.png`、`identity_02.png`。真实运行包必须按该顺序加载并逐项核 SHA；本地文件名不是远端资产 ID。
 

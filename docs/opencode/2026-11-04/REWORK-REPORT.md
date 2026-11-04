@@ -40,3 +40,13 @@
 原有 `089f597`、`1aa8b2a` 保留。当前工作区仍有返工前未提交治理/报告/资产，未用 HEAD 代表全现场；路径级处置见 `workspace-disposition-rework.md` 和 `.codex-tmp/opencode-rework-20261104/changes.json`。
 
 未触碰受限 Hypit 源码：否。
+
+## 当前轮 C0–C5 增量
+
+统筹再验收指出的容量失败结算、submit 时长旁路、过期宿主指令、运行包闭包、正式隔离构建、进程重启和逐项治理缺口已按顶部补缺单处理。详见 `C-REPORT.md` 和 `NEXT-ACTION-CURRENT.md`。
+
+- C1 新增容量失败回归已通过：明确 `model_capacity` 在 @1/@2 disabled 下失败、退款一次、释放名额、幂等；未放宽 unknown/read_error/completed 下载失败。
+- C2 submit 外部 prepared payload 时长复核已通过，非法 duration 不触发 transport。
+- C3 当前完整 67 文件 candidate package 和真实批准 0.12.0 基线均已离线核验；当前 dev 版本仍 candidate-only。
+- C4 formal candidate stage verify/typecheck 已通过；生产 policy 未改，candidate policy 差异待批准。两个独立 worker PID 的持久 recovery claim 回归已通过。
+- C5 当前逐文件未提交清单为 188 项；敏感路径只记录路径，不读正文。根治理和历史成果继续保留原现场。
