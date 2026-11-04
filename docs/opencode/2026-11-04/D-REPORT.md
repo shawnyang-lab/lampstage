@@ -1,10 +1,12 @@
 # 9977763 后 D1–D4 收尾报告
 
-起点：`9977763` 之后的实际工作树。新增实现提交：`23e5bb9`。之前的 C 结果作为输入引用，不作为 D 完成证明。
+起点：`9977763` 之后的实际工作树。新增实现提交：`23e5bb9`，D文档提交：`58f0ad4`。之前的 C 结果只作为输入，不作为 D 完成证明。
 
 ## D1：payload operation/duration 与容量失败时间
 
 - `LampstageAdapter.submit` 现在同时校验 prepared operation 与 payload operation 一致；错位 payload 在 transport 前拒绝。
+- 已实际复现并覆盖反向旁路：外层 `inspect`、内层 `generate`、payload duration=4；结果 `rejected/operation_mismatch/transport=0`。
+- 当前 candidate manifest 已修复为标准 JSON：67成员、67唯一路径、大小/SHA与 ZIP一致；manifest SHA256 `39030e2ae3c361fa07c3171d81119b7886360a3998e2320da970ad48ceaf97ff`，archive SHA保持 `53413fb3715746d42e751ec35b2cdf4c8a056ecb044b289bea1959a0a7b8c3ca`。
 - 新增 submit operation mismatch 回归。
 - 容量失败 `VideoTerminalFailure.observedAt` 现在必须在 intent 时间之后、当前时间前后 5 秒内、且不超过5分钟；越界只进入保守 attention，不退款。
 - 新增未来时间/过期时间回归；明确容量失败仍是终态失败、一次退款、permit释放、幂等。
