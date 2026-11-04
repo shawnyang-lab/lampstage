@@ -145,7 +145,7 @@ def plan_errors(project, plan):
         if not _window(seg.get('script_window_s')) or not sb.number(seg.get('target_duration_s')):
             fail('script_window_invalid', loc + '.script_window_s')
         request_duration = seg.get('request_duration_s')
-        if (not sb.number(request_duration) or request_duration not in (5, 6, 8)):
+        if not original_call.valid_duration(request_duration):
             fail('original_request_duration', loc + '.request_duration_s')
         elif (_window(seg.get('script_window_s')) and
               max((seg['script_window_s'][1] - seg['script_window_s'][0]) / request_duration,
@@ -191,7 +191,7 @@ def plan_errors(project, plan):
                     raise ValueError()
             except (ValueError, OSError, TypeError, KeyError):
                 fail('reference_binding_mismatch', where)
-        if sb.number(request_duration) and request_duration in (5, 6, 8):
+        if original_call.valid_duration(request_duration):
             try:
                 original_call.parse_original_input({
                     'input_contract': 'video-call-input@2', 'mode': 'original_images',
@@ -288,4 +288,3 @@ def prepare_binding(project, plan, segment_id, prompt, references):
         return {'project_id': plan['project_id'], 'revision_id': plan['revision_id'],
                 'script_digest': script['sha256'], 'plan_review_event_id': row['event_id'],
                 'plan_context_sha256': plan_context_sha256(plan, segment_id)}
-

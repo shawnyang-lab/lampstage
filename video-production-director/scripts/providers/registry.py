@@ -69,6 +69,11 @@ def _duration_or_invalid(value: Any) -> float | None:
         return math.nan
     return float(value) if math.isfinite(value) else math.nan
 
+
+def is_valid_duration(value: Any) -> bool:
+    return (not isinstance(value, bool) and isinstance(value, (int, float))
+            and math.isfinite(value) and float(value).is_integer() and 5 <= value <= 15)
+
 def load_registry(source: str | Path | Mapping[str, Any] | Iterable[Mapping[str, Any]] | None = None) -> tuple[ProviderCapability, ...]:
     if source is None: return DEFAULT_REGISTRY
     data = json.loads(Path(source).read_text(encoding="utf-8")) if isinstance(source, (str, Path)) else source
@@ -82,7 +87,8 @@ def _mismatches(cap: ProviderCapability, request: RouteRequest) -> list[str]:
     missing = request.input_kinds - cap.input_kinds
     if missing: reasons.append("missing_input:" + ",".join(sorted(missing)))
     if request.duration is not None:
-        if not math.isfinite(request.duration):
+        if (isinstance(request.duration, bool) or not isinstance(request.duration, (int, float))
+                or not math.isfinite(request.duration)):
             reasons.append("duration_invalid")
             return reasons
         if cap.min_duration is not None and request.duration < cap.min_duration: reasons.append("duration_below_min")
@@ -105,4 +111,4 @@ def route(request: RouteRequest | Mapping[str, Any], registry: Iterable[Provider
         failures.extend(f"{cap.provider}:{reason}" for reason in mismatches)
     return RouteDecision(None, None, tuple(failures), tuple(considered))
 
-__all__ = ["ProviderCapability", "RouteRequest", "RouteDecision", "DEFAULT_REGISTRY", "load_registry", "route"]
+__all__ = ["ProviderCapability", "RouteRequest", "RouteDecision", "DEFAULT_REGISTRY", "load_registry", "route", "is_valid_duration"]

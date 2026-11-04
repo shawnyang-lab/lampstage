@@ -26,9 +26,10 @@ def number(value):
     return source_bindings.number(value)
 
 
-def valid_output_duration(value):
+def valid_output_duration(value, *, legacy=False):
     """Accept each platform-contract integer, including JSON numbers such as 5.0."""
-    return number(value) and int(value) == value and int(value) in OUTPUT_DURATIONS
+    allowed = OUTPUT_DURATIONS | ({4} if legacy else set())
+    return number(value) and int(value) == value and int(value) in allowed
 
 
 def nonempty(value):
@@ -308,7 +309,7 @@ def _validate(plan, base_dir: Path):
                 fail('source_coverage', loc)
             cursor = source[1]
             output = seg.get('request_duration_s')
-            if not valid_output_duration(output):
+            if not valid_output_duration(output, legacy=not v2):
                 fail('output_duration', loc)
             elif max((source[1] - source[0]) / output, output / (source[1] - source[0])) > 1.15 + 1e-9:
                 fail('retiming_ratio', loc)

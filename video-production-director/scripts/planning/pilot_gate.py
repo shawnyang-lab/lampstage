@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping
-from scripts.providers.registry import ProviderCapability, RouteRequest, RouteDecision, route
+from scripts.providers.registry import ProviderCapability, RouteRequest, RouteDecision, is_valid_duration, route
 
 @dataclass(frozen=True)
 class GateIssue:
@@ -43,9 +43,12 @@ def validate_plan(plan: Mapping[str, Any], registry: Iterable[ProviderCapability
         duration = scene.get("duration", scene.get("requested_duration"))
         source_duration = scene.get("source_duration")
         if duration is None: issues.append(GateIssue("duration_missing", "scene has no requested duration", sid)); continue
+        raw_duration = duration
         try: duration = float(duration)
         except (TypeError, ValueError): issues.append(GateIssue("duration_invalid", "duration must be numeric", sid)); continue
         if duration <= 0: issues.append(GateIssue("duration_non_positive", "duration must be > 0", sid))
+        if scene.get("operation", "generate") in {"generate", "reference_generate"} and not is_valid_duration(raw_duration):
+            issues.append(GateIssue("duration_invalid", "Lampstage generation duration must be an integer from 5 to 15", sid))
         if source_duration is not None:
             try:
                 ratio = duration / float(source_duration)
@@ -57,7 +60,7 @@ def validate_plan(plan: Mapping[str, Any], registry: Iterable[ProviderCapability
             path = item.get("path")
             required = bool(item.get("required", True))
             if check_paths and required and path and not Path(path).exists(): issues.append(GateIssue("input_missing", f"required input does not exist: {path}", sid))
-        req = RouteRequest.from_dict({"media_type": scene.get("media_type", "video"), "operation": scene.get("operation", "generate"), "duration": duration, "input_kinds": scene.get("input_kinds", [i.get("kind", i.get("type")) for i in _scene_inputs(scene) if i.get("kind", i.get("type"))]), "aspect_ratio": scene.get("aspect_ratio"), "resolution": scene.get("resolution"), "requires_reference": scene.get("requires_reference", False), "requires_audio": scene.get("requires_audio", False)})
+        req = RouteRequest.from_dict({"media_type": scene.get("media_type", "video"), "operation": scene.get("operation", "generate"), "duration": raw_duration, "input_kinds": scene.get("input_kinds", [i.get("kind", i.get("type")) for i in _scene_inputs(scene) if i.get("kind", i.get("type"))]), "aspect_ratio": scene.get("aspect_ratio"), "resolution": scene.get("resolution"), "requires_reference": scene.get("requires_reference", False), "requires_audio": scene.get("requires_audio", False)})
         decision = route(req, registry=registry, preferred=scene.get("preferred_providers", [])); routes[sid] = decision
         if not decision.ok: issues.append(GateIssue("capability_mismatch", "; ".join(decision.reasons) or "no provider can satisfy scene", sid))
         elif decision.capability and decision.capability.availability != "local":
@@ -70,7 +73,6 @@ def validate_plan(plan: Mapping[str, Any], registry: Iterable[ProviderCapability
 
 pilot_gate = validate_plan
 __all__ = ["GateIssue", "GateReport", "validate_plan", "pilot_gate"]
-
 
 
 

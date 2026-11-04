@@ -48,6 +48,11 @@ def _integer(value, minimum, maximum):
             and minimum <= value <= maximum)
 
 
+def valid_duration(value):
+    """Return whether a new Lampstage video request uses an integer 5–15 seconds."""
+    return _integer(value, 5, 15)
+
+
 def _js_string(value):
     """让 Python JSON 字符串的代理项行为匹配 JSON.stringify。"""
     units = value.encode("utf-16-le", "surrogatepass")
@@ -98,7 +103,7 @@ def parse_original_input(value, preview=False):
     if type(prompt) is not str or not prompt.strip(_JS_WHITESPACE) or _utf16_length(prompt) > 10000 or _PROMPT_CONTROL.search(prompt):
         _fail("invalid_prompt")
     duration = value.get("duration")
-    if not _integer(duration, 5, 8) or duration not in (5, 6, 8):
+    if not valid_duration(duration):
         _fail("invalid_duration")
     raw_refs = value.get("reference_assets")
     if type(raw_refs) is not list or len(raw_refs) != 3:

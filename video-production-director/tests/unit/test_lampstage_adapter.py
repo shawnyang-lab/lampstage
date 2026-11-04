@@ -76,6 +76,14 @@ class LampstageAdapterTests(unittest.TestCase):
         self.assertEqual(receipt["attempt"], 3)
         self.assertEqual(receipt["error_code"], "retry_limit_exceeded")
 
+    def test_invalid_duration_is_rejected_before_transport(self):
+        transport = FakeTransport()
+        adapter = LampstageAdapter(transport)
+        for duration in (4, 16, 5.5, -1, float("nan"), float("inf"), True, "5", None):
+            with self.assertRaises(ValueError):
+                adapter.prepare({**self._request(), "parameters": {"duration": duration}})
+        self.assertEqual(transport.calls, [])
+
     def test_provider_rejection_and_download_failure_keep_distinct_classes(self):
         rejected = FakeTransport(
             responses={

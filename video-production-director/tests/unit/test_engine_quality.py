@@ -39,6 +39,11 @@ class EngineQualityTests(unittest.TestCase):
         self.assertFalse(mismatch.ready)
         self.assertIn("capability_mismatch", {issue.code for issue in mismatch.issues})
 
+    def test_pilot_rejects_string_duration_before_any_execution(self):
+        report = validate_plan({"scenes": [{"id": "string-duration", "duration": "5", "operation": "generate", "input_kinds": ["reference_video"], "requires_reference": True}]}, check_paths=False)
+        self.assertFalse(report.ready)
+        self.assertIn("duration_invalid", {issue.code for issue in report.issues})
+
     def test_dry_run_isolated_from_formal_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp); formal = create_run_scope(project, "r1", dry_run=False)

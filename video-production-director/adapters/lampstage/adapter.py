@@ -10,7 +10,7 @@ from hashlib import sha256
 import json
 from typing import Any, Callable, Mapping
 
-from scripts.providers.registry import ProviderCapability
+from scripts.providers.registry import ProviderCapability, is_valid_duration
 
 
 Transport = Callable[[str, Mapping[str, Any]], Mapping[str, Any]]
@@ -87,6 +87,10 @@ class LampstageAdapter:
         operation = str(request.get("operation", "")).strip()
         if not operation:
             raise ValueError("provider request operation is required")
+        parameters = request.get("parameters")
+        duration = request.get("duration") if "duration" in request else parameters.get("duration") if isinstance(parameters, Mapping) else None
+        if operation in {"generate", "reference_generate"} and not is_valid_duration(duration):
+            raise ValueError("invalid_duration")
         attempt = request.get("attempt", 1)
         if not isinstance(attempt, int) or attempt < 1:
             raise ValueError("provider request attempt must be a positive integer")
