@@ -2,6 +2,7 @@
 
 执行日期：2026-11-05（Asia/Shanghai）
 分支：`codex/opencode-longrun-20261104`
+本轮选择性提交初始 commit：`d701230`；C5报告随后的引用修订单独记录。
 本轮不调用供应商、不上传 guide、不生成、不改生产、schema、migration、policy 或权限。
 
 ## B / D3 真正 processor 跨进程恢复

@@ -1,8 +1,8 @@
 # C5 当前逐项处置（2026-11-05）
 
-- 分支/HEAD：`codex/opencode-longrun-20261104` / `1585930683db5590830a26b23d785e3ee360d4b1`
+- 分支/HEAD：`codex/opencode-longrun-20261104` / `d701230`（本轮选择性提交初始 commit）
 - 历史清单：176项；候选建议73、普通本地证据91、敏感本地10、受限本地2。
-- 本轮明确选择性提交：6项；其余候选具体保留为 `local_candidate_preserved_not_staged`，不再使用全量 `retain_for_review`。
+- 本轮明确选择性提交：9项；其余候选具体保留为 `local_candidate_preserved_not_staged`，不再使用全量 `retain_for_review`。
 - 私密预算/授权/账本/memory/env 仅记录路径与状态，不读取正文。
 - 原 C0 1600项副本保留；排除版1599项见 `.codex-tmp/opencode-rework-20261104/c0-ordinary-recovery-20261105/verification.json`。
 

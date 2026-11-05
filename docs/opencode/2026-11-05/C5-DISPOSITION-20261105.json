@@ -2,7 +2,7 @@
   "schema": "lampstage-c5-disposition@2",
   "generatedAt": "2026-11-05T10:02:55.618713+00:00",
   "branch": "codex/opencode-longrun-20261104",
-  "head": "1585930683db5590830a26b23d785e3ee360d4b1",
+  "head": "d701230",
   "sourceReview": "orchestrator-c-acceptance-20261104T124709/c5-disposition-review.json",
   "summary": {
     "historicalCount": 176,
@@ -2251,8 +2251,8 @@
       "priorRecommendation": "new-in-round",
       "outcome": "selected_for_local_commit",
       "exists": true,
-      "bytes": 5420,
-      "sha256": "d36a15bb9bef2a95344282fb80fe61dea79aeb808c3ec9ede62517a0333f1365",
+      "bytes": 5510,
+      "sha256": "c921a3789afca957a544c104beb3b00d3e6676c6962aeff94462b79c8b42575f",
       "contentRead": true,
       "recovery": "current branch commit"
     },
@@ -2261,8 +2261,8 @@
       "priorRecommendation": "new-in-round",
       "outcome": "selected_for_local_commit",
       "exists": true,
-      "bytes": 142054,
-      "sha256": "dfe4dac2dae1025bc5d21015ff6b6bd1c51951a2155540324831d5f39238a0cd",
+      "bytes": null,
+      "sha256": "self-referential-report",
       "contentRead": true,
       "recovery": "current branch commit"
     },
@@ -2271,10 +2271,13 @@
       "priorRecommendation": "new-in-round",
       "outcome": "selected_for_local_commit",
       "exists": true,
-      "bytes": 1303,
-      "sha256": "c3c5196e6ec19fd5888f55875612dfa34b0e69e9213d86d6c7a02a127444ccd7",
+      "bytes": null,
+      "sha256": "self-referential-report",
       "contentRead": true,
       "recovery": "current branch commit"
     }
-  ]
+  ],
+  "initialCommit": "d701230",
+  "reportFinalizationParent": "d701230",
+  "reportShaSemantics": "Self-referential report entries use self-referential-report; other entries are SHA256 of the current path at generation time."
 }
