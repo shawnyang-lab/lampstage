@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { readFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import type { Prisma, PrismaClient, VideoJob } from "@prisma/client";
 import { startDirectPostgres } from "./helpers/direct-postgres";
 import { callIdentity, inputDigest, parseCallInput, type SingleCall } from "../../lib/video-calls/contract";
@@ -38,6 +38,30 @@ function childClaim(url: string, jobId: string, ownerId: string, now: Date, mode
     child.once("exit", code => {
       if (code !== 0) return reject(new Error(`retry_worker_child_exit_${code}:${error}`));
       try { resolve(JSON.parse(output) as { claimed: boolean; revision: number | null }); } catch { reject(new Error(`retry_worker_child_output:${output}`)); }
+    });
+  });
+}
+
+function childProcess(url: string, jobId: string, ownerId: string, mode = "reference_video"): Promise<{
+  pid: number; startedAt: string; endedAt: string; claimed: boolean; result: "safe" | "needs_review" | null;
+  state: { status: string; phase: string; error: string | null; revision: number; leaseOwner: string | null; leaseUntil: string | null;
+    notBefore: string | null; attempt: number | null; nextAttemptAt: string | null; bindingState: string | null }; stderr?: string;
+}> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ["--import", "tsx", fileURLToPath(new URL("./helpers/retry-processor-worker-child.ts", import.meta.url)), jobId, ownerId, mode], {
+      cwd: path.resolve(process.cwd()), env: { ...process.env, DATABASE_URL: url, VIDEO_EXECUTION_MODE: "formal" }, stdio: ["ignore", "pipe", "pipe"],
+    });
+    let output = "", error = "";
+    child.stdout.on("data", chunk => { output += chunk; });
+    child.stderr.on("data", chunk => { error += chunk; });
+    child.once("error", reject);
+    child.once("exit", code => {
+      if (code !== 0) return reject(new Error(`retry_processor_worker_child_exit_${code}:${error}`));
+      try {
+        const parsed = JSON.parse(output) as Awaited<ReturnType<typeof childProcess>>;
+        resolve({ ...parsed, stderr: error });
+      }
+      catch { reject(new Error(`retry_processor_worker_child_output:${output}:${error}`)); }
     });
   });
 }
@@ -254,6 +278,50 @@ test("新策略真实PG：固定A三次再B五次，退款及紧急告警一次�
       const afterSecond = await f.snapshot();
       assert.equal(videoData(afterSecond.job.data).directRecovery!.probes, 2);
       assert.notEqual(afterSecond.job.lease_owner, base.job.lease_owner);
+    });
+    await t.test("真实processor子进程从持久nextAttemptAt恢复并继续调度", { timeout: 90_000 }, async () => {
+      const isolatedPg = await startDirectPostgres(), isolatedDb = isolatedPg.db;
+      try {
+        const f = await fixture(isolatedDb);
+        const url = (isolatedPg as { url: string }).url;
+        await isolatedDb.videoJob.update({ where: { id: f.id }, data: { status: "queued", phase: "render", lease_owner: null, lease_until: null, not_before: null } });
+        const first = await childProcess(url, f.id, "processor-worker-1");
+        assert.equal(first.claimed, true, JSON.stringify(first));
+        assert.equal(first.result, "safe", JSON.stringify(first));
+        const afterFirst = await f.snapshot();
+        const firstData = videoData(afterFirst.job.data);
+        assert.equal(firstData.directAttempts?.current, 1);
+        assert.equal(afterFirst.job.status, "queued");
+        assert.equal(afterFirst.job.phase, "render");
+        assert.equal(afterFirst.job.lease_owner, null);
+        assert.ok(firstData.directAttempts?.nextAttemptAt);
+        assert.ok(Date.parse(firstData.directAttempts.nextAttemptAt) > Date.now());
+        const firstPid = first.pid;
+        const waitMs = Math.max(0, Date.parse(firstData.directAttempts.nextAttemptAt) - Date.now() + 25);
+        await new Promise(resolve => setTimeout(resolve, waitMs));
+        const second = await childProcess(url, f.id, "processor-worker-2");
+        assert.equal(second.claimed, true, JSON.stringify(second));
+        assert.equal(second.result, "safe", JSON.stringify(second));
+        assert.notEqual(second.pid, firstPid);
+        const afterSecond = await f.snapshot();
+        const secondData = videoData(afterSecond.job.data);
+        assert.equal(secondData.directAttempts?.current, 2, JSON.stringify(second));
+        assert.equal(afterSecond.job.status, "queued");
+        assert.equal(afterSecond.job.phase, "render");
+        assert.equal(afterSecond.job.lease_owner, null);
+        assert.ok(secondData.directAttempts?.nextAttemptAt);
+        assert.ok(Date.parse(secondData.directAttempts.nextAttemptAt) > Date.now());
+        assert.equal(afterSecond.job.error, null);
+        const evidenceDir = path.resolve(process.cwd(), "..", "..", ".codex-tmp", "opencode-rework-20261104", "processor-retry-20261105");
+        await mkdir(evidenceDir, { recursive: true });
+        await writeFile(path.join(evidenceDir, "true-processor-recovery.json"), JSON.stringify({
+          recordedAt: new Date().toISOString(), jobId: f.id, policy: "bounded_retry@2", providerCalls: "synthetic backend only",
+          firstWorker: first, firstPersistedState: { revision: afterFirst.job.revision, status: afterFirst.job.status, phase: afterFirst.job.phase,
+            leaseOwner: afterFirst.job.lease_owner, nextAttemptAt: firstData.directAttempts?.nextAttemptAt ?? null, attempt: firstData.directAttempts?.current ?? null },
+          secondWorker: second, secondPersistedState: { revision: afterSecond.job.revision, status: afterSecond.job.status, phase: afterSecond.job.phase,
+            leaseOwner: afterSecond.job.lease_owner, nextAttemptAt: secondData.directAttempts?.nextAttemptAt ?? null, attempt: secondData.directAttempts?.current ?? null },
+        }, null, 2) + "\n", "utf8");
+      } finally { await isolatedPg.close(); }
     });
   } finally { await pg.close(); }
 });
