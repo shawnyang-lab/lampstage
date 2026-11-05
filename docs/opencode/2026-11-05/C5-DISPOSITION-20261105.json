@@ -2251,8 +2251,8 @@
       "priorRecommendation": "new-in-round",
       "outcome": "selected_for_local_commit",
       "exists": true,
-      "bytes": 5510,
-      "sha256": "c921a3789afca957a544c104beb3b00d3e6676c6962aeff94462b79c8b42575f",
+      "bytes": 5520,
+      "sha256": "5fed913866ee50d5d33902c3537bce7b5652aefe26971d7a9019e81b9c34d648",
       "contentRead": true,
       "recovery": "current branch commit"
     },

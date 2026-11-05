@@ -27,10 +27,10 @@
 ## D3 候选输入与 manifest
 
 - 当前七文件刷新输入：`.codex-tmp/opencode-rework-20261104/d3-current-seven-input-20261105/`
-  - manifest SHA256：`0663d95d008575b47c3a12fd93adf6b5b7d3277a8c666db7df56542e090a2c8f`
+  - manifest SHA256：`d52583bb8afe4751e31bc1d036a024542b881c2ec9fa4230fde595432adee2e1`
   - 当前 `store.ts` SHA256：`5d12c52eef5e36ec1cda02c714fa5c86e68bad0729dc1e5201885c22c8a48fec`
 - 使用统筹已批准离线 policy 的隔离候选输入：`.codex-tmp/opencode-rework-20261104/d3-approved-policy-seven-input-20261105/`
-  - manifest SHA256：`ab213796dd35ea304556889f2244d2b8e1893de482cbcf3be1245b56ba913b59`
+  - manifest SHA256：`6bc3752b6abc88c32557aa67fa00e7c9b0f3aad1dceef38290ded4eee9bbd736`
   - approved offline policy SHA256：`7babe363b1d82a9ad91196e220a5755ff07e7f008943f39ca0f6dd992ea19b0c`
   - 当前工作树 `infra/tencent/formal-input-policy.json` SHA256：`ce9494555d7db6db3b0be91bf246871f302661f24caf203f0a7ab88d203cc798`；两者字节不同，本轮未修改生产/工作树 policy，仅在候选输入中保留已批准副本并显式记录差异。
 
@@ -43,7 +43,7 @@
 - 原 `c0-recovery` 1600项副本保留不动。
 - 新排除版：`.codex-tmp/opencode-rework-20261104/c0-ordinary-recovery-20261105/`
 - 复制 `1599` 项，排除 `1` 项：`workbuddy-expert/projects/kids-clothing-source-visible-test-20261103/evidence/human-budget-authorization.json`。
-- 逐项大小/SHA：`copyOk=true`；manifest SHA256：`759b10be81ee38068ad5af914ca79eaa17fc85672554fa302f5ae2939c4f7e9a`。
+- 逐项大小/SHA：`copyOk=true`；排除版 manifest SHA256：`dabddc70347e3eecbfe6b49ef5882579dbc3ac105a36fb2c211af23b5d5e5ab3`。
 - 未读取排除文件正文；不上传、不删除原件。
 
 ## C5 逐项处置
