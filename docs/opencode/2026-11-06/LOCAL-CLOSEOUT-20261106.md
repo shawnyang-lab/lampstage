@@ -91,7 +91,14 @@ ADMIN_RELEASE_FIXTURE_SCHEMA=1 ADMIN_RELEASE_FIXTURE_POOL=1 npx tsx --test scrip
 ## 8. 提交与未完成项
 
 - 本轮计划和设计已分别提交：`7586db2`、`52e5f0a`。
-- 本轮 C0/C5/D4 closeout 文档待 staged diff 逐路径复核后选择性提交；不提交媒体、私密/受限路径、连接配置或未知成果。
+- 本轮 C0/C5/D4 closeout 文档已按显式 allowlist 选择性提交为 `26fb7eb`；未提交媒体、私密/受限路径、连接配置或未知成果。
 - candidate-only 仍不是发布或生产就绪；任何部署需网站负责人/runbook和用户手动任务。
 - C5 历史摘要与实际 entries 的 176/183 差异是文档数据质量问题，已保留并记录，不擅自改历史原文。
 - 唯一下一步：审查本报告、C5 delta、D4 报告的显式 staged allowlist；提交后重新核 Git 状态和 policy/candidate SHA。若发现任何生产/数据库/凭据/连接/真实平台需求，立即停止并保留 checkpoint。
+
+## 9. Post-commit 复核
+
+- closeout 提交：`26fb7eb docs: record local closeout and candidate audit`。
+- 提交后 index 暂存为空；既有 tracked/untracked 工作区成果仍保留原位。
+- 提交后 candidate policy/output SHA 复核通过；当前 shell 中数据库、Postgres 和 fixture 环境变量均为 unset。
+- 当前唯一后续动作：由统筹/网站负责人审查 candidate-only 与 C5 处置；本地工程证据已可接回，仍不等于发布、真实宿主执行或内容验收。
