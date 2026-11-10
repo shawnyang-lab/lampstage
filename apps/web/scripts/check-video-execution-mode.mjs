@@ -1,4 +1,4 @@
-import { readFile, readdir, lstat } from "node:fs/promises";
+import { mkdir, readFile, readdir, lstat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
@@ -214,6 +214,15 @@ async function codeFiles(root, relative) {
   return result.sort();
 }
 export async function formalEntries(root = webRoot) {
+  const generatedNextEnv = path.join(root, "next-env.d.ts");
+  if (process.env.VIDEO_EXECUTION_MODE === "formal") {
+    try { await lstat(generatedNextEnv); }
+    catch (error) {
+      if (error?.code !== "ENOENT") throw error;
+      await mkdir(path.dirname(generatedNextEnv), { recursive: true });
+      await writeFile(generatedNextEnv, "export {};\n", { flag: "wx" });
+    }
+  }
   const app = await codeFiles(root, "app");
   const entries = app.filter(file => /\/(?:page|layout|template|loading|error|global-error|not-found|default|route|robots|sitemap|manifest|icon|apple-icon|opengraph-image|twitter-image)\.[cm]?[jt]sx?$/.test(file));
   for (const file of ["middleware.ts", "middleware.js", "instrumentation.ts", "instrumentation.js"]) if (await lstat(path.join(root, file)).then(info => info.isFile()).catch(() => false)) entries.push(file);

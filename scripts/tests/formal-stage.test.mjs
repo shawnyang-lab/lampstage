@@ -9,8 +9,10 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const evidence = path.join(repo, ".codex-tmp/formal-stage-prep/test-fixtures");
 const generatorUrl = new URL("../stage-formal-build.mjs", import.meta.url);
 const formalCheckUrl = new URL("../../apps/web/scripts/check-formal-stage.mjs", import.meta.url);
+const executionCheckUrl = new URL("../../apps/web/scripts/check-video-execution-mode.mjs", import.meta.url);
 let implementation;
 let formalCheck;
+let executionCheck;
 async function api() {
   if (!implementation) {
     try { implementation = await import(generatorUrl.href); }
@@ -24,6 +26,10 @@ async function api() {
 async function formalCheckApi() {
   if (!formalCheck) formalCheck = await import(formalCheckUrl.href);
   return formalCheck;
+}
+async function executionCheckApi() {
+  if (!executionCheck) executionCheck = await import(executionCheckUrl.href);
+  return executionCheck;
 }
 
 const requiredFiles = {
@@ -201,6 +207,19 @@ test("missing Next generated type stub is created during formal staging", async 
 test("formal build input preparation creates the missing Next type stub", async () => {
   const f = await fixture({ "next-env.d.ts": null });
   await (await formalCheckApi()).generateFormalBuildInputs(f.sourceRoot);
+  assert.equal(await readFile(path.join(f.sourceRoot, "apps/web/next-env.d.ts"), "utf8"), "export {};\n");
+});
+
+test("formal graph entry preparation creates the Next type stub before complete graph checks", async () => {
+  const f = await fixture({ "next-env.d.ts": null });
+  const previous = process.env.VIDEO_EXECUTION_MODE;
+  process.env.VIDEO_EXECUTION_MODE = "formal";
+  try {
+    await (await executionCheckApi()).formalEntries(path.join(f.sourceRoot, "apps/web"));
+  } finally {
+    if (previous === undefined) delete process.env.VIDEO_EXECUTION_MODE;
+    else process.env.VIDEO_EXECUTION_MODE = previous;
+  }
   assert.equal(await readFile(path.join(f.sourceRoot, "apps/web/next-env.d.ts"), "utf8"), "export {};\n");
 });
 
