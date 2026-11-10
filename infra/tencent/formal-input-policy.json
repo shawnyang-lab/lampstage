@@ -1429,6 +1429,16 @@
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
     },
     {
+      "path": "apps/web/lib/video/admin-operations-query.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/admin-operations.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
       "path": "apps/web/lib/video/backend-runtime/collector.ts",
       "category": "source",
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
@@ -1504,6 +1514,11 @@
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
     },
     {
+      "path": "apps/web/lib/video/direct/failure.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
       "path": "apps/web/lib/video/direct/original-profile.ts",
       "category": "source",
       "basis": "B04: direct production config/factory/transport/contracts import the reviewed original three-image mapping and frozen configuration."
@@ -1512,6 +1527,11 @@
       "path": "apps/web/lib/video/direct/output-contract.ts",
       "category": "source",
       "basis": "现有视频输出契约运行依赖。"
+    },
+    {
+      "path": "apps/web/lib/video/direct/output-errors.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
     },
     {
       "path": "apps/web/lib/video/direct/permit-liveness.ts",
@@ -1550,6 +1570,11 @@
     },
     {
       "path": "apps/web/lib/video/direct/production-transport.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/direct/recovery.ts",
       "category": "source",
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
     },
@@ -1620,6 +1645,11 @@
     },
     {
       "path": "apps/web/lib/video/projects.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
+      "path": "apps/web/lib/video/pool-credentials.ts",
       "category": "source",
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
     },
@@ -1867,6 +1897,66 @@
       "path": "apps/web/tsconfig.production.json",
       "category": "configuration",
       "basis": "Existing build configuration or schema required by the dedicated formal input."
+    },
+    {
+      "path": "apps/web/app/api/admin/accounts/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/app/api/admin/test-budgets/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/app/api/v1/account/test-budgets/[authorizationId]/route.ts",
+      "category": "source",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/app/connect/workbuddy/page.tsx",
+      "category": "source",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/app/connect/workbuddy/workbuddy.module.css",
+      "category": "configuration",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/lib/image-aspect.ts",
+      "category": "source",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/lib/image-output-media.ts",
+      "category": "source",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/lib/image-portrait.ts",
+      "category": "source",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/lib/providers/image-account.ts",
+      "category": "source",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/lib/test-budget-authorizations.ts",
+      "category": "source",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/lib/video-calls/readiness.ts",
+      "category": "source",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/lib/video/direct/production-storage-readiness.ts",
+      "category": "source",
+      "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
     }
   ]
 }
