@@ -3,6 +3,7 @@ FROM node:22-bookworm-slim
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV VIDEO_EXECUTION_MODE=formal
+ENV LAMP_FORMAL_STAGE=1
 
 # Mainland-China CVMs can reach the upstream Debian and npm hosts, but far too
 # slowly to be practical. Measured on a Tencent CVM in this project's VPC:
