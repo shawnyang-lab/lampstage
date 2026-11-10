@@ -284,7 +284,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === ownFile) {
     const buildInput = process.argv.includes("--build-input");
     if (buildInput && (process.env.LAMP_FORMAL_STAGE !== "1" || process.env.VIDEO_EXECUTION_MODE !== "formal")) throw new Error("Formal stage build requires LAMP_FORMAL_STAGE=1 and VIDEO_EXECUTION_MODE=formal.");
     const at = process.argv.indexOf("--context-root");
-    const contextRoot = at >= 0 ? process.argv[at + 1] : path.resolve(path.dirname(ownFile), "../../../..");
+    const cwd = process.cwd();
+    const contextRoot = at >= 0 ? process.argv[at + 1]
+      : cwd.endsWith(path.join("formal-input", "apps", "web")) ? path.resolve(cwd, "../../..") : path.resolve(cwd, "../..");
     if (!contextRoot) throw new Error("A formal context root is required.");
     if (buildInput) await generateFormalBuildInputs(contextRoot);
     console.log(JSON.stringify(await verifyFormalStage({ contextRoot, allowBuildOutputs: buildInput || process.argv.includes("--installed") })));
