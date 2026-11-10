@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCurrentUser, isAdminUser } from "@/lib/auth";
+import { getCurrentUser, isAdmin } from "@/lib/auth";
 import { createTestBudgetAuthorization, releaseTestBudgetAuthorization } from "@/lib/test-budget-authorizations";
 
 export const runtime = "nodejs";
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   const user = await getCurrentUser();
-  if (!isAdminUser(user)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (!(await isAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   let body: Record<string, unknown>;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "invalid_json" }, { status: 400 }); }
   const keys = Object.keys(body).sort();
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
 
 export async function DELETE(request: Request, { params }: { params: { authorizationId: string } }) {
   const user = await getCurrentUser();
-  if (!isAdminUser(user)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (!(await isAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   try {
     const result = await releaseTestBudgetAuthorization(user!.id, params.authorizationId);
     return NextResponse.json({ released: true, authorization_id: result.id, status: result.status });
