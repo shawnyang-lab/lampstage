@@ -16,7 +16,22 @@ const ownFile = fileURLToPath(import.meta.url);
 const defaultRoot = path.resolve(path.dirname(ownFile), "..");
 const policyRelative = "infra/tencent/formal-input-policy.json";
 const dockerRelative = "infra/tencent/Dockerfile.formal";
+const generatedFormalInputs = new Map([["apps/web/next-env.d.ts", "export {};\n"]]);
 const jsonBytes = value => Buffer.from(JSON.stringify(value, null, 2) + "\n");
+
+async function generateMissingFormalInputs(sourceRoot, policy) {
+  for (const input of policy.files) {
+    const content = generatedFormalInputs.get(input.path);
+    if (content === undefined) continue;
+    const file = path.join(sourceRoot, input.path);
+    try { await lstat(file); }
+    catch (error) {
+      if (error?.code !== "ENOENT") throw error;
+      await mkdir(path.dirname(file), { recursive: true });
+      await writeFile(file, content, { flag: "wx" });
+    }
+  }
+}
 
 function safeRelative(root, file) {
   const relative = normalizeSlashes(path.relative(root, path.resolve(file)));
@@ -30,6 +45,39 @@ async function readApprovedJson(root, relative, expectedHash) {
   return JSON.parse(bytes.toString("utf8"));
 }
 
+/**
+ * 第一阶段只给出可执行的依赖提示。真正的图校验仍由 formalSourceGraph 决定，
+ * 这里不吞掉错误，也不新增拦截条件。
+ */
+async function warnFormalDependency({ sourceRoot, policy, error }) {
+  const message = error instanceof Error ? error.message : String(error);
+  const match = message.match(/Unresolved formal (module|resource):\s*(\S+)/i);
+  if (!match) return;
+  const kind = match[1].toLowerCase();
+  const specifier = match[2];
+  const webRoot = path.join(sourceRoot, "apps/web");
+  const references = [];
+  for (const input of policy.files) {
+    if (!input.path.startsWith("apps/web/") || !/\.[cm]?[jt]sx?$|\.css$/i.test(input.path)) continue;
+    const file = path.join(sourceRoot, input.path);
+    let source;
+    try { source = await readFile(file, "utf8"); } catch { continue; }
+    if (!source.includes(specifier)) continue;
+    const importer = path.resolve(file);
+    const clean = specifier.split(/[?#]/)[0];
+    const candidate = kind === "resource" && clean.startsWith("/")
+      ? path.join(webRoot, "public", clean.slice(1))
+      : clean.startsWith("@/")
+        ? path.join(webRoot, clean.slice(2))
+        : path.resolve(path.dirname(importer), clean);
+    const missing = kind === "module" && !path.extname(candidate) ? `${candidate}.ts` : candidate;
+    references.push({ importer: normalizeSlashes(path.relative(sourceRoot, importer)), missing: normalizeSlashes(path.relative(sourceRoot, missing)) });
+  }
+  const missingPath = references[0]?.missing ?? `apps/web/${specifier.replace(/^\//, "public/").replace(/^\.\//, "")}`;
+  const sources = references.length ? references.map(item => `${item.importer} -> ${item.missing}`).join(", ") : "unknown";
+  console.warn(`[WARNING] formal dependency missing path=${missingPath} referenced_by=${sources} owner=website-maintainer`);
+}
+
 /** Planning reads only explicit allowed inputs, never a glob of the repository. */
 export async function planFormalBuild({ sourceRoot = defaultRoot, policyPath = path.join(sourceRoot, policyRelative) } = {}) {
   const startedAt = new Date().toISOString();
@@ -40,6 +88,7 @@ export async function planFormalBuild({ sourceRoot = defaultRoot, policyPath = p
   const policyBytes = await readFile(policyFile);
   const policy = JSON.parse(policyBytes.toString("utf8"));
   const approved = validatePolicy(policy);
+  await generateMissingFormalInputs(sourceRoot, policy);
   const inputs = [...policy.files.map(file => ({ ...file })),
     { path: policyRelative, category: "configuration", basis: "Exact versioned input policy." },
     { path: dockerRelative, category: "configuration", basis: "Dedicated Dockerfile; existing default remains unchanged." }].sort((a, b) => a.path.localeCompare(b.path));
@@ -58,7 +107,13 @@ export async function planFormalBuild({ sourceRoot = defaultRoot, policyPath = p
   const roots = await formalEntries(webRoot);
   const allowedFiles = [...approved].map(file => file.slice(9));
   const runtimeResources = policy.runtimeResources.map(file => file.path.slice(9));
-  const graph = await formalSourceGraph(roots.entries, webRoot, { typeEntries: roots.typeEntries, allowedFiles, runtimeResources });
+  let graph;
+  try {
+    graph = await formalSourceGraph(roots.entries, webRoot, { typeEntries: roots.typeEntries, allowedFiles, runtimeResources });
+  } catch (error) {
+    await warnFormalDependency({ sourceRoot, policy, error });
+    throw error;
+  }
   // A source changing during graph analysis invalidates the entire plan.
   for (const input of sources) {
     await assertNoLinks(sourceRoot, input.path);

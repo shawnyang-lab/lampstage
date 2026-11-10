@@ -153,6 +153,45 @@ test("missing CSS and public resource dependencies are failures", async t => {
   });
 });
 
+test("missing module emits a dependency warning and keeps the original failure", async () => {
+  const f = await fixture({ "app/page.tsx": "import './delivery-policy'; export const page = true;\n" });
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = value => warnings.push(String(value));
+  try {
+    await assert.rejects(stage(f), /Unresolved formal module/);
+  } finally {
+    console.warn = originalWarn;
+  }
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /WARNING/);
+  assert.match(warnings[0], /delivery-policy\.ts/);
+  assert.match(warnings[0], /app\/page\.tsx/);
+  assert.match(warnings[0], /owner=website-maintainer/);
+  assert.equal(JSON.parse(await readFile(path.join(f.outputRoot, "stage-status.json"), "utf8")).status, "failed");
+});
+
+test("normal formal inputs complete without dependency warnings", async () => {
+  const f = await fixture();
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = value => warnings.push(String(value));
+  try {
+    const result = await stage(f);
+    assert.equal(result.status, "ready");
+  } finally {
+    console.warn = originalWarn;
+  }
+  assert.deepEqual(warnings, []);
+});
+
+test("missing Next generated type stub is created during formal staging", async () => {
+  const f = await fixture({ "next-env.d.ts": null });
+  const result = await stage(f);
+  assert.equal(result.status, "ready");
+  assert.equal(await readFile(path.join(f.outputRoot, "formal-input/apps/web/next-env.d.ts"), "utf8"), "export {};\n");
+});
+
 test("module-relative URL rejects an existing unapproved resource, with static import as control", async t => {
   for (const [form, source] of [
     ["static-import", "import './not-listed.svg'; export const icon = true;\n"],
