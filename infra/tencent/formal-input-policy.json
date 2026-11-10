@@ -509,11 +509,6 @@
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
     },
     {
-      "path": "apps/web/app/api/v1/video-calls/[id]/output/route.ts",
-      "category": "source",
-      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
-    },
-    {
       "path": "apps/web/app/api/v1/video-calls/[id]/reconcile/route.ts",
       "category": "source",
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
