@@ -125,3 +125,16 @@
 - 未执行 submit、generation、download、retry。
 - 未处理两条历史 unknown permit。
 - 专家包和专家宿主未由网站负责人部署。
+
+## WorkBuddy prepare 回执
+
+- WorkBuddy 已使用新 authorization_id 创建独立 budget_root，并仅执行 1 次 seg-2 prepare。
+- budget_root：`workbuddy-expert/projects/kids-clothing-source-visible-test-20261103-seg2-offline-revision-f4390a5cc3be0233c1f00c2429ef3cc8/budget-tb_0c98b69cfe7b443398ddcddd577cf21f`
+- 授权证据 SHA256：`deaf76201fcd2149e84cc7252e7d24ce32ff327749da0c3414a4b00605eae8da`
+- prepare 状态：`prepared`。
+- project_id：`project-6e5ad373465f46a9bd987c71d8f9d060`。
+- revision/request/segment：`revision-f4390a5cc3be0233c1f00c2429ef3cc8` / `kids-source-visible-20261109-seg-2-v1` / `seg-2`。
+- 预算只读收尾：max/remaining 10 Token，committed/reserved 0，used 0，尝试次数 1/1 remaining。
+- preview quote：10 platform_credits，request_sha256 `b91cb61ff40775b8770a81f040746229fa7395b2cde69028ba8871d71a952a08`。
+- video_call_id 和 remote_status 为空，表示尚未提交或生成。
+- 本回执不能写成已生成或已扣费。后续禁止 submit、generation、download、retry、reupload、换号，历史 unknown 不变。
