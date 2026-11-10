@@ -108,8 +108,13 @@ export async function assertNoLinks(root, relative = "") {
 
 /** Next creates this declaration during local development. Formal builds must create the fixed stub themselves. */
 export async function generateFormalBuildInputs(root) {
+  const absoluteRoot = path.resolve(root);
+  const stageRoot = await lstat(path.join(absoluteRoot, "formal-input")).then(() => path.join(absoluteRoot, "formal-input")).catch(error => {
+    if (error?.code !== "ENOENT") throw error;
+    return absoluteRoot;
+  });
   for (const [relative, content] of Object.entries(GENERATED_BUILD_INPUTS)) {
-    const target = path.join(path.resolve(root), relative);
+    const target = path.join(stageRoot, relative);
     try { await lstat(target); }
     catch (error) {
       if (error?.code !== "ENOENT") throw error;
