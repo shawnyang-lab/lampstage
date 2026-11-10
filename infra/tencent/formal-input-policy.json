@@ -1499,6 +1499,11 @@
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
     },
     {
+      "path": "apps/web/lib/video/direct/digest.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
       "path": "apps/web/lib/video/direct/original-profile.ts",
       "category": "source",
       "basis": "B04: direct production config/factory/transport/contracts import the reviewed original three-image mapping and frozen configuration."
