@@ -90,9 +90,34 @@ model User {
   agent_threads AgentThread[]
   desktop_auth_codes DesktopAuthCode[]
   desktop_auth_families DesktopAuthFamily[]
+  test_budget_authorizations TestBudgetAuthorization[]
 }
 
 // 桌面授权只保存摘要，毫秒时间与D2协议一致。
+
+/// 账户余额支持的独立测试预算。额度通过行锁和活动授权聚合预留，不改旧授权。
+model TestBudgetAuthorization {
+  id                   String   @id
+  user_id              String
+  project              String
+  revision_id          String
+  request_id           String
+  max_credits          Int
+  account_hold_credits Int      @default(0)
+  committed_credits    Int      @default(0)
+  reserved_credits     Int      @default(0)
+  max_video_attempts   Int
+  used_video_attempts  Int      @default(0)
+  unit                 String   @default("platform_credits")
+  status               String   @default("active")
+  created_at           DateTime @default(now())
+  updated_at           DateTime @updatedAt
+  user                 User     @relation(fields: [user_id], references: [id], onDelete: Restrict)
+
+  @@unique([user_id, project, revision_id, request_id])
+  @@index([user_id, status])
+}
+
 model DesktopAuthCode {
   hash String @id @db.Char(64)
   accountId String
