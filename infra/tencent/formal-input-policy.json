@@ -1957,6 +1957,11 @@
       "path": "apps/web/lib/video/direct/production-storage-readiness.ts",
       "category": "source",
       "basis": "Explicit first-party dependency closure discovered by the formal graph for the candidate build."
+    },
+    {
+      "path": "apps/web/lib/video/reconciliation-queue.ts",
+      "category": "source",
+      "basis": "Candidate reconciliation queue dependency for admin unknown-permit diagnostics, 2026-11-10."
     }
   ]
 }
