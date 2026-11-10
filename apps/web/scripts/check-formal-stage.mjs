@@ -1,5 +1,5 @@
 import { constants } from "node:fs";
-import { lstat, open, readFile, readdir, realpath } from "node:fs/promises";
+import { lstat, mkdir, open, readFile, readdir, realpath, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
 import path from "node:path";
@@ -27,6 +27,7 @@ const requiredInputs = ["package.json", "package-lock.json", "tsconfig.json", "t
   "prisma/schema.prisma", ...FORMAL_SCRIPT_FILES];
 const categories = new Set(["source", "configuration", "runtime-resource", "public-asset"]);
 export const STAGE_SPECIAL_FILES = Object.freeze([".stage-owner.json", "stage-status.json", "formal-input/manifest.json"]);
+const GENERATED_BUILD_INPUTS = Object.freeze({ "apps/web/next-env.d.ts": "export {};\n" });
 
 export function normalizeSlashes(value) { return value.replaceAll("\\", "/"); }
 export function stableJson(value) {
@@ -103,6 +104,19 @@ export async function assertNoLinks(root, relative = "") {
   const resolved = await realpath(target);
   if (path.resolve(resolved).toLowerCase() !== target.toLowerCase()) throw new Error(`Reparse path in formal input: ${relative || path.basename(target)}`);
   return target;
+}
+
+/** Next creates this declaration during local development. Formal builds must create the fixed stub themselves. */
+export async function generateFormalBuildInputs(root) {
+  for (const [relative, content] of Object.entries(GENERATED_BUILD_INPUTS)) {
+    const target = path.join(path.resolve(root), relative);
+    try { await lstat(target); }
+    catch (error) {
+      if (error?.code !== "ENOENT") throw error;
+      await mkdir(path.dirname(target), { recursive: true });
+      await writeFile(target, content, { flag: "wx" });
+    }
+  }
 }
 
 /** lstat catches junctions/symlinks. Windows also has other reparse-point kinds. */
@@ -267,6 +281,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === ownFile) {
     const at = process.argv.indexOf("--context-root");
     const contextRoot = at >= 0 ? process.argv[at + 1] : path.resolve(path.dirname(ownFile), "../../../..");
     if (!contextRoot) throw new Error("A formal context root is required.");
+    if (buildInput) await generateFormalBuildInputs(contextRoot);
     console.log(JSON.stringify(await verifyFormalStage({ contextRoot, allowBuildOutputs: buildInput || process.argv.includes("--installed") })));
   } catch (error) { console.error(error instanceof Error ? error.message : "Formal stage verification failed."); process.exitCode = 1; }
 }

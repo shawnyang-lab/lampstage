@@ -8,7 +8,9 @@ import { randomUUID } from "node:crypto";
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const evidence = path.join(repo, ".codex-tmp/formal-stage-prep/test-fixtures");
 const generatorUrl = new URL("../stage-formal-build.mjs", import.meta.url);
+const formalCheckUrl = new URL("../../apps/web/scripts/check-formal-stage.mjs", import.meta.url);
 let implementation;
+let formalCheck;
 async function api() {
   if (!implementation) {
     try { implementation = await import(generatorUrl.href); }
@@ -18,6 +20,10 @@ async function api() {
     }
   }
   return implementation;
+}
+async function formalCheckApi() {
+  if (!formalCheck) formalCheck = await import(formalCheckUrl.href);
+  return formalCheck;
 }
 
 const requiredFiles = {
@@ -190,6 +196,12 @@ test("missing Next generated type stub is created during formal staging", async 
   const result = await stage(f);
   assert.equal(result.status, "ready");
   assert.equal(await readFile(path.join(f.outputRoot, "formal-input/apps/web/next-env.d.ts"), "utf8"), "export {};\n");
+});
+
+test("formal build input preparation creates the missing Next type stub", async () => {
+  const f = await fixture({ "next-env.d.ts": null });
+  await (await formalCheckApi()).generateFormalBuildInputs(f.sourceRoot);
+  assert.equal(await readFile(path.join(f.sourceRoot, "apps/web/next-env.d.ts"), "utf8"), "export {};\n");
 });
 
 test("module-relative URL rejects an existing unapproved resource, with static import as control", async t => {
