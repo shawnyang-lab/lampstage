@@ -1374,6 +1374,11 @@
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
     },
     {
+      "path": "apps/web/lib/video-calls/delivery-policy.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
       "path": "apps/web/lib/video-calls/http.ts",
       "category": "source",
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
