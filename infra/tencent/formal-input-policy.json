@@ -1484,6 +1484,11 @@
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
     },
     {
+      "path": "apps/web/lib/video/direct/attempts.ts",
+      "category": "source",
+      "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
+    },
+    {
       "path": "apps/web/lib/video/direct/contracts.ts",
       "category": "source",
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
