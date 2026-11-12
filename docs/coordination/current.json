@@ -1,10 +1,10 @@
 {
   "schema_version": 3,
   "current": {
-    "checkpoint_at": "2026-11-12T00:10:00+08:00",
-    "phase": "development_mode_handoff_suspended",
+    "checkpoint_at": "2026-11-12T09:13:38+08:00",
+    "phase": "folder_cleanup_step1_branch_created",
     "workspace": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next",
-    "branch": "codex/reconciliation-queue-candidate-20261110",
+    "branch": "codex/development-mode-handoff-20261112",
     "mode": {
       "current": "development",
       "development_project_path": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next/workbuddy-expert/projects/dev-kids-clothing",
@@ -53,7 +53,7 @@
       "website_owner": "wake only for server-side error codes",
       "coordinator": "suspended until user requests a transition to acceptance",
       "skill_research": "suspended until user requests a package change",
-      "next_action": "Wait for the user's first development debugging instruction."
+      "next_action": "Complete archive patches and restore for lamp-saas-mvp and lamp-saas-mvp-qa-guard, then remove authorized worktrees."
     },
     "stop_boundaries": [
       "No automatic retries.",
