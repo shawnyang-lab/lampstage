@@ -519,6 +519,11 @@
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
     },
     {
+      "path": "apps/web/app/api/v1/video-calls/[id]/output/route.ts",
+      "category": "source",
+      "basis": "Authenticated single-call output delivery route paired with public-projection output URL."
+    },
+    {
       "path": "apps/web/app/api/v1/video-calls/preview/route.ts",
       "category": "source",
       "basis": "Explicit first-party runtime/type/resource closure of Next entries, production type roots, and the four allowed formal scripts."
