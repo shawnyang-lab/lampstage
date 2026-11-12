@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
   "current": {
-    "checkpoint_at": "2026-11-12T09:13:38+08:00",
-    "phase": "folder_cleanup_step1_branch_created",
+    "checkpoint_at": "2026-11-12T09:34:10+08:00",
+    "phase": "folder_cleanup_step6_confirmation_pending",
     "workspace": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next",
     "branch": "codex/development-mode-handoff-20261112",
     "mode": {
@@ -53,7 +53,7 @@
       "website_owner": "wake only for server-side error codes",
       "coordinator": "suspended until user requests a transition to acceptance",
       "skill_research": "suspended until user requests a package change",
-      "next_action": "Complete archive patches and restore for lamp-saas-mvp and lamp-saas-mvp-qa-guard, then remove authorized worktrees."
+      "next_action": "Await user confirmation of the external lampstage-migration-staging destination before moving production configuration files."
     },
     "stop_boundaries": [
       "No automatic retries.",
@@ -66,6 +66,29 @@
       "seg2_prepared_request_untouched": true,
       "historical_unknown_count_preserved": 2,
       "development_prepare_exercise": "cancelled before any call; the first real debugging clip is the smoke test"
+    },
+    "folder_cleanup": {
+      "archive_root": "C:/Users/boss0/Desktop/05-项目文件夹/_归档/20261111",
+      "index": "C:/Users/boss0/Desktop/05-项目文件夹/_归档/20261111/INDEX.md",
+      "step1_new_branch": "codex/development-mode-handoff-20261112",
+      "step2_patches_saved_and_worktrees_clean": true,
+      "step3_named_worktrees_removed": 7,
+      "step4_directories_moved": 7,
+      "step4_upload_source_check": "PASS all observed lampstage-http processes came from lamp-saas-mvp, none from sixref or qa-guard",
+      "step5_worktrees_remaining": "lamp-saas-mvp and lamp-saas-mvp-next only",
+      "step5_prune": "executed",
+      "step6_proposed_destination": "C:/Users/boss0/Desktop/05-项目文件夹/_生产配置留存/lampstage-migration-staging-20261112",
+      "step6_status": "awaiting_user_confirmation",
+      "step7_pending_approval": [
+        ".playwright-cli (57 files, about 1.36 MB)",
+        ".agents (empty)",
+        ".git (empty)"
+      ],
+      "preserved_in_place": [
+        "output",
+        "_maintenance",
+        "lampstage-migration-staging"
+      ]
     }
   },
   "journal_path": "docs/coordination/journal.jsonl",
