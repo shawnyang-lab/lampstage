@@ -54,6 +54,10 @@ apps/web/.local-runtime/
 .codex-tmp/
 output/
 outputs/
+# 鉴权后的单次调用输出接口属于应用源码，不是生成物目录。
+!apps/web/app/api/v1/video-calls/\[id\]/
+!apps/web/app/api/v1/video-calls/\[id\]/output/
+!apps/web/app/api/v1/video-calls/\[id\]/output/route.ts
 .playwright-cli/
 AI_AGENT_HUB/
 __pycache__/
