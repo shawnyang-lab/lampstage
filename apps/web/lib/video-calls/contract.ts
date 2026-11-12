@@ -59,7 +59,7 @@ function parseReferenceInput(value: unknown, preview: boolean, stored: boolean):
   if (Object.keys(b).some(k => !allowed.has(k))) throw new VideoCallError("unknown_field");
   if ("delivery_policy" in b && !isDeliveryPolicy(b.delivery_policy)) throw new VideoCallError("invalid_delivery_policy");
   if (typeof b.motion_asset_id !== "string" || !safeId.test(b.motion_asset_id)) throw new VideoCallError("invalid_motion_asset_id");
-  if (typeof b.prompt !== "string" || !b.prompt.trim() || b.prompt.length > 12000 || /[\u0000-\u0009\u000b-\u001f\u007f]/.test(b.prompt)) throw new VideoCallError("invalid_prompt");
+  if (typeof b.prompt !== "string" || !b.prompt.trim() || b.prompt.length > 12000 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(b.prompt)) throw new VideoCallError("invalid_prompt");
   if (!(stored ? isStoredVideoDuration(b.duration) : isVideoDuration(b.duration))) throw new VideoCallError("invalid_duration");
   if (!Array.isArray(b.reference_assets) || b.reference_assets.length < 1 || b.reference_assets.length > 6) throw new VideoCallError("invalid_references");
   const refs = b.reference_assets.map((v: unknown) => {

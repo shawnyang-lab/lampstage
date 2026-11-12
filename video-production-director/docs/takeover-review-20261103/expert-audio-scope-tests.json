@@ -1,0 +1,21 @@
+{
+  "command": [
+    "C:\\Python314\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "workbuddy-expert/validation",
+    "-p",
+    "test_source_audio_scope.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "inputs_stable_during_run": true,
+  "sha256": {
+    "workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\source_bindings.py": "b0f34db457c406a41937f82b24df5e19ad071cdaa3ab6fcbc799ec89bf67f747",
+    "workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\source_audio_scope.py": "e7b80e95767737ab95276d3aa5925f793cb528393ac759fc96c80a46538ca562",
+    "workbuddy-expert\\validation\\test_source_audio_scope.py": "b291517e1f128e70480be3b74495b59d43055f0b8aacb9cb2958fe762193ff40"
+  }
+}

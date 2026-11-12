@@ -12,6 +12,20 @@ test("单次调用保留完整提示词与顺序，不要求起态首槽或分�
   assert.throws(() => parseCallInput({ ...input, reference_assets: Array(7).fill({ asset_id: "img" }) }));
   assert.throws(() => parseCallInput({ ...input, max_credits: 1.1 }));
 });
+test("提示词允许 LF 与 CRLF，并保留原始字节摘要", () => {
+  const lf = parseCallInput({ ...input, prompt: "第一行\n第二行" });
+  const crlfPrompt = "第一行\r\n第二行";
+  const crlf = parseCallInput({ ...input, prompt: crlfPrompt });
+  assert.equal(lf.prompt, "第一行\n第二行");
+  assert.equal(crlf.prompt, crlfPrompt);
+  assert.notEqual(inputDigest(lf), inputDigest(crlf));
+});
+test("提示词仍拒绝 NUL、其他控制字符和超出长度", () => {
+  assert.throws(() => parseCallInput({ ...input, prompt: "合法\u0000内容" }), /invalid_prompt/);
+  assert.throws(() => parseCallInput({ ...input, prompt: "合法\u0001内容" }), /invalid_prompt/);
+  assert.throws(() => parseCallInput({ ...input, prompt: "a".repeat(12001) }), /invalid_prompt/);
+  assert.equal(parseCallInput({ ...input, prompt: "a".repeat(12000) }).prompt.length, 12000);
+});
 test("同键跨用户隔离；摘要绑定顺序、角色、上限及完整提示词", () => {
   const a = parseCallInput(input);
   assert.equal(callIdentity("u1", a.request_id!), callIdentity("u1", a.request_id!));

@@ -21,6 +21,8 @@ The skill supports these production modes:
 
 Reference replication is an entry mode, not the product boundary.
 
+For `reference_clone`, preserve the observed shot order, cut and transition structure, action sequence, timing, and rhythm. For `reference_adaptation`, record each authorized change and re-check inherited actions or cuts whose dependencies changed.
+
 ## Ownership
 
 The expert and this skill own:

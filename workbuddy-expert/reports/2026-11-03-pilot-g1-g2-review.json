@@ -1,0 +1,53 @@
+{
+  "schema": "lampstage-expert-g1g2-review@1",
+  "status": "REVIEW_DELIVERED_PREPARE_NOT_EXECUTED",
+  "review_status": "待验收",
+  "owner_thread": "01a197b0-feb2-7241-9f5c-df8669ba630e",
+  "branch": "codex/next-phase-20261103",
+  "host_report_sha256": "a9265389fb97ba967763253b289b0c0abe33c9c0ba86b82ede38d83e6e2b78ba",
+  "host_customer_tools_available": true,
+  "host_authentication": "PASS_BY_1348_HOST_REPORT",
+  "g1": {
+    "circular_precondition": true,
+    "source": "previous_expert_instruction_step_3",
+    "correction": "ownership_checked_by_authenticated_preview_inside_one_authorized_prepare",
+    "actual_asset_ownership_result": "NOT_YET_OBSERVED",
+    "user_same_account_statement_is_proof": false
+  },
+  "g2": {
+    "prepare_schema_field": false,
+    "prepare_client_enforced": false,
+    "source": "independent_pilot_preflight_documentation_and_previous_instruction",
+    "rights_authorized": "UNKNOWN",
+    "independent_pilot_preflight_passed": false,
+    "public_commercial_rights_verified": false,
+    "extra_legal_statement_required_for_this_non_generation_prepare": false
+  },
+  "instruction": ".codex-tmp/workbuddy-pilot-preparation-20261103/g1g2-review/host-prepare-corrected.txt",
+  "request_id": "req-20261103-pilot-seg01",
+  "motion_asset_id": "cmw08u2v800s7o015twlc4wcz",
+  "max_platform_credits_recommended": 5,
+  "budget_limit_basis": "BRIEF.md:23 per-segment 5, total 10; no authorization body read or edited",
+  "delivery_policy": "omitted",
+  "prepared": false,
+  "quote": null,
+  "request_sha256": null,
+  "this_review_calls": {
+    "upload": 0,
+    "prepare": 0,
+    "submit": 0,
+    "generate": 0,
+    "reserve": 0,
+    "retry": 0
+  },
+  "scope": "expert_reports_and_temporary_evidence_only",
+  "delegation": {
+    "task": "g2_rights_contract_review",
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "fork_turns": "none",
+    "read_only": true
+  },
+  "coordinator_delivery": "sent_successfully",
+  "hypit_restricted_source_touched": false
+}

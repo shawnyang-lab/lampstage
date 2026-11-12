@@ -1,0 +1,457 @@
+{
+  "local_draft_id": "local-draft-kids-clothing-source-visible-20261103-v1",
+  "artifact_status": "draft_only_not_executable",
+  "generation_authorized": false,
+  "schema": "source-visible-event-matrix@1",
+  "event_ids": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10"
+  ],
+  "source_duration_s": 10.750884,
+  "events": [
+    {
+      "action_id": "E01",
+      "parent_event_id": "E01",
+      "segment_id": "seg-1",
+      "source_window_s": [
+        0,
+        1.466667
+      ],
+      "guide_window_s": [
+        0,
+        1.466667
+      ],
+      "expected_output_window_s": [
+        0,
+        1.466667
+      ],
+      "timing_semantics": "draft schedule from observed anchors, not actual output observation or exact action onset",
+      "description": "成人从右侧接触并提起所选连体衣，将其移至婴儿躯干上方；保留原guide快速构图转移。",
+      "object": "画面右上方白底红袖长腿连体衣，不标成裤子",
+      "before_state": "衣物平铺、婴儿白内搭",
+      "after_state": "连体衣覆盖身体上方；尚不据覆盖推断四肢穿入",
+      "cut_ids": [],
+      "evidence_refs": [
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\source-page-1.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\boundary-lift-cover-1.jpg"
+      ],
+      "actual_output": {
+        "status": "unknown",
+        "artifact": null,
+        "sha256": null,
+        "version": null,
+        "start": null,
+        "end": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "evidenceRefs": []
+      }
+    },
+    {
+      "action_id": "E02",
+      "parent_event_id": "E02",
+      "segment_id": "seg-1",
+      "source_window_s": [
+        1.466667,
+        1.966667
+      ],
+      "guide_window_s": [
+        1.466667,
+        1.966667
+      ],
+      "expected_output_window_s": [
+        1.466667,
+        1.966667
+      ],
+      "timing_semantics": "draft schedule from observed anchors, not actual output observation or exact action onset",
+      "description": "短暂保留衣物盖身展示，再按源切到开襟扶臂构图。",
+      "object": "覆盖在婴儿身上的连体衣",
+      "before_state": "连体衣落于身体上方",
+      "after_state": "盖身画面后接C01；不新增连续穿入桥段",
+      "cut_ids": [
+        "C01"
+      ],
+      "evidence_refs": [
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\boundary-cover-open-1.jpg"
+      ],
+      "actual_output": {
+        "status": "unknown",
+        "artifact": null,
+        "sha256": null,
+        "version": null,
+        "start": null,
+        "end": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "evidenceRefs": []
+      }
+    },
+    {
+      "action_id": "E03",
+      "parent_event_id": "E03",
+      "segment_id": "seg-1",
+      "source_window_s": [
+        1.966667,
+        3.333333
+      ],
+      "guide_window_s": [
+        1.966667,
+        3.333333
+      ],
+      "expected_output_window_s": [
+        1.966667,
+        3.333333
+      ],
+      "timing_semantics": "draft schedule from observed anchors, not actual output observation or exact action onset",
+      "description": "第一组开襟扶臂/理袖；按C02转第一组红袖口近景，显示小手露出及成人扶指端。",
+      "object": "第一组被操作的手臂与红袖，不猜左右解剖侧",
+      "before_state": "白内搭可见、成人扶第一组手臂",
+      "after_state": "第一组红袖口与小手近景",
+      "cut_ids": [
+        "C02",
+        "C03"
+      ],
+      "evidence_refs": [
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\source-page-1.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\source-page-2.jpg"
+      ],
+      "actual_output": {
+        "status": "unknown",
+        "artifact": null,
+        "sha256": null,
+        "version": null,
+        "start": null,
+        "end": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "evidenceRefs": []
+      }
+    },
+    {
+      "action_id": "E04",
+      "parent_event_id": "E04",
+      "segment_id": "seg-1",
+      "source_window_s": [
+        3.333333,
+        4.733333
+      ],
+      "guide_window_s": [
+        3.333333,
+        4.733333
+      ],
+      "expected_output_window_s": [
+        3.333333,
+        4.733333
+      ],
+      "timing_semantics": "draft schedule from observed anchors, not actual output observation or exact action onset",
+      "description": "按C03进入另一组扶臂，再按C04转第二组红袖口/小手近景；保留两组次序和不同空间位置。",
+      "object": "另一组被操作的手臂与红袖",
+      "before_state": "另一侧扶臂构图",
+      "after_state": "第二组袖口露手近景",
+      "cut_ids": [
+        "C04",
+        "C05"
+      ],
+      "evidence_refs": [
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\source-page-2.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\boundary-sleeve-front-1.jpg"
+      ],
+      "actual_output": {
+        "status": "unknown",
+        "artifact": null,
+        "sha256": null,
+        "version": null,
+        "start": null,
+        "end": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "evidenceRefs": []
+      }
+    },
+    {
+      "action_id": "E05",
+      "parent_event_id": "E05",
+      "segment_id": "seg-1",
+      "source_window_s": [
+        4.733333,
+        5.533333
+      ],
+      "guide_window_s": [
+        4.733333,
+        5.533333
+      ],
+      "expected_output_window_s": [
+        4.733333,
+        5.533333
+      ],
+      "timing_semantics": "draft schedule from observed anchors, not actual output observation or exact action onset",
+      "description": "按C05切全身开襟，双手向中间整理前襟及下方布边；按C06切胸前细节。",
+      "object": "连体衣左右前襟及下方边缘",
+      "before_state": "全身开襟、白内搭/尿布可见",
+      "after_state": "5.500s仍开襟，5.533s直接切已呈横条连接外观的胸前近景",
+      "cut_ids": [
+        "C06"
+      ],
+      "evidence_refs": [
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\source-page-2.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\boundary-front-closeup-1.jpg"
+      ],
+      "actual_output": {
+        "status": "unknown",
+        "artifact": null,
+        "sha256": null,
+        "version": null,
+        "start": null,
+        "end": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "evidenceRefs": []
+      }
+    },
+    {
+      "action_id": "E06-S1",
+      "parent_event_id": "E06",
+      "segment_id": "seg-1",
+      "source_window_s": [
+        5.533333,
+        6
+      ],
+      "guide_window_s": [
+        5.533333,
+        6
+      ],
+      "expected_output_window_s": [
+        5.533333,
+        6
+      ],
+      "timing_semantics": "draft schedule from observed anchors, not actual output observation or exact action onset",
+      "description": "胸前细节近景，指示手移至中间红条附近，停在guide1末端；只完成跨段事件E06的前半。",
+      "object": "胸前三条红色横条及指示手指",
+      "before_state": "红条呈横向连接外观、指示手在胸前",
+      "after_state": "近景且指尖在中间红条附近，下一段继续向下；不是终片全身收尾",
+      "cut_ids": [],
+      "evidence_refs": [
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\boundary-cross-segment-1.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\guide1-page-3.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\guide2-page-1.jpg"
+      ],
+      "actual_output": {
+        "status": "unknown",
+        "artifact": null,
+        "sha256": null,
+        "version": null,
+        "start": null,
+        "end": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "evidenceRefs": []
+      }
+    },
+    {
+      "action_id": "E06-S2",
+      "parent_event_id": "E06",
+      "segment_id": "seg-2",
+      "source_window_s": [
+        6,
+        6.5
+      ],
+      "guide_window_s": [
+        0,
+        0.533333
+      ],
+      "expected_output_window_s": [
+        0,
+        0.533333
+      ],
+      "timing_semantics": "draft schedule from observed anchors, not actual output observation or exact action onset",
+      "description": "从同一胸前近景承接，手指沿衣物向下移动；只完成跨段事件E06的后半，不重演前段。",
+      "object": "胸前三条红色横条及指示手指",
+      "before_state": "承接seg1末/guide2首帧、指尖在中间红条附近",
+      "after_state": "注意力转向下腹开襟区域",
+      "cut_ids": [],
+      "evidence_refs": [
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\boundary-cross-segment-1.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\guide1-page-3.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\guide2-page-1.jpg"
+      ],
+      "actual_output": {
+        "status": "unknown",
+        "artifact": null,
+        "sha256": null,
+        "version": null,
+        "start": null,
+        "end": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "evidenceRefs": []
+      }
+    },
+    {
+      "action_id": "E07",
+      "parent_event_id": "E07",
+      "segment_id": "seg-2",
+      "source_window_s": [
+        6.5,
+        7.733333
+      ],
+      "guide_window_s": [
+        0.533333,
+        1.733333
+      ],
+      "expected_output_window_s": [
+        0.533333,
+        1.733333
+      ],
+      "timing_semantics": "draft schedule from observed anchors, not actual output observation or exact action onset",
+      "description": "捏持下腹/裆部白色布边及红色圆扣区域，整理和抚平衣物。",
+      "object": "下腹/裆部白色开襟边缘与红色圆扣区域",
+      "before_state": "手由胸前移至下方开襟",
+      "after_state": "下方布片被捏持、整理；不计数未证扣合",
+      "cut_ids": [],
+      "evidence_refs": [
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\source-page-3.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\guide2-page-1.jpg"
+      ],
+      "actual_output": {
+        "status": "unknown",
+        "artifact": null,
+        "sha256": null,
+        "version": null,
+        "start": null,
+        "end": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "evidenceRefs": []
+      }
+    },
+    {
+      "action_id": "E08",
+      "parent_event_id": "E08",
+      "segment_id": "seg-2",
+      "source_window_s": [
+        7.733333,
+        9.3
+      ],
+      "guide_window_s": [
+        1.733333,
+        3.466667
+      ],
+      "expected_output_window_s": [
+        1.733333,
+        3.466667
+      ],
+      "timing_semantics": "draft schedule from observed anchors, not actual output observation or exact action onset",
+      "description": "翻开/拉展下方白色内襟展示内侧，随后回拢布边；保留下方局部近景直至C07。",
+      "object": "下方白色内侧襟片/裆部开口",
+      "before_state": "下方布面已整理",
+      "after_state": "下方内侧和开口可见，布边回拢后切全身；不额外编逐颗胸前扣合",
+      "cut_ids": [
+        "C07"
+      ],
+      "evidence_refs": [
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\source-page-3.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\source-page-4.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\guide2-page-2.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\boundary-lower-full-1.jpg"
+      ],
+      "actual_output": {
+        "status": "unknown",
+        "artifact": null,
+        "sha256": null,
+        "version": null,
+        "start": null,
+        "end": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "evidenceRefs": []
+      }
+    },
+    {
+      "action_id": "E09",
+      "parent_event_id": "E09",
+      "segment_id": "seg-2",
+      "source_window_s": [
+        9.3,
+        10.5
+      ],
+      "guide_window_s": [
+        3.466667,
+        4.733333
+      ],
+      "expected_output_window_s": [
+        3.466667,
+        4.733333
+      ],
+      "timing_semantics": "draft schedule from observed anchors, not actual output observation or exact action onset",
+      "description": "按C07直接切全身，成人手扫过面前/胸腹后向下退出；保持guide顺序与构图。",
+      "object": "全身衣着、红帽、红袜、虎头枕与成人手",
+      "before_state": "已呈成衣外观的全身画面",
+      "after_state": "手离开主要身体区域，帽/袜/枕可见",
+      "cut_ids": [],
+      "evidence_refs": [
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\source-page-4.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\boundary-lower-full-1.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\guide2-page-2.jpg"
+      ],
+      "actual_output": {
+        "status": "unknown",
+        "artifact": null,
+        "sha256": null,
+        "version": null,
+        "start": null,
+        "end": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "evidenceRefs": []
+      }
+    },
+    {
+      "action_id": "E10",
+      "parent_event_id": "E10",
+      "segment_id": "seg-2",
+      "source_window_s": [
+        10.5,
+        10.750884
+      ],
+      "guide_window_s": [
+        4.733333,
+        5
+      ],
+      "expected_output_window_s": [
+        4.733333,
+        5
+      ],
+      "timing_semantics": "draft schedule from observed anchors, not actual output observation or exact action onset",
+      "description": "全身衣着展示，成人手退出；婴儿保持躺卧并允许源片自然微动。",
+      "object": "衣着展示终态",
+      "before_state": "成人手已退出",
+      "after_state": "终片全身展示；仅seg2结束具此收尾",
+      "cut_ids": [],
+      "evidence_refs": [
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\source-page-4.jpg",
+        "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\motion-revision-plan-20261103\\guide2-page-2.jpg"
+      ],
+      "actual_output": {
+        "status": "unknown",
+        "artifact": null,
+        "sha256": null,
+        "version": null,
+        "start": null,
+        "end": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "evidenceRefs": []
+      }
+    }
+  ],
+  "cross_segment_event": "E06 is split only for segment bookkeeping: E06-S1 + E06-S2; it is one continuous source-visible gesture, not duplicated actions.",
+  "timing_limit": "源片视频最后PTS10.700s、容器10.750884s；guide2视频最后PTS4.933333s、容器5s。尾部仅展示延续/容器余量，不虚构额外可见动作。未出现在源片的连续穿入、逐颗扣合不是本轮必验事件。"
+}

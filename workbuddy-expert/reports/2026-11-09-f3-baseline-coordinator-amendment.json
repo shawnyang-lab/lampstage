@@ -1,0 +1,11 @@
+{
+  "schema": "lampstage-f3-coordinator-amendment@1",
+  "date": "2026-11-09",
+  "status": "connection_budget_pass_host_bridge_unknown",
+  "changed_files": ["scripts/check_connection_budget.py", "scripts/tests/test_connection_budget.py"],
+  "tests": {"connection_budget": "2/2", "baseline": "4/4", "py_compile": 0, "diff_check": 0},
+  "connection_budget": "PASS",
+  "customer_bridge": "UNKNOWN_ON_DEMAND_NO_RESIDENT_PROCESS",
+  "excluded": ["--local-upload-only", "lampstage-drama"],
+  "forbidden_actions_performed": []
+}

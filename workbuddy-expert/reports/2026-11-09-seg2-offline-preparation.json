@@ -1,0 +1,208 @@
+{
+  "schema": "seg2-offline-preparation-report@1",
+  "date": "2026-11-09",
+  "workspace": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next",
+  "offline_project": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next/workbuddy-expert/projects/kids-clothing-source-visible-test-20261103-seg2-offline-revision-f4390a5cc3be0233c1f00c2429ef3cc8",
+  "project_id": "project-6e5ad373465f46a9bd987c71d8f9d060",
+  "revision_id": "revision-f4390a5cc3be0233c1f00c2429ef3cc8",
+  "request_id": "kids-source-visible-20261109-seg-2-v1",
+  "seg1_gate": {
+    "result": "basic_pass",
+    "user_text": "基本通过",
+    "source_report": "workbuddy-expert/reports/2026-11-09-seg1-v2-content-review.md",
+    "detailed_defects": "not_provided_by_user",
+    "final_acceptance": "not_claimed"
+  },
+  "offline_preparation": {
+    "request_duration_s": 5,
+    "portrait": "9:16",
+    "max_platform_credits": 10,
+    "delivery_policy": "single_attempt_no_retry",
+    "plan_context_sha256": "071abfe2fa6f20e2d05a8a3c2f04dfd144180d7b4d3d91fdf5b308b04dad2120",
+    "prompt": {
+      "file": "prompts/seg-2-v1.txt",
+      "sha256": "9b2014c792d04faaf01c859353e331237fcf53db1cb2664db783aafa4edd3a3e",
+      "utf16_units": 3436,
+      "no_bom": true
+    },
+    "guide": {
+      "file": "inputs/guides/revision-f4390a5cc3be0233c1f00c2429ef3cc8/guide_seg-2.mp4",
+      "sha256": "e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4",
+      "source_window_s": [
+        6.0,
+        10.750884
+      ],
+      "retime": 1.052435715
+    },
+    "reference_assets": [
+      {
+        "file": "references/seg2-v1/start_state_seg-2.png",
+        "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+        "role": "start_state"
+      },
+      {
+        "file": "references/seg2-v1/product_01.png",
+        "sha256": "17ca67f8987223d70474ce88c51a1c5046108b5c93b120ba21aa3395b820e4e6",
+        "role": "product"
+      },
+      {
+        "file": "references/seg2-v1/product_02.png",
+        "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+        "role": "product_detail"
+      },
+      {
+        "file": "references/seg2-v1/adult-hand.png",
+        "sha256": "585acb239ba16e3c62608e8635d200ced103c3a5c1ab38a1f2951b93add3f0a3",
+        "role": "character"
+      }
+    ],
+    "plan_review": {
+      "event_id": "plan-review-20261109-seg-2-offline-basic-pass-gated",
+      "result": "pass",
+      "file": "records/plan_reviews.jsonl",
+      "notes": "evidence/seg2-plan-review-notes.json"
+    }
+  },
+  "validator": {
+    "command": "C:/Python314/python.exe -X utf8 -B workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/validate_plan.py --project <offline-project> --plan <offline-project>/edit/production-plan.json",
+    "exit_code": 1,
+    "result": "fail",
+    "error": "source_review_incomplete at source_review",
+    "output_file": "evidence/seg2-validator-output.json"
+  },
+  "budget_gate": {
+    "status": "BUDGET_POOL_EXHAUSTED",
+    "max_credits": 20,
+    "committed": 20,
+    "remaining": 0,
+    "attempts_max": 2,
+    "attempts_used": 2,
+    "new_seg2_cap": 10,
+    "source": "docs/coordination/current.json"
+  },
+  "platform_actions": {
+    "upload": 0,
+    "prepare": 0,
+    "submit": 0,
+    "generation": 0,
+    "download": 0,
+    "retry": 0,
+    "connection_changes": 0
+  },
+  "changed_files": [
+    {
+      "file": "edit/guide-manifest.json",
+      "sha256": "8acec0d120c2ea3b3c3621a272820f691e122f63919f64de25acd51cb5dddb1a",
+      "bytes": 689,
+      "kind": "changed"
+    },
+    {
+      "file": "edit/guide-records/revision-f4390a5cc3be0233c1f00c2429ef3cc8/seg-1.json",
+      "sha256": "e4c1c8a5a2a1631053d36e5fe0c81927ce8c42aa9297c6a22870705a900f7522",
+      "bytes": 920,
+      "kind": "new"
+    },
+    {
+      "file": "edit/guide-records/revision-f4390a5cc3be0233c1f00c2429ef3cc8/seg-2.json",
+      "sha256": "25eb7599dc592bc5b56990f5c385742ee862780234d19acb574d81559bd43a6d",
+      "bytes": 934,
+      "kind": "new"
+    },
+    {
+      "file": "edit/production-plan.json",
+      "sha256": "ee82841863b95bb8d661f1d8d6d1c10c09194c50b9df49705259671fcb6a6737",
+      "bytes": 17942,
+      "kind": "changed"
+    },
+    {
+      "file": "evidence/seg1-v2-user-basic-pass.json",
+      "sha256": "d31412473cff94f33a49df28466c57b52a8ea9ddd0dfcb4462bdc25de0633f21",
+      "bytes": 1105,
+      "kind": "new"
+    },
+    {
+      "file": "evidence/seg2-budget-blocker.json",
+      "sha256": "fa978cb3b3049943bad9afe579af5c0d9cfc2712b9610ba96151706bf6d29c4f",
+      "bytes": 627,
+      "kind": "new"
+    },
+    {
+      "file": "evidence/seg2-plan-review-notes.json",
+      "sha256": "48dce733581ae9da2a9563ba80a0a52f870f91199d44e87402636f368f69e369",
+      "bytes": 1001,
+      "kind": "new"
+    },
+    {
+      "file": "evidence/seg2-validator-output.json",
+      "sha256": "906319f7a6e819ea636dc370bb087925f9fddbb4b12cb3e2ffc420fd10c247c4",
+      "bytes": 749,
+      "kind": "new"
+    },
+    {
+      "file": "inputs/guides/revision-f4390a5cc3be0233c1f00c2429ef3cc8/guide_seg-1.mp4",
+      "sha256": "5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c",
+      "bytes": 4616459,
+      "kind": "new"
+    },
+    {
+      "file": "inputs/guides/revision-f4390a5cc3be0233c1f00c2429ef3cc8/guide_seg-2.mp4",
+      "sha256": "e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4",
+      "bytes": 4840377,
+      "kind": "new"
+    },
+    {
+      "file": "project.json",
+      "sha256": "7b97a49c65df2d8408280a1fac588893e5e0e96ac87d6d86ff3244c7331e29c4",
+      "bytes": 769,
+      "kind": "changed"
+    },
+    {
+      "file": "prompts/seg-2-v1.txt",
+      "sha256": "9b2014c792d04faaf01c859353e331237fcf53db1cb2664db783aafa4edd3a3e",
+      "bytes": 3452,
+      "kind": "new"
+    },
+    {
+      "file": "records/plan_reviews.jsonl",
+      "sha256": "3e095973937aaf5e764b73ab42d8fa6d120ca49d173cd4b02f864af896ea08b2",
+      "bytes": 3554,
+      "kind": "changed"
+    },
+    {
+      "file": "records/qa.jsonl",
+      "sha256": "19f35e740fd1e04831d9293e75d1b3ecfaafbeb9c403c02e825970f428e6ac12",
+      "bytes": 840,
+      "kind": "new"
+    },
+    {
+      "file": "references/seg2-v1/adult-hand.png",
+      "sha256": "585acb239ba16e3c62608e8635d200ced103c3a5c1ab38a1f2951b93add3f0a3",
+      "bytes": 423599,
+      "kind": "new"
+    },
+    {
+      "file": "references/seg2-v1/product_01.png",
+      "sha256": "17ca67f8987223d70474ce88c51a1c5046108b5c93b120ba21aa3395b820e4e6",
+      "bytes": 760881,
+      "kind": "new"
+    },
+    {
+      "file": "references/seg2-v1/product_02.png",
+      "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+      "bytes": 638776,
+      "kind": "new"
+    },
+    {
+      "file": "references/seg2-v1/start_state_seg-2.png",
+      "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+      "bytes": 638776,
+      "kind": "new"
+    },
+    {
+      "file": "requests/offline/kids-source-visible-20261109-seg-2-v1.json",
+      "sha256": "2a607fcefc4851bf03f754f81ec3e2c07e1c6bcf6100be262fd85e60680e631c",
+      "bytes": 1892,
+      "kind": "new"
+    }
+  ]
+}

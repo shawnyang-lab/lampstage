@@ -1,0 +1,49 @@
+{
+  "schema": "workbuddy-expert-host-gate-receipt@1",
+  "date": "2026-11-08",
+  "status": "blocked_before_submit",
+  "bridge": {
+    "customer_group_count": 1,
+    "customer_node_pid": 48660,
+    "customer_python_pid": 46388,
+    "extra_local_upload_only_processes": 5,
+    "unknown_processes_deleted": 0,
+    "installed_plugin_version": "0.12.2-vrd-dev.1",
+    "installed_customer_calls_sha256": "b26d19042725e7cacbf3d925650f19b545bd48c9778a9273e57130cdfcbbe870",
+    "candidate_customer_calls_sha256": "0afbc46634fa42947e6b763dbb38b461bf355e34e379f6b6c1aa817a0cd64209"
+  },
+  "prepared_request_id": "kids-source-visible-20261103-seg-1-v1",
+  "prepared_state": "prepared",
+  "prepared_duration": 6,
+  "prepared_max_credits": 10,
+  "submit_gate": {
+    "quote": 10,
+    "unit": "platform_credits",
+    "billing_mode": "standard",
+    "request_sha256_verified": true,
+    "input_match_verified": true,
+    "adapter_candidate_loaded": false,
+    "submit_allowed": false
+  },
+  "counts": {
+    "submit": 0,
+    "query": 0,
+    "download": 0,
+    "retry": 0,
+    "reupload": 0,
+    "provider_calls": 0,
+    "generation": 0,
+    "charges": 0
+  },
+  "third_party_task_id": null,
+  "lampstage_call_id": null,
+  "output_file": null,
+  "quality_review": "pending",
+  "candidate_package": {
+    "archive": "workbuddy-expert/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.zip",
+    "archive_sha256": "d2245684cf754b7d78e47c437329a14f21f8d4d7b30d2f5fb70a90f03267fd6a",
+    "manifest_sha256": "78c9d0f80fed1e6815afd7557692d5ae9221aec46649de4748838b9360e97d8d",
+    "distribution_authorized": false
+  },
+  "next_step": "Host owner must import or update the candidate package through the supported host flow, then recheck bridge entrypoint and receipt mapping before submit."
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "workbuddy-package-install-budget-gate@1",
+  "recorded_at": "2026-11-10T08:20:00+08:00",
+  "workspace": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next",
+  "branch": "codex/opencode-longrun-20261104",
+  "install": {
+    "active_path": "C:\\Users\\boss0\\.workbuddy\\plugins\\marketplaces\\my-experts\\plugins\\lampstage-creative-expert",
+    "backup_root": "C:\\Users\\boss0\\.workbuddy\\backups\\lampstage-creative-expert-0.12.2-vrd-dev.1-20261110-081000",
+    "backup_manifest_sha256": "9e229ae86a8e2eb16f490f063316c42dc6333b032ad3b375591e6512c9aeb812",
+    "active_file_count": 69,
+    "zip_sha256": "0bc24cdacd1bba1b21d731074ba80968b8906d297ed423b333a7ad7d7ee03a95",
+    "manifest_sha256": "771ada33c468f10545a0fe9e8e78c21cea303d3a0cd70580910dd309ec64fb8a",
+    "manifest_match": true,
+    "entrypoint_present": true,
+    "source_audio_scope_sha256": "ac1498b369777001772d88b4705507a0e6bcdf3ee97897eb804c69a99809a4b3",
+    "old_active_source_audio_scope_sha256": "e7b80e95767737ab95276d3aa5925f793cb528393ac759fc96c80a46538ca562",
+    "mcp_json_modified": false,
+    "drama_or_short_drama_connection_closed": false
+  },
+  "host_load_verification": {
+    "exit_code": 0,
+    "server_name": "vrd-lampstage-customer",
+    "server_version": "0.1.2-dev",
+    "tool_count": 15,
+    "follow_present": true
+  },
+  "offline_gates": {
+    "validate_plan_ok": true,
+    "validate_plan_errors": [],
+    "ready_for_review": ["seg-1", "seg-2"],
+    "generation_authorized": false,
+    "expert_status_ok": true,
+    "analysis_status": "complete",
+    "seg2_plan": "reviewed",
+    "seg2_guide": "verified",
+    "seg2_request": "pending",
+    "seg2_motion_asset_id": "cmw9by5d700fvms0rljsc9n52",
+    "seg2_motion_asset_sha256": "e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4"
+  },
+  "budget_readonly": {
+    "budget_root": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103-seg2-offline-revision-f4390a5cc3be0233c1f00c2429ef3cc8\\budget",
+    "authorization_id": "kids-source-visible-realtest-20261103",
+    "independent_authorization": false,
+    "max_credits": 20,
+    "committed_credits": 20,
+    "reserved_credits": 0,
+    "remaining_credits": 0,
+    "video_attempts_max": 2,
+    "video_attempts_used": 2,
+    "video_attempts_remaining": 0,
+    "unit": "Token",
+    "required_unit": "platform_credits",
+    "gate": "blocked_no_independent_budget"
+  },
+  "counts_this_operation": {
+    "platform_calls": 0,
+    "upload": 0,
+    "prepare": 0,
+    "submit": 0,
+    "generation": 0,
+    "download": 0,
+    "retry": 0
+  },
+  "forbidden_actions_performed": [],
+  "hypit_source_touched_for_replication": false
+}

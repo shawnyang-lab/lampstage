@@ -1,0 +1,424 @@
+{
+  "status": "pending_coordinator_acceptance",
+  "task": "motion-evidence-guard/B",
+  "scope": "offline_revision_proposal_only",
+  "owner_thread_id": "01a197b0-feb2-7241-9f5c-df8669ba630e",
+  "coordinator_thread_id": "01a18812-e080-7762-af86-076dbd40a3ff",
+  "project": "kids-clothing-trad-20261101",
+  "project_id": "project-486df5dfb4d6494ca1c69be391d8c903",
+  "revision_id": "revision-36eae35114dc4ec09135de33fb994398",
+  "source_inputs": [
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\edit\\production-plan.json",
+      "bytes": 20899,
+      "sha256": "32a3a2e4cc6a9f61e4a33a65c3c0e27c86556c77c7ec1fc4ed0ecfe707c7f2fb"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\edit\\segment-plan.json",
+      "bytes": 837,
+      "sha256": "a07db48e743becae62d26bba773237d9f1722b7de71fd99966cb613593b1c896"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\edit\\guide-manifest.json",
+      "bytes": 687,
+      "sha256": "5b5e51be24179f6235820c0531d58932688ce81e8448d64396b1bfb0f407f380"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\edit\\guide-records\\revision-36eae35114dc4ec09135de33fb994398\\seg-1.json",
+      "bytes": 965,
+      "sha256": "9561c64bb900121488f5e381d68a396a8c656a180a4cce1d8547c352045ffe2b"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\edit\\guide-records\\revision-36eae35114dc4ec09135de33fb994398\\seg-2.json",
+      "bytes": 979,
+      "sha256": "6836786a42b9e66695c57729108a1cc2743038b63e0c54adb69680ca015d9a17"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\prompts\\seg-1-r2.txt",
+      "bytes": 1412,
+      "sha256": "0edc0733051d478daca035cd77e8bab15429e3808cac156d47ae5f9a85381838"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\prompts\\seg-2-r2.txt",
+      "bytes": 1293,
+      "sha256": "316401238929ec5319a389e68daa72e9c9aad75495bc4e5127efe82a843df11f"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\inputs\\reference.mp4",
+      "bytes": 1877980,
+      "sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\inputs\\guides\\revision-36eae35114dc4ec09135de33fb994398\\guide_seg-1.mp4",
+      "bytes": 4616459,
+      "sha256": "5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\inputs\\guides\\revision-36eae35114dc4ec09135de33fb994398\\guide_seg-2.mp4",
+      "bytes": 4840377,
+      "sha256": "e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\start_state_seg-1.png",
+      "bytes": 693318,
+      "sha256": "2960f6622a1fa9415ad71e7532609939f5cab3085d658540327880698d4fa3b1"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\start_state_seg-2.png",
+      "bytes": 638776,
+      "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\product_02.png",
+      "bytes": 638776,
+      "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704"
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\.codex-tmp\\recovery-duration-ui-20261102\\restored-videos\\lampstage-restored-r2.mp4",
+      "bytes": 4384973,
+      "sha256": "5998b74168e12e7cc40c6d571ca8c15c0d0c68ffd8c549175f95b443124062b1"
+    }
+  ],
+  "method": {
+    "dense_frames": 118,
+    "boundary_frames": 57,
+    "dense_pages": 12,
+    "boundary_pages": 7,
+    "video_observation": "static contact sheets; not normal-speed playback",
+    "audio_review": "not repeated",
+    "time_labels": "native decoded best_effort_timestamp_time; event windows are observation anchors, not exact motion onset/offset",
+    "guide2_retime_declared": 1.052435715,
+    "guide2_mapping": "nominal source ≈ 6 + guide2 / 1.052435715; not frame-exact identity"
+  },
+  "source_visual_transitions": [
+    {
+      "before": 1.933333,
+      "after": 1.966667,
+      "frames": [
+        58,
+        59
+      ],
+      "observation": "盖身全景→开襟扶臂构图"
+    },
+    {
+      "before": 4.7,
+      "after": 4.733333,
+      "frames": [
+        141,
+        142
+      ],
+      "observation": "袖口近景→全身开襟，枕头构图变化"
+    },
+    {
+      "before": 5.5,
+      "after": 5.533333,
+      "frames": [
+        165,
+        166
+      ],
+      "observation": "开襟/双手下方→胸前红条连接外观与指示手近景"
+    },
+    {
+      "before": 9.266667,
+      "after": 9.3,
+      "frames": [
+        278,
+        279
+      ],
+      "observation": "下襟操作近景→全身展示"
+    }
+  ],
+  "events": [
+    {
+      "id": "E01",
+      "legacy": "A1",
+      "segment": "seg-1",
+      "source_window": [
+        0.233333,
+        1.433333
+      ],
+      "guide_window": [
+        0.233333,
+        1.433333
+      ],
+      "object": "画面右上方白底红袖长腿连体衣，不标成裤子",
+      "before": "衣物平铺，婴儿着白内搭",
+      "action": "右侧成人双手接触、提起连体衣并移至婴儿上方",
+      "after": "衣物覆盖躯干上方；尚不能据覆盖证明手脚穿入",
+      "endpoint": "1.433s衣物已覆盖婴儿上方",
+      "acceptance": "同一件衣物从平铺到提起再到覆盖，记录手与衣物接触及位置变化，不能只看成衣终图",
+      "evidence": [
+        "source-page-1.jpg",
+        "boundary-lift-cover-1.jpg"
+      ]
+    },
+    {
+      "id": "E02",
+      "legacy": "A1→A2",
+      "segment": "seg-1",
+      "source_window": [
+        1.433333,
+        1.933333
+      ],
+      "guide_window": [
+        1.433333,
+        1.933333
+      ],
+      "object": "覆盖在婴儿身上的连体衣",
+      "before": "连体衣落在身体上方",
+      "action": "短暂展示盖身状态；婴儿双手仍在衣物前方",
+      "after": "覆盖状态保持；手脚完整穿入UNKNOWN",
+      "endpoint": "1.933s仍是盖身构图，1.967s改为开襟扶臂构图",
+      "acceptance": "标为盖身展示，禁止据此验收完整穿衣；按源片复刻方案允许已标明的画面切换",
+      "evidence": [
+        "boundary-cover-open-1.jpg"
+      ]
+    },
+    {
+      "id": "E03",
+      "legacy": "A2-第一组袖口",
+      "segment": "seg-1",
+      "source_window": [
+        1.966667,
+        3.233333
+      ],
+      "guide_window": [
+        1.966667,
+        3.233333
+      ],
+      "object": "第一组被操作的手臂与红袖，不猜左右解剖侧",
+      "before": "开襟可见白内搭，成人扶住手臂",
+      "action": "扶臂整理，随后切到红袖口和小手近景",
+      "after": "3.000–3.233s可见小手露于红袖口，成人握扶指端",
+      "endpoint": "3.233s的露手状态可见；整段手臂穿过袖筒的连续过程未证",
+      "acceptance": "要求扶臂→袖口露手的对象一致及先后；若验收连续穿入，须有从未入袖到露手的无遮挡过程，当前UNKNOWN",
+      "evidence": [
+        "source-page-1.jpg",
+        "source-page-2.jpg"
+      ]
+    },
+    {
+      "id": "E04",
+      "legacy": "A2-第二组袖口",
+      "segment": "seg-1",
+      "source_window": [
+        3.5,
+        4.7
+      ],
+      "guide_window": [
+        3.5,
+        4.7
+      ],
+      "object": "另一组被操作的手臂与红袖",
+      "before": "成人手在上身/开襟旁整理",
+      "action": "再次扶臂，随后出现另一袖口近景",
+      "after": "4.233–4.700s可见小手露出，成人扶住指端",
+      "endpoint": "4.700s仍为袖口近景；4.733s切到全身开襟",
+      "acceptance": "两组袖口操作须各有独立证据，不能同一镜头重复计为两只手均穿好；完整进入过程未证",
+      "evidence": [
+        "source-page-2.jpg",
+        "boundary-sleeve-front-1.jpg"
+      ]
+    },
+    {
+      "id": "E05",
+      "legacy": "A3a-开襟整理",
+      "segment": "seg-1",
+      "source_window": [
+        4.733333,
+        5.5
+      ],
+      "guide_window": [
+        4.733333,
+        5.5
+      ],
+      "object": "连体衣左右前襟及下方边缘",
+      "before": "全身开襟，白内搭/尿布可见",
+      "action": "双手移动、向中间整理前襟及下方布边",
+      "after": "5.500s前襟仍有开口，双手在下方",
+      "endpoint": "5.500→5.533s直接转为胸前红条横向连接外观的近景",
+      "acceptance": "只验已见的靠拢整理，不把剪辑后的闭合外观当作逐颗扣合完成",
+      "evidence": [
+        "source-page-2.jpg",
+        "boundary-front-closeup-1.jpg"
+      ]
+    },
+    {
+      "id": "E06",
+      "legacy": "A3a末端/原A3b起点",
+      "segment": "seg-1→seg-2",
+      "source_window": [
+        5.533333,
+        6.233333
+      ],
+      "guide1_window": [
+        5.533333,
+        5.966667
+      ],
+      "guide2_window": [
+        0,
+        0.233333
+      ],
+      "object": "胸前三条红色横条及指示手指",
+      "before": "胸前已呈红条横向连接外观",
+      "action": "手指从胸前红条附近向下移动，镜头沿衣服细节移动",
+      "after": "源6.000s及guide2起点，指尖位于中间红条附近",
+      "endpoint": "seg-1最后5.967s→seg-2首帧0s的主体、衣着和手位置相符",
+      "acceptance": "下一段必须承接中间红条附近的指示手势与已见前襟外观，不能重开前襟或跳到最终全身；不称第一盘扣待扣",
+      "evidence": [
+        "boundary-cross-segment-1.jpg",
+        "guide1-page-3.jpg",
+        "guide2-page-1.jpg"
+      ]
+    },
+    {
+      "id": "E07",
+      "legacy": "A3b-需更名",
+      "segment": "seg-2",
+      "source_window": [
+        6.5,
+        7.5
+      ],
+      "guide_window": [
+        0.5,
+        1.5
+      ],
+      "object": "下腹/裆部白色开襟边缘与红色圆扣区域",
+      "before": "胸前横条外观已在，手沿衣服向下",
+      "action": "手指捏持下方布边/圆扣附近并整理抚平",
+      "after": "布边被操作、摆平；具体圆扣逐颗接合未证",
+      "endpoint": "源7.500s/guide2 1.500s下方布面被抚平",
+      "acceptance": "明确操作部位是下方开襟；不能计作三颗胸前盘扣，开扣/扣合方向及数量待连续证据",
+      "evidence": [
+        "source-page-3.jpg",
+        "guide2-page-1.jpg"
+      ]
+    },
+    {
+      "id": "E08",
+      "legacy": "A3b-内侧展示",
+      "segment": "seg-2",
+      "source_window": [
+        7.733333,
+        9.266667
+      ],
+      "guide_window": [
+        1.733333,
+        3.233333
+      ],
+      "object": "下方白色内侧襟片/裆部开口",
+      "before": "下方布面较平整",
+      "action": "双手翻开、拉展白色内侧襟片，随后回拢整理",
+      "after": "内侧与开口曾明确可见，之后布边回拢；完整闭合UNKNOWN",
+      "endpoint": "源9.267s仍是下襟近景，9.300s切全身",
+      "acceptance": "保留翻开→展示内侧→回拢的顺序；不能改写成胸前逐颗盘扣；每一颗实际扣合仍需未遮挡过程证据",
+      "evidence": [
+        "source-page-3.jpg",
+        "source-page-4.jpg",
+        "guide2-page-2.jpg",
+        "boundary-lower-full-1.jpg"
+      ]
+    },
+    {
+      "id": "E09",
+      "legacy": "A4-成衣展示",
+      "segment": "seg-2",
+      "source_window": [
+        9.3,
+        10.233333
+      ],
+      "guide_window": [
+        3.5,
+        4.233333
+      ],
+      "object": "全身衣着、红帽、红袜、虎头枕与成人手",
+      "before": "画面从下襟近景直接切全身",
+      "action": "成人手扫过胸腹/面前后向下移出，随后展示衣着",
+      "after": "帽、连体衣、袜、枕可见",
+      "endpoint": "源10.233s成人手已接近脚侧",
+      "acceptance": "全身展示位于下襟操作之后；不可假定源片是连续拉远镜头",
+      "evidence": [
+        "source-page-4.jpg",
+        "boundary-lower-full-1.jpg",
+        "guide2-page-2.jpg"
+      ]
+    },
+    {
+      "id": "E10",
+      "legacy": "A4-末端",
+      "segment": "seg-2",
+      "source_window": [
+        10.5,
+        10.7
+      ],
+      "guide_window": [
+        4.733333,
+        4.933333
+      ],
+      "object": "衣着展示终态",
+      "before": "手已离开主要身体区域",
+      "action": "婴儿躺卧展示，仍可有自然微动",
+      "after": "全身衣着与帽袜可见，成人手退出",
+      "endpoint": "源最后视频PTS10.700s；guide2最后PTS4.933s",
+      "acceptance": "终态展示单独验收；躺卧不等于零动作，不能用终图倒推前序动作均完成",
+      "evidence": [
+        "source-page-4.jpg",
+        "guide2-page-2.jpg"
+      ]
+    }
+  ],
+  "unknowns": [
+    "双手/双脚全部连续穿入过程",
+    "胸前三组盘扣逐颗打开→接触穿扣→闭合→松手稳定的证据",
+    "下方红色圆扣的逐颗接合方向与数量",
+    "人物身份（沿用用户不确定）"
+  ],
+  "existing_candidate_status": {
+    "user_overall_content": "rejected",
+    "candidate2": "relatively_better_but_rejected",
+    "technical_completed": "preserved",
+    "per_candidate_scores": "not_invented"
+  },
+  "options": [
+    {
+      "id": "A",
+      "goal": "复刻源片实际可见的剪辑式穿衣展示顺序",
+      "minimal_change": "按E01–E10修订动作标注、允许已证镜头切换、校正seg-1末端与seg-2起点；维持未证项UNKNOWN",
+      "limitation": "不能称完整连续穿衣；模型是否执行仍须新输出人审"
+    },
+    {
+      "id": "B",
+      "goal": "展示完整连续穿衣过程",
+      "recommended": true,
+      "minimal_change": "先补能够显示双手/双脚穿入、每个目标扣开合全过程且不遮挡的动作参考，并重新审查时长和分段",
+      "limitation": "当前源片不提供已证完整连续过程；不保证6秒或只改prompt可实现"
+    }
+  ],
+  "decision_requested": "请统筹协助用户确认目标A或B；按用户完整穿衣原意建议B，若用户仅需源片同款剪辑节奏再选A。不代用户降低验收。",
+  "new_validation_attempts": "TBD",
+  "new_budget": "TBD",
+  "calls_this_phase": {
+    "platform": 0,
+    "supplier": 0,
+    "upload": 0,
+    "prepare": 0,
+    "submit": 0,
+    "generate": 0,
+    "retry": 0,
+    "reserve": 0
+  },
+  "production_changed": false,
+  "accepted_changed": false,
+  "hypit_restricted_source_touched": false,
+  "delegation": {
+    "agent": "restored_action_input_audit",
+    "mode": "existing_agent_followup_readonly",
+    "initial_spawn_record": {
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "fork_turns": "none"
+    },
+    "scope": "独立观察seg-2/source后半段/起始图与文本；未写文件"
+  },
+  "delivery_message": "See separate delivery-receipt.json; report existence alone does not prove delivery."
+}

@@ -1,0 +1,10 @@
+{
+  "apps/web/app/admin/video-operations/page.tsx": "c4a915a4776e61aee5f717d64db49f116cb3321fb97ff975b49d293c556ee47c",
+  "apps/web/lib/video/admin-operations.ts": "0e009ec3371e8c98a9aae3ed5780b9e27aa2d5b21d135746c8ad980a3d8537a0",
+  "apps/web/lib/video/direct/contracts.ts": "3e97d0eaf5a20162af0185864e287e78f8410dedf1777bf624f18ef29d83a9ec",
+  "apps/web/lib/video/direct/processor.ts": "5a5ab05b6e852db19936372718e9d31c91a7b8ef0dd880463efe57c3fb2c188e",
+  "apps/web/lib/video/direct/store.ts": "ab2b670e2a8c052e84406d68f5a8d82099b0459a81b0d94d53d6027b91017d8f",
+  "apps/web/scripts/tests/admin-terminal-observation.test.ts": "9b7627a8dfddf903f8afdd19b5c524f621cafa510e4ce484b450ee908be2e673",
+  "apps/web/scripts/tests/direct-terminal-observation-postgres.test.ts": "ae00ad21ea154407d4dc9d7a119cb78340d47e189bc20da9053a11e4bcea611a",
+  "video-production-director/adapters/workbuddy/manifest.json": "2ccaba63c4981810c4278d3b4f16c2131623cdc98fb27492b31b238f9dcc868b"
+}

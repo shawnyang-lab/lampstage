@@ -1,5 +1,33 @@
 # HANDOFF — Video Production Director
 
+## 当前接回与本地闭合（2026-11-06）
+
+用户已将本 Skill 的唯一实现、契约、测试和目录交接职责重新交回本线程；本节覆盖此前“只读等待”的临时边界。当前实际工作区为 `lamp-saas-mvp-next`，分支 `codex/opencode-longrun-20261104`，HEAD `92b087455e7cfd024709804c6bf8f5abe05ebcee`。本轮没有回退、清理或覆盖其他线程的未提交改动，也没有修改网站、`workbuddy-expert/` 或根级协调文件。
+
+本轮只做 Skill 目录的本地闭合：复核 `adapters/workbuddy/manifest.json` 中 `SKILL.md` 的 SHA256 与实际文件一致，复跑 Skill 全量离线测试和 Python 编译检查，并用 `workbuddy-check` 验证 manifest/readiness。当前本地代码、契约和离线门禁没有发现新的未闭合实现缺口；六层 QA、音频例外不放宽晋升、媒体时长/哈希/版本绑定和重复键拒绝仍按既有契约执行。详细回执见[接回回执](docs/2026-11-06-skill-recovery-receipt.md)。
+
+实际验证：`python -B -m unittest discover -s tests -q` → `Ran 81 tests ... OK`；`python -B -m compileall -q scripts tests adapters` → 退出码 `0`；`python -B -m scripts.cli workbuddy-check templates/project --skill-root . --manifest adapters/workbuddy/manifest.json --require-manifest --mode offline` → `status=ready`、`connector_status=offline_ready`、`credential_status=unconfigured`、`secret_checked=false`，四项检查全部 `pass`。manifest 中 `SKILL.md` SHA256 为 `2ac071b2166852b90ced857bdeee2c8256aabc69b8aab3506226c7904256e91f`，与实际文件一致。
+
+唯一下一步仍是外部宿主边界：由用户把当前冻结的 Skill/专家交接指令交给正确的 WorkBuddy 宿主，先只消费新代码并执行一次无生成的 prepare/只读 capability 检查，再回传 source 版本、`source_audio_scope` 的 `audio unknown/continue` 记录、六层未晋升状态和 `generation_authorized` 结果。宿主加载、guide 接线、prepare/quote/request_sha256、账户级 billing 只读确认、真实 Provider、live Pilot、内容/商业验收均未在本轮执行；没有供应商调用、网络请求、生成、费用、部署、commit 或 push。用于复刻目的触碰 Hypit 受限源码：否。
+
+## 当前接替入口与实测审查（2026-11-03）
+
+用户已明确新建 Skill 研发聊天接替旧所有者；当前唯一所有者为 `01a1a1cc-7f96-75f2-a486-0498b38b5300`，工作区 `lamp-saas-mvp-next`、分支 `codex/next-phase-20261103`、HEAD `6b4c2f4eaaa76449a13da6c749cd6f07bfc66b6c`。旧 Skill ID 和下文旧路径仅为历史。专家当前由 `01a1a1c5-2de9-7df1-b98a-e522a262132c` 负责；统筹仍为 `01a18812-e080-7762-af86-076dbd40a3ff`。角色授权、首次写入保存和实际接单回报见[接替回执](docs/2026-11-03-takeover-receipt.md)。
+
+本次只审查音频非目标＋真实视觉输入路径，以及专家实际差异/专项测试，不替专家实现。最新[独立契约审查](docs/2026-11-03-audio-visual-contract-review.md)覆盖真人消息与project/revision/三媒体SHA绑定、正常完整视觉、两段最终plan_context/plan_review、本次动作阶段continue/stop与最终六层。用户已确认三段正常速度完整看完，声音本次非必需且仍unknown；旧报告中必须heard的历史要求不覆盖本次裁定。前段技术/动作/近景末态合格可按既定条件继续后段，不以本次音频unknown再次阻断；最终六层QA和accepted仍保持原严格门禁。
+
+当前QA代码/测试/schema/manifest的10项SHA原样保护；辅助只读复核实际运行完整76项、0失败。主代理独立运行专家新音频专项16项、0失败，当前真实项目14项正负绑定检查符合预期；本地validator退出0但generation_authorized=false。两段最终plan_review/真实证据/过期拒绝/15冻结输入保护已核，专家7文件及16成员审查归档SHA匹配；建议统筹验收本地范围。专家整套回归回执130通过/1跳过，主审未重复全套。原先“缺plan_review”已解除，当前剩余是正确宿主消费新代码/客户工具与guide远端接线，再取真实prepare/quote/request_sha256；尚无新候选，不证明动作或accepted。实际证据见审查报告，旧76项不替代新实现验证。本轮无平台/付费/生成/安装/部署/commit/push；通用能力等待真实实测结果后再沉淀。
+
+## 当前QA证据门禁集成（2026-11-03）
+
+统筹已验收修订2为离线软件候选，并明确授权Skill主研发选择性集成到本工作区 `lamp-saas-mvp-next` / `codex/next-phase-20261103`。仅同步QA证据/两晋升入口/schema/行为测试/契约的精确任务差异；保留下面既有所有者回执及历史原文，manifest和网站保护文件不改。
+
+本版拒绝JSON文件重复键，动作事件绑定实际有限正片长，六层证据完整才能晋升；已解析Mapping无法恢复上游已丢失的键。集成后已在本工作区实际完整离线76/76通过（0跳过），compileall及差异检查退出0；共享保护8/8 SHA不变。当前交付见[集成报告](docs/2026-11-03-qa-evidence-guard-integration.md)，冻结修订2及原始日志见[研发报告](docs/2026-11-03-qa-evidence-guard.md)。未安装宿主/部署/调用平台/生成/付费/commit/push，旧候选内容拒收与技术completed保留；真实Pilot/动作及商业验收不因此通过。
+
+## 当前所有者回执（2026-11-03）
+
+Skill 主研发已在 `lamp-saas-mvp-next`、`codex/next-phase-20261103`、基线 `6b4c2f4` 接单恢复无付费工作。manifest SHA 单字段修正经所有者复核建议保留，冻结 SHA 未变；本轮 46/46 测试、42 文件内存编译及严格 offline readiness 通过。详见 [所有者回执](docs/2026-11-03-owner-receipt.md)。宿主通过状态仅引用用户转交报告；真实 Provider transport、live Pilot 和商业验收仍待。下文旧路径、暂停和“宿主未验”等为历史阶段记录，当前全局事实以根 STATUS 为准。
+
 - 版本：0.2.6-dev（P0/P1 offline engine）
 - 更新时间：2026-11-02（Asia/Shanghai）
 - 项目根目录：C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp\video-production-director

@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "current": {
+    "checkpoint_at": "2026-11-12T00:10:00+08:00",
+    "phase": "development_mode_handoff_suspended",
+    "workspace": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next",
+    "branch": "codex/reconciliation-queue-candidate-20261110",
+    "mode": {
+      "current": "development",
+      "development_project_path": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next/workbuddy-expert/projects/dev-kids-clothing",
+      "executor": "WorkBuddy expert",
+      "rules_file": "docs/coordination/MODES.md",
+      "development_budget_authorization": {
+        "authorization_id": "tb_660849c9648147b4afeac39e810ecd01",
+        "max_platform_credits": 100,
+        "used_platform_credits": 0,
+        "remaining_platform_credits": 100,
+        "single_request_cap": 15,
+        "expires_at": "2026-12-11T05:41:07.164Z",
+        "status": "active_verified_readonly"
+      }
+    },
+    "package": {
+      "active_path": "C:/Users/boss0/.workbuddy/plugins/marketplaces/my-experts/plugins/lampstage-creative-expert",
+      "file_count": 70,
+      "tool_count": 15,
+      "manifest_sha256": "13997e3000ab8663eed2310c5aa6db70a659c3f1c45801917bd4617aa208b4c5",
+      "archive_sha256": "ceb26f07b4cd1e6b282f29c3b3c7171088cd6d56f5fcd8c92f28b9a9a8c93c7d",
+      "status": "installed_frozen"
+    },
+    "gates": {
+      "connection_budget": "C1/C2 hard gates in both modes; C3 warning in development and hard gate in acceptance",
+      "development_baseline": "C3 warning does not block; active package manifest match and bridge path checks remain required",
+      "stage3": "complete_and_frozen",
+      "stage4_prepare": "cancelled_by_user_before_use",
+      "stage5_archive": "deferred_until_user_directive"
+    },
+    "project_lock_rule": "One WorkBuddy expert session per project at a time; prevent duplicates with project lock, unique request_id, and budget cap.",
+    "seg2": {
+      "status": "prepared_held",
+      "project": "kids-clothing-source-visible-test-20261103",
+      "revision_id": "revision-f4390a5cc3be0233c1f00c2429ef3cc8",
+      "request_id": "kids-source-visible-20261109-seg-2-v1",
+      "authorization_id": "tb_0c98b69cfe7b443398ddcddd577cf21f",
+      "quote_platform_credits": 10,
+      "submit": "user decides directly in expert session",
+      "generation": false,
+      "download": false
+    },
+    "handoff": {
+      "executor": "WorkBuddy expert",
+      "workbuddy_session_rule": "Use one expert session for this project. Keep a daily development record and update mode usage.",
+      "website_owner": "wake only for server-side error codes",
+      "coordinator": "suspended until user requests a transition to acceptance",
+      "skill_research": "suspended until user requests a package change",
+      "next_action": "Wait for the user's first development debugging instruction."
+    },
+    "stop_boundaries": [
+      "No automatic retries.",
+      "Budget exhaustion or expiry stops development work.",
+      "Unknown results use the original request_id only.",
+      "Do not touch historical unknown tasks.",
+      "Do not change production or the frozen expert package during debugging."
+    ],
+    "history": {
+      "seg2_prepared_request_untouched": true,
+      "historical_unknown_count_preserved": 2,
+      "development_prepare_exercise": "cancelled before any call; the first real debugging clip is the smoke test"
+    }
+  },
+  "journal_path": "docs/coordination/journal.jsonl",
+  "archive_path": "docs/archive/f1-f2-pre-20261108/",
+  "authority_note": "Current mode and status live here. Mode rules live only in docs/coordination/MODES.md. Phase 5 archive and folder cleanup are deferred by user instruction."
+}

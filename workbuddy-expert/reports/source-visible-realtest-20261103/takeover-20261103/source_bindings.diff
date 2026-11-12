@@ -1,0 +1,19 @@
+diff --git a/workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/source_bindings.py b/workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/source_bindings.py
+index f4bb47d..58d3089 100644
+--- a/workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/source_bindings.py
++++ b/workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/source_bindings.py
+@@ -227,8 +227,12 @@ def source_review_valid(project, plan, media):
+                 or abs(span[0] - cursor) > 1e-6 or span[1] <= span[0]):
+             return False
+         cursor = span[1]
+-    return (abs(cursor - plan['source_duration_s']) <= 1e-6
+-            and review.get('audio_result') == ('heard' if rec.has_audio(media) else 'no_audio_track'))
++    if abs(cursor - plan['source_duration_s']) > 1e-6:
++        return False
++    if 'audio_requirement' in review or 'audio_scope' in review:
++        import source_audio_scope
++        return source_audio_scope.valid(project, plan)
++    return review.get('audio_result') == ('heard' if rec.has_audio(media) else 'no_audio_track')
+ 
+ 
+ def guide_spec_valid(plan, segment):

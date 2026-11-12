@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "C:\\Python314\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\validate_plan.py",
+    "--project",
+    "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103",
+    "--plan",
+    "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\edit\\production-plan.json"
+  ],
+  "exit_code": 2,
+  "stdout": "validate-plan.stdout.json",
+  "stderr": "validate-plan.stderr.txt",
+  "errors": [
+    {
+      "code": "source_review_incomplete",
+      "location": "source_review"
+    }
+  ],
+  "note": "Expected honest blocking; no pass records fabricated"
+}

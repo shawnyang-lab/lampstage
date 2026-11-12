@@ -1,0 +1,21 @@
+{
+  "schema": "seg2-budget-recheck@1",
+  "recorded_at": "2026-11-10T08:25:00+08:00",
+  "budget_root": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103-seg2-offline-revision-f4390a5cc3be0233c1f00c2429ef3cc8\\budget",
+  "authorization_id": "kids-source-visible-realtest-20261103",
+  "independent_authorization": false,
+  "max": {"credits": 20, "images": 0},
+  "committed": {"credits": 20, "images": 0},
+  "reserved": {"credits": 0, "images": 0},
+  "remaining": {"credits": 0, "images": 0},
+  "video_attempts": {"max": 2, "used": 2, "remaining": 0},
+  "unit": "Token",
+  "prepare_executed": false,
+  "submit_executed": false,
+  "generation_executed": false,
+  "download_executed": false,
+  "retry_executed": false,
+  "upload_executed": false,
+  "cost_observed": false,
+  "stop_reason": "old_authorization_zero_remaining_zero_attempts_wrong_unit"
+}

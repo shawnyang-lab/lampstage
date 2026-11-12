@@ -1,0 +1,11 @@
+{
+  "active_tool_count": 15,
+  "candidate_tool_count": 15,
+  "missing_from_candidate": [],
+  "added_in_candidate": [],
+  "active_schema_sha256": "5dbb2dbabe92d4beebac1b939c3a06b53adb5b3c09d350585c822e5541b2ee3d",
+  "candidate_schema_sha256": "5dbb2dbabe92d4beebac1b939c3a06b53adb5b3c09d350585c822e5541b2ee3d",
+  "schema_equal": true,
+  "tool_order_equal": true,
+  "parameter_changes": []
+}

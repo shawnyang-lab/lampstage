@@ -1,0 +1,37 @@
+{
+  "schema": "workbuddy-expert-root-cause-audit@1",
+  "date": "2026-11-08",
+  "scope": "local read-only audit for kids-source-visible-20261103-seg-1-v1",
+  "root_cause": {
+    "primary": "EXPERT_PLAN_OR_PROMPT_OMISSION",
+    "secondary": "MODEL_EXECUTION_FIDELITY_LIMIT",
+    "conditional": "SOURCE_ACTION_AMBIGUITY",
+    "excluded_primary": "EXPERT_REFERENCE_MAPPING_ERROR"
+  },
+  "request": {
+    "request_id": "kids-source-visible-20261103-seg-1-v1",
+    "request_record": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\requests\\lampstage\\kids-source-visible-20261103-seg-1-v1.json",
+    "request_record_sha256": "0e4d7ba116991625dfa68cbafed2e40bb2020f03b9c9d15610b5f650852b5e25",
+    "plan_sha256": "b50b436b9edd7107622c59d1b6e1ef367c831040c02f75eeb1479bfbe482d135",
+    "prompt_sha256": "dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d",
+    "output_sha256": "b47de5229ed94e8f41536f7263d2f0ec7aaf631d03b5a35837825cd021f563a4"
+  },
+  "files": {
+    "reference_video": {"path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\inputs\\reference.mp4", "sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f"},
+    "guide_seg1": {"path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\inputs\\guides\\revision-02b33c16f36e47b8923f04b41d465315\\guide_seg-1.mp4", "sha256": "5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c"},
+    "prompt_v1": {"path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\prompts\\seg-1.txt", "sha256": "dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d"},
+    "prompt_v2": {"path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\prompts\\seg-1-v2.txt", "sha256": "272b46630b7e514845568a42e75239d8577d2d6a0f9106f681b264d5edb681b6"},
+    "production_plan": {"path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\edit\\production-plan.json", "sha256": "8e0a5995c1e20bf5314861e67c9e41e2537321a86fc6135e4c89eb47c5791629"},
+    "segment_plan": {"path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\edit\\segment-plan.json", "sha256": "140c53d37944e8020b707151d75fb0851c155e6353e20ee90d8289b91a2adb3f"},
+    "action_matrix": {"path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\edit\\action-matrix.json", "sha256": "ee98fc690c0212bfe4c01eba93fe48d18681babd8b8b8552624644cfd6c4c600"},
+    "plan_reviews": {"path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\records\\plan_reviews.jsonl", "sha256": "403dd018f5c2cb45f6d4dc415476f2c218d52298d23e2ff8b9d4ad4cf9713be2"},
+    "output": {"path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\candidates\\seg-1\\kids-source-visible-20261103-seg-1-v1_b47de5229ed9.mp4", "sha256": "b47de5229ed94e8f41536f7263d2f0ec7aaf631d03b5a35837825cd021f563a4"}
+  },
+  "reference_actions": ["E01 garment lift over torso", "E02 covered-body to open-front cut", "E03 first sleeve/cuff passage", "E04 second sleeve/cuff passage", "E05 front-panel and lower-edge smoothing", "E06-S1 chest/middle-bar hand interaction"],
+  "prompt_checks": {"v1_fastening_excluded": true, "v1_full_sleeve_insertion_explicit": false, "v1_second_sleeve_separate_endpoint_explicit": false, "v2_sleeves_mandatory": true, "v2_button_gesture_mandatory": true, "v2_ai_baby_identity": true},
+  "output_metadata": {"size_bytes": 4035546, "duration": 6.583333, "width": 720, "height": 1280, "fps": 24.0, "frame_count": 158, "has_audio": true},
+  "user_review": {"character": "incorrect", "product": "correct", "motion_order": "incorrect", "portrait": true, "duration_seconds": 6, "audio": "original_background_audio", "visual_artifacts": false, "delivery_acceptance": false},
+  "external_calls": 0,
+  "seg2_touched": false,
+  "hypit_source_touched": false
+}

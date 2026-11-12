@@ -1,0 +1,588 @@
+{
+  "reports": [
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-01-expert-source-commit.md",
+      "bytes": 2989,
+      "sha256": "aa4e62d4e92c2f4394435ea8349c9a7fa4c1a5344ae113de4274cf766919ceee",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-01-workspace-disposition.md",
+      "bytes": 15754,
+      "sha256": "2bacfca17f01160f0ff95f8375d5251662944c3396e3b91cf9b29870b0e61d8a",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-02-current-shortest-test-path.md",
+      "bytes": 3708,
+      "sha256": "6b936c16cf7baffb37fb76268fec3e535904e5074a677d0b28e545961db84fbd",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-02-expert-skill-validation-checklist.md",
+      "bytes": 4601,
+      "sha256": "737dc5530a66c08e0b5e53a1437a01020099e3173330e228be56e908a687a697",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-02-recovery-expert-acceptance-plan.json",
+      "bytes": 11118,
+      "sha256": "e73528f06b20595a3bc391e3e4e2450ea3eda196c1b0b6fb7974376e121d0e88",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-02-recovery-expert-acceptance-plan.md",
+      "bytes": 10181,
+      "sha256": "cd766980d5c8318469db5e9537d50b492397c54c855146cfa5616e30c6a22a3a",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-02-recovery-expert-local-acceptance.json",
+      "bytes": 27110,
+      "sha256": "f97b52003edfb7afe3fda94ad5bbb5daddb3ca77cd0863de810a5d0d7b6d2043",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-02-recovery-expert-local-acceptance.md",
+      "bytes": 5651,
+      "sha256": "6437a65bbf15486f1e8cc3cce2387703d7bf91b8b58cc292f9bbb0d772a016a8",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-02-six-second-rejection-recheck.json",
+      "bytes": 14307,
+      "sha256": "3a3d0743bf968c84e35ac99e6c1b7e20b37b63f55fbda89edcdc126b0d948198",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-02-six-second-rejection-recheck.md",
+      "bytes": 8464,
+      "sha256": "ff3d0eb3d298244314cb326b71e1881a4b0d768b6bd770e73b635c7c85aed80c",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-expert-fixture-audit.md",
+      "bytes": 6860,
+      "sha256": "51201440042d51cf49e4766b36cdfc2b566c87bce51d063b4ed91aaec3a1017e",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-host-readiness-capabilities.json",
+      "bytes": 2952,
+      "sha256": "3d4275d1f946fbca5dccf93f99ecb83f9443db4c1dabff7fb17be6eba12eceed",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-host-readiness.md",
+      "bytes": 5670,
+      "sha256": "c0ed5638b9f0724654be7abbead228343d611d68feb661c1f27eeb90347ff3ff",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-host-zero-generation-receipt-review.json",
+      "bytes": 3092,
+      "sha256": "4f59730b960cead638e3e9da4ece87d90ac808ea46de8f920d8db6883b4f85ad",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-host-zero-generation-receipt-review.md",
+      "bytes": 4078,
+      "sha256": "967043a4d3da3b92c66e536c817d14aafb58839a81e098b03acd5fd11c344bb1",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-motion-revision-plan.json",
+      "bytes": 16652,
+      "sha256": "3cd6b15bbadfbcf9062f02fe18f27622db490510bf92e55d4aa38aba01076b2c",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-motion-revision-plan.md",
+      "bytes": 14441,
+      "sha256": "acbf0f77f6e00a044c496b4e764acd8afc8fe90053666291bd1e64a65be1a517",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-owner-receipt.md",
+      "bytes": 2800,
+      "sha256": "e6bf8045a88f5d841f41cd4a6714855a6c900dede183fe5178a08dae28939d99",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-pilot-g1-g2-review.json",
+      "bytes": 1996,
+      "sha256": "8b2d712c3862faa629a2b4cd723a771214dba66ba29e055f0881a0750d1a5824",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-pilot-g1-g2-review.md",
+      "bytes": 5802,
+      "sha256": "8ede062c7eb388255b95924c4ce5158b4fede7e519fe373134aad9c21b0de4f6",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-pilot-zero-generation-preparation.json",
+      "bytes": 23477,
+      "sha256": "59ed6511584ceeeb70400fb760ffcd0e32bd9c06ca78b781d3abb3d805e4a416",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-pilot-zero-generation-preparation.md",
+      "bytes": 12556,
+      "sha256": "5a1956ddc6d7fbd1db6fb2753d7d6d45a5176d31297ea9ad69a6ae77ceec9061",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-restored-video-human-review.json",
+      "bytes": 4527,
+      "sha256": "8b3e2e7a1c1dbb83e7f9df1dc8e6dff6cc5b40a0be67a0f6c1dae7fc5b409d91",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-restored-video-human-review.md",
+      "bytes": 8082,
+      "sha256": "6adab63fe7badd3894cf4c31bc7b8f528538c045a4a876f19c0741a872fccaa6",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-restored-video-technical-audit.md",
+      "bytes": 1958,
+      "sha256": "d19f48e07f5713b8a4b2dfbdb4b91790bdd2e3ef93293e9454a572c26bce8c26",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-seg01-authorized-upload.json",
+      "bytes": 3429,
+      "sha256": "62e4e87d2574f33521412331abeebf81b11b7789fa30985b67f6cc72a9b776e7",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-seg01-authorized-upload.md",
+      "bytes": 10613,
+      "sha256": "f5f0982f915d3b3b3a4bfa33bb22c8440d17617f2846d2af423531a349342fbc",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-skill-readiness.md",
+      "bytes": 4690,
+      "sha256": "24e637c43dc315d06cfa5dca91b6416dc974ef0222fba0a321036763988daf98",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\2026-11-03-source-visible-replica-preparation.md",
+      "bytes": 8680,
+      "sha256": "3812f7b3b675eb34eedb1bd03d872901d6f5a5b53f2cdcb632e5710fe1351b1c",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\boundary-checklist.json",
+      "bytes": 2052,
+      "sha256": "48f17f8e3b1ac5ab5881253ecd0c3a7db8feb38061cb5f64b17549cd42ecb00e",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\cut-map.json",
+      "bytes": 5460,
+      "sha256": "45b4f7921e22c23f72a0d07cf9293f7e758f6de793e2735fbbec51d9c62e0d94",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\draft-identity.json",
+      "bytes": 1641,
+      "sha256": "382d490c3bd5d7b08cf2a7f6d2b33f5c587bbdcfbcc7b07109402e95ecf74d77",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\event-matrix.json",
+      "bytes": 17250,
+      "sha256": "7a8b16b6422257c6bac0ef582e7d01f92f667ea78026e6db025966565ae54fc9",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\manifest.json",
+      "bytes": 2738,
+      "sha256": "4c400563200a7365347884ab4bdda50b125f67a2cf8436df574f5dd1c41e3243",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\output-review-template.json",
+      "bytes": 7414,
+      "sha256": "0a2579713b41b22705545876c9b61f94cf3f646f0e82302736aeaee55ed20c83",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\pending-and-stops.json",
+      "bytes": 4522,
+      "sha256": "322cddeef76ee15ef1a9dbd8d31472831e83562f36176abc37a5bbc22ee35f81",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\production-plan.draft.json",
+      "bytes": 15689,
+      "sha256": "0e38056e4c19ef41409195eba02c9be3aead9f40f90eae0c31bb8a5b58d4623a",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\prompts\\seg-1.txt",
+      "bytes": 3706,
+      "sha256": "dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\prompts\\seg-2.txt",
+      "bytes": 3659,
+      "sha256": "09f02d22ed22b1c9f5ae373e4dafe73a94f8ed3364a7e8978c0d805d0427076f",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\README.md",
+      "bytes": 2707,
+      "sha256": "67df1a43b1e0bdc8bcd5a179749bb10a19d13f6f46f7e59a914c65aaa85f05a8",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\segment-plan.draft.json",
+      "bytes": 973,
+      "sha256": "5d8577f94a2347a0ab991c8d44133c8312bef381b6ff258356c31de880e71fdf",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\segments\\seg-1.plan.json",
+      "bytes": 6053,
+      "sha256": "c821fe159940e50035b399fbf0b7571f9b8c9ceaa5a2e0e975596939a425561c",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\segments\\seg-2.plan.json",
+      "bytes": 5895,
+      "sha256": "77f8a59f6f00ee89c6b3902868332a502ad4e8c5738b3af7b7126e493ff52190",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-replica-20261103\\source-materials.json",
+      "bytes": 10494,
+      "sha256": "7f3a38893c17d15d1e6ed5ccc38c4d5d91a78be178631ffce9ee5a47b59ab1e7",
+      "unchanged": true
+    }
+  ],
+  "source_materials": [
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\edit\\production-plan.json",
+      "bytes": 20899,
+      "sha256": "32a3a2e4cc6a9f61e4a33a65c3c0e27c86556c77c7ec1fc4ed0ecfe707c7f2fb",
+      "material_id": "M01",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\edit\\segment-plan.json",
+      "bytes": 837,
+      "sha256": "a07db48e743becae62d26bba773237d9f1722b7de71fd99966cb613593b1c896",
+      "material_id": "M02",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\edit\\guide-manifest.json",
+      "bytes": 687,
+      "sha256": "5b5e51be24179f6235820c0531d58932688ce81e8448d64396b1bfb0f407f380",
+      "material_id": "M03",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\edit\\guide-records\\revision-36eae35114dc4ec09135de33fb994398\\seg-1.json",
+      "bytes": 965,
+      "sha256": "9561c64bb900121488f5e381d68a396a8c656a180a4cce1d8547c352045ffe2b",
+      "material_id": "M04",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\edit\\guide-records\\revision-36eae35114dc4ec09135de33fb994398\\seg-2.json",
+      "bytes": 979,
+      "sha256": "6836786a42b9e66695c57729108a1cc2743038b63e0c54adb69680ca015d9a17",
+      "material_id": "M05",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\prompts\\seg-1-r2.txt",
+      "bytes": 1412,
+      "sha256": "0edc0733051d478daca035cd77e8bab15429e3808cac156d47ae5f9a85381838",
+      "material_id": "M06",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\prompts\\seg-2-r2.txt",
+      "bytes": 1293,
+      "sha256": "316401238929ec5319a389e68daa72e9c9aad75495bc4e5127efe82a843df11f",
+      "material_id": "M07",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\inputs\\reference.mp4",
+      "bytes": 1877980,
+      "sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f",
+      "material_id": "M08",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\inputs\\guides\\revision-36eae35114dc4ec09135de33fb994398\\guide_seg-1.mp4",
+      "bytes": 4616459,
+      "sha256": "5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c",
+      "material_id": "M09",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\inputs\\guides\\revision-36eae35114dc4ec09135de33fb994398\\guide_seg-2.mp4",
+      "bytes": 4840377,
+      "sha256": "e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4",
+      "material_id": "M10",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\start_state_seg-1.png",
+      "bytes": 693318,
+      "sha256": "2960f6622a1fa9415ad71e7532609939f5cab3085d658540327880698d4fa3b1",
+      "material_id": "M11",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\start_state_seg-2.png",
+      "bytes": 638776,
+      "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+      "material_id": "M12",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\product_02.png",
+      "bytes": 638776,
+      "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+      "material_id": "M13",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\.codex-tmp\\recovery-duration-ui-20261102\\restored-videos\\lampstage-restored-r2.mp4",
+      "bytes": 4384973,
+      "sha256": "5998b74168e12e7cc40c6d571ca8c15c0d0c68ffd8c549175f95b443124062b1",
+      "material_id": "M14",
+      "purpose": "source_provenance_or_analysis",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "material_id": "R01",
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\start_state_seg-1.png",
+      "bytes": 693318,
+      "sha256": "2960f6622a1fa9415ad71e7532609939f5cab3085d658540327880698d4fa3b1",
+      "role": "start_state",
+      "label": "seg-1 起始帧 0.00s",
+      "recorded_asset_id": "cmvxlp10h0141nw1216q6ihdv",
+      "asset_id_scope": "historical_input_record_only_not_new_binding",
+      "reuse_status": "requires_current_owner_sha_and_review_binding_before_execution",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "material_id": "R02",
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\identity_01b_closeup.png",
+      "bytes": 65135,
+      "sha256": "48d6184dede45826ae7627f6779b56e8d0d0baa047287a06b8a97a4e373d4a02",
+      "role": "character",
+      "label": "新儿童 面部近景（主身份锚点）",
+      "recorded_asset_id": "cmvxkw8n1011xnw12sbh6t3er",
+      "asset_id_scope": "historical_input_record_only_not_new_binding",
+      "reuse_status": "requires_current_owner_sha_and_review_binding_before_execution",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "material_id": "R03",
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\identity_01.png",
+      "bytes": 64973,
+      "sha256": "9564e42baa2ecebd54d579a6260859f73f0771fa573275548bc480c1bb52aee5",
+      "role": "character",
+      "label": "新儿童 正面",
+      "recorded_asset_id": "cmvx3mi8100zknw12ke3x4dtm",
+      "asset_id_scope": "historical_input_record_only_not_new_binding",
+      "reuse_status": "requires_current_owner_sha_and_review_binding_before_execution",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "material_id": "R04",
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\product_01.png",
+      "bytes": 760881,
+      "sha256": "17ca67f8987223d70474ce88c51a1c5046108b5c93b120ba21aa3395b820e4e6",
+      "role": "product",
+      "label": "连体衣成衣全貌",
+      "recorded_asset_id": "cmvx3mazo00zanw12h2fxq4bp",
+      "asset_id_scope": "historical_input_record_only_not_new_binding",
+      "reuse_status": "requires_current_owner_sha_and_review_binding_before_execution",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "material_id": "R05",
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\product_02.png",
+      "bytes": 638776,
+      "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+      "role": "product_detail",
+      "label": "盘扣与印花",
+      "recorded_asset_id": "cmvx3mdgb00zcnw12gq30hpii",
+      "asset_id_scope": "historical_input_record_only_not_new_binding",
+      "reuse_status": "requires_current_owner_sha_and_review_binding_before_execution",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "material_id": "R06",
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\identity_02.png",
+      "bytes": 423599,
+      "sha256": "585acb239ba16e3c62608e8635d200ced103c3a5c1ab38a1f2951b93add3f0a3",
+      "role": "character",
+      "label": "新妈妈灰短袖手部",
+      "recorded_asset_id": "cmvx3mkx800zpnw12m08f05yp",
+      "asset_id_scope": "historical_input_record_only_not_new_binding",
+      "reuse_status": "requires_current_owner_sha_and_review_binding_before_execution",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "material_id": "R07",
+      "path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\references\\start_state_seg-2.png",
+      "bytes": 638776,
+      "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+      "role": "start_state",
+      "label": "seg-2 起始帧 6.00s",
+      "recorded_asset_id": "cmvx3m8ak00z6nw12idbx5qz4",
+      "asset_id_scope": "historical_input_record_only_not_new_binding",
+      "reuse_status": "requires_current_owner_sha_and_review_binding_before_execution",
+      "ok": true,
+      "unchanged": true
+    }
+  ],
+  "frozen_payloads": [
+    {
+      "path": "boundary-checklist.json",
+      "bytes": 2052,
+      "sha256": "48f17f8e3b1ac5ab5881253ecd0c3a7db8feb38061cb5f64b17549cd42ecb00e",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "cut-map.json",
+      "bytes": 5460,
+      "sha256": "45b4f7921e22c23f72a0d07cf9293f7e758f6de793e2735fbbec51d9c62e0d94",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "draft-identity.json",
+      "bytes": 1641,
+      "sha256": "382d490c3bd5d7b08cf2a7f6d2b33f5c587bbdcfbcc7b07109402e95ecf74d77",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "event-matrix.json",
+      "bytes": 17250,
+      "sha256": "7a8b16b6422257c6bac0ef582e7d01f92f667ea78026e6db025966565ae54fc9",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "output-review-template.json",
+      "bytes": 7414,
+      "sha256": "0a2579713b41b22705545876c9b61f94cf3f646f0e82302736aeaee55ed20c83",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "pending-and-stops.json",
+      "bytes": 4522,
+      "sha256": "322cddeef76ee15ef1a9dbd8d31472831e83562f36176abc37a5bbc22ee35f81",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "production-plan.draft.json",
+      "bytes": 15689,
+      "sha256": "0e38056e4c19ef41409195eba02c9be3aead9f40f90eae0c31bb8a5b58d4623a",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "prompts/seg-1.txt",
+      "bytes": 3706,
+      "sha256": "dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "prompts/seg-2.txt",
+      "bytes": 3659,
+      "sha256": "09f02d22ed22b1c9f5ae373e4dafe73a94f8ed3364a7e8978c0d805d0427076f",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 2707,
+      "sha256": "67df1a43b1e0bdc8bcd5a179749bb10a19d13f6f46f7e59a914c65aaa85f05a8",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "segment-plan.draft.json",
+      "bytes": 973,
+      "sha256": "5d8577f94a2347a0ab991c8d44133c8312bef381b6ff258356c31de880e71fdf",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "segments/seg-1.plan.json",
+      "bytes": 6053,
+      "sha256": "c821fe159940e50035b399fbf0b7571f9b8c9ceaa5a2e0e975596939a425561c",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "segments/seg-2.plan.json",
+      "bytes": 5895,
+      "sha256": "77f8a59f6f00ee89c6b3902868332a502ad4e8c5738b3af7b7126e493ff52190",
+      "ok": true,
+      "unchanged": true
+    },
+    {
+      "path": "source-materials.json",
+      "bytes": 10494,
+      "sha256": "7f3a38893c17d15d1e6ed5ccc38c4d5d91a78be178631ffce9ee5a47b59ab1e7",
+      "ok": true,
+      "unchanged": true
+    }
+  ],
+  "frozen_manifest_unchanged": true
+}

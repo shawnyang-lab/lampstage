@@ -1,0 +1,22 @@
+[
+  {
+    "file": "video-production-director/docs/2026-11-03-takeover-receipt.md",
+    "bytes": 4358,
+    "sha256": "70a7519521b055b799b61b621177623c9dc219139e0e56b8b69b2cf70096be94"
+  },
+  {
+    "file": "video-production-director/docs/2026-11-03-audio-visual-contract-review.md",
+    "bytes": 18770,
+    "sha256": "0333822b7a0728c569300b5fb23b4b57250c4e134b4b69e75f8ac90c48edab1f"
+  },
+  {
+    "file": "video-production-director/docs/THREAD-COORDINATION.md",
+    "bytes": 3514,
+    "sha256": "cc50f86ce1152f4edb4d9c3b4109bf196f857dd11a0180dd6334756a35753a20"
+  },
+  {
+    "file": "video-production-director/HANDOFF.md",
+    "bytes": 31327,
+    "sha256": "eac3033d52da7908304576d4ed1c0e13cb74069df990baabedcccda3dfdf30ec"
+  }
+]

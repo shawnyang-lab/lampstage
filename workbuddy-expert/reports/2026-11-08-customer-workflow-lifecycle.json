@@ -1,0 +1,40 @@
+{
+  "schema": "workbuddy-expert-offline-receipt@1",
+  "date": "2026-11-08",
+  "status": "candidate_ready_for_review",
+  "scope": "customer video poll, durable failure state, verified download and bounded retry policy",
+  "hypit_source_touched": false,
+  "host_or_supplier_calls": 0,
+  "tests": {
+    "command": "C:/Python314/python.exe -X utf8 -B -m unittest workbuddy-expert.lampstage-creative-expert.scripts.vrd-customer.test_transport workbuddy-expert.validation.test_lampstage_transport -v",
+    "exit_code": 0,
+    "passed": 21,
+    "failed": 0
+  },
+  "workflow": {
+    "persistent_fields": ["request_id", "video_call_id", "provider_task_id", "request_sha256", "quote", "unit", "billing_mode", "status", "failure_code", "failure_observed_at", "output"],
+    "poll_states": ["queued", "preparing", "running", "processing", "generating", "assembling"],
+    "terminal_states": ["completed", "failed", "cancelled", "unknown", "submission_unknown"],
+    "download_verification": ["sha256", "ffprobe_metadata", "full_decode", "output_identity"],
+    "client_resubmit": false,
+    "delivery_policy_omitted": "delivery_policy_omitted",
+    "max_bounded_retry_attempts": 3
+  },
+  "files": [
+    {"path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/customer_workflow.py", "sha256": "dd2d0666146f0cf0782565cdc25ccd8d42e098d3527f9b86f435ea968e61dbc1"},
+    {"path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/lampstage_call_core.py", "sha256": "0de97982565e887bc1c3702ce074c494c2e1a97c7f1520168822cdc293d6a315"},
+    {"path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/lampstage_customer_calls.py", "sha256": "d9b8029990ae9339e5206d07fe5e633134d847954e9b7d123d0a010e5366e7b1"},
+    {"path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/lampstage_customer_mcp.py", "sha256": "464356f5f59fe6494d42729fb67cb4f449d05b4ef3b8838faf4aa78f6e2bb5a0"},
+    {"path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/test_transport.py", "sha256": "c33dff3f654ec2e0aee97894d6e686677e0267b6c9df5771acdf10f80d6f0662"}
+  ],
+  "candidate_package": {
+    "archive": "workbuddy-expert/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.zip",
+    "archive_sha256": "5cebf88df82a3ebe68899b407caef089da39ae64251a32b503b9dd960d9737e3",
+    "manifest": "workbuddy-expert/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.manifest.json",
+    "manifest_sha256": "991c68f1c718fc70fbd77c23342d4575ff59086869c0d2c3d594f5b86ef63ab0",
+    "entry_count": 69,
+    "distribution_authorized": false
+  },
+  "host_prerequisite": "Install through the supported WorkBuddy import/update flow. No active installation was changed.",
+  "background_service": "not_claimed"
+}

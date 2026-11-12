@@ -1,0 +1,57 @@
+[
+  {
+    "path": "video-production-director/HANDOFF.md",
+    "status": "known_owner_receipt_only_manual_merge",
+    "beforeSha256": "d72bb5436cb3fa4831db162962b15e68ec0e749f0f6896e88a8df813e66d9abe"
+  },
+  {
+    "path": "video-production-director/schemas/qa.schema.json",
+    "status": "base_unchanged",
+    "beforeSha256": "63fd62a391f4e02e4ab8f78af35bec1f477c9a9641d8e0f43624b04d1f23a095"
+  },
+  {
+    "path": "video-production-director/scripts/review/evidence.py",
+    "status": "new_path_absent",
+    "beforeSha256": null
+  },
+  {
+    "path": "video-production-director/scripts/review/qa.py",
+    "status": "base_unchanged",
+    "beforeSha256": "b3d413434f38ba2071ae6797d8396157fda7a63f6b9bebbcb8f2ec81293e9409"
+  },
+  {
+    "path": "video-production-director/scripts/review/delivery.py",
+    "status": "base_unchanged",
+    "beforeSha256": "aeec531077cbc15ce553365e32f81af5d1c1f82d47d107f6cabaa17b371d49ee"
+  },
+  {
+    "path": "video-production-director/scripts/media/delivery.py",
+    "status": "base_unchanged",
+    "beforeSha256": "ea41a6653e36326659fa3c79594738572a041ee9bbcc04b80b64f8d96580c867"
+  },
+  {
+    "path": "video-production-director/tests/qa_fixtures.py",
+    "status": "new_path_absent",
+    "beforeSha256": null
+  },
+  {
+    "path": "video-production-director/tests/unit/test_qa_evidence_guard.py",
+    "status": "new_path_absent",
+    "beforeSha256": null
+  },
+  {
+    "path": "video-production-director/tests/unit/test_engine_quality.py",
+    "status": "base_unchanged",
+    "beforeSha256": "78b00c4d75146fb7a6e3869af0c559bdc3e53182a727071273e6253d772edc79"
+  },
+  {
+    "path": "video-production-director/tests/unit/test_media_pipeline.py",
+    "status": "base_unchanged",
+    "beforeSha256": "d4487e8073e374e471e1059f2436e617f59fc53f9255541e212e2d31ef3dcca3"
+  },
+  {
+    "path": "video-production-director/docs/QA-EVIDENCE-CONTRACT.md",
+    "status": "new_path_absent",
+    "beforeSha256": null
+  }
+]

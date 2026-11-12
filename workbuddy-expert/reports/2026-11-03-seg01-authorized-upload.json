@@ -1,0 +1,93 @@
+{
+  "schema": "lampstage-expert-authorized-guide-upload@1",
+  "status": "BLOCKED_NOT_PREPARED",
+  "review_status": "待验收",
+  "owner_thread": "01a197b0-feb2-7241-9f5c-df8669ba630e",
+  "workspace": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next",
+  "branch": "codex/next-phase-20261103",
+  "head": "6b4c2f4eaaa76449a13da6c749cd6f07bfc66b6c",
+  "human_authorization": {
+    "verified": true,
+    "thread": "01a18812-e080-7762-af86-076dbd40a3ff",
+    "turn": "01a19fd8-84b1-7911-9065-0aff89d83444",
+    "user_message": "01a19fd8-86f3-7920-b8c3-940a59d29b0d"
+  },
+  "project": "project-6f81ec63621543049be9e261af875687",
+  "revision": "revision-b7967b2e03f249cd85a9492afb3b4c4d",
+  "segment": "seg-01",
+  "duration_seconds": 6,
+  "upload": {
+    "schema": "expert-upload-receipt@1",
+    "owner_thread": "01a197b0-feb2-7241-9f5c-df8669ba630e",
+    "actual_upload_calls": 1,
+    "tool": "mcp__lampstage_endpoint_local_upload__upload_local_asset",
+    "started_at_utc": "2026-11-03 05:24:19 UTC",
+    "tool_is_error": false,
+    "status": "ready",
+    "asset_id": "cmw08u2v800s7o015twlc4wcz",
+    "sha256": "c183f27b994db4b9f75a42050a8574004dd339ff47f038910375fdc0dcc30631",
+    "expected_sha256": "c183f27b994db4b9f75a42050a8574004dd339ff47f038910375fdc0dcc30631",
+    "sha256_matches": true,
+    "local_file_bytes_verified": 3780635,
+    "local_upload_connection_authenticated": true,
+    "customer_connection_ownership_binding": "UNVERIFIED",
+    "rights_authorized": "UNKNOWN",
+    "prepare_calls": 0,
+    "submit_calls": 0,
+    "generation_calls": 0,
+    "retry_calls": 0,
+    "supplier_actual_cost": "UNKNOWN",
+    "note": "本回执排除私密账户主体、凭据和URL；上传成功不表示客户连接归属、权利或服务端零费用已验收。"
+  },
+  "rights": {
+    "status": "UNKNOWN",
+    "evidence": "宿主 pilot-preflight.json 门禁仍为 UNKNOWN；本轮没有新的逐素材用途/权利证据，不把批准上传改写为权利确认。"
+  },
+  "customer_asset_ownership": "UNVERIFIED_NOT_FAILED",
+  "blockers": [
+    "vrd_prepare_platform_video_not_exposed_in_current_codex",
+    "rights_authorized_unknown",
+    "customer_connection_asset_binding_unverified"
+  ],
+  "exact_quote": null,
+  "billing_unit": null,
+  "billing_mode_for_quote": null,
+  "request_sha256": null,
+  "prepared": false,
+  "counts": {
+    "local_upload_connection_auth_read": 1,
+    "upload": 1,
+    "prepare": 0,
+    "submit": 0,
+    "reserve_image_attempt": 0,
+    "recover": 0,
+    "download": 0,
+    "generation": 0,
+    "retry": 0
+  },
+  "budget": {
+    "reservation_requests_initiated": 0,
+    "local_authorization_or_ledger_writes": 0,
+    "reservation_delta_independently_audited": false,
+    "supplier_actual_cost": "UNKNOWN"
+  },
+  "verification": {
+    "protected_source_files_unchanged": 58,
+    "protected_existing_reports_unchanged": 20,
+    "guide_bytes_unchanged": true,
+    "requests_directory_present": false
+  },
+  "delegation": {
+    "task": "upload_tool_contract_review",
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "fork_turns": "none",
+    "scope": "独立只读契约复核"
+  },
+  "host_continuation_file": ".codex-tmp/workbuddy-pilot-preparation-20261103/authorized-upload/host-continuation.txt",
+  "hypit_restricted_source_touched": false,
+  "commit": false,
+  "push": false,
+  "deployment": false,
+  "coordinator_delivery": "sent_successfully"
+}

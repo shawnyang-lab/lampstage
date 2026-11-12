@@ -1,0 +1,9 @@
+[
+  "video-production-director/HANDOFF.md",
+  "video-production-director/schemas/qa.schema.json",
+  "video-production-director/scripts/review/evidence.py",
+  "video-production-director/scripts/review/qa.py",
+  "video-production-director/scripts/media/delivery.py",
+  "video-production-director/tests/unit/test_qa_evidence_guard.py",
+  "video-production-director/docs/QA-EVIDENCE-CONTRACT.md"
+]

@@ -87,6 +87,40 @@ def state_path(project, request_id):
     return project/'requests'/'lampstage'/f'{request_id}.json'
 
 
+def _float_value(value):
+    try:
+        return None if value is None else float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _int_value(value):
+    number = _float_value(value)
+    return None if number is None else int(number)
+
+
+def _fps_value(value):
+    if isinstance(value, str) and '/' in value:
+        numerator, denominator = value.split('/', 1)
+        denominator_value = _float_value(denominator)
+        if denominator_value:
+            return (_float_value(numerator) or 0) / denominator_value
+    return _float_value(value)
+
+
+def verified_media(metadata):
+    streams = metadata.get('streams', []) if isinstance(metadata, dict) else []
+    visual = next((stream for stream in streams if stream.get('codec_type') == 'video'), {})
+    return {
+        'duration': _float_value(metadata.get('format_duration') or visual.get('duration')),
+        'width': _int_value(visual.get('width')),
+        'height': _int_value(visual.get('height')),
+        'fps': _fps_value(visual.get('avg_frame_rate')),
+        'frame_count': _int_value(visual.get('nb_frames')),
+        'has_audio': rec.has_audio(metadata),
+    }
+
+
 class CallCore:
     _legacy_unit = None
 
@@ -530,7 +564,16 @@ class CallCore:
                     origin='generated',parents=[record['request_id']],metadata=metadata | {
                         'provider':'lampstage_single_call','video_call_id':record['video_call_id'],
                         'request_sha256':record['request_sha256'], 'segment_id':record['segment_id']})
-            return {'file_path':str(dest),'sha256':sha,'asset_id':asset_id,
-                    'candidate_acceptance':'unreviewed','generation_authorized':False}
+            output = {'file_path':str(dest), 'sha256':sha, 'asset_id':asset_id,
+                      'size_bytes':dest.stat().st_size, 'media':verified_media(metadata),
+                      'candidate_acceptance':'pending_local_review', 'generation_authorized':False}
+            workflow = record.get('workflow')
+            if isinstance(workflow, dict):
+                workflow = dict(workflow)
+                workflow.update({'status': 'output_verified',
+                                 'output': dict(output) | {'file_path': rec.relpath(project, dest)}})
+                record['workflow'] = workflow
+                write_json(state_path(project, request_id), record)
+            return output
 
 

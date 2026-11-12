@@ -1,0 +1,64 @@
+[
+  {
+    "file": "video-production-director/HANDOFF.md",
+    "snapshot": "before-HANDOFF.md",
+    "bytes": 29175,
+    "sha256": "296d87ee7abf217b1780230f45fdc40bfae7a8c27fff7be1dca4b5c1c97222fa"
+  },
+  {
+    "file": "video-production-director/docs/THREAD-COORDINATION.md",
+    "snapshot": "before-docs-THREAD-COORDINATION.md",
+    "bytes": 3060,
+    "sha256": "b03078af8333fc2a87860ad37d9793283da8856207a2e54172183a1a80630f84"
+  },
+  {
+    "file": "video-production-director/schemas/qa.schema.json",
+    "bytes": 6961,
+    "sha256": "f7058a79c22e3fcc3149c1489cb8095682dc55053f7e49ab093d9e8aab048012"
+  },
+  {
+    "file": "video-production-director/scripts/review/evidence.py",
+    "bytes": 6021,
+    "sha256": "b0473fd9ea6461ee89d1e6ec5f3e642807606b7997d375214e9263991c91f093"
+  },
+  {
+    "file": "video-production-director/scripts/review/qa.py",
+    "bytes": 4851,
+    "sha256": "480f865e79e6a3a1e74be7f1b59b6c49d07203b14ced5129da3f12aab06f3aa9"
+  },
+  {
+    "file": "video-production-director/scripts/review/delivery.py",
+    "bytes": 1216,
+    "sha256": "7312e6b505467c5a14f2dc31bc2b52a8825f217535c022a95853b036a37bc8c7"
+  },
+  {
+    "file": "video-production-director/scripts/media/delivery.py",
+    "bytes": 4740,
+    "sha256": "243d8d74af4d2a41b3bea2c022cd0b6170bdc306253d1fcb0a9814a5439ed790"
+  },
+  {
+    "file": "video-production-director/tests/qa_fixtures.py",
+    "bytes": 932,
+    "sha256": "b737957279c194d2fde7a9da25b6c71cab0635b5dce26bc3aa7aa397cc2c8233"
+  },
+  {
+    "file": "video-production-director/tests/unit/test_qa_evidence_guard.py",
+    "bytes": 16415,
+    "sha256": "8e4b5d80a709a349437585b1d487ab9a336b9b1f36c37d5840c2f356a0eeaa4c"
+  },
+  {
+    "file": "video-production-director/tests/unit/test_engine_quality.py",
+    "bytes": 4795,
+    "sha256": "c071b1ff7cd0729dbff16ce0f34c2c313560bd8d93df35ffbd832e9a0a455478"
+  },
+  {
+    "file": "video-production-director/tests/unit/test_media_pipeline.py",
+    "bytes": 2439,
+    "sha256": "b45ad0ecb66269c8674ef9c8ec154e2d45a4f2f5f60e309f895c852fa8d8e3f8"
+  },
+  {
+    "file": "video-production-director/adapters/workbuddy/manifest.json",
+    "bytes": 745,
+    "sha256": "2ccaba63c4981810c4278d3b4f16c2131623cdc98fb27492b31b238f9dcc868b"
+  }
+]

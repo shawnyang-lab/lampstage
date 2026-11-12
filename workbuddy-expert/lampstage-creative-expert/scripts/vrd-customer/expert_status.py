@@ -8,6 +8,7 @@ from pathlib import Path
 
 import validate_plan
 import vrd_records as rec
+import runtime_mode
 import review_contract
 import source_bindings as sb
 
@@ -164,6 +165,10 @@ def summarize(project: Path) -> dict:
     results = []
     input_status = []
     errors = list(checked['errors'])
+    mode = runtime_mode.project_mode(project)
+    warnings = [error for error in errors if mode == 'development' and error.get('code') in runtime_mode.SOFT_GATE_CODES]
+    if warnings:
+        errors = [error for error in errors if error not in warnings]
     analysis = 'pending' if any(e['code'] in ('source_binding_mismatch', 'source_review_incomplete',
         'unsupported_origin', 'project_identity_mismatch') for e in checked['errors']) else 'complete'
     accepted = set()
@@ -271,7 +276,7 @@ def summarize(project: Path) -> dict:
         elif action == 'prepare_request':
             action = 'revision_required'
         results.append({'segment_id': sid, 'next_action': action})
-    return {'ok': not errors, 'errors': errors, 'segments': results,
+    return {'ok': not errors, 'errors': errors, 'warnings': warnings, 'execution_mode': mode, 'segments': results,
             'legacy_read_only': not v2, 'analysis_status': analysis, 'input_status': input_status,
             'generation_authorized': False}
 

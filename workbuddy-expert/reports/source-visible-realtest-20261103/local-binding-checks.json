@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "check": "actions_unchanged_from_frozen",
+      "ok": true
+    },
+    {
+      "check": "source_window_and_duration_unchanged",
+      "ok": true
+    },
+    {
+      "check": "segment_plan_projection",
+      "ok": true
+    },
+    {
+      "check": "seg-1_prompt_exact_bytes",
+      "ok": true
+    },
+    {
+      "check": "seg-1_prompt_exact_text_in_spec",
+      "ok": true
+    },
+    {
+      "check": "seg-1_prompt_under_12000_utf16",
+      "ok": true
+    },
+    {
+      "check": "seg-1_guide_binding",
+      "ok": true
+    },
+    {
+      "check": "seg-1_reference_reviews_actual",
+      "ok": true
+    },
+    {
+      "check": "seg-2_prompt_exact_bytes",
+      "ok": true
+    },
+    {
+      "check": "seg-2_prompt_exact_text_in_spec",
+      "ok": true
+    },
+    {
+      "check": "seg-2_prompt_under_12000_utf16",
+      "ok": true
+    },
+    {
+      "check": "seg-2_guide_binding",
+      "ok": true
+    },
+    {
+      "check": "seg-2_reference_reviews_actual",
+      "ok": true
+    }
+  ],
+  "all_ok": true,
+  "requests": [
+    {
+      "segment_id": "seg-1",
+      "arguments_file": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-realtest-20261103\\seg-1-prepare-arguments.pending.json",
+      "file_sha256": "fa54483a2a2bf795c0484c3163690276b43cbbe9e0abbd7f2086c8cda80464fd",
+      "prompt_sha256": "dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d",
+      "prompt_utf16_units_raw_crlf": 3690,
+      "motion_file": "inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-1.mp4",
+      "motion_sha256": "5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c",
+      "motion_bytes": 4616459,
+      "guide_entry_sha256": "d7b9797c8dd7c96e675fc49f7a07521de8b30bc143208de186cc1e4fb9e96e50",
+      "plan_context_sha256": "9b15a374caa3c36c2ccdf966bc424bf6a5c42c1e07558c07ca97ab80f7bc1185",
+      "delivery_policy_present": false,
+      "request_sha256": null
+    },
+    {
+      "segment_id": "seg-2",
+      "arguments_file": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-realtest-20261103\\seg-2-prepare-arguments.pending.json",
+      "file_sha256": "a7844fc89635aba88fffca8e85f071674b374156c3f711d034e80735d4657a2e",
+      "prompt_sha256": "09f02d22ed22b1c9f5ae373e4dafe73a94f8ed3364a7e8978c0d805d0427076f",
+      "prompt_utf16_units_raw_crlf": 3645,
+      "motion_file": "inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-2.mp4",
+      "motion_sha256": "e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4",
+      "motion_bytes": 4840377,
+      "guide_entry_sha256": "d2af060e0683e43c0921563f7bd999e36413a6a657ab65900d10bf2763e11e98",
+      "plan_context_sha256": "9b15a374caa3c36c2ccdf966bc424bf6a5c42c1e07558c07ca97ab80f7bc1185",
+      "delivery_policy_present": false,
+      "request_sha256": null
+    }
+  ],
+  "plan_file_sha256": "2eaa4d97f54bedaef01b787d590b42cd43cc3853b3093ac387a475dfdf08b92d",
+  "guide_manifest_sha256": "43c778659e211db533d62a3dd27a930d82bd3514ff7b05742bf6e7b1c3ae9633",
+  "not_proof_of_remote_ownership_or_prepare": true
+}

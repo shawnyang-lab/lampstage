@@ -1,0 +1,36 @@
+{
+  "local_draft_id": "local-draft-kids-clothing-source-visible-20261103-v1",
+  "artifact_status": "draft_only_not_executable",
+  "generation_authorized": false,
+  "schema": "source-visible-local-draft@1",
+  "current_goal": "完整复刻参考片能看到的动作、顺序和剪辑",
+  "goal_choice": "A",
+  "supersedes": "上一轮建议B及目标待选；不要求补齐源片省略的穿袖/穿腿过程",
+  "source_context": {
+    "project_name": "kids-clothing-trad-20261101",
+    "project_id": "project-486df5dfb4d6494ca1c69be391d8c903",
+    "revision_id": "revision-36eae35114dc4ec09135de33fb994398",
+    "plan_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\edit\\production-plan.json",
+    "plan_sha256": "32a3a2e4cc6a9f61e4a33a65c3c0e27c86556c77c7ec1fc4ed0ecfe707c7f2fb",
+    "relation": "input_provenance_only_not_accepted_parent"
+  },
+  "new_platform_binding": {
+    "project_id": null,
+    "revision_id": null,
+    "accepted_parent_revision_id": null,
+    "parent_candidate_asset_id": null,
+    "parent_candidate_sha256": null,
+    "status": "not_created_or_selected"
+  },
+  "old_outputs": "all three old seg-1 candidates remain user-rejected; technical completed unchanged",
+  "baseline": {
+    "segment_durations_s": [
+      6,
+      5
+    ],
+    "aspect_ratio": "9:16",
+    "resolution": "720P",
+    "guides_unchanged": true
+  },
+  "source_review_method_this_phase": "reuse prior static frame evidence plus observed native-frame cut locators; no normal-speed playback or audio replay claimed"
+}

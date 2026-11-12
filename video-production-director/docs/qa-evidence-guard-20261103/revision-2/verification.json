@@ -1,0 +1,35 @@
+{
+  "revision": 2,
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "checks": [
+    {
+      "name": "targeted",
+      "command": "python -B -m unittest tests.unit.test_qa_evidence_guard -v",
+      "exitCode": 0,
+      "startedAt": "2026-11-03T15:14:32.074830+08:00",
+      "endedAt": "2026-11-03T15:14:33.096442+08:00"
+    },
+    {
+      "name": "full",
+      "command": "python -B -m unittest discover -s tests -p test_*.py -v",
+      "exitCode": 0,
+      "startedAt": "2026-11-03T15:14:33.096475+08:00",
+      "endedAt": "2026-11-03T15:14:34.661443+08:00"
+    },
+    {
+      "name": "compileall",
+      "command": "python -m compileall -q scripts tests",
+      "exitCode": 0,
+      "startedAt": "2026-11-03T15:14:34.661487+08:00",
+      "endedAt": "2026-11-03T15:14:34.794902+08:00"
+    }
+  ],
+  "baselineTests": 46,
+  "previousTests": 67,
+  "addedThisRevision": 9,
+  "targeted": 30,
+  "full": 76,
+  "skipped": 0,
+  "compileScripts": 30,
+  "compileTests": 13
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "workbuddy-expert-host-submit-receipt@1",
+  "date": "2026-11-08",
+  "status": "queued_poll_blocked",
+  "request_id": "kids-source-visible-20261103-seg-1-v1",
+  "video_call_id": "vc_5f12ba5c258d422801f05f05bed140d2ec8969af4aec5f6a650c8037b2701bf4",
+  "state": "remote_observed",
+  "remote_status": "queued",
+  "request_sha256": "63c2624bf31f8104bcdb52570737d3b9de6b7e4d0c36e0aba8730abd6236ba8c",
+  "billing": {
+    "charged": 10,
+    "refunded": 0,
+    "net": 10,
+    "receipt_revision": 1,
+    "receipt_status": "available"
+  },
+  "next_action": "poll",
+  "poll_after_seconds": 5,
+  "output_sha256": null,
+  "counts": {
+    "submit": 1,
+    "poll": 0,
+    "download": 0,
+    "retry": 0,
+    "reupload": 0,
+    "seg2_submit": 0
+  },
+  "termination_reason": "WorkBuddy UI/CUA poll input focus remained at document level, so no reliable read-only poll was sent. Last trusted status remains queued.",
+  "quality_review": "pending",
+  "generation_authorized": false
+}

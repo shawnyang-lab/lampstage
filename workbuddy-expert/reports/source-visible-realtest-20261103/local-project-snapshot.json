@@ -1,0 +1,189 @@
+{
+  "schema": "local-input-snapshot@1",
+  "project": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103",
+  "identity_scope": "local only",
+  "files": [
+    {
+      "file": "ACTION-ANALYSIS.md",
+      "bytes": 760,
+      "sha256": "341f1e4bd088aee7cbf96c9e48b1be5e03142ace1179d4e9b6e9d497580026ed"
+    },
+    {
+      "file": "BRIEF.md",
+      "bytes": 1105,
+      "sha256": "90a4f3c1cceec480228b3e8475fffda7ca5aabb7794182add90417f26530e9e8"
+    },
+    {
+      "file": "budget/.vrd-locks/submission.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "file": "budget/authorization.json",
+      "bytes": 598,
+      "sha256": "c32d0049522326187de3a8b63e0c47b31154994bad87636daabe04ed068ee431"
+    },
+    {
+      "file": "edit/action-matrix.json",
+      "bytes": 343,
+      "sha256": "ee98fc690c0212bfe4c01eba93fe48d18681babd8b8b8552624644cfd6c4c600"
+    },
+    {
+      "file": "edit/boundary-checklist.json",
+      "bytes": 2052,
+      "sha256": "48f17f8e3b1ac5ab5881253ecd0c3a7db8feb38061cb5f64b17549cd42ecb00e"
+    },
+    {
+      "file": "edit/cut-map.json",
+      "bytes": 5460,
+      "sha256": "45b4f7921e22c23f72a0d07cf9293f7e758f6de793e2735fbbec51d9c62e0d94"
+    },
+    {
+      "file": "edit/event-matrix.json",
+      "bytes": 17250,
+      "sha256": "7a8b16b6422257c6bac0ef582e7d01f92f667ea78026e6db025966565ae54fc9"
+    },
+    {
+      "file": "edit/guide-manifest.json",
+      "bytes": 689,
+      "sha256": "43c778659e211db533d62a3dd27a930d82bd3514ff7b05742bf6e7b1c3ae9633"
+    },
+    {
+      "file": "edit/guide-records/revision-02b33c16f36e47b8923f04b41d465315/seg-1.json",
+      "bytes": 920,
+      "sha256": "d7b9797c8dd7c96e675fc49f7a07521de8b30bc143208de186cc1e4fb9e96e50"
+    },
+    {
+      "file": "edit/guide-records/revision-02b33c16f36e47b8923f04b41d465315/seg-2.json",
+      "bytes": 934,
+      "sha256": "d2af060e0683e43c0921563f7bd999e36413a6a657ab65900d10bf2763e11e98"
+    },
+    {
+      "file": "edit/output-review-template.json",
+      "bytes": 7414,
+      "sha256": "0a2579713b41b22705545876c9b61f94cf3f646f0e82302736aeaee55ed20c83"
+    },
+    {
+      "file": "edit/pending-and-stops.json",
+      "bytes": 4522,
+      "sha256": "322cddeef76ee15ef1a9dbd8d31472831e83562f36176abc37a5bbc22ee35f81"
+    },
+    {
+      "file": "edit/production-plan.json",
+      "bytes": 21515,
+      "sha256": "2eaa4d97f54bedaef01b787d590b42cd43cc3853b3093ac387a475dfdf08b92d"
+    },
+    {
+      "file": "edit/segment-plan.json",
+      "bytes": 397,
+      "sha256": "140c53d37944e8020b707151d75fb0851c155e6353e20ee90d8289b91a2adb3f"
+    },
+    {
+      "file": "evidence/guide-seg-1-probe.json",
+      "bytes": 685,
+      "sha256": "b8990281e2330fc424262bfb46b05452cf8d8e1f9af4b9d946d8e3dee657b30b"
+    },
+    {
+      "file": "evidence/guide-seg-2-probe.json",
+      "bytes": 685,
+      "sha256": "9fbbdd91eca1b9b6f8d14ef337ddfd6dbecf10d57eacf1e413a1ce571f21fb97"
+    },
+    {
+      "file": "evidence/human-budget-authorization.json",
+      "bytes": 1687,
+      "sha256": "ed5dd1e6436369df169812a02f1b119d1f9db120b9c76e7b4584b1da9e5b8e99"
+    },
+    {
+      "file": "evidence/source-probe.json",
+      "bytes": 694,
+      "sha256": "3c580268be3abbec4d6cf688f1451e5b031e73b679d22a5f8b7ce4b290b849cc"
+    },
+    {
+      "file": "evidence/static-input-review.json",
+      "bytes": 2988,
+      "sha256": "58f8be9729346b228e860997c9889abd1fc8fa334d35949549584af1fbf4f72a"
+    },
+    {
+      "file": "inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-1.mp4",
+      "bytes": 4616459,
+      "sha256": "5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c"
+    },
+    {
+      "file": "inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-2.mp4",
+      "bytes": 4840377,
+      "sha256": "e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4"
+    },
+    {
+      "file": "inputs/reference.mp4",
+      "bytes": 1877980,
+      "sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f"
+    },
+    {
+      "file": "PROGRESS.md",
+      "bytes": 59,
+      "sha256": "3f89b59c2c57f93c3d1d4a4aff8da4d866ce3efe9e9d461f192e506155b76171"
+    },
+    {
+      "file": "project.json",
+      "bytes": 776,
+      "sha256": "ffca41489431089817726fb24def4c6a2be2d3248ba6eff3265ea03f0e35ec83"
+    },
+    {
+      "file": "prompts/seg-1.txt",
+      "bytes": 3706,
+      "sha256": "dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d"
+    },
+    {
+      "file": "prompts/seg-2.txt",
+      "bytes": 3659,
+      "sha256": "09f02d22ed22b1c9f5ae373e4dafe73a94f8ed3364a7e8978c0d805d0427076f"
+    },
+    {
+      "file": "records/assets.jsonl",
+      "bytes": 6602,
+      "sha256": "022213a2f082eb15f8686fbbe2ec778e8357a03758507478c2fc1858e012a2b6"
+    },
+    {
+      "file": "records/jobs.jsonl",
+      "bytes": 155,
+      "sha256": "6f30256a59910e393429ad86f82356ed26c88c45948f801f9a9873ae3cf822c7"
+    },
+    {
+      "file": "references/identity_01.png",
+      "bytes": 64973,
+      "sha256": "9564e42baa2ecebd54d579a6260859f73f0771fa573275548bc480c1bb52aee5"
+    },
+    {
+      "file": "references/identity_01b_closeup.png",
+      "bytes": 65135,
+      "sha256": "48d6184dede45826ae7627f6779b56e8d0d0baa047287a06b8a97a4e373d4a02"
+    },
+    {
+      "file": "references/identity_02.png",
+      "bytes": 423599,
+      "sha256": "585acb239ba16e3c62608e8635d200ced103c3a5c1ab38a1f2951b93add3f0a3"
+    },
+    {
+      "file": "references/product_01.png",
+      "bytes": 760881,
+      "sha256": "17ca67f8987223d70474ce88c51a1c5046108b5c93b120ba21aa3395b820e4e6"
+    },
+    {
+      "file": "references/product_02.png",
+      "bytes": 638776,
+      "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704"
+    },
+    {
+      "file": "references/start_state_seg-1.png",
+      "bytes": 693318,
+      "sha256": "2960f6622a1fa9415ad71e7532609939f5cab3085d658540327880698d4fa3b1"
+    },
+    {
+      "file": "references/start_state_seg-2.png",
+      "bytes": 638776,
+      "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704"
+    }
+  ],
+  "file_index_sha256": "9895cca5bb60915bcd88b3838ce01b7c946aa99f452b77d9ae5658bfcda9f92d",
+  "not_a_request_sha256": true
+}

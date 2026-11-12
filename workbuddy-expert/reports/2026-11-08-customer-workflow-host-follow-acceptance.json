@@ -1,0 +1,83 @@
+{
+  "schema": "workbuddy-expert-host-follow-acceptance@1",
+  "date": "2026-11-08",
+  "status": "follow_completed_metadata_projected",
+  "sequence": [
+    "vrd_check_connection",
+    "vrd_budget_status",
+    "vrd_call_record",
+    "vrd_follow_platform_video"
+  ],
+  "initialize": {
+    "protocol_version": "2025-03-26",
+    "server_name": "vrd-lampstage-customer",
+    "server_version": "0.1.2-dev"
+  },
+  "connection": {
+    "authenticated": true,
+    "private_library": "available",
+    "reference_video": true,
+    "original_images": true
+  },
+  "budget": {
+    "max_credits": 20,
+    "committed_credits": 10,
+    "remaining_credits": 10,
+    "video_attempts_used": 1,
+    "video_attempts_remaining": 1
+  },
+  "call_record": {
+    "request_id": "kids-source-visible-20261103-seg-1-v1",
+    "segment_id": "seg-1",
+    "remote_status": "completed",
+    "video_call_id": "vc_5f12ba5c258d422801f05f05bed140d2ec8969af4aec5f6a650c8037b2701bf4",
+    "output_sha256": "b47de5229ed94e8f41536f7263d2f0ec7aaf631d03b5a35837825cd021f563a4",
+    "execution_next_action": "download"
+  },
+  "follow": {
+    "provider_status": "completed",
+    "download_status": "verified",
+    "output_verified": true,
+    "candidate_acceptance": "pending_local_review",
+    "raw_execution_next_action": "download",
+    "output_verification_fields_present": [
+      "file_path",
+      "sha256",
+      "size_bytes",
+      "duration",
+      "width",
+      "height",
+      "fps",
+      "frame_count",
+      "has_audio",
+      "asset_id"
+    ],
+    "metadata_values_null_due_to_legacy_output": [],
+    "duplicate_follow": false,
+    "new_generation": false,
+    "new_charge": false,
+    "metadata_projected_from_existing_local_file": true,
+    "local_output_size_bytes": 4035546,
+    "local_output_duration": 6.583333,
+    "local_output_width": 720,
+    "local_output_height": 1280,
+    "local_output_fps": 24.0,
+    "local_output_frame_count": 158,
+    "local_output_has_audio": true
+  },
+  "local_ffprobe": {
+    "size_bytes": 4035546,
+    "duration": 6.583333,
+    "width": 720,
+    "height": 1280,
+    "fps": 24.0,
+    "frame_count": 158,
+    "has_audio": true
+  },
+  "active_customer_calls_sha256": "e54f4e90067d872525888e82253a286d78965f57c1b71e8f17f3de0362e0231b",
+  "candidate_v2_customer_calls_sha256": "e54f4e90067d872525888e82253a286d78965f57c1b71e8f17f3de0362e0231b",
+  "candidate_v2_zip_sha256": "d6c5b98f310b997ceff6c9e824034cb899e5335c3aa50ecd2c399518a347b3b3",
+  "real_customer_or_provider_calls_beyond_read_only_and_follow": 0,
+  "prepare_submit_upload_retry_seg2": false,
+  "hypit_source_touched": false
+}

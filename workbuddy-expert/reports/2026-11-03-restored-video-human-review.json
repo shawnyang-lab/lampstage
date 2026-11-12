@@ -1,0 +1,120 @@
+{
+  "schema": "lampstage-restored-human-review@1",
+  "status": "HUMAN_REJECTED_TECHNICAL_RECOVERY_PRESERVED",
+  "review_status": "待验收",
+  "owner_thread": "01a197b0-feb2-7241-9f5c-df8669ba630e",
+  "workspace": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next",
+  "branch": "codex/next-phase-20261103",
+  "project_name": "kids-clothing-trad-20261101",
+  "project_id": "project-486df5dfb4d6494ca1c69be391d8c903",
+  "revision_id": "revision-36eae35114dc4ec09135de33fb994398",
+  "segment_id": "seg-1",
+  "human_feedback": {
+    "source": "tasks/2026-11-03-restored-video-human-review.md",
+    "scope": "group_level_only",
+    "person": "UNKNOWN",
+    "product": "PASS",
+    "action_order": "FAIL",
+    "vertical": "PASS",
+    "about_6_seconds": "PASS",
+    "audio": "PASS",
+    "obvious_visual_artifacts": "NONE_REPORTED",
+    "delivery_candidate_acceptable": false,
+    "complete_dressing_reproduced": false,
+    "relative_better_candidate": 2,
+    "relative_better_still_rejected": true,
+    "individual_dimension_scores": null
+  },
+  "candidates": [
+    {
+      "number": 1,
+      "request_id": "kids-cloth-20261101-seg1-r1",
+      "file": "lampstage-restored-r1.mp4",
+      "sha256": "8f80a6fd13299fa0cc2ae1983c85652fa03a3f44e1302d90d93cf796b1cc866f",
+      "bytes": 4402741,
+      "individual_human_dimension_scores": null,
+      "new_semantic_observation": "NOT_PERFORMED",
+      "included_in_delivery": false
+    },
+    {
+      "number": 2,
+      "request_id": "kids-cloth-20261101-seg1-r2",
+      "file": "lampstage-restored-r2.mp4",
+      "sha256": "5998b74168e12e7cc40c6d571ca8c15c0d0c68ffd8c549175f95b443124062b1",
+      "bytes": 4384973,
+      "individual_human_dimension_scores": null,
+      "new_semantic_observation": "27_SAMPLED_GUIDE_OUTPUT_FRAMES_COMPARISON",
+      "included_in_delivery": false,
+      "relative_better_by_user": true
+    },
+    {
+      "number": 3,
+      "request_id": "kids-cloth-20261101-seg1-r3",
+      "file": "lampstage-restored-r3.mp4",
+      "sha256": "cef2132dff451959a6b116bf952780afd9fea8664534a1424ba79a3647499095",
+      "bytes": 4114426,
+      "individual_human_dimension_scores": null,
+      "new_semantic_observation": "NOT_PERFORMED",
+      "included_in_delivery": false
+    }
+  ],
+  "accepted_candidate_ids": [],
+  "technical_completed_state_preserved": true,
+  "formal_accepted_records_mutated": false,
+  "input_findings": {
+    "seg1_actions": [
+      "A1",
+      "A2",
+      "A3a"
+    ],
+    "seg2_actions": [
+      "A3b",
+      "A4"
+    ],
+    "guide_window_seconds": [
+      0,
+      6
+    ],
+    "guide_sha256": "5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c",
+    "all_three_recorded_prompt_file_match": "prompts/seg-1-r2.txt",
+    "all_three_prompt_sha256": "0edc0733051d478daca035cd77e8bab15429e3808cac156d47ae5f9a85381838",
+    "original_prompt_seg1_txt_used": false,
+    "explicit_motion_follow_instruction": true,
+    "explicit_a1_a2_a3a_time_windows_in_prompt": false,
+    "action_matrix_item_count": 0,
+    "after_state_ambiguity": "seg-1 says upper-body dressing complete, seg-2 starts front half-open; needs concrete boundary definition"
+  },
+  "observation_file": ".codex-tmp/restored-video-human-review-20261103/action-observation.json",
+  "causation": {
+    "proven_unique_supplier_root_cause": false,
+    "proven_prompt_sole_cause": false,
+    "findings": "局部末端/动作标志时序偏离、文字约束/验收缺口、整片范围未完成应分别处理"
+  },
+  "next_steps": [
+    "先用源片/guide/候选2的连续播放或密集边界帧补A1/A2/A3a动作证据，单列seg-1局部验收与两段整片完整性，填独立报告不改accepted。",
+    "按证据形成最小输入修订方案：明确A1→A2→A3a时序、对象与前襟终态，核guide和起始图一致性；本轮不改原文件。",
+    "核seg-2的A3b/A4与跨段连续性后再形成具体范围/次数/预算的测试工单；本次不自动选片、拼片或新增付费生成。"
+  ],
+  "this_review_calls": {
+    "platform_network": 0,
+    "supplier_query": 0,
+    "upload": 0,
+    "prepare": 0,
+    "submit": 0,
+    "recover": 0,
+    "download": 0,
+    "qa_tools": 0,
+    "new_generation": 0,
+    "retry": 0,
+    "budget_reservation": 0
+  },
+  "delegation": {
+    "task": "restored_action_input_audit",
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "fork_turns": "none",
+    "read_only": true
+  },
+  "hypit_restricted_source_touched": false,
+  "coordinator_delivery": "sent_successfully"
+}

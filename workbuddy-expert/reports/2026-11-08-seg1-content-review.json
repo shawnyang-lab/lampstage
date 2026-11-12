@@ -1,0 +1,28 @@
+{
+  "schema": "workbuddy-expert-content-review@1",
+  "date": "2026-11-08",
+  "request_id": "kids-source-visible-20261103-seg-1-v1",
+  "output_sha256": "b47de5229ed94e8f41536f7263d2f0ec7aaf631d03b5a35837825cd021f563a4",
+  "delivery_acceptance": "rejected",
+  "review": {
+    "character": {"result": "incorrect", "note": "婴儿人物与参考图小朋友基本相似，不符合本次要求；用户要求下一次由 AI 自主确定婴儿人物形象。"},
+    "product": {"result": "correct", "note": "未更换产品。"},
+    "motion_and_order": {"result": "incorrect", "missing": ["第二个穿袖子动作", "扣扣子动作"]},
+    "orientation": "portrait",
+    "duration_seconds": 6,
+    "audio": "原视频背景音",
+    "visual_artifacts": false,
+    "delivery_review": false
+  },
+  "next_candidate_constraints": {
+    "republish_requested": true,
+    "baby_character": "ai_determined",
+    "keep_current_product": true,
+    "preserve_both_sleeve_actions": true,
+    "preserve_buttoning_action": true
+  },
+  "new_generation_started_in_this_turn": false,
+  "new_retry_started_in_this_turn": false,
+  "new_upload_started_in_this_turn": false,
+  "new_charge_in_this_turn": false
+}

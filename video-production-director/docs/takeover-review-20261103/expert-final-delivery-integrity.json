@@ -1,0 +1,89 @@
+{
+  "manifest_records": 16,
+  "files": [
+    {
+      "file": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/source_bindings.py",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/source_audio_scope.py",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/validation/test_source_audio_scope.py",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/projects/kids-clothing-source-visible-test-20261103/evidence/human-visual-audio-scope-20261103.json",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/projects/kids-clothing-source-visible-test-20261103/evidence/plan-content-review-20261103.json",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/projects/kids-clothing-source-visible-test-20261103/edit/production-plan.json",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/projects/kids-clothing-source-visible-test-20261103/records/plan_reviews.jsonl",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/reports/source-visible-realtest-20261103/takeover-20261103/REPORT.md",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/reports/source-visible-realtest-20261103/takeover-20261103/changed-file-manifest.json",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/reports/source-visible-realtest-20261103/takeover-20261103/final-local-bindings.json",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/reports/source-visible-realtest-20261103/takeover-20261103/validator-result.json",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/reports/source-visible-realtest-20261103/takeover-20261103/regression-result.json",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/reports/source-visible-realtest-20261103/takeover-20261103/tool-availability.json",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/reports/source-visible-realtest-20261103/takeover-20261103/source_bindings.diff",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/reports/source-visible-realtest-20261103/takeover-20261103/complete-local-review.py",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "file": "workbuddy-expert/reports/source-visible-realtest-20261103/workbuddy-resume-scoped-audio-20261103.txt",
+      "bytes_match": true,
+      "sha_match": true
+    }
+  ],
+  "archive_sha_match": true,
+  "archive_members_match": true,
+  "no_unlisted_archive_members": true,
+  "role": "review_only_not_installable_runtime_not_general_release"
+}

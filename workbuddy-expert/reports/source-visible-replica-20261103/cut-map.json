@@ -1,0 +1,141 @@
+{
+  "local_draft_id": "local-draft-kids-clothing-source-visible-20261103-v1",
+  "artifact_status": "draft_only_not_executable",
+  "generation_authorized": false,
+  "schema": "source-visible-cut-map@1",
+  "cuts": [
+    {
+      "cut_id": "C01",
+      "source_before_frame": 58,
+      "source_before_pts_s": 1.933333,
+      "source_after_frame": 59,
+      "source_after_pts_s": 1.966667,
+      "guide_segment": "seg-1",
+      "guide_after_pts_s": 1.966667,
+      "guide_before_pts_s": 1.933333,
+      "description": "盖身全景切开襟扶臂",
+      "event_ids": [
+        "E02",
+        "E03"
+      ],
+      "evidence": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\source-visible-replica-20261103\\cut-locator-1.jpg",
+      "actual_output_status": "unknown",
+      "actual_output_cut_pts_s": null
+    },
+    {
+      "cut_id": "C02",
+      "source_before_frame": 81,
+      "source_before_pts_s": 2.7,
+      "source_after_frame": 82,
+      "source_after_pts_s": 2.733333,
+      "guide_segment": "seg-1",
+      "guide_after_pts_s": 2.733333,
+      "guide_before_pts_s": 2.7,
+      "description": "第一组扶臂中景切第一组袖口露手近景",
+      "event_ids": [
+        "E03"
+      ],
+      "evidence": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\source-visible-replica-20261103\\cut-locator-1.jpg",
+      "actual_output_status": "unknown",
+      "actual_output_cut_pts_s": null
+    },
+    {
+      "cut_id": "C03",
+      "source_before_frame": 99,
+      "source_before_pts_s": 3.3,
+      "source_after_frame": 100,
+      "source_after_pts_s": 3.333333,
+      "guide_segment": "seg-1",
+      "guide_after_pts_s": 3.333333,
+      "guide_before_pts_s": 3.3,
+      "description": "第一组袖口近景切另一组扶臂中景",
+      "event_ids": [
+        "E03",
+        "E04"
+      ],
+      "evidence": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\source-visible-replica-20261103\\cut-locator-2.jpg",
+      "actual_output_status": "unknown",
+      "actual_output_cut_pts_s": null
+    },
+    {
+      "cut_id": "C04",
+      "source_before_frame": 122,
+      "source_before_pts_s": 4.066667,
+      "source_after_frame": 123,
+      "source_after_pts_s": 4.1,
+      "guide_segment": "seg-1",
+      "guide_after_pts_s": 4.1,
+      "guide_before_pts_s": 4.066667,
+      "description": "另一组扶臂中景切第二组袖口露手近景",
+      "event_ids": [
+        "E04"
+      ],
+      "evidence": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\source-visible-replica-20261103\\cut-locator-2.jpg",
+      "actual_output_status": "unknown",
+      "actual_output_cut_pts_s": null
+    },
+    {
+      "cut_id": "C05",
+      "source_before_frame": 141,
+      "source_before_pts_s": 4.7,
+      "source_after_frame": 142,
+      "source_after_pts_s": 4.733333,
+      "guide_segment": "seg-1",
+      "guide_after_pts_s": 4.733333,
+      "guide_before_pts_s": 4.7,
+      "description": "第二组袖口近景切全身开襟整理",
+      "event_ids": [
+        "E04",
+        "E05"
+      ],
+      "evidence": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\source-visible-replica-20261103\\cut-locator-2.jpg",
+      "actual_output_status": "unknown",
+      "actual_output_cut_pts_s": null
+    },
+    {
+      "cut_id": "C06",
+      "source_before_frame": 165,
+      "source_before_pts_s": 5.5,
+      "source_after_frame": 166,
+      "source_after_pts_s": 5.533333,
+      "guide_segment": "seg-1",
+      "guide_after_pts_s": 5.533333,
+      "guide_before_pts_s": 5.5,
+      "description": "开襟整理切胸前红条连接外观/指示近景",
+      "event_ids": [
+        "E05",
+        "E06"
+      ],
+      "evidence": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\source-visible-replica-20261103\\cut-locator-3.jpg",
+      "actual_output_status": "unknown",
+      "actual_output_cut_pts_s": null
+    },
+    {
+      "cut_id": "C07",
+      "source_before_frame": 278,
+      "source_before_pts_s": 9.266667,
+      "source_after_frame": 279,
+      "source_after_pts_s": 9.3,
+      "guide_segment": "seg-2",
+      "guide_after_pts_s": 3.466667,
+      "guide_before_pts_s": 3.433333,
+      "description": "下方开襟操作近景直接切全身展示",
+      "event_ids": [
+        "E08",
+        "E09"
+      ],
+      "evidence": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\source-visible-replica-20261103\\guide2-cut.jpg",
+      "actual_output_status": "unknown",
+      "actual_output_cut_pts_s": null
+    }
+  ],
+  "rapid_reframe": {
+    "source_pts_s": [
+      1.166667,
+      1.2
+    ],
+    "instruction": "跟随guide快速构图转移，不擅自添加/删除画面；未独立确认此处为硬切",
+    "evidence": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\source-visible-replica-20261103\\cut-locator-1.jpg"
+  },
+  "time_policy": "源与guide时间独立。guide1 retime=1；guide2已核C07 #103 3.433333→#104 3.466667，不能简单把guide2加6。其余guide2事件边界为邻近观察锚点，不声称帧精确同一。"
+}

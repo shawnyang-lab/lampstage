@@ -1,0 +1,148 @@
+{
+  "local_draft_id": "local-draft-kids-clothing-source-visible-20261103-v1",
+  "artifact_status": "draft_only_not_executable",
+  "generation_authorized": false,
+  "segment": {
+    "id": "seg-2",
+    "source_window_s": [
+      6.0,
+      10.750884
+    ],
+    "request_duration_s": 5,
+    "guide_spec": {
+      "source_asset_id": null,
+      "source_sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f",
+      "source_window_s": [
+        6.0,
+        10.750884
+      ],
+      "guide_retime": 1.052435715,
+      "fps": 30,
+      "audio_policy": "source_or_silence"
+    },
+    "guide_provenance": {
+      "file": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp\\workbuddy-expert\\projects\\kids-clothing-trad-20261101\\inputs\\guides\\revision-36eae35114dc4ec09135de33fb994398\\guide_seg-2.mp4",
+      "sha256": "e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4",
+      "material_id": "M10",
+      "reuse": "original media bytes unchanged; new binding not obtained",
+      "motion_asset_id": null
+    },
+    "before_state": "承接seg1末/guide2首帧、指尖在中间红条附近",
+    "action": "从同一胸前近景承接，手指沿衣物向下移动；只完成跨段事件E06的后半，不重演前段。；捏持下腹/裆部白色布边及红色圆扣区域，整理和抚平衣物。；翻开/拉展下方白色内襟展示内侧，随后回拢布边；保留下方局部近景直至C07。；按C07直接切全身，成人手扫过面前/胸腹后向下退出；保持guide顺序与构图。；全身衣着展示，成人手退出；婴儿保持躺卧并允许源片自然微动。",
+    "after_state": "终片全身展示；仅seg2结束具此收尾",
+    "camera": "9:16俯拍，按cut-map保留本段已见切镜与guide推移；seg1末为胸前近景，seg2从胸前向下，再直接切全身展示",
+    "required_action_ids": [
+      "E06-S2",
+      "E07",
+      "E08",
+      "E09",
+      "E10"
+    ],
+    "start_from_segment": null,
+    "continuity_contract": "boundary-checklist.json；只用原start_state作草稿锚点，未绑定或选用任何拒收输出尾帧",
+    "prompt": {
+      "file": "prompts/seg-2.txt",
+      "sha256": "09f02d22ed22b1c9f5ae373e4dafe73a94f8ed3364a7e8978c0d805d0427076f"
+    },
+    "references": [
+      {
+        "file": "materials/references/start_state_seg-2.png",
+        "role": "start_state",
+        "label": "seg-2 起始帧 6.00s",
+        "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+        "recorded_asset_id": "cmvx3m8ak00z6nw12idbx5qz4",
+        "asset_id": null,
+        "review": {
+          "verdict": "unknown",
+          "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+          "reviewed_at": null,
+          "reviewer": null,
+          "evidence": []
+        }
+      },
+      {
+        "file": "materials/references/identity_01b_closeup.png",
+        "role": "character",
+        "label": "新儿童 面部近景（主身份锚点）",
+        "sha256": "48d6184dede45826ae7627f6779b56e8d0d0baa047287a06b8a97a4e373d4a02",
+        "recorded_asset_id": "cmvxkw8n1011xnw12sbh6t3er",
+        "asset_id": null,
+        "review": {
+          "verdict": "unknown",
+          "sha256": "48d6184dede45826ae7627f6779b56e8d0d0baa047287a06b8a97a4e373d4a02",
+          "reviewed_at": null,
+          "reviewer": null,
+          "evidence": []
+        }
+      },
+      {
+        "file": "materials/references/identity_01.png",
+        "role": "character",
+        "label": "新儿童 正面",
+        "sha256": "9564e42baa2ecebd54d579a6260859f73f0771fa573275548bc480c1bb52aee5",
+        "recorded_asset_id": "cmvx3mi8100zknw12ke3x4dtm",
+        "asset_id": null,
+        "review": {
+          "verdict": "unknown",
+          "sha256": "9564e42baa2ecebd54d579a6260859f73f0771fa573275548bc480c1bb52aee5",
+          "reviewed_at": null,
+          "reviewer": null,
+          "evidence": []
+        }
+      },
+      {
+        "file": "materials/references/product_01.png",
+        "role": "product",
+        "label": "连体衣成衣全貌",
+        "sha256": "17ca67f8987223d70474ce88c51a1c5046108b5c93b120ba21aa3395b820e4e6",
+        "recorded_asset_id": "cmvx3mazo00zanw12h2fxq4bp",
+        "asset_id": null,
+        "review": {
+          "verdict": "unknown",
+          "sha256": "17ca67f8987223d70474ce88c51a1c5046108b5c93b120ba21aa3395b820e4e6",
+          "reviewed_at": null,
+          "reviewer": null,
+          "evidence": []
+        }
+      },
+      {
+        "file": "materials/references/product_02.png",
+        "role": "product_detail",
+        "label": "盘扣与印花",
+        "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+        "recorded_asset_id": "cmvx3mdgb00zcnw12gq30hpii",
+        "asset_id": null,
+        "review": {
+          "verdict": "unknown",
+          "sha256": "bf2f4641491ed634c2e1075ab3fec6325213d27b8c41704252ae426484a1f704",
+          "reviewed_at": null,
+          "reviewer": null,
+          "evidence": []
+        }
+      },
+      {
+        "file": "materials/references/identity_02.png",
+        "role": "character",
+        "label": "新妈妈灰短袖手部",
+        "sha256": "585acb239ba16e3c62608e8635d200ced103c3a5c1ab38a1f2951b93add3f0a3",
+        "recorded_asset_id": "cmvx3mkx800zpnw12m08f05yp",
+        "asset_id": null,
+        "review": {
+          "verdict": "unknown",
+          "sha256": "585acb239ba16e3c62608e8635d200ced103c3a5c1ab38a1f2951b93add3f0a3",
+          "reviewed_at": null,
+          "reviewer": null,
+          "evidence": []
+        }
+      }
+    ],
+    "draft_only": true
+  },
+  "events": [
+    "E06-S2",
+    "E07",
+    "E08",
+    "E09",
+    "E10"
+  ]
+}

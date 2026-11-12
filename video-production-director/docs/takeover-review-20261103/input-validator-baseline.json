@@ -1,0 +1,30 @@
+{
+  "command": [
+    "C:\\Python314\\python.exe",
+    "-B",
+    "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\validate_plan.py",
+    "--plan",
+    "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\edit\\production-plan.json",
+    "--project",
+    "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103"
+  ],
+  "exit_code": 0,
+  "inputs_stable_during_run": true,
+  "sha256": {
+    "workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\source_bindings.py": "b0f34db457c406a41937f82b24df5e19ad071cdaa3ab6fcbc799ec89bf67f747",
+    "workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\validate_plan.py": "645fe93f2475abe97a4b08451a5819a6a1bb9a8dd0f54c8e2ea61ded004b13e0",
+    "workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\edit\\production-plan.json": "18eb7f93096c609d582fbd0435647b78f2855559b0126cdf8c98d863d691276b"
+  },
+  "result": {
+    "ok": true,
+    "errors": [],
+    "ready_for_review": [
+      "seg-1",
+      "seg-2"
+    ],
+    "waiting_for_candidate": [],
+    "generation_authorized": false,
+    "legacy_read_only": false,
+    "scope": "local structure and declared evidence only; not visual or API acceptance"
+  }
+}

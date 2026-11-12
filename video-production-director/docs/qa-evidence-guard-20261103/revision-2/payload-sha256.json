@@ -1,0 +1,15 @@
+{
+  "video-production-director/HANDOFF.md": "926d807ff3e8d8c56a96ec89f138d2942788ba91aec9f53596cdbc61404ae736",
+  "video-production-director/schemas/qa.schema.json": "f7058a79c22e3fcc3149c1489cb8095682dc55053f7e49ab093d9e8aab048012",
+  "video-production-director/scripts/review/evidence.py": "b0473fd9ea6461ee89d1e6ec5f3e642807606b7997d375214e9263991c91f093",
+  "video-production-director/scripts/review/qa.py": "480f865e79e6a3a1e74be7f1b59b6c49d07203b14ced5129da3f12aab06f3aa9",
+  "video-production-director/scripts/review/delivery.py": "7312e6b505467c5a14f2dc31bc2b52a8825f217535c022a95853b036a37bc8c7",
+  "video-production-director/scripts/media/delivery.py": "243d8d74af4d2a41b3bea2c022cd0b6170bdc306253d1fcb0a9814a5439ed790",
+  "video-production-director/tests/qa_fixtures.py": "b737957279c194d2fde7a9da25b6c71cab0635b5dce26bc3aa7aa397cc2c8233",
+  "video-production-director/tests/unit/test_qa_evidence_guard.py": "8e4b5d80a709a349437585b1d487ab9a336b9b1f36c37d5840c2f356a0eeaa4c",
+  "video-production-director/tests/unit/test_engine_quality.py": "c071b1ff7cd0729dbff16ce0f34c2c313560bd8d93df35ffbd832e9a0a455478",
+  "video-production-director/tests/unit/test_media_pipeline.py": "b45ad0ecb66269c8674ef9c8ec154e2d45a4f2f5f60e309f895c852fa8d8e3f8",
+  "video-production-director/docs/QA-EVIDENCE-CONTRACT.md": "16574f50b132e8f176f47664785a68b7fc458afac2f4e7f0e7c64840e47c0ad0",
+  "video-production-director/docs/qa-evidence-guard-20261103/revision-2/implementation.patch": "2cb4cd0c03bc3cb699f9ec6179b2ce590856487d32c4eddc1706e69c141897d7",
+  "video-production-director/docs/qa-evidence-guard-20261103/revision-2/update-from-v1.patch": "3cef7b5dde61f6e1230640de999b307ab1965fd86498a85b61111566ed9a6e72"
+}

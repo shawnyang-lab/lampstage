@@ -1,0 +1,33 @@
+{
+  "project": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103",
+  "project_id": "project-6e5ad373465f46a9bd987c71d8f9d060",
+  "revision_id": "revision-02b33c16f36e47b8923f04b41d465315",
+  "identity_scope": "local only",
+  "local_binding_checks_pass": 13,
+  "validate_plan_exit_code": 2,
+  "validate_plan_errors": [
+    {
+      "code": "source_review_incomplete",
+      "location": "source_review"
+    }
+  ],
+  "reference_static_review": "7 files actually viewed; suitability scoped",
+  "source_normal_playback_audio": "pending",
+  "plan_reviews": "pending current complete input review",
+  "remote_motion_ids": "not provided in current whitelist",
+  "current_host_version": "not checked",
+  "budget": "initialized: new explicit human authorization total20/per-segment10/images0/video-attempts2",
+  "prepare": "not executed",
+  "request_sha256": null,
+  "quote": null,
+  "platform_calls": 0,
+  "upload": 0,
+  "submit": 0,
+  "generate": 0,
+  "reservation": 0,
+  "protected_reports_unchanged": 44,
+  "source_materials_unchanged": 21,
+  "frozen_payloads_unchanged": 14,
+  "upload_authorization": "conditional reuse-first; at most original seg-1/seg-2 guides once each; no other media",
+  "host_instruction": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\reports\\source-visible-realtest-20261103\\workbuddy-instruction.txt"
+}

@@ -1,18 +1,16 @@
-# 四对话框协作与文件归属
+# 对话框职责与接管流程
 
-更新：2026-11-02。本页是当前角色表；目录内旧表仅为历史或链接入口，不能覆盖本页。
+当前负责人、可替换 thread ID、包指纹和下一步只看 [docs/coordination/current.json](coordination/current.json)。
 
-| 当前对话框 | thread ID | 唯一负责范围 |
+| 职能 | 当前对话框属性 | 负责范围 |
 |---|---|---|
-| Lampstage｜视频生产 Skill 统筹与验收 | `01a18812-e080-7762-af86-076dbd40a3ff` | 需求、裁决、验收；根级治理文档、STATUS/HANDOFF/DECISIONS |
-| Lampstage 网站｜发布与工作区治理 | `01a187f7-cf98-7b61-a0d1-23e1fa2f9514` | apps/web、网站/API/worker、已授权数据库、腾讯云发布及网站工作区 |
-| 视频生产 Skill｜主研发 | `01a18f42-adff-7a71-b42e-d8a29a47ef60` | video-production-director/ 的实现、契约、测试和目录交接 |
-| WorkBuddy 专家｜执行与证据（新对话） | `01a197b0-feb2-7241-9f5c-df8669ba630e` | workbuddy-expert/、专家宿主与执行证据 |
+| 统筹与验收 | `governance.thread_id` | 需求、路由、治理文档、证据核对和最终验收 |
+| 网站负责人 | `website.thread_id` | Lampstage web/API/worker、数据库、生产发布和网站契约 |
+| Skill 主研发 | `skill.thread_id` | `video-production-director/` Skill、计划、契约和测试 |
+| WorkBuddy 专家 | `workbuddy.thread_id` | 专家包、宿主连接、真实客户工具调用和执行证据 |
 
-旧专家 `01a18862-a7ac-7e32-adf3-687a587a8dc8` 不可用，已被新专家对话取代，不再派任务。线程可读状态是辅助证据，不能假定各窗口共享实时记忆。
+thread ID 是可替换属性，不是职责本身。换 agent 的唯一流程：**读 current.json → 跑 F3 基线检查 → 继续当前任务**。不要新增或重写治理文档，不要重复连接、认证、上传或历史审计。
 
-同一文件同时只有一个写入者。跨目录工作先约定契约版本、文件边界与集成人；独立分支/worktree交付准确 commit/文件清单/实际测试/限制，不能覆盖式搬运整个目录。开发者更新自己的实施卡/报告，统筹核验后唯一写入全局状态。用户既有明确授权继续有效，不反复确认；不从历史许可推导无关付费、迁移或生产操作。
+开发模式下按 `docs/coordination/MODES.md` 执行。
 
-相邻工作区仅限已授权路径按契约读取或调用；不擅改桌面 hardness 等外部项目。宿主、连接器、Provider 未实测时写未验，不能用接口健康或离线夹具替代。
-
-方向与清理判断见 [PROJECT_GUARDRAILS](../PROJECT_GUARDRAILS.md)，状态/交接规范见 [维护协议](maintenance/CONTEXT_MAINTENANCE.md)。
+所有跨职能任务按取证、修复分别交给对应职能负责人。观察到错误的对话按根因路由。统筹直接发送 Codex 内部工单，WorkBuddy 原生宿主操作由用户手动转交。执行者回报实际路径、改动、验证、费用/发布边界和剩余阻塞。

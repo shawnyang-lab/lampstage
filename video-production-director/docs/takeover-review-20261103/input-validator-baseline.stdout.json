@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "errors": [],
+  "ready_for_review": [
+    "seg-1",
+    "seg-2"
+  ],
+  "waiting_for_candidate": [],
+  "generation_authorized": false,
+  "legacy_read_only": false,
+  "scope": "local structure and declared evidence only; not visual or API acceptance"
+}

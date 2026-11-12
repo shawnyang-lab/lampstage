@@ -88,6 +88,51 @@ class SourceAudioScopeTests(unittest.TestCase):
                 self.assertFalse(self.valid())
                 self.plan[field] = old
 
+    def test_registered_seg2_revision_is_distinctly_bound(self):
+        """新的离线修订必须使用自己的证据和 guide 路径。"""
+        revision = scope.SEG2_REVISION_ID
+        evidence_file, evidence_sha, media = (
+            scope.SEG2_EVIDENCE_FILE, scope.SEG2_EVIDENCE_SHA256, scope.SEG2_MEDIA)
+        synthetic_media = []
+        rows = []
+        for i, (file, _, duration) in enumerate(media):
+            data = ('synthetic-seg2-media-' + str(i)).encode()
+            path = self.project / file
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            sha = hashlib.sha256(data).hexdigest()
+            synthetic_media.append((file, sha, duration))
+            rows.append({'file': file, 'sha256': sha, 'visual_method': 'normal_playback',
+                         'observed_ranges_s': [[0, duration]], 'audio_result': 'unknown'})
+        with patch.dict(scope.__dict__, {
+            'SEG2_EVIDENCE_FILE': evidence_file,
+            'SEG2_EVIDENCE_SHA256': evidence_sha,
+            'SEG2_MEDIA': tuple(synthetic_media),
+        }):
+            self.plan.update(revision_id=revision, source_review={
+                'status': 'complete', 'visual_method': 'normal_playback',
+                'observed_ranges_s': [[0, 10.750884]], 'audio_result': 'unknown',
+                'audio_requirement': 'audio_not_required',
+                'audio_scope': {'file': evidence_file, 'sha256': evidence_sha, 'kind': 'observation'},
+                'reviewed_at': self.report['recorded_at'], 'reviewer': self.report['reviewer'],
+                'evidence': [{'file': evidence_file, 'sha256': evidence_sha, 'kind': 'observation'}]},
+                source={'file': synthetic_media[0][0], 'sha256': synthetic_media[0][1]},
+                segments=[
+                    {'id': 'seg-1', 'guide_provenance': {'file': synthetic_media[1][0], 'sha256': synthetic_media[1][1]}},
+                    {'id': 'seg-2', 'guide_provenance': {'file': synthetic_media[2][0], 'sha256': synthetic_media[2][1]}},
+                ])
+            self.write('project.json', {'project_id': scope.PROJECT_ID, 'revision_id': revision,
+                                        'execution_profile': 'lampstage_expert'})
+            self.report.update(revision_id=revision, media=rows)
+            self.write(evidence_file, self.report)
+            # 仅在合成测试作用域内替换固定哈希；生产常量保持不可变。
+            scope_binding = {'file': evidence_file, 'sha256': hashlib.sha256(
+                (self.project / evidence_file).read_bytes()).hexdigest(), 'kind': 'observation'}
+            self.plan['source_review']['audio_scope'] = scope_binding
+            self.plan['source_review']['evidence'] = [scope_binding]
+            with patch.object(scope, 'SEG2_EVIDENCE_SHA256', scope_binding['sha256']):
+                self.assertTrue(self.valid())
+
     def test_local_identity_must_match(self):
         self.write('project.json', {'project_id': scope.PROJECT_ID, 'revision_id': 'other',
                                     'execution_profile': 'lampstage_expert'})

@@ -1,0 +1,69 @@
+ M AGENTS.md
+ M DECISIONS.md
+ M HANDOFF.md
+ M apps/web/app/admin/video-operations/page.tsx
+ M apps/web/lib/video/admin-operations.ts
+ M apps/web/lib/video/direct/contracts.ts
+ M apps/web/lib/video/direct/processor.ts
+ M apps/web/lib/video/direct/store.ts
+ M docs/STATUS.md
+ M docs/THREAD-COORDINATION.md
+ M docs/maintenance/CONTEXT_MAINTENANCE.md
+ M video-production-director/HANDOFF.md
+ M video-production-director/adapters/workbuddy/manifest.json
+ M video-production-director/schemas/qa.schema.json
+ M video-production-director/scripts/media/delivery.py
+ M video-production-director/scripts/review/delivery.py
+ M video-production-director/scripts/review/qa.py
+ M video-production-director/tests/unit/test_engine_quality.py
+ M video-production-director/tests/unit/test_media_pipeline.py
+ M workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/source_bindings.py
+?? apps/web/scripts/tests/admin-terminal-observation.test.ts
+?? apps/web/scripts/tests/direct-terminal-observation-postgres.test.ts
+?? docs/diagnostics/
+?? tasks/2026-11-03-guide-ownership-readonly.md
+?? tasks/2026-11-03-motion-evidence-guard.md
+?? tasks/2026-11-03-next-phase-baseline.md
+?? tasks/2026-11-03-platform-acceptance-audit.md
+?? tasks/2026-11-03-provider-status-connectivity.md
+?? tasks/2026-11-03-restored-video-human-review.md
+?? tasks/2026-11-03-retry-v2-review.md
+?? tasks/2026-11-03-source-visible-realtest.md
+?? tasks/2026-11-03-source-visible-replica.md
+?? tasks/2026-11-03-website-owner-receipt.md
+?? tasks/2026-11-03-workbuddy-pilot-preparation.md
+?? video-production-director/docs/2026-11-03-owner-receipt.md
+?? video-production-director/docs/2026-11-03-qa-evidence-guard-integration.md
+?? video-production-director/docs/2026-11-03-qa-evidence-guard.md
+?? video-production-director/docs/2026-11-03-restored-motion-review.md
+?? video-production-director/docs/2026-11-03-source-visible-realtest-review.md
+?? video-production-director/docs/2026-11-03-source-visible-replica-acceptance.md
+?? video-production-director/docs/QA-EVIDENCE-CONTRACT.md
+?? video-production-director/docs/qa-evidence-guard-20261103/
+?? video-production-director/docs/takeover-review-20261103/
+?? video-production-director/scripts/review/evidence.py
+?? video-production-director/tests/qa_fixtures.py
+?? video-production-director/tests/unit/test_qa_evidence_guard.py
+?? workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/source_audio_scope.py
+?? workbuddy-expert/reports/2026-11-03-expert-fixture-audit.md
+?? workbuddy-expert/reports/2026-11-03-host-readiness-capabilities.json
+?? workbuddy-expert/reports/2026-11-03-host-readiness.md
+?? workbuddy-expert/reports/2026-11-03-host-zero-generation-receipt-review.json
+?? workbuddy-expert/reports/2026-11-03-host-zero-generation-receipt-review.md
+?? workbuddy-expert/reports/2026-11-03-motion-revision-plan.json
+?? workbuddy-expert/reports/2026-11-03-motion-revision-plan.md
+?? workbuddy-expert/reports/2026-11-03-owner-receipt.md
+?? workbuddy-expert/reports/2026-11-03-pilot-g1-g2-review.json
+?? workbuddy-expert/reports/2026-11-03-pilot-g1-g2-review.md
+?? workbuddy-expert/reports/2026-11-03-pilot-zero-generation-preparation.json
+?? workbuddy-expert/reports/2026-11-03-pilot-zero-generation-preparation.md
+?? workbuddy-expert/reports/2026-11-03-restored-video-human-review.json
+?? workbuddy-expert/reports/2026-11-03-restored-video-human-review.md
+?? workbuddy-expert/reports/2026-11-03-restored-video-technical-audit.md
+?? workbuddy-expert/reports/2026-11-03-seg01-authorized-upload.json
+?? workbuddy-expert/reports/2026-11-03-seg01-authorized-upload.md
+?? workbuddy-expert/reports/2026-11-03-skill-readiness.md
+?? workbuddy-expert/reports/2026-11-03-source-visible-realtest.md
+?? workbuddy-expert/reports/2026-11-03-source-visible-replica-preparation.md
+?? workbuddy-expert/reports/source-visible-realtest-20261103/
+?? workbuddy-expert/reports/source-visible-replica-20261103/

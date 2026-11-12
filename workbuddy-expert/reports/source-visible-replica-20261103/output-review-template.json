@@ -1,0 +1,274 @@
+{
+  "local_draft_id": "local-draft-kids-clothing-source-visible-20261103-v1",
+  "artifact_status": "draft_only_not_executable",
+  "generation_authorized": false,
+  "schema": "source-visible-future-review-template@1",
+  "not_actual_qa_report": true,
+  "qa_contract_target": "QA evidence v2 (development workspace only)",
+  "rule": "预期区间仅排程。真正审核须当前产物/版本/SHA、实际事件区间、真实reviewer/reviewedAt/evidenceRefs；不得拷此模板当六层pass。",
+  "segments": [
+    {
+      "segment_id": "seg-1",
+      "expected_duration_s": 6,
+      "artifact": null,
+      "sha256": null,
+      "version": null,
+      "layers": {
+        "technical": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        },
+        "visual": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        },
+        "action": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        },
+        "audio": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        },
+        "playback": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        },
+        "userAcceptance": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        }
+      },
+      "events": [
+        {
+          "eventId": "E01",
+          "parentEventId": "E01",
+          "expected_window_s": [
+            0,
+            1.466667
+          ],
+          "actual_start": null,
+          "actual_end": null,
+          "status": "unknown",
+          "evidenceRefs": []
+        },
+        {
+          "eventId": "E02",
+          "parentEventId": "E02",
+          "expected_window_s": [
+            1.466667,
+            1.966667
+          ],
+          "actual_start": null,
+          "actual_end": null,
+          "status": "unknown",
+          "evidenceRefs": []
+        },
+        {
+          "eventId": "E03",
+          "parentEventId": "E03",
+          "expected_window_s": [
+            1.966667,
+            3.333333
+          ],
+          "actual_start": null,
+          "actual_end": null,
+          "status": "unknown",
+          "evidenceRefs": []
+        },
+        {
+          "eventId": "E04",
+          "parentEventId": "E04",
+          "expected_window_s": [
+            3.333333,
+            4.733333
+          ],
+          "actual_start": null,
+          "actual_end": null,
+          "status": "unknown",
+          "evidenceRefs": []
+        },
+        {
+          "eventId": "E05",
+          "parentEventId": "E05",
+          "expected_window_s": [
+            4.733333,
+            5.533333
+          ],
+          "actual_start": null,
+          "actual_end": null,
+          "status": "unknown",
+          "evidenceRefs": []
+        },
+        {
+          "eventId": "E06-S1",
+          "parentEventId": "E06",
+          "expected_window_s": [
+            5.533333,
+            6
+          ],
+          "actual_start": null,
+          "actual_end": null,
+          "status": "unknown",
+          "evidenceRefs": []
+        }
+      ]
+    },
+    {
+      "segment_id": "seg-2",
+      "expected_duration_s": 5,
+      "artifact": null,
+      "sha256": null,
+      "version": null,
+      "layers": {
+        "technical": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        },
+        "visual": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        },
+        "action": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        },
+        "audio": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        },
+        "playback": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        },
+        "userAcceptance": {
+          "status": "unknown",
+          "artifact": null,
+          "sha256": null,
+          "version": null,
+          "reviewer": null,
+          "reviewedAt": null,
+          "evidenceRefs": []
+        }
+      },
+      "events": [
+        {
+          "eventId": "E06-S2",
+          "parentEventId": "E06",
+          "expected_window_s": [
+            0,
+            0.533333
+          ],
+          "actual_start": null,
+          "actual_end": null,
+          "status": "unknown",
+          "evidenceRefs": []
+        },
+        {
+          "eventId": "E07",
+          "parentEventId": "E07",
+          "expected_window_s": [
+            0.533333,
+            1.733333
+          ],
+          "actual_start": null,
+          "actual_end": null,
+          "status": "unknown",
+          "evidenceRefs": []
+        },
+        {
+          "eventId": "E08",
+          "parentEventId": "E08",
+          "expected_window_s": [
+            1.733333,
+            3.466667
+          ],
+          "actual_start": null,
+          "actual_end": null,
+          "status": "unknown",
+          "evidenceRefs": []
+        },
+        {
+          "eventId": "E09",
+          "parentEventId": "E09",
+          "expected_window_s": [
+            3.466667,
+            4.733333
+          ],
+          "actual_start": null,
+          "actual_end": null,
+          "status": "unknown",
+          "evidenceRefs": []
+        },
+        {
+          "eventId": "E10",
+          "parentEventId": "E10",
+          "expected_window_s": [
+            4.733333,
+            5
+          ],
+          "actual_start": null,
+          "actual_end": null,
+          "status": "unknown",
+          "evidenceRefs": []
+        }
+      ]
+    }
+  ],
+  "actual_output_review_policy": "action.pass必须每个实际事件有效且绑定当前产物；audio须实际听音、playback须正常速度全片播放，用户接受独立取得。整体顺序/切镜/跨段和身份商品另审。"
+}

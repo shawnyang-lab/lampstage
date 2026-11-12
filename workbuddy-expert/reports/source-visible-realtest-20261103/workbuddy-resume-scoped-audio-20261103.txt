@@ -1,0 +1,23 @@
+本次项目音频未知路径接续补充（不覆盖原冻结宿主指令）
+
+P=C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\projects\kids-clothing-source-visible-test-20261103
+project_id=project-6e5ad373465f46a9bd987c71d8f9d060
+revision_id=revision-02b33c16f36e47b8923f04b41d465315
+报告：reports/source-visible-realtest-20261103/takeover-20261103/REPORT.md
+
+用户已真实确认三媒体正常速度全长视觉完成；声音未确认，本次动作实测不要求听音。不再重复询问声音或20/10预算。项目证据human-visual-audio-scope-20261103.json固定SHA=9c02d1d0fc1195f5f95d2bfb5a226dece9b7b671da6191e64644809206f6fdf8；仅输入视觉完成，不是动作/输出通过。
+
+开发区运行文件：
+scripts/vrd-customer/source_bindings.py SHA=b0f34db457c406a41937f82b24df5e19ad071cdaa3ab6fcbc799ec89bf67f747
+scripts/vrd-customer/source_audio_scope.py SHA=e7b80e95767737ab95276d3aa5925f793cb528393ac759fc96c80a46538ca562
+宿主安装尚未发生。先核当前实际客户工具消费的代码版本；缺新模块或摘要不符，停报具体版本/能力，不假装本地通过意味着宿主已更新，不调用旧create/prepare/render链替代。
+
+在正确客户工具宿主，先核项目内三媒体SHA、完整输入证据和当前计划。运行当前支持该路径的validate_plan.py，必须exit0且ok=true；用source_bindings.latest_plan_review(P, final_plan, 'seg-1'/'seg-2')核当前两条审核有效。若改变plan字段，必须重新真实审阅后绑定最终plan_context。不要重跑complete-local-review.py去重复追加，它有重复保护。
+
+原seg-1/seg-2 pending参数未改，motion_asset_id仍null。必须按原工单核真实可复用guide ID/归属；确无时只按已授权M09/M10各一次上传范围执行，SHA必须与本地相同。已成功或结果unknown不重传；不使用其他项目guide ID，不批量上传其他素材。资产归属由正确客户prepare的认证检查完成，不索要用户猜账户。
+
+所有前置满足后只做一次seg-1 vrd_prepare_platform_video：沿用稳定request_id kids-source-visible-20261103-seg-1-v1、最终prompt原字节CRLF、6秒、原guide、原序六参考、max_platform_credits=10、无delivery_policy。真实quote必须<=10 Token，并保持总20/每段一次。取得准确request_sha256/quote和工具冻结请求后核prompt/guide/参考顺序；不使用本地manifest或plan_context冒充request_sha256。若已有任何请求痕迹，先恢复原ID，不重prepare/重提交。当前接替交付阶段只到prepare回执核验，不直接submit。
+
+后续已授权动作实测顺序仍是seg1一次→真实技术/源可见动作/近景末态审核→才seg2一次。声音unknown/本次非必需不能再次作为动作实测阻断。前段使用独立action-test记录continue/stop，并绑定真实artifact、version、SHA和技术/完整视觉/动作逐事件/人物/商品/切镜/末态证据；没有真实候选不可填写。continue还需实际对照guide2/原start_state无实质冲突。它不是accepted，不改变全局六层QA或交付晋升，不写heard/no_audio_track/pass。前段不合格或unknown即stop，不用后段消耗来凑整片。两段无运行尾帧绑定，记录连续性未保证；需改输入或额外上传时停报。
+
+回报只含非敏感证据：实际命令/退出码、运行版本、三媒体SHA与用户消息ID、两plan review当前摘要、guide接线回执、prepare是否发生、准确quote/request_sha256或具体阻断。不得输出凭据/env/私密授权正文/签名URL。本Codex本轮upload/prepare/quote/submit/生成/预留操作均0，无新付费生成调用，实际供应商费用未知。

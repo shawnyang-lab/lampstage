@@ -1,0 +1,40 @@
+{
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "checks": [
+    {
+      "name": "targeted",
+      "command": "python -B -m unittest tests.unit.test_qa_evidence_guard -v",
+      "exitCode": 0,
+      "logWrittenAt": "2026-11-03T15:03:25.459333+08:00"
+    },
+    {
+      "name": "full",
+      "command": "python -B -m unittest discover -s tests -p test_*.py -v",
+      "exitCode": 0,
+      "logWrittenAt": "2026-11-03T15:03:27.226768+08:00"
+    },
+    {
+      "name": "compileall",
+      "command": "python -m compileall -q scripts tests",
+      "exitCode": 0,
+      "logWrittenAt": "2026-11-03T15:03:27.571301+08:00"
+    },
+    {
+      "name": "cli-help",
+      "command": "python -B -m scripts.cli --help",
+      "exitCode": 0,
+      "logWrittenAt": "2026-11-03T15:03:27.757745+08:00"
+    }
+  ],
+  "compileScripts": 30,
+  "compileTests": 13,
+  "baseline": "6b4c2f4eaaa76449a13da6c749cd6f07bfc66b6c",
+  "final": {
+    "tests": 67,
+    "added": 21,
+    "skipped": 0
+  },
+  "workspace": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-qa-guard",
+  "branch": "codex/qa-evidence-guard-20261103",
+  "recordedAt": "2026-11-03T15:06:36.301532+08:00"
+}

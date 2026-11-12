@@ -1,0 +1,31 @@
+{
+  "workspace": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next",
+  "branch": "codex/next-phase-20261103",
+  "HEAD": "6b4c2f4eaaa76449a13da6c749cd6f07bfc66b6c",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "checks": [
+    {
+      "name": "shared-full",
+      "command": "python -B -m unittest discover -s tests -p test_*.py -v",
+      "exitCode": 0,
+      "startedAt": "2026-11-03T15:24:56.432821+08:00",
+      "endedAt": "2026-11-03T15:24:58.225601+08:00"
+    },
+    {
+      "name": "shared-compileall",
+      "command": "python -m compileall -q scripts tests",
+      "exitCode": 0,
+      "startedAt": "2026-11-03T15:24:58.225644+08:00",
+      "endedAt": "2026-11-03T15:24:58.371760+08:00"
+    },
+    {
+      "name": "shared-diff-check",
+      "command": "git diff --check -- video-production-director",
+      "exitCode": 0
+    }
+  ],
+  "tests": 76,
+  "skipped": 0,
+  "scriptsCompiled": 30,
+  "testsCompiled": 13
+}

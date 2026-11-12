@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "name": "real_project_exact_unpatched_binding",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "wrong_project_id",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "wrong_revision_id",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "wrong_source_sha",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "wrong_guide0_sha",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "wrong_guide1_sha",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "flag_without_scope",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "scope_without_requirement",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "default_unknown_audio_rejected",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "wrong_evidence_sha",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "invalid_review_visual_method",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "invalid_review_observed_ranges_s",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "invalid_review_status",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "invalid_review_audio_result",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  ],
+  "all_passed": true,
+  "unpatched_constants": true,
+  "plan_contexts": [
+    {
+      "segment_id": "seg-1",
+      "previous_context": "9b15a374caa3c36c2ccdf966bc424bf6a5c42c1e07558c07ca97ab80f7bc1185",
+      "current_context": "b50b436b9edd7107622c59d1b6e1ef367c831040c02f75eeb1479bfbe482d135",
+      "changed_after_source_review": true
+    },
+    {
+      "segment_id": "seg-2",
+      "previous_context": "9b15a374caa3c36c2ccdf966bc424bf6a5c42c1e07558c07ca97ab80f7bc1185",
+      "current_context": "b50b436b9edd7107622c59d1b6e1ef367c831040c02f75eeb1479bfbe482d135",
+      "changed_after_source_review": true
+    }
+  ],
+  "human_evidence_sha256": "9c02d1d0fc1195f5f95d2bfb5a226dece9b7b671da6191e64644809206f6fdf8",
+  "source_review_audio_result": "unknown",
+  "source_duration_s": 10.750884,
+  "actual_media": [
+    {
+      "file": "inputs/reference.mp4",
+      "sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f",
+      "bound_sha_matches": true
+    },
+    {
+      "file": "inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-1.mp4",
+      "sha256": "5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c",
+      "bound_sha_matches": true
+    },
+    {
+      "file": "inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-2.mp4",
+      "sha256": "e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4",
+      "bound_sha_matches": true
+    }
+  ]
+}

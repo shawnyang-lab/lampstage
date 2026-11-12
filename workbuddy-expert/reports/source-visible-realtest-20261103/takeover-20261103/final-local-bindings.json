@@ -1,0 +1,200 @@
+{
+  "exit_code": 0,
+  "plan_only_source_review_changed": true,
+  "frozen_payloads_verified": 14,
+  "original_host_instruction_unchanged": true,
+  "segments": [
+    {
+      "segment_id": "seg-1",
+      "request_duration_s": 6,
+      "plan_context_sha256": "b50b436b9edd7107622c59d1b6e1ef367c831040c02f75eeb1479bfbe482d135",
+      "prompt": {
+        "file": "prompts/seg-1.txt",
+        "sha256": "dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d"
+      },
+      "prompt_utf16_units": 3690,
+      "guide": {
+        "file": "inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-1.mp4",
+        "sha256": "5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c",
+        "material_id": "M09",
+        "reuse": "original media bytes unchanged; new local binding; remote ID pending",
+        "motion_asset_id": null
+      },
+      "ordered_reference_assets": [
+        {
+          "asset_id": "cmvxlp10h0141nw1216q6ihdv",
+          "file": "references/start_state_seg-1.png",
+          "role": "start_state",
+          "label": "seg-1 起始帧 0.00s"
+        },
+        {
+          "asset_id": "cmvxkw8n1011xnw12sbh6t3er",
+          "file": "references/identity_01b_closeup.png",
+          "role": "character",
+          "label": "新儿童 面部近景（主身份锚点）"
+        },
+        {
+          "asset_id": "cmvx3mi8100zknw12ke3x4dtm",
+          "file": "references/identity_01.png",
+          "role": "character",
+          "label": "新儿童 正面"
+        },
+        {
+          "asset_id": "cmvx3mazo00zanw12h2fxq4bp",
+          "file": "references/product_01.png",
+          "role": "product",
+          "label": "连体衣成衣全貌"
+        },
+        {
+          "asset_id": "cmvx3mdgb00zcnw12gq30hpii",
+          "file": "references/product_02.png",
+          "role": "product_detail",
+          "label": "盘扣与印花"
+        },
+        {
+          "asset_id": "cmvx3mkx800zpnw12m08f05yp",
+          "file": "references/identity_02.png",
+          "role": "character",
+          "label": "新妈妈灰短袖手部"
+        }
+      ],
+      "required_action_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06-S1"
+      ],
+      "max_platform_credits": 10,
+      "delivery_policy_present": false,
+      "motion_asset_id": null
+    },
+    {
+      "segment_id": "seg-2",
+      "request_duration_s": 5,
+      "plan_context_sha256": "b50b436b9edd7107622c59d1b6e1ef367c831040c02f75eeb1479bfbe482d135",
+      "prompt": {
+        "file": "prompts/seg-2.txt",
+        "sha256": "09f02d22ed22b1c9f5ae373e4dafe73a94f8ed3364a7e8978c0d805d0427076f"
+      },
+      "prompt_utf16_units": 3645,
+      "guide": {
+        "file": "inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-2.mp4",
+        "sha256": "e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4",
+        "material_id": "M10",
+        "reuse": "original media bytes unchanged; new local binding; remote ID pending",
+        "motion_asset_id": null
+      },
+      "ordered_reference_assets": [
+        {
+          "asset_id": "cmvx3m8ak00z6nw12idbx5qz4",
+          "file": "references/start_state_seg-2.png",
+          "role": "start_state",
+          "label": "seg-2 起始帧 6.00s"
+        },
+        {
+          "asset_id": "cmvxkw8n1011xnw12sbh6t3er",
+          "file": "references/identity_01b_closeup.png",
+          "role": "character",
+          "label": "新儿童 面部近景（主身份锚点）"
+        },
+        {
+          "asset_id": "cmvx3mi8100zknw12ke3x4dtm",
+          "file": "references/identity_01.png",
+          "role": "character",
+          "label": "新儿童 正面"
+        },
+        {
+          "asset_id": "cmvx3mazo00zanw12h2fxq4bp",
+          "file": "references/product_01.png",
+          "role": "product",
+          "label": "连体衣成衣全貌"
+        },
+        {
+          "asset_id": "cmvx3mdgb00zcnw12gq30hpii",
+          "file": "references/product_02.png",
+          "role": "product_detail",
+          "label": "盘扣与印花"
+        },
+        {
+          "asset_id": "cmvx3mkx800zpnw12m08f05yp",
+          "file": "references/identity_02.png",
+          "role": "character",
+          "label": "新妈妈灰短袖手部"
+        }
+      ],
+      "required_action_ids": [
+        "E06-S2",
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "max_platform_credits": 10,
+      "delivery_policy_present": false,
+      "motion_asset_id": null
+    }
+  ],
+  "plan_review_events": [
+    {
+      "schema": "vrd-plan-review@1",
+      "event_id": "plan-review-20261103-seg-1-audio-scope-v1",
+      "project_id": "project-6e5ad373465f46a9bd987c71d8f9d060",
+      "revision_id": "revision-02b33c16f36e47b8923f04b41d465315",
+      "segment_id": "seg-1",
+      "result": "pass",
+      "reviewed_at": "2026-11-03T22:39:36.791631+08:00",
+      "reviewer": {
+        "kind": "agent",
+        "id": "codex:01a1a1c5-2de9-7df1-b98a-e522a262132c",
+        "method": "本轮实际阅读最终计划、两prompt全文、E01–E10/7切镜/跨段表、有序参考用途和既有逐图证据；输入全长视觉来自已核真人回复，不冒称代理播放或听音"
+      },
+      "evidence": [
+        {
+          "file": "evidence/plan-content-review-20261103.json",
+          "sha256": "6f905aadbbb5b4fcee4a29f320415e78029760d0c4aff4992abcc50fd67bd3cf",
+          "kind": "observation"
+        }
+      ],
+      "plan_context_sha256": "b50b436b9edd7107622c59d1b6e1ef367c831040c02f75eeb1479bfbe482d135"
+    },
+    {
+      "schema": "vrd-plan-review@1",
+      "event_id": "plan-review-20261103-seg-2-audio-scope-v1",
+      "project_id": "project-6e5ad373465f46a9bd987c71d8f9d060",
+      "revision_id": "revision-02b33c16f36e47b8923f04b41d465315",
+      "segment_id": "seg-2",
+      "result": "pass",
+      "reviewed_at": "2026-11-03T22:39:36.791631+08:00",
+      "reviewer": {
+        "kind": "agent",
+        "id": "codex:01a1a1c5-2de9-7df1-b98a-e522a262132c",
+        "method": "本轮实际阅读最终计划、两prompt全文、E01–E10/7切镜/跨段表、有序参考用途和既有逐图证据；输入全长视觉来自已核真人回复，不冒称代理播放或听音"
+      },
+      "evidence": [
+        {
+          "file": "evidence/plan-content-review-20261103.json",
+          "sha256": "6f905aadbbb5b4fcee4a29f320415e78029760d0c4aff4992abcc50fd67bd3cf",
+          "kind": "observation"
+        }
+      ],
+      "plan_context_sha256": "b50b436b9edd7107622c59d1b6e1ef367c831040c02f75eeb1479bfbe482d135"
+    }
+  ],
+  "plan_review_evidence": {
+    "file": "evidence/plan-content-review-20261103.json",
+    "sha256": "6f905aadbbb5b4fcee4a29f320415e78029760d0c4aff4992abcc50fd67bd3cf",
+    "kind": "observation"
+  },
+  "upload": 0,
+  "prepare": 0,
+  "quote": 0,
+  "submit": 0,
+  "generation": 0,
+  "blocking_codes": [
+    "customer_single_call_tool_missing",
+    "motion_asset_id_unresolved"
+  ],
+  "supplier_actual_cost": null
+}

@@ -1,0 +1,48 @@
+{
+  "protected_code_test_schema_manifest_unchanged": [
+    {
+      "file": "video-production-director/schemas/qa.schema.json",
+      "unchanged": true
+    },
+    {
+      "file": "video-production-director/scripts/review/evidence.py",
+      "unchanged": true
+    },
+    {
+      "file": "video-production-director/scripts/review/qa.py",
+      "unchanged": true
+    },
+    {
+      "file": "video-production-director/scripts/review/delivery.py",
+      "unchanged": true
+    },
+    {
+      "file": "video-production-director/scripts/media/delivery.py",
+      "unchanged": true
+    },
+    {
+      "file": "video-production-director/tests/qa_fixtures.py",
+      "unchanged": true
+    },
+    {
+      "file": "video-production-director/tests/unit/test_qa_evidence_guard.py",
+      "unchanged": true
+    },
+    {
+      "file": "video-production-director/tests/unit/test_engine_quality.py",
+      "unchanged": true
+    },
+    {
+      "file": "video-production-director/tests/unit/test_media_pipeline.py",
+      "unchanged": true
+    },
+    {
+      "file": "video-production-director/adapters/workbuddy/manifest.json",
+      "unchanged": true
+    }
+  ],
+  "links_checked": 23,
+  "document_issues": [],
+  "git_diff_check_exit": 0,
+  "git_diff_check_output": "warning: in the working copy of 'video-production-director/adapters/workbuddy/manifest.json', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'video-production-director/schemas/qa.schema.json', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'video-production-director/scripts/media/delivery.py', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'video-production-director/scripts/review/delivery.py', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'video-production-director/scripts/review/qa.py', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'video-production-director/tests/unit/test_engine_quality.py', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'video-production-director/tests/unit/test_media_pipeline.py', CRLF will be replaced by LF the next time Git touches it\n"
+}

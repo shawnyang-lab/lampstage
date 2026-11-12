@@ -96,8 +96,14 @@ class CustomerReadinessTests(unittest.TestCase):
         self.assertEqual(data,{'error':'single_call_unavailable','reasons':['video_generation_paused']})
         self.assertNotIn('secret',str(result))
         schema=[(t['name'],t['inputSchema']) for t in mcp.TOOLS]
-        self.assertEqual(len(schema),14)
+        self.assertEqual(len(schema),15)
         self.assertEqual(hashlib.sha256(json.dumps(schema,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
-                         'b6c007723bdbde227db0bbeaa9c033bba26c78ddc6b48e0fe74cf1d1f48d7039')
+                         '5dbb2dbabe92d4beebac1b939c3a06b53adb5b3c09d350585c822e5541b2ee3d')
+        self.assertEqual([name for name, _ in schema], [
+            'vrd_check_connection', 'vrd_upload_media', 'vrd_prepare_platform_video',
+            'vrd_submit_platform_video', 'vrd_follow_platform_video', 'vrd_recover_video',
+            'vrd_download_video', 'vrd_call_record', 'vrd_budget_status', 'vrd_project_status',
+            'vrd_reserve_image_attempt', 'vrd_find_analysis', 'vrd_store_analysis',
+            'vrd_assess_analysis_reuse', 'vrd_create_reuse_revision'])
 
 if __name__ == '__main__': unittest.main()

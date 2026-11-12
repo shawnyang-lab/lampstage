@@ -1,0 +1,925 @@
+{
+  "schema_version": 1,
+  "revision": 75,
+  "checkpoint_at": "2026-11-08T22:55:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "phase": "codex_active",
+  "active_coordinator": "codex",
+  "previous_coordinator": "hermes",
+  "intended_coordinator": "codex",
+  "hermes_session_id": "unknown",
+  "hermes_host": "Hermes desktop app",
+  "hermes_acceptance_received": true,
+  "acceptance_recorded_at": "2026-11-05T11:31:22+08:00",
+  "codex_return_thread_id": "01a18812-e080-7762-af86-076dbd40a3ff",
+  "scope": "coordination, requirements, review, acceptance, governance and continuity; assigned execution chats resume their own implementation/operations scopes",
+  "workspace": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next",
+  "branch": "codex/opencode-longrun-20261104",
+  "observed_head": "92b087455e7cfd024709804c6bf8f5abe05ebcee",
+  "baseline_git_path_count": 160,
+  "baseline_staged_path_count": 0,
+  "count_scope": "before this handoff; per-file tracked changes and nonignored untracked paths, excludes ignored assets",
+  "handoff_entry": "docs/HERMES-HANDOFF.md",
+  "handoff_acceptance_path": "docs/coordination/HERMES-ACCEPTANCE.md",
+  "hermes_acceptance_path_exists_at_preparation": false,
+  "hermes_acceptance_path_exists_now": true,
+  "journal_path": "docs/coordination/journal.jsonl",
+  "external_intents_path": "docs/coordination/external-intents.jsonl",
+  "rule": "User manually sends tasks. This record is not a process lock. Verify sole governance writer before accepting or returning.",
+  "implementation_owner": "OpenCode; actual session/activity unknown, do not infer from process names",
+  "host_execution_owner": "WorkBuddy after user manually sends the already authorized handoff",
+  "connection_budget_status": {
+    "status": "PASS",
+    "checked_at": "2026-11-06T14:32:51+08:00",
+    "command": "python scripts/check_connection_budget.py",
+    "exit_code": 0,
+    "c1": "PASS: permanent 2/4 enabled, temporary 0/1 enabled",
+    "c2": "PASS: 2 key-endpoint groups without duplicates",
+    "c3": "PASS: 1 live lampstage process <= 1 enabled stdio entry",
+    "c4": "not applicable: no enabled d2test entry",
+    "scope_note": "lampstage-drama intentionally retained by user; d2test temporary entry is off; permanent lampstage-customer-video is enabled",
+    "cleanup": "Current recheck passes; Hermes did not change processes or connections; lampstage-drama remains retained and d2test remains off"
+  },
+  "formal_policy_audit": {
+    "decision": "CANDIDATE_STAGING_VERIFIED_NOT_RELEASE",
+    "approved_policy_path": ".codex-tmp/opencode-rework-20261104/d3-approved-policy-seven-input-20261105/formal-input/policy.json",
+    "approved_policy_sha256": "7babe363b1d82a9ad91196e220a5755ff07e7f008943f39ca0f6dd992ea19b0c",
+    "working_tree_policy_path": "infra/tencent/formal-input-policy.json",
+    "working_tree_policy_sha256": "ce9494555d7db6db3b0be91bf246871f302661f24caf203f0a7ab88d203cc798",
+    "approved_policy_file_count": 372,
+    "working_tree_policy_file_count": 357,
+    "approved_not_in_working_tree_policy": 16,
+    "working_tree_not_in_approved_policy": 1,
+    "current_only_stale_path": "apps/web/app/api/v1/video-calls/[id]/output/route.ts",
+    "route_exists_in_current_tree": false,
+    "route_in_approved_policy": false,
+    "approved_files_missing_on_disk": 0,
+    "initial_stage_attempt_exit_code": 1,
+    "initial_stage_attempt_error": "Missing approved file: apps/web/app/api/v1/video-calls/[id]/output/route.ts",
+    "production_policy_changed": false,
+    "d4_report": "docs/opencode/2026-11-05/D4-FORMAL-RECONCILIATION-20261105.md",
+    "d4_report_sha256": "ad9643cb14ffa26c624267fb7b13fb1e1d331f27270fa8e1e65d06c22c1136d5",
+    "d4_commit": "37e7152137d42224b8b975389dc34f7a885208c3",
+    "candidate_output": ".codex-tmp/opencode-rework-20261104/d4-formal-output-20261105",
+    "candidate_manifest_sha256": "c1477935b6d887ca6d7a85ce5a89778cbba17cf8fbb394d311b562a23d9c306a",
+    "candidate_staging_exit_code": 0,
+    "candidate_stage_check_exit_code": 0,
+    "typecheck_formal_exit_code": 0,
+    "release_ready": false
+  },
+  "tasks": [
+    {
+      "id": "clothing-single-test",
+      "priority": 1,
+      "local_preparation": "verified",
+      "host_test": "WorkBuddy D2 final report observed 2026-11-05; guide upload was confirmed once, prepare was attempted twice and deterministically rejected with invalid_request before quote; no submit/generation and budget unchanged",
+      "instruction": "docs/opencode/2026-11-04/D2-WORKBUDDY-HANDOFF.md",
+      "instruction_sha256": "8464929fbe24a6f5159628b7aa38f1a28a6e5556214c90fc2eee6b550f24ef20",
+      "request_ids": [
+        "kids-source-visible-20261103-seg-1-v1",
+        "kids-source-visible-20261103-seg-2-v1"
+      ],
+      "budget": {
+        "total_token_cap": 20,
+        "per_segment_cap": 10,
+        "durations_seconds": [
+          6,
+          5
+        ],
+        "attempts_per_segment_max": 1,
+        "second_segment_only_after_first_passes": true,
+        "automatic_retry": false
+      },
+      "input_visual_review": "complete",
+      "audio": "unknown; not required for this scoped test",
+      "latest_executor_report": "docs/opencode/2026-11-04/D2-EXECUTION-RESULT.md",
+      "latest_executor_report_sha256": "1bcdeca44483fc67e6dcab7009074fe72ba26550d0b1fc166d465f68ed4f4ee5",
+      "latest_host_report": "docs/opencode/2026-11-04/D2-EXECUTION-RESULT.md",
+      "latest_host_report_sha256": "1bcdeca44483fc67e6dcab7009074fe72ba26550d0b1fc166d465f68ed4f4ee5",
+      "prior_host_report": "workbuddy-expert/reports/source-visible-realtest-20261103/d2-live-run-20261105.md",
+      "prior_host_report_sha256": "20219a397078b6792474215962e0feb860d333ec3735a7db0b465993e412e286",
+      "host_report_status": "prepare_rejected_deterministic_before_quote",
+      "provider_call_summary": "upload=1; prepare_attempts=2 rejected invalid_request before quote; quote=0; submit=0; generation=0; download=0; budget unchanged; seg-2 untouched",
+      "latest_readonly_reconciliation": {
+        "checked_at": "2026-11-08T11:23:57+08:00",
+        "status": "PREPARE_REJECTED_BEFORE_QUOTE",
+        "active_install_path": "C:/Users/boss0/.workbuddy/plugins/marketplaces/my-experts/plugins/lampstage-creative-expert",
+        "active_package_version": "0.12.2-vrd-dev.1",
+        "active_package_manifest_sha256": "39030e2ae3c361fa07c3171d81119b7886360a3998e2320da970ad48ceaf97ff",
+        "active_file_count": 68,
+        "candidate_archive_sha256": "9e0fd4b36af626e73eaf8bfa61a8e4a2a314280a8b8f45b7cf0282e1d1f3327a",
+        "backup_path": "C:/Users/boss0/.workbuddy/plugin-rollback/lampstage-creative-expert-20261108T083734",
+        "rollback_triggered": false,
+        "validator": "PASS exit0 ok=true errors=[]",
+        "plan_review": "PASS seg-1=pass seg-2=pass exit0",
+        "customer_tool_count": 14,
+        "native_customer_calls": 0,
+        "prepare_current_round": 1,
+        "quote": 10,
+        "submit": 0,
+        "generation": 0,
+        "download": 0,
+        "retry": 0,
+        "next": "P2 bridge cleanup + P4 rules + balance decision; defer package swap",
+        "native_handshake": "PASS",
+        "authenticated": true,
+        "readiness": "available",
+        "billing_mode": "standard",
+        "package_identity": "PASS_runtime_68",
+        "native_calls": {
+          "check_connection": 2,
+          "budget_status": 1,
+          "call_record": 1
+        },
+        "budget_projection": {
+          "max": 20,
+          "committed": 0,
+          "reserved": 0,
+          "remaining": 20,
+          "attempts_used": 0
+        },
+        "request_record": "invalid_local_record",
+        "active_manifest_sha256": "4be5e039b626d4d6f6d0f4051e92d88927ea8facebff82b5093c4f3a801d3097",
+        "prepare_result": "prepared",
+        "prepare_stage": "before_quote",
+        "unit": "platform_credits",
+        "request_sha256": "63c2624bf31f8104bcdb52570737d3b9de6b7e4d0c36e0aba8730abd6236ba8c",
+        "cost": "no_charge_no_reservation",
+        "upload_total": 1,
+        "open_diagnostic_questions": [
+          "what server-side 400 reason was returned for this request?",
+          "is existing guide asset visible and bound to the current account/connection?",
+          "why did the API normalize the reason to invalid_request?"
+        ],
+        "next_owner": "user_balance_decision_and_workbuddy_adapter_owner",
+        "website_diagnosis_status": "COMPLETE",
+        "website_diagnosis_thread": "01a187f7-cf98-7b61-a0d1-23e1fa2f9514",
+        "website_diagnosis_report": ".codex-tmp/workbuddy-prepare-diagnostic-20261108.md",
+        "server_log_request_found": false,
+        "server_error_code": "invalid_prompt",
+        "asset_found": true,
+        "asset_status": "ready",
+        "asset_owner_matches_current": true,
+        "adapter_contract_status": "OPEN",
+        "adapter_fix_status": "INSTALLED_NATIVE_HANDSHAKE_PENDING",
+        "adapter_fix_root_cause": "transport SAFE_CODES folded known first-party errors into invalid_request",
+        "adapter_tests": "12/12 passed",
+        "candidate_manifest_sha256": "4be5e039b626d4d6f6d0f4051e92d88927ea8facebff82b5093c4f3a801d3097",
+        "candidate_archive_entries": 68,
+        "candidate_installed": true,
+        "active_archive_sha256": "9e0fd4b36af626e73eaf8bfa61a8e4a2a314280a8b8f45b7cf0282e1d1f3327a",
+        "active_transport_sha256": "910ffccbf1620f2a9135bcf7c15c46670c9a22e030f33ed258dbef31f477b681",
+        "server_log_search_caveat": "preview may not include request_id; request-id absence is not proof request never reached server",
+        "balance_risk": {
+          "balance_platform_credits": 5,
+          "temporary_quote": 10
+        },
+        "prepare_total_attempts": 5,
+        "error_stage": "preview_prompt_contract",
+        "prompt_sha256": "dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d",
+        "prompt_format": "UTF-8 CRLF 14",
+        "input_match": true,
+        "charge": "none",
+        "prompt_contract_fix": "CANDIDATE_READY_NOT_DEPLOYED",
+        "prompt_crlf_allowed_offline": true,
+        "frozen_prompt_sha_preserved": true,
+        "production_deployed": false,
+        "production_contract_status": "DEPLOYED_VERIFIED",
+        "build_error": "Unresolved formal module: ./delivery-policy",
+        "release": "20261108-crlf-prompt-01",
+        "health": 200,
+        "prepared_state": "preserved",
+        "balance_platform_credits": 5,
+        "submit_gate": "blocked_insufficient_balance",
+        "tool_receipt_mapping": "preview omitted",
+        "adapter_receipt_fix": "OPEN",
+        "external_audit_workbook_reviewed": true,
+        "p2_bridge_gate": "OPEN",
+        "p4_submit_rules_gate": "OPEN",
+        "p1_balance_gate": "OPEN",
+        "e1_review_template_gate": "OPEN",
+        "receipt_mapping_fix": "CANDIDATE_READY_NOT_INSTALLED",
+        "receipt_mapping_tests": "14/14 passed"
+      }
+    },
+    {
+      "id": "processor-retry-recovery",
+      "owner": "OpenCode",
+      "status": "verified_local_only",
+      "historical_error": "direct_state_conflict",
+      "evidence": "docs/opencode/2026-11-06/LOCAL-CLOSEOUT-20261106.md",
+      "latest_regression": "ADMIN_RELEASE_FIXTURE_SCHEMA=1 ADMIN_RELEASE_FIXTURE_POOL=1 npx tsx --test scripts/tests/retry-v2-postgres.test.ts",
+      "latest_regression_result": "exit 0; 12/12 pass; real processor worker used distinct PIDs and persisted nextAttemptAt",
+      "blocks_single_test": false
+    },
+    {
+      "id": "formal-candidate-refresh",
+      "owner": "OpenCode",
+      "status": "candidate_staging_ready_not_release",
+      "offline_policy_scope_already_approved": true,
+      "production_authorized": false,
+      "blocks_single_test": false,
+      "audit_evidence": "docs/opencode/2026-11-06/LOCAL-CLOSEOUT-20261106.md",
+      "next": "Candidate-only staging independently verified; do not deploy. Final release readiness remains a separate website-owner/runbook gate"
+    },
+    {
+      "id": "workspace-disposition",
+      "owner": "OpenCode",
+      "status": "verified_local_c0_c5",
+      "historical_disposition_counts": {
+        "candidate_review": 73,
+        "local_evidence": 101,
+        "restricted_local": 2
+      },
+      "counts_are_not_current_git_inventory": true,
+      "closeout_counts": {
+        "c0_source": 1600,
+        "c0_copied": 1599,
+        "c0_excluded": 1,
+        "c5_entries": 183,
+        "c5_selected_closure": 9,
+        "c5_local_candidate_preserved": 71,
+        "c5_local_evidence_preserved": 91,
+        "c5_sensitive_path_only": 10,
+        "c5_restricted_local_only": 2,
+        "c5_unresolved": 0
+      },
+      "closeout_evidence": "docs/opencode/2026-11-06/LOCAL-CLOSEOUT-20261106.md",
+      "blocks_single_test": false
+    },
+    {
+      "id": "generalize-expert",
+      "status": "after_real_output_review",
+      "blocks_single_test": false
+    }
+  ],
+  "execution_ownership": {
+    "record": "docs/coordination/REMAINING-EXECUTION-OWNERSHIP-20261106.md",
+    "recorded_at": "2026-11-06T15:02:21+08:00",
+    "rule": "OpenCode local-task takeover does not transfer website production operations or WorkBuddy native execution; original owner remains responsible until successor acknowledgment, capability proof and first verified action",
+    "hermes": {
+      "status": "taken_verified",
+      "scope": "coordination, handoff, evidence review, acceptance and continuity",
+      "not_scope": [
+        "business implementation",
+        "production operations",
+        "database changes",
+        "provider calls",
+        "automatic dispatch"
+      ]
+    },
+    "opencode": {
+      "status": "taken_verified_local_only",
+      "scope": "specified local development, tests, candidate reconciliation and closeout",
+      "final_head": "92b087455e7cfd024709804c6bf8f5abe05ebcee",
+      "not_scope": [
+        "website production operations",
+        "database",
+        "Tencent Cloud release",
+        "WorkBuddy native MCP",
+        "provider calls"
+      ]
+    },
+    "website_owner": {
+      "thread_id": "01a187f7-cf98-7b61-a0d1-23e1fa2f9514",
+      "status": "prompt_crlf_production_release_verified",
+      "scope": "website/API/worker/database/Tencent Cloud operations, account billing read-only/configuration and authorized deployment",
+      "billing_step": "STANDARD_MODE_TEMPORARY_QUOTE_10_READINESS_AVAILABLE",
+      "latest_billing_check": {
+        "status": "ACCOUNT_RECEIPT_CONFIRMED_STANDARD_QUOTE_UNCONFIRMED",
+        "checked_at": "2026-11-06T21:51:31+08:00",
+        "evidence": ".codex-tmp/billing-readonly-20261106-final.json",
+        "account_level_billing_confirmed": true,
+        "billing_mode": "internal_test",
+        "standard_price_requires_configuration": true,
+        "standard_quote_configuration": "not confirmed",
+        "video_readiness": "reference_video/original_images unavailable: single_call_worker_unavailable",
+        "public_capabilities_not_sufficient": true,
+        "historical_snapshot": true,
+        "superseded_by": "latest_superseding_receipt"
+      },
+      "required_proof": [
+        "fresh redacted billing capability receipt",
+        "billing.mode",
+        "standard_price_requires_configuration",
+        "standard quote configuration state"
+      ],
+      "prohibited": [
+        "change billing mode",
+        "change standard price",
+        "change Lampstage Token",
+        "submit",
+        "generation",
+        "production write"
+      ],
+      "current_gate": "diagnose server-side 400 and asset binding before any further WorkBuddy prepare",
+      "latest_superseding_receipt": {
+        "checked_at": "2026-11-07T20:58:18+08:00",
+        "source": "user-pasted WorkBuddy read-only reconciliation 2026-11-07",
+        "billing_mode": "standard",
+        "unit": "platform_credits",
+        "temporary_single_call_quote": 10,
+        "temporary_original_images_quote": 10,
+        "readiness": "available",
+        "account_balance_platform_credits": 5,
+        "production_calls_by_this_reconciliation": 0,
+        "note": "Supersedes the older internal_test snapshot for current gate; historical snapshot retained below."
+      },
+      "latest_task": {
+        "assigned_at": "2026-11-08T15:42:09+08:00",
+        "thread_id": "01a187f7-cf98-7b61-a0d1-23e1fa2f9514",
+        "scope": "read-only verify real production balance/top-up path",
+        "production_write_allowed": true,
+        "financial_action_allowed": true,
+        "status": "BALANCE_VERIFIED_55_STANDARD",
+        "verified_path": "/account#billing",
+        "recharge_enabled": true,
+        "action_button": "none",
+        "blocker": "No administrator browser session; GET /api/admin/users returns 403 forbidden",
+        "release": "20261108-crlf-prompt-01",
+        "rollback": "20261102-output-acceptance-01",
+        "env_backup": "/srv/lampstage/releases/20261108-crlf-prompt-01/env.prod.before-recharge-20261108",
+        "health": 200,
+        "user_manual_required": true,
+        "next": "no further balance mutation; proceed to P2/P4 gates",
+        "balance_changed": false,
+        "api_route": "/api/admin/users",
+        "manual_path": "/admin -> 用户",
+        "production_admin_path": "/admin",
+        "route_exists_in_current_release": true,
+        "route_http_status": 200,
+        "api_unauth_status": 403,
+        "current_balance_platform_credits": 55
+      }
+    },
+    "workbuddy": {
+      "thread_id": "01a1a1c5-2de9-7df1-b98a-e522a262132c",
+      "status": "SEG1_SUBMITTED_QUEUED_POLLING",
+      "scope": "native customer MCP, authenticated host, budget/readiness, frozen-request prepare and later real execution evidence",
+      "required_proof": [
+        "real host process respawns same lampstage-customer-video entry",
+        "actual loaded path points to 68-file candidate",
+        "authenticated/readiness/budget/call_record read-only handshake",
+        "one-time seg-1 prepare with quote/unit/billing_mode/request_sha256",
+        "no submit/generation/download/retry/reupload"
+      ],
+      "prohibited_now": [
+        "submit before balance decision",
+        "generation",
+        "download",
+        "retry",
+        "seg-2",
+        "reupload",
+        "price mutation",
+        "prompt mutation"
+      ],
+      "next_owner": "workbuddy_host_owner",
+      "adapter_hypothesis": {
+        "max_platform_credits": "map_to_max_credits",
+        "duration": "required_for_non_preview_request",
+        "strip": [
+          "project",
+          "revision",
+          "segment_id",
+          "other_extension_fields"
+        ],
+        "error_mapping": "preserve_named_server_error"
+      },
+      "adapter_fix": {
+        "root_cause": "known first-party errors were folded into invalid_request by transport SAFE_CODES",
+        "transport_sha256": "910ffccbf1620f2a9135bcf7c15c46670c9a22e030f33ed258dbef31f477b681",
+        "package_test_sha256": "d62914aefcd1b3cd626afaed6f8994eb88fe2fcd80ad56cc0f561944c353cdad",
+        "validation_test_sha256": "0339eb0ce83cb7131c5dc1aad025b7521959c195b59c49fb18468e8f370a75b3",
+        "tests": "12/12 passed",
+        "py_compile": "pass",
+        "package_expert": "pass",
+        "provider_calls": 0,
+        "installed": true,
+        "host_handshake": "pending"
+      },
+      "budget_risk": {
+        "balance_platform_credits": 5,
+        "temporary_quote": 10,
+        "submit_requires_separate_balance_gate": true
+      },
+      "prepare_evidence": {
+        "attempt_count_total": 4,
+        "attempt_current_round": 1,
+        "result": "invalid_prompt",
+        "quote": "not returned",
+        "request_sha256": "not returned",
+        "input_match": true,
+        "next": "wait for website contract fix; no prompt mutation or retry"
+      },
+      "prepared_record": {
+        "state": "prepared",
+        "quote": 10,
+        "unit": "platform_credits",
+        "billing_mode": "standard",
+        "request_sha256": "63c2624bf31f8104bcdb52570737d3b9de6b7e4d0c36e0aba8730abd6236ba8c",
+        "duration": 6,
+        "input_match": true,
+        "external_audit_gates": {
+          "bridge_single_group_required": true,
+          "balance_required_before_submit": 10,
+          "submit_rules_required": true,
+          "review_template_required_before_output": true,
+          "receipt_mapping_fix_deferred": true
+        }
+      },
+      "adapter_receipt_fix": {
+        "status": "CANDIDATE_READY_NOT_INSTALLED",
+        "root_cause": "CustomerCalls._summarize ignored prepared.preview and returned billing unavailable/Token",
+        "changed_file_sha256": "0afbc46634fa42947e6b763dbb38b461bf355e34e379f6b6c1aa817a0cd64209",
+        "test_file_sha256": "aad8950112cbffc1fde0ab9b1d17063af3a5a636ee979a6d9fbf301c2990ce4d",
+        "tests": "14/14 passed",
+        "py_compile": "pass",
+        "package_expert": "pass",
+        "archive_sha256": "d2245684cf754b7d78e47c437329a14f21f8d4d7b30d2f5fb70a90f03267fd6a",
+        "manifest_sha256": "78c9d0f80fed1e6815afd7557692d5ae9221aec46649de4748838b9360e97d8d",
+        "installed": false,
+        "next": "defer package install until prepared seg1 loop/balance gate decision"
+      },
+      "balance_gate": {
+        "target": 20,
+        "current": 55,
+        "submit_allowed": false,
+        "generation_allowed": false
+      },
+      "next": "poll original request until terminal; no download/review/seg2",
+      "balance_platform_credits": 55,
+      "submit_authorization": "continuation task dispatched; preserve one-submit/no-retry",
+      "submit_tool_exposed": false,
+      "p2_bridge": "one target node/python bridge; 5 unrelated old local-upload-only processes retained",
+      "p4_report": "workbuddy-expert/reports/2026-11-08-seg1-submit-gate.md",
+      "seg1_request_id": "kids-source-visible-20261103-seg-1-v1",
+      "seg1_video_call_id": "vc_5f12ba5c258d422801f05f05bed140d2ec8969af4aec5f6a650c8037b2701bf4",
+      "seg1_remote_status": "queued",
+      "seg1_billing": "charged10_refunded0",
+      "seg1_submit_count": 1,
+      "seg1_polling": "read_only",
+      "stability_task_status": "SEG1_REVIEW_FAILED_NEW_REVISION_REQUIRED",
+      "stability_task_scope": "customer-side polling, download, failure persistence, bounded retry, restart recovery",
+      "stability_task_constraints": "no real provider calls; preserve current seg1; delivery_policy omitted remains one-shot",
+      "stability_task_thread": "01a1a1c5-2de9-7df1-b98a-e522a262132c",
+      "stability_task_candidate_files": 69,
+      "stability_task_archive_sha256": "0b3706a7643569ab6b7546d64d55075604c5ea395dd6651e2676af85823eacd8",
+      "stability_task_manifest_sha256": "56b4e7e1c428bb8518cb8ce79b74863cc81495667a6386c5eb0bede71ebe1638",
+      "stability_task_tests": "21/21 plus py_compile and git diff check",
+      "stability_task_installed": false,
+      "stability_task_active_files": 69,
+      "stability_task_tool_count": 15,
+      "stability_task_follow_present": true,
+      "stability_task_customer_bridge_count": 0,
+      "stability_task_backup_path": "C:\\Users\\boss0\\.workbuddy\\backups\\lampstage-creative-expert-0.12.2-vrd-dev.1-20261108-181114",
+      "stability_task_backup_files": 68,
+      "stability_task_report_json": "workbuddy-expert/reports/2026-11-08-customer-workflow-install.json",
+      "stability_task_host_handshake": "pending_user_reenable",
+      "stability_task_real_calls": 0,
+      "stability_task_user_operates_ui": true,
+      "stability_task_computer_use": false,
+      "stability_task_protocol": "PASS",
+      "stability_task_host_pid": "unverified",
+      "stability_task_customer_bridge_group_count": 1,
+      "stability_task_customer_bridge_pids": "25340/42712",
+      "stability_task_active_path_match": true,
+      "stability_task_drama_preserved": true,
+      "stability_task_active_installed": false,
+      "stability_task_report": "workbuddy-expert/reports/2026-11-08-customer-workflow-output-projection.md",
+      "stability_task_real_follow": "PASS_once",
+      "stability_task_budget": "max20_committed10_remaining10_attempts_used1",
+      "stability_task_output_projection": "verified_with_metadata",
+      "stability_task_compat_candidate_archive_sha256": "d6c5b98f310b997ceff6c9e824034cb899e5335c3aa50ecd2c399518a347b3b3",
+      "stability_task_compat_candidate_manifest_sha256": "32eae0be426ec63aaa919b61d2dd37e5ab864d94e5989089f2c2c33e0141ebd3",
+      "stability_task_compat_candidate_tests": "22/22",
+      "stability_task_compat_active_installed": false,
+      "stability_task_next": "WorkBuddy create revised plan/review, new request_id, prepare before any new submit",
+      "stability_task_active_customer_calls_sha": "e54f4e90067d872525888e82253a286d78965f57c1b71e8f17f3de0362e0231b",
+      "stability_task_expected_compat_customer_calls_sha": "e54f4e90067d872525888e82253a286d78965f57c1b71e8f17f3de0362e0231b",
+      "stability_task_metadata": "size4035546_duration6.583333_720x1280_24fps_158frames_audio_true",
+      "stability_task_new_charge": 0,
+      "stability_task_new_download": 0,
+      "seg1_content_review": "rejected",
+      "seg1_review_reason": "person incorrect; missing second sleeve action and button fastening",
+      "seg1_review_passed": [
+        "product",
+        "portrait_vertical",
+        "duration_6s",
+        "audio_preserved",
+        "no_artifacts"
+      ],
+      "seg1_next_request": "new revision/new request_id; baby character AI autonomous; preserve current product; retain two sleeve actions and button fastening",
+      "seg1_new_generation_started": false,
+      "seg1_new_charge": 0,
+      "seg1_audit_status": "COMPLETE_ROOT_CAUSE_IDENTIFIED",
+      "seg1_audit_scope": "reference vs guide vs plan vs prompt vs downloaded output",
+      "seg1_audit_no_new_calls": true,
+      "seg1_audit_missing_file_rule": "return FILE_MISSING with actual path; do not guess",
+      "seg1_audit_next": "report root-cause classification and expert improvement",
+      "seg1_audit_report": "workbuddy-expert/reports/2026-11-08-seg1-replica-root-cause-audit.md",
+      "seg1_root_cause_primary": "EXPERT_PLAN_OR_PROMPT_OMISSION",
+      "seg1_root_cause_secondary": "MODEL_EXECUTION_FIDELITY_LIMIT",
+      "seg1_source_ambiguity": "only chest bar contact semantics; does not override prompt omission",
+      "seg1_reference_mapping_error": false,
+      "seg1_v2_prompt_sha256": "272b4663",
+      "seg1_v2_participated_in_original": false
+    },
+    "skill_owner": {
+      "thread_id": "01a1a1cc-7f96-75f2-a486-0498b38b5300",
+      "status": "remains_original_owner_outside_opencode_scope",
+      "scope": "video-production-director implementation/contracts/tests unless user explicitly assigns a precise range to OpenCode"
+    },
+    "billing_sequence": {
+      "step_1": "website_owner_production_receipt_already_verified",
+      "step_1_status": "standard_mode_temporary_quote_10_readiness_available",
+      "step_2": "workbuddy_one_frozen_prepare_only_after_package_identity",
+      "step_2_status": "ADAPTER_FIX_INSTALLED_HOST_HANDSHAKE_PENDING",
+      "submit_or_generation": "NOT_AUTHORIZED_IN_THIS_HANDOFF",
+      "instructions": "After native handshake, one frozen seg-1 prepare only. Validate quote/unit/billing_mode/request_sha256. Check balance before any submit.",
+      "billing_evidence": ".codex-tmp/billing-readonly-20261106-final.json",
+      "step_3": "user_manual_topup_at_account_billing_then_readonly_balance_check",
+      "step_3_status": "BALANCE_VERIFIED_SUFFICIENT"
+    }
+  },
+  "closeout": {
+    "report": "docs/opencode/2026-11-06/LOCAL-CLOSEOUT-20261106.md",
+    "report_sha256": "099740b390081b3b8fbc287eec9e337b6515dd02fddcdf59d4e67a78d31b74dd",
+    "c0_verification_sha256": "6c75a2562ded92067407db93061541cce2e988271319a4bb9b6a13a4238f8650",
+    "c5_delta_sha256": "ef1bcb4e22cc65f308ccb57b5c84f1a22cbe90a8cdbcbf4455fa00d474992468",
+    "candidate_audit_sha256": "373324e8f8c5bfb568facf2b10b418a76432de939dbbccaf599c796c79fa7006",
+    "selective_closeout_commit": "26fb7eb",
+    "final_record_commit": "92b0874",
+    "candidate_only": true,
+    "production_release_ready": false
+  },
+  "next_action": "seg-1根因审计完成：主因EXPERT_PLAN_OR_PROMPT_OMISSION，次因MODEL_EXECUTION_FIDELITY_LIMIT；v2 Prompt未参与旧请求。下一版使用新revision/new request_id和v2要求，先重新计划/审核，再决定是否提交。",
+  "return_action": "On user request, Codex preserves interrupted state, reconciles writer/files/checks/original external IDs, then records sole coordination ownership and resumes only missing work.",
+  "evidence_root": ".codex-tmp/hermes-handoff-20261105T110151",
+  "handoff_backup": "C:/Users/boss0/Lampstage-Migration/hermes-coordinator-20261105T110151",
+  "previous_backup": "C:/Users/boss0/Lampstage-Migration/continuity-a-20261104T215856",
+  "new_external_calls_by_this_handoff": 0,
+  "unreported_calls_by_other_hosts": "unknown",
+  "business_code_changed_by_this_handoff": false,
+  "production_changed_by_this_handoff": false,
+  "concurrent_report_observed": true,
+  "preparation_start_head": "2882dd73b6304493f3e3013515baa81ce160b2d1",
+  "concurrent_commit": {
+    "commit": "1585930683db5590830a26b23d785e3ee360d4b1",
+    "actor": "OpenCode according to executor report and commit",
+    "changed_paths": [
+      "docs/opencode/2026-11-04/D2-WORKBUDDY-HANDOFF.md",
+      "docs/opencode/2026-11-04/D2-EXECUTION-RESULT.md",
+      "docs/opencode/2026-11-04/NEXT-ACTION-D.md"
+    ],
+    "business_code_changed": false
+  },
+  "last_action": "WorkBuddy只读对照审计完成，报告已落盘，未调用任何外部工具或新生成。",
+  "current_git_path_count": 172,
+  "resume": {
+    "requested_at": "2026-11-06T21:39:06+08:00",
+    "source": "user_direct_request",
+    "backup": "C:/Users/boss0/Lampstage-Migration/codex-resume-20261106-213809",
+    "execution_chats_reactivated": [
+      {
+        "thread_id": "01a187f7-cf98-7b61-a0d1-23e1fa2f9514",
+        "role": "website",
+        "message_sent": true,
+        "scope": "account-level billing read-only and website operations"
+      },
+      {
+        "thread_id": "01a1a1cc-7f96-75f2-a486-0498b38b5300",
+        "role": "skill",
+        "message_sent": true,
+        "scope": "video-production-director local implementation/tests"
+      },
+      {
+        "thread_id": "01a1a1c5-2de9-7df1-b98a-e522a262132c",
+        "role": "workbuddy",
+        "message_sent": true,
+        "scope": "host evidence and frozen prepare gate"
+      }
+    ],
+    "opencode": "external_execution_surface_not_directly_messageable_from_this app; continuation packet remains user-forwarded",
+    "provider_calls_by_resume": 0,
+    "production_changes_by_resume": 0,
+    "database_changes_by_resume": 0,
+    "skill_status": "local handoff and review completed; no provider call",
+    "workbuddy_status": "read-only reconciliation completed; still BLOCKED_READ_ONLY_CAPABILITY; no provider call",
+    "website_status": "final redacted receipt received: account-level GET account usage succeeded; billing.mode=internal_test; standard quote not configured/confirmed; readiness reference_video/original_images unavailable due single_call_worker_unavailable; production container env check incomplete because remote quoting error",
+    "parallel_continuation": {
+      "requested_at": "2026-11-06T22:06:37+08:00",
+      "source": "user_direct_request_after_opencode_started",
+      "messages_sent": [
+        "01a187f7-cf98-7b61-a0d1-23e1fa2f9514",
+        "01a1a1cc-7f96-75f2-a486-0498b38b5300"
+      ],
+      "provider_calls": 0,
+      "production_changes": 0,
+      "database_changes": 0
+    },
+    "website_diagnosis": {
+      "production_release": "20261102-duration-diagnostics-01",
+      "production_commit": "142f7280aaf0ff7984d27c70727e327cdcf9a061",
+      "production_image_digest": "sha256:48b9f4c6105d44726890571a0355a827f2bcdb5e202413036b97b4f917239911",
+      "containers": "web/worker running, restart_count=0",
+      "quote_variables": "VIDEO_SINGLE_CALL_QUOTE_CREDITS and VIDEO_ORIGINAL_QUOTE_CREDITS absent",
+      "readiness": "reference_video and original_images unavailable: single_call_worker_unavailable",
+      "source": ".codex-tmp/billing-readonly-20261106-final.json"
+    },
+    "skill_alignment": "PRD/PROJECT_GUARDRAILS aligned. SKILL.md explicitly preserves reference shot order, cuts/transitions, action order, timing and rhythm. manifest SHA=f8412070f037e7c6e3916acd69648164b9ddd9957e13c59343075687549781de. New review video-production-director/docs/2026-11-06-prd-direction-consistency-review.md. 81 tests OK, compileall 0, offline readiness ready.",
+    "opencode_return": {
+      "source": ".codex-tmp/coordination-return-20261106.json",
+      "reported_revision": 15,
+      "verified_at": "2026-11-06T23:03:47+08:00",
+      "processor_c0_c5_d4_redone": false,
+      "head": "92b087455e7cfd024709804c6bf8f5abe05ebcee",
+      "git_status_preserved": true
+    },
+    "website_owner_reactivation": {
+      "requested_at": "2026-11-06T23:16:31+08:00",
+      "owner_thread": "01a187f7-cf98-7b61-a0d1-23e1fa2f9514",
+      "owner": "Codex website thread",
+      "opencode_scope": "local development/tests/candidate closeout only",
+      "provider_calls": 0,
+      "production_changes": 0,
+      "database_changes": 0
+    },
+    "website_auto_dispatch": {
+      "sent_at": "2026-11-06T23:47:42+08:00",
+      "thread_id": "01a187f7-cf98-7b61-a0d1-23e1fa2f9514",
+      "automatic_monitoring": true,
+      "provider_calls_allowed": false,
+      "production_writes_allowed": false,
+      "workbuddy_prepare_allowed": false,
+      "status": "standard_account_verified_readiness_ok_workbuddy_native_host_required",
+      "report": ".codex-tmp/production-readiness-fix-20261107.md",
+      "report_sha256": "63216c4ea7acda3322d645758c291a88c5db239ed1f75743233083c29a68eed",
+      "root_cause": [
+        "S3 storage probe ok",
+        "latest readiness direct_account_unavailable",
+        "healthy account credential_ref does not map to configured RUNNINGHUB_API_KEY_01",
+        "two quarantined accounts and two unknown permits remain protected"
+      ],
+      "production_authorization_required": true,
+      "quote_values": {
+        "single_call": 10,
+        "original_images": 10,
+        "temporary": true
+      },
+      "production_backup": "/srv/lampstage/backups/lampstage-20261107-080224.dump",
+      "readiness": "reference_video/original_images available",
+      "pending_user_choice": "disable quarantined duplicate while preserving history/unknown permits, or provide separate credential mapping",
+      "billing_mode": "standard",
+      "user_choice": "B",
+      "preserve_unknown_permits": true,
+      "preserve_account_history": true,
+      "quarantined_accounts": "disabled; rows/history preserved; credential_ref detached; unknown permits=2 preserved",
+      "billing_mode_switch_authorized": true,
+      "target_quote": 10,
+      "balance_preserved": true
+    },
+    "pricing_status": {
+      "approved_numeric_price": true,
+      "decision": "record real costs before pricing",
+      "required_values": [
+        "VIDEO_SINGLE_CALL_QUOTE_CREDITS",
+        "VIDEO_ORIGINAL_QUOTE_CREDITS"
+      ],
+      "test_fixture_values_not_production": [
+        "10",
+        "12"
+      ],
+      "historical_100_token_per_yuan": "unapproved suggestion",
+      "user_test_cap_20": "budget cap, not standard price",
+      "temporary_standard_quote": {
+        "VIDEO_SINGLE_CALL_QUOTE_CREDITS": 10,
+        "VIDEO_ORIGINAL_QUOTE_CREDITS": 10,
+        "purpose": "pilot/test record clarity",
+        "final_commercial_price": false
+      }
+    },
+    "workbuddy_prepare_allowed": true,
+    "workbuddy_prepare_status": "blocked_by_missing_customer_mcp_in_current_codex_session",
+    "workbuddy_call_counts": {
+      "upload_total": 1,
+      "prepare_current_round": 0,
+      "quote": 0,
+      "submit": 0,
+      "generation": 0,
+      "download": 0,
+      "retry": 0
+    },
+    "current_stability_interpretation": {
+      "recorded_at": "2026-11-07T21:13:18+08:00",
+      "stable_connection": "lampstage-customer-video",
+      "d2test": "disabled",
+      "billing_mode": "standard",
+      "readiness": "available",
+      "package_identity": "unresolved_15_file_difference",
+      "next": "resolve package identity, then one frozen seg-1 prepare",
+      "supersedes_historical_resume_gate": true
+    },
+    "historical_snapshots": {
+      "workbuddy_status": "read-only reconciliation completed; still BLOCKED_READ_ONLY_CAPABILITY; no provider call",
+      "website_status": "final redacted receipt received: account-level GET account usage succeeded; billing.mode=internal_test; standard quote not configured/confirmed; readiness reference_video/original_images unavailable due single_call_worker_unavailable; production container env check incomplete because remote quoting error"
+    }
+  },
+  "workbuddy_prepare_status": "blocked_by_native_host_package_identity_gate",
+  "workbuddy_prepare_allowed": true,
+  "core_priorities": [
+    {
+      "id": "expert-testing-and-debugging",
+      "priority": 1,
+      "status": "active",
+      "statement": "把大量时间用在 WorkBuddy 专家的功能测试和专家调试上面去。",
+      "rule": "连接、认证、billing、readiness 和包身份只在基线失效或环境发生变化时重核。",
+      "owner": "codex_coordinator"
+    },
+    {
+      "id": "workbuddy-lampstage-stability",
+      "priority": 1,
+      "status": "partial",
+      "baseline": "docs/coordination/WORKBUDDY-LAMPSTAGE-STABILITY-20261107.md",
+      "open_gate": "active WorkBuddy installation differs from verified candidate package by 15 files",
+      "owner": "codex_coordinator_with_website_and_workbuddy_owners"
+    },
+    {
+      "id": "expert-delivery-loop",
+      "priority": 1,
+      "status": "partial",
+      "statement": "WorkBuddy 专家发布后自动轮询，成功后自动下载，失败记录原因，并按明确策略有界重发。",
+      "implemented": "LampStage生产worker已实现轮询、完成收取/下载、失败落账和bounded_retry@1；WorkBuddy本次单次实测关闭自动重试，客户侧持续轮询/下载链路仍待稳定。",
+      "owner": "codex_coordinator_with_website_and_workbuddy_owners",
+      "constraints": [
+        "unknown不换ID重投",
+        "下载失败不盲目重发",
+        "单次专家实测保持每段一次"
+      ]
+    }
+  ],
+  "stability_baseline": {
+    "path": "docs/coordination/WORKBUDDY-LAMPSTAGE-STABILITY-20261107.md",
+    "status": "PREPARED_BALANCE_GATE_ADAPTER_RECEIPT_FIX",
+    "permanent_connection": "lampstage-customer-video",
+    "temporary_connection": "lampstage-customer-video-d2test disabled",
+    "handoff_rule": "reuse connection, package and receipts; do not rebuild per Agent",
+    "recheck_triggers": [
+      "endpoint/account/credential change",
+      "host or package change",
+      "billing or readiness change",
+      "connection budget FAIL or UNKNOWN"
+    ],
+    "open_package_gate": "active installation 59 files vs verified candidate 67 files; 24 manifest differences",
+    "candidate_package": {
+      "version": "0.12.2-vrd-dev.1",
+      "archive_path": "workbuddy-expert/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.zip",
+      "archive_sha256": "9e0fd4b36af626e73eaf8bfa61a8e4a2a314280a8b8f45b7cf0282e1d1f3327a",
+      "manifest_sha256": "4be5e039b626d4d6f6d0f4051e92d88927ea8facebff82b5093c4f3a801d3097",
+      "archive_entries": 68,
+      "distribution_authorized": false,
+      "status": "private_review_candidate_adapter_fix_not_installed"
+    },
+    "active_install": {
+      "path": "C:/Users/boss0/.workbuddy/plugins/marketplaces/my-experts/plugins/lampstage-creative-expert",
+      "version": "0.12.2-vrd-dev.1",
+      "file_count": 68,
+      "manifest_sha256": "4be5e039b626d4d6f6d0f4051e92d88927ea8facebff82b5093c4f3a801d3097",
+      "archive_sha256": "9e0fd4b36af626e73eaf8bfa61a8e4a2a314280a8b8f45b7cf0282e1d1f3327a",
+      "transport_sha256": "910ffccbf1620f2a9135bcf7c15c46670c9a22e030f33ed258dbef31f477b681",
+      "status": "installed_waiting_native_handshake"
+    },
+    "required_one_time_remediation": [
+      "backup current 59-file installation with full file hashes",
+      "stage verified 67-file candidate without changing the connection name",
+      "offline manifest/validator/plan_review/tool-count verification",
+      "repoint or replace the active installation reversibly",
+      "recheck the same permanent connection and rollback on any mismatch"
+    ],
+    "rollback_backup": {
+      "backup_path": "C:/Users/boss0/.workbuddy/plugin-rollback/lampstage-creative-expert-67-20261108T122714",
+      "original_copy": "C:/Users/boss0/.workbuddy/plugin-rollback/lampstage-creative-expert-67-original-20261108T122714",
+      "file_count": 67,
+      "sha_verified": true
+    },
+    "native_host": {
+      "connection": "lampstage-customer-video",
+      "enabled_in_ui": true,
+      "d2test_enabled": false,
+      "stdio_bridge": "respawned_two_process_groups_observed",
+      "node_pid": 14556,
+      "python_pid": 43820,
+      "authenticated": true,
+      "readiness": "available",
+      "budget": "max20 committed0 reserved0 remaining20 attempts_used0",
+      "request_record": "invalid_local_record; no prepared/submitted/running/completed evidence",
+      "package_manifest_sha256": "4be5e039b626d4d6f6d0f4051e92d88927ea8facebff82b5093c4f3a801d3097",
+      "tool_count": 14,
+      "billing_mode": "validate in prepare quote response",
+      "prepare_result": "prepared",
+      "next_owner": "website_owner_codex_thread",
+      "prepare_blocker": "host handshake pending after adapter installation",
+      "balance_risk": {
+        "balance_platform_credits": 5,
+        "temporary_quote_per_call": 10,
+        "submit_risk": "insufficient balance likely; verify before submit"
+      },
+      "prepare_stage": "preview_prompt_contract",
+      "server_error_code": "invalid_prompt",
+      "prompt_sha256": "dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d",
+      "prompt_newlines": "CRLF 14",
+      "no_charge_no_reservation": true,
+      "prepare_request_sha256": "63c2624bf31f8104bcdb52570737d3b9de6b7e4d0c36e0aba8730abd6236ba8c",
+      "preview": {
+        "credits": 10,
+        "unit": "platform_credits",
+        "billing_mode": "standard"
+      },
+      "balance_platform_credits": 5,
+      "submit_gate": "blocked_insufficient_balance",
+      "tool_receipt_mapping": "preview omitted billing unavailable Token",
+      "prepared_record": "requests/lampstage/kids-source-visible-20261103-seg-1-v1.json"
+    },
+    "prompt_contract": {
+      "candidate_status": "CRLF_ALLOWED_NOT_DEPLOYED",
+      "changed_files": [
+        "apps/web/lib/video-calls/contract.ts",
+        "apps/web/lib/video-calls/original-contract.ts"
+      ],
+      "tests": "13/13 passed",
+      "production_deployed": false,
+      "frozen_prompt_sha_preserved": true,
+      "error_codes": "named_codes preserved"
+    },
+    "production_contract": {
+      "release": "20261108-crlf-prompt-01",
+      "image": "lampstage-formal-release:crlf-prompt-20261108-01",
+      "manifest_digest": "sha256:2b4620a07fac6e23128d2331d998bd1a9844d8e308d5c94fedaedca5eaf8f77e",
+      "health": 200,
+      "readiness": "available",
+      "billing_mode": "standard",
+      "contract_sha256": {
+        "contract.ts": "554d59d52b3bd9b02c351f69791f540d25b8d3886b9399014b8019c756aa48f6",
+        "original-contract.ts": "92757a114a6e403d8892bf4e5c7adbc4e11417e83624ab18c1c8deb486a30cf0"
+      },
+      "rollback_release": "20261102-output-acceptance-01"
+    }
+  },
+  "routing_gate": {
+    "path": "docs/coordination/TASK-ROUTING-GATE.md",
+    "last_dispatch": {
+      "task_kind": "website",
+      "owner_thread": "01a187f7-cf98-7b61-a0d1-23e1fa2f9514",
+      "result": "diagnosis_complete",
+      "next_task_kind": "workbuddy_adapter",
+      "next_owner_thread": "01a1a1c5-2de9-7df1-b98a-e522a262132c",
+      "adapter_result": {
+        "status": "candidate_ready",
+        "owner_thread": "01a1a1c5-2de9-7df1-b98a-e522a262132c",
+        "next_owner": "workbuddy_host_owner",
+        "provider_calls": 0
+      }
+    }
+  },
+  "external_audit_workbook": {
+    "path": "C:/Users/boss0/Downloads/Lampstage-提交前与框架整修清单.xlsx",
+    "reviewed_at": "2026-11-08T15:30:02+08:00",
+    "source_as_of": "current.json revision 46 / 2026-11-08 15:13",
+    "read_only": true,
+    "disposition": {
+      "P1_balance": "USER_DECISION_REQUIRED_balance5_quote10; seg1 needs >=10, seg2 plan would need >=20",
+      "P2_bridge": "REQUIRED_BEFORE_NEXT_HOST_CALL_two_process_groups_observed",
+      "P3_receipt_mapping": "DEFER_AFTER_CURRENT_PREPARED_SEG1_BEFORE_PACKAGE_SWAP",
+      "P4_submit_rules": "REQUIRED_BEFORE_SUBMIT",
+      "F1_current_json_slimming": "ACCEPTED_NEXT_GOVERNANCE_TASK",
+      "F2_status_handoff_dedup": "ACCEPTED_NEXT_GOVERNANCE_TASK",
+      "F3_one_command_baseline": "ACCEPTED_HIGH_PRIORITY",
+      "F4_platform_package_separation": "ACCEPTED",
+      "F5_input_contract_alignment": "ACCEPTED",
+      "F6_error_code_table": "ACCEPTED",
+      "F7_package_dependency_integrity": "ACCEPTED",
+      "F8_agent_handoff_minimal": "ACCEPTED",
+      "E1_seg1_review_template": "REQUIRED_BEFORE_OUTPUT_REVIEW",
+      "E2_revision_directions": "AFTER_SEG1_REVIEW",
+      "E3_no_expansion": "ACTIVE_CONSTRAINT"
+    },
+    "balance_action": {
+      "target_platform_credits": 20,
+      "current_balance_platform_credits": 55,
+      "execution": "codex_direct_or_user_manual",
+      "path_verification": "verified_current_production_path_but_topup_disabled",
+      "provider_calls": 0,
+      "verified_path": "/account#billing",
+      "entry_menu": "账户 > 余额与充值",
+      "action_button": "登录后显示三档充值套餐",
+      "current_balance_display": "账户页 余额与充值面板 当前余额",
+      "recharge_enabled": true,
+      "user_action": "用户登录后在 /account#billing 手动充值到至少20",
+      "next": "user manual top-up then read-only balance verification",
+      "admin_grant_status": "BLOCKED_ADMIN_SESSION_REQUIRED",
+      "admin_grant_amount": 15,
+      "admin_grant_route": "/admin -> 用户 or POST /api/admin/users",
+      "balance_status": "SUFFICIENT_ABOVE_TARGET",
+      "last_grant": "grant +50; note redacted"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "workbuddy-expert-offline-receipt@1",
+  "date": "2026-11-08",
+  "status": "candidate_ready_for_review",
+  "scope": "prepared preview to billing quote mapping plus named error code passthrough",
+  "hypit_source_touched": false,
+  "host_or_supplier_calls": 0,
+  "tests": {
+    "command": "C:/Python314/python.exe -X utf8 -B -m unittest workbuddy-expert.lampstage-creative-expert.scripts.vrd-customer.test_transport workbuddy-expert.validation.test_lampstage_transport -v",
+    "exit_code": 0,
+    "passed": 14,
+    "failed": 0
+  },
+  "mapping": {
+    "prepared_preview": {
+      "credits": 10,
+      "unit": "platform_credits",
+      "billing_mode": "standard"
+    },
+    "billing_summary": {
+      "status": "available",
+      "quote": 10,
+      "unit": "platform_credits",
+      "billing_mode": "standard"
+    },
+    "missing_preview": {
+      "status": "unknown",
+      "quote": null,
+      "unit": null,
+      "billing_mode": null
+    }
+  },
+  "files": [
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/lampstage_customer_calls.py",
+      "sha256": "0afbc46634fa42947e6b763dbb38b461bf355e34e379f6b6c1aa817a0cd64209"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/test_transport.py",
+      "sha256": "aad8950112cbffc1fde0ab9b1d17063af3a5a636ee979a6d9fbf301c2990ce4d"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/lampstage_transport.py",
+      "sha256": "910ffccbf1620f2a9135bcf7c15c46670c9a22e030f33ed258dbef31f477b681"
+    }
+  ],
+  "candidate_package": {
+    "archive": "workbuddy-expert/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.zip",
+    "archive_sha256": "d2245684cf754b7d78e47c437329a14f21f8d4d7b30d2f5fb70a90f03267fd6a",
+    "manifest": "workbuddy-expert/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.manifest.json",
+    "manifest_sha256": "78c9d0f80fed1e6815afd7557692d5ae9221aec46649de4748838b9360e97d8d",
+    "entry_count": 68,
+    "distribution_authorized": false
+  },
+  "next_step": "Host owner may review and install this candidate package. No host invocation was performed."
+}

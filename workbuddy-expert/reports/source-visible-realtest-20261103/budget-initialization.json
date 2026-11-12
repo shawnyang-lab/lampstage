@@ -1,0 +1,44 @@
+{
+  "entrypoint": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\customer_cost_report.py",
+  "arguments": {
+    "root": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\budget",
+    "authorization_id": "kids-source-visible-realtest-20261103",
+    "max_credits": 20,
+    "max_images": 0,
+    "max_video_attempts": 2,
+    "evidence_file": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\evidence\\human-budget-authorization.json",
+    "evidence_sha256": "ed5dd1e6436369df169812a02f1b119d1f9db120b9c76e7b4584b1da9e5b8e99"
+  },
+  "actual_initialization_exit_code": 0,
+  "authorization_file_sha256": "c32d0049522326187de3a8b63e0c47b31154994bad87636daabe04ed068ee431",
+  "not_a_quote_or_actual_charge": true,
+  "status": {
+    "authorization_id": "kids-source-visible-realtest-20261103",
+    "max": {
+      "credits": 20,
+      "images": 0
+    },
+    "committed": {
+      "credits": 0,
+      "images": 0
+    },
+    "reserved": {
+      "credits": 0,
+      "images": 0
+    },
+    "remaining": {
+      "credits": 20,
+      "images": 0
+    },
+    "exceeded": {
+      "credits": 0,
+      "images": 0
+    },
+    "video_attempts": {
+      "max": 2,
+      "used": 0,
+      "remaining": 2
+    },
+    "unit": "Token"
+  }
+}

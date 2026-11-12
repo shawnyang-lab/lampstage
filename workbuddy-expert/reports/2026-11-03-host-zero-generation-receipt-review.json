@@ -1,0 +1,58 @@
+{
+  "schema": "lampstage-expert-host-pilot-report-review@1",
+  "reviewed_at": "2026-11-03T13:09:43.794336+08:00",
+  "source": "user_directly_forwarded_WorkBuddy_report_2026-11-03_12:02_GMT+8",
+  "status": "BLOCKED_NOT_PREPARED",
+  "host_pass": "accepted_report_evidence_not_repeated",
+  "local_corroborating_artifact": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\edit\\pilot-preflight.json",
+  "local_artifact_sha256": "b35a6a7884db9951441beed7300f3e3ff576e228dced0a56a52a84386ab459a7",
+  "gate_count": 13,
+  "actual_gate_counts": {
+    "PASS": 9,
+    "FAIL": 2,
+    "UNKNOWN": 2
+  },
+  "reported_header_count_correction": "13 gates = 9 PASS + 2 FAIL + 2 UNKNOWN; not 10 PASS + 2 FAIL + 2 UNKNOWN",
+  "direct_prepare_blocker": "motion_asset_id_missing",
+  "dependent_missing": [
+    "authenticated_quote",
+    "platform_request_sha256"
+  ],
+  "other_unresolved": [
+    "rights_authorized_unknown",
+    "current-owner asset binding needs authenticated preview confirmation"
+  ],
+  "budget_authorization": "host_report_pass_accepted_at_report_layer_not_new_generation_authorization",
+  "bounded_retry_authorized": false,
+  "restore_hash": {
+    "entry_count": 21,
+    "recorded_sha256": "ba257e0d7b329d041ed8f5546f27eec79a8e3b7d65cede39c972a49370aa9a9c",
+    "canonical_embedded_list_sha256": "ba257e0d7b329d041ed8f5546f27eec79a8e3b7d65cede39c972a49370aa9a9c",
+    "pointed_file_raw_sha256": "b35a6a7884db9951441beed7300f3e3ff576e228dced0a56a52a84386ab459a7",
+    "matches_embedded_list": true,
+    "matches_pointed_file_bytes": false,
+    "scope": "input-list digest; not formal vrd-revision@1 or file byte digest"
+  },
+  "proposed_single_upload": {
+    "authorized": false,
+    "native_tool": "vrd_upload_media",
+    "arguments": {
+      "file_path": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\inputs\\guides\\revision-b7967b2e03f249cd85a9492afb3b4c4d\\guide_seg-01.mp4",
+      "kind": "video"
+    },
+    "expected_sha256": "c183f27b994db4b9f75a42050a8574004dd339ff47f038910375fdc0dcc30631",
+    "size_bytes": 3780635,
+    "operation_scope": "one video-asset upload only; no generation, submit, budget reservation or retry",
+    "side_effect_audit": "NativeTransport.upload POST /video-assets; validates returned asset sha; no local budget reserve or generation method invoked in this client path",
+    "server_billing_not_inferred_from_catalog": true
+  },
+  "requested_decision": "Recommend path 2 only after explicit human authorization of this one upload; existing no-upload instruction remains effective until then.",
+  "prepare_followup": "At most once under previously authorized prerequisites; no delivery_policy; quote/mode/unit/request_sha256 must be actual preview values. Do not submit.",
+  "this_review_upload_calls": 0,
+  "this_review_prepare_calls": 0,
+  "this_review_generation_calls": 0,
+  "this_review_budget_reservation_delta": 0,
+  "source_project_untouched": true,
+  "hypit_restricted_source_used": false,
+  "report_delivery_status": "sent"
+}

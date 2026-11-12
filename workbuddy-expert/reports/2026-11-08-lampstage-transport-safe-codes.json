@@ -1,0 +1,37 @@
+{
+  "schema": "workbuddy-expert-offline-receipt@1",
+  "date": "2026-11-08",
+  "status": "candidate_ready_for_review",
+  "scope": "lampstage_transport SAFE_CODES named first-party error passthrough",
+  "hypit_source_touched": false,
+  "host_or_supplier_calls": 0,
+  "tests": {
+    "command": "python -B -m unittest workbuddy-expert.validation.test_lampstage_transport workbuddy-expert.lampstage-creative-expert.scripts.vrd-customer.test_transport -v",
+    "exit_code": 0,
+    "passed": 12,
+    "failed": 0
+  },
+  "files": [
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/lampstage_transport.py",
+      "sha256": "910ffccbf1620f2a9135bcf7c15c46670c9a22e030f33ed258dbef31f477b681"
+    },
+    {
+      "path": "workbuddy-expert/validation/test_lampstage_transport.py",
+      "sha256": "0339eb0ce83cb7131c5dc1aad025b7521959c195b59c49fb18468e8f370a75b3"
+    }
+  ],
+  "candidate_package": {
+    "archive": "workbuddy-expert/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.zip",
+    "archive_sha256": "9e0fd4b36af626e73eaf8bfa61a8e4a2a314280a8b8f45b7cf0282e1d1f3327a",
+    "manifest": "workbuddy-expert/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.manifest.json",
+    "manifest_sha256": "4be5e039b626d4d6f6d0f4051e92d88927ea8facebff82b5093c4f3a801d3097",
+    "entry_count": 68,
+    "distribution_authorized": false
+  },
+  "old_workspace_diff": {
+    "path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/lampstage_transport.py",
+    "scope": "SAFE_CODES expansion only; no next workspace files were copied from it"
+  },
+  "next_step": "Host owner may review and install this candidate package after approval; no host invocation was performed."
+}

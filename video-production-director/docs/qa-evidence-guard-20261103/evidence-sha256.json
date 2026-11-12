@@ -1,0 +1,18 @@
+{
+  "docs/2026-11-03-qa-evidence-guard.md": "46875cc2933633e86a8aaf780ea41e4968eed668251edaa8949f46387fffb6ff",
+  "docs/qa-evidence-guard-20261103/baseline.log": "3192e241b26550cb695701a381fd57f12266cb7b3b59f4d9583e5ccc09c8420d",
+  "docs/qa-evidence-guard-20261103/cli-help.log": "f2056da37ae2163efa1731fd4be731fb569e678d3801428f22fdf84e7d8a1e66",
+  "docs/qa-evidence-guard-20261103/compat-before-fixture-update.log": "df89524bd6473faba80fa6c81f270c04e2181f9f89518c08c67a74a64a1368b8",
+  "docs/qa-evidence-guard-20261103/compileall.log": "db173a2d533fd2165d6f1a4a801bef3b973bd01fcb712027ce82b40693f9f0fd",
+  "docs/qa-evidence-guard-20261103/full.log": "5d153145983e13ae05c6b3cbb6d871a55849fef29ec686bd1ca36593649c5c1d",
+  "docs/qa-evidence-guard-20261103/patch-check.log": "db173a2d533fd2165d6f1a4a801bef3b973bd01fcb712027ce82b40693f9f0fd",
+  "docs/qa-evidence-guard-20261103/red-additional.log": "4b3f75eed189e408f3909a96ab001d056c8b78db2ce4c1402f2b1792cc42fbf4",
+  "docs/qa-evidence-guard-20261103/red-contract.log": "80a521e576b891f5156a806c23da4f774a295ea9b12a0787b9ecfd06807673cf",
+  "docs/qa-evidence-guard-20261103/red-schema.log": "aac26fe51fe07b78a036988d67aa101d51849643645b442eee3e658c7cbe1514",
+  "docs/qa-evidence-guard-20261103/red.log": "18ea590df9cf673332bbe9d1dd969f57e61c5c7519cafd930da38a8280a43a39",
+  "docs/qa-evidence-guard-20261103/targeted.log": "b83c7af4bc9042e6ab442111c0e7d4112056e1fb7547f8ab6b7f26e3d3a14b61",
+  "docs/qa-evidence-guard-20261103/verification.json": "c55ca6f6f416241a367ad9776c2d1cafdfd9c581756e77d7f6a770bc17f1e39b",
+  "docs/qa-evidence-guard-20261103/payload-sha256.json": "41a304cb0ec567699bbc2c435ba98961c572bd6313fe56f61301d3df47e5569f",
+  "docs/qa-evidence-guard-20261103/shared-protection-before.json": "5a08308023d0d0852ad3447142b1d362e2b92441b9d20fd4646e883d487c620a",
+  "docs/qa-evidence-guard-20261103/shared-protection-after.json": "bbbe4c6d77873930abb8d82051be49eddb44f84c8b544655bc3c5f68b4101941"
+}

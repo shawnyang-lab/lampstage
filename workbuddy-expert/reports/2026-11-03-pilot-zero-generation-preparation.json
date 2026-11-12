@@ -1,0 +1,435 @@
+{
+  "schema": "lampstage-expert-zero-generation-preparation-report@1",
+  "status": "BLOCKED_NOT_PREPARED",
+  "created_at": "2026-11-03T12:55:54.586674+08:00",
+  "owner_thread_id": "01a197b0-feb2-7241-9f5c-df8669ba630e",
+  "task_source": "coordinator_delegation",
+  "workspace": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next",
+  "branch": "codex/next-phase-20261103",
+  "head": "6b4c2f4eaaa76449a13da6c749cd6f07bfc66b6c",
+  "host_pass": "accepted_user_supplied_report_not_retested",
+  "host_report_attachment_sha256": "197f810b621937b5731565a28b8f769eff942a0338e7b1e5e59a3e08daeef363",
+  "stage": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103",
+  "source_project": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project",
+  "selected_segment": "seg-01",
+  "requested_duration_seconds": 6,
+  "asset_manifest_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\asset-manifest.json",
+  "asset_manifest_sha256": "6a1c67edb70eade7aa8cbb74f8a54ac9d5a6cf502f7db3ede9196f4aa4a5bfb6",
+  "assets": [
+    {
+      "file": "inputs/guides/revision-b7967b2e03f249cd85a9492afb3b4c4d/guide_seg-01.mp4",
+      "sha256": "c183f27b994db4b9f75a42050a8574004dd339ff47f038910375fdc0dcc30631",
+      "size_bytes": 3780635,
+      "role": "guide",
+      "source_path": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\inputs\\guides\\revision-b7967b2e03f249cd85a9492afb3b4c4d\\guide_seg-01.mp4",
+      "snapshot_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot\\inputs\\guides\\revision-b7967b2e03f249cd85a9492afb3b4c4d\\guide_seg-01.mp4",
+      "sha_matches_plan_or_guide_record": true,
+      "ffprobe": {
+        "exit_code": 0,
+        "stderr": "",
+        "metadata": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 720,
+              "height": 1280,
+              "avg_frame_rate": "30/1",
+              "duration": "6.000000",
+              "nb_frames": "180"
+            },
+            {
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "avg_frame_rate": "0/0",
+              "duration": "6.000000",
+              "nb_frames": "260"
+            }
+          ],
+          "format": {
+            "duration": "6.000000",
+            "size": "3780635"
+          }
+        }
+      }
+    },
+    {
+      "file": "inputs/guides/revision-b7967b2e03f249cd85a9492afb3b4c4d/guide_seg-02.mp4",
+      "sha256": "3348e46ba5c7ee01b98bc671c8e38b41c96fe6f1b357f1889642fc45b616fb7e",
+      "size_bytes": 3561041,
+      "role": "guide",
+      "source_path": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\inputs\\guides\\revision-b7967b2e03f249cd85a9492afb3b4c4d\\guide_seg-02.mp4",
+      "snapshot_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot\\inputs\\guides\\revision-b7967b2e03f249cd85a9492afb3b4c4d\\guide_seg-02.mp4",
+      "sha_matches_plan_or_guide_record": true,
+      "ffprobe": {
+        "exit_code": 0,
+        "stderr": "",
+        "metadata": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 720,
+              "height": 1280,
+              "avg_frame_rate": "30/1",
+              "duration": "5.000000",
+              "nb_frames": "150"
+            },
+            {
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "avg_frame_rate": "0/0",
+              "duration": "5.000000",
+              "nb_frames": "217"
+            }
+          ],
+          "format": {
+            "duration": "5.000000",
+            "size": "3561041"
+          }
+        }
+      }
+    },
+    {
+      "file": "inputs/reference.mp4",
+      "sha256": "fb985a2aabc6e7eb4338f5304975fff5c9bec10a91da043a31794809f618f75c",
+      "size_bytes": 3371894,
+      "role": "reference_source",
+      "source_path": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\inputs\\reference.mp4",
+      "snapshot_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot\\inputs\\reference.mp4",
+      "sha_matches_plan_or_guide_record": true,
+      "ffprobe": {
+        "exit_code": 0,
+        "stderr": "",
+        "metadata": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "codec_type": "video",
+              "width": 720,
+              "height": 1280,
+              "avg_frame_rate": "2565120/86021",
+              "duration": "11.133008",
+              "nb_frames": "334"
+            },
+            {
+              "codec_name": "aac",
+              "codec_type": "audio",
+              "avg_frame_rate": "0/0",
+              "duration": "11.120000",
+              "nb_frames": "241"
+            }
+          ],
+          "format": {
+            "duration": "11.133008",
+            "size": "3371894"
+          }
+        }
+      }
+    },
+    {
+      "file": "prompts/seg-01.txt",
+      "sha256": "4c0e30765a900b72bdb00a8430e618389346b0f21275e2f9111a5af8a2a67dba",
+      "size_bytes": 1155,
+      "role": "prompt_text",
+      "source_path": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\prompts\\seg-01.txt",
+      "snapshot_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot\\prompts\\seg-01.txt",
+      "sha_matches_plan_or_guide_record": true
+    },
+    {
+      "file": "prompts/seg-02.txt",
+      "sha256": "fdd182d4e701b9c6bfc6b400f26a02257da640446fe5e46a309a1c88d58ac0e5",
+      "size_bytes": 1074,
+      "role": "prompt_text",
+      "source_path": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\prompts\\seg-02.txt",
+      "snapshot_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot\\prompts\\seg-02.txt",
+      "sha_matches_plan_or_guide_record": true
+    },
+    {
+      "file": "references/product_01.jpg",
+      "sha256": "5dd48c3dcbdb957704d48eb5dcdbd8a4cbe6aa90aa1901e08b75357926ed160e",
+      "size_bytes": 93274,
+      "role": "product",
+      "source_path": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\references\\product_01.jpg",
+      "snapshot_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot\\references\\product_01.jpg",
+      "sha_matches_plan_or_guide_record": true
+    },
+    {
+      "file": "references/start_state_01c.jpg",
+      "sha256": "51421772f683f23ac4f2c3164ab226d82b230c37daf635396f23e6a56aab69cb",
+      "size_bytes": 739754,
+      "role": "start_state",
+      "source_path": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\references\\start_state_01c.jpg",
+      "snapshot_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot\\references\\start_state_01c.jpg",
+      "sha_matches_plan_or_guide_record": true
+    },
+    {
+      "file": "references/start_state_02.jpg",
+      "sha256": "76c3c3ea18899813958ec660e1f5a1ecc0aaeb6f3391774e78b9158568395dc2",
+      "size_bytes": 773163,
+      "role": "start_state",
+      "source_path": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\references\\start_state_02.jpg",
+      "snapshot_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot\\references\\start_state_02.jpg",
+      "sha_matches_plan_or_guide_record": true
+    }
+  ],
+  "script_versions": {
+    "schema": "lampstage-expert-on-disk-script-check@1",
+    "observed_at": "2026-11-03T12:50:05.031382+08:00",
+    "scope": "two on-disk scripts only; no host tool discovery or full package check repeated",
+    "files": [
+      {
+        "file": "lampstage_customer_calls.py",
+        "source_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\lampstage_customer_calls.py",
+        "installed_path": "C:\\Users\\boss0\\.workbuddy\\plugins\\marketplaces\\my-experts\\plugins\\lampstage-creative-expert\\scripts\\vrd-customer\\lampstage_customer_calls.py",
+        "source_raw_sha256": "b26d19042725e7cacbf3d925650f19b545bd48c9778a9273e57130cdfcbbe870",
+        "installed_raw_sha256": "b5a274b537d56b73b65e10514da2380053d3b3072f27052964bc5cb3bdfe1275",
+        "source_bytes": 17517,
+        "installed_bytes": 17783,
+        "normalized_lf_equal": true,
+        "installed_lf_sha256": "b26d19042725e7cacbf3d925650f19b545bd48c9778a9273e57130cdfcbbe870",
+        "runtime_loaded_path_verified": false
+      },
+      {
+        "file": "lampstage_customer_mcp.py",
+        "source_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\lampstage_customer_mcp.py",
+        "installed_path": "C:\\Users\\boss0\\.workbuddy\\plugins\\marketplaces\\my-experts\\plugins\\lampstage-creative-expert\\scripts\\vrd-customer\\lampstage_customer_mcp.py",
+        "source_raw_sha256": "206ca65668386e42d16d6144ea43d12feb8a6d4f2858714b54dc851c15d5ad87",
+        "installed_raw_sha256": "69d821431ec48e741f3f8a0bddd45cc51d0e69852642d95c546c3f97efccd85d",
+        "source_bytes": 11280,
+        "installed_bytes": 11461,
+        "normalized_lf_equal": true,
+        "installed_lf_sha256": "206ca65668386e42d16d6144ea43d12feb8a6d4f2858714b54dc851c15d5ad87",
+        "runtime_loaded_path_verified": false
+      }
+    ]
+  },
+  "source_plan_validation": {
+    "target": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\validate_plan.py",
+      "--plan",
+      "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\edit\\production-plan.json",
+      "--project",
+      "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "result": {
+      "ok": true,
+      "errors": [],
+      "ready_for_review": [
+        "seg-01",
+        "seg-02"
+      ],
+      "waiting_for_candidate": [],
+      "generation_authorized": false,
+      "legacy_read_only": false,
+      "scope": "local structure and declared evidence only; not visual or API acceptance"
+    },
+    "expectation": "read-only source plan validation"
+  },
+  "input_snapshot_validation_attempt": {
+    "target": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot",
+    "command": [
+      "C:\\Python314\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\validate_plan.py",
+      "--plan",
+      "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot\\edit\\production-plan.json",
+      "--project",
+      "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot"
+    ],
+    "exit_code": 2,
+    "stderr": "",
+    "result": {
+      "ok": false,
+      "errors": [
+        {
+          "code": "project_identity_mismatch",
+          "location": "project_id"
+        },
+        {
+          "code": "source_binding_mismatch",
+          "location": "source"
+        }
+      ],
+      "ready_for_review": [],
+      "waiting_for_candidate": [],
+      "generation_authorized": false,
+      "legacy_read_only": false,
+      "scope": "local structure and declared evidence only; not visual or API acceptance"
+    },
+    "expectation": "input-only snapshot is not a runtime project"
+  },
+  "restore_reference": {
+    "schema": "lampstage-expert-input-restore-reference@1",
+    "manifest_path": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot-manifest.json",
+    "manifest_sha256": "23f142a2b007a443756bc747eb5ddfe069cb8309e7852916707704d52f76343b",
+    "snapshot_root": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot",
+    "rehearsal_root": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\restore-rehearsal",
+    "files_restored": 20,
+    "all_restored_sha_match": true,
+    "semantics": "restore into a new empty audit directory; never overwrite source or budget; this reference is for input snapshot only",
+    "formal_revision_manifest": null,
+    "formal_accepted_parent": null
+  },
+  "formal_revision_manifest": null,
+  "current_quote": null,
+  "request_sha256": null,
+  "prepared": false,
+  "stop_conditions": [
+    "本轮任何submit、recover、download、upload、reserve_image_attempt、生成、重投或预算写入企图立即停止。",
+    "没有绑定本次确切素材/用途/镜头和次数的有效授权证明时停止；历史余额、旧预算和旧0Token均不代替本次许可。",
+    "缺当前账户已存在且SHA/审核一致的motion_asset_id或任一reference asset ID时停止，不上传、不猜ID。",
+    "任一计划、prompt、guide、参考图或快照SHA与冻结清单不一致时停止，不用替代字节继续。",
+    "素材权利及用途的证据未绑定当前输入时停止，不代写授权。",
+    "无可核对的真实父版本/restore_ref，或把输入快照当作已验收父候选/正式revision manifest时停止。",
+    "prepare实现、工具版本或副作用不清楚，或会上传、预留、创建任务/供应商生成时停止。",
+    "认证preview失败、不可用或价格/币种/模式不明时停止；不使用历史报价、不重试preview或切旧legacy生成工具。",
+    "报价超过本次明确上限、计费模式变化、预算或用户授权撤销时停止，不扩大预算。",
+    "本轮prepare至多一次且不带delivery_policy；取得prepared后即停止，不自动submit。",
+    "公开capabilities不是认证或内容验收证据；不因connection_context未出现在脱敏投影而判归属失败。",
+    "max_images=0保持既有约束，不生成、不预留图片；有效竖屏及目标±1秒的输出门禁与请求范围5..15分开。"
+  ],
+  "offline_preflight_v2": {
+    "scope": "offline first-party preflight only; request_hash is not platform request_sha256",
+    "artifact_format_correction": "the engine requires numeric [width,height] resolution; the earlier draft used a display label 720P; earlier failed results are preserved",
+    "source_input_sha256": "b41a901835b601dd9504b377105645fd53dfd5601648a8e4a1d92b23e6e8468b",
+    "result": {
+      "ready": false,
+      "dry_run_ready": false,
+      "execution_ready": false,
+      "execution_mode": "offline",
+      "scene_id": "seg-01",
+      "provider": "lampstage.video",
+      "request_hash": "7af33d76a40c55d47cdb8f65fcc153dddaa6645fa5458d24cfa5ee07b15f1f26",
+      "issues": [
+        {
+          "code": "rights_not_authorized",
+          "message": "authorized input rights are required",
+          "severity": "error"
+        },
+        {
+          "code": "budget_missing",
+          "message": "budget with max_amount and estimated_amount is required",
+          "severity": "error"
+        },
+        {
+          "code": "provider_unverified",
+          "message": "lampstage.video is not verified for live execution",
+          "severity": "warning"
+        }
+      ],
+      "checklist": {
+        "credentials": "pass",
+        "rights": "fail",
+        "budget": "fail",
+        "rollback": "pass",
+        "stop_conditions": "pass",
+        "highest_risk_scene": "pass",
+        "inputs": "pass",
+        "provider_capability": "warning",
+        "dry_run_isolation": "pass"
+      },
+      "rollback": {
+        "parent_immutable": true,
+        "restore_ref": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\input-snapshot-manifest.json",
+        "restore_manifest_sha256": "23f142a2b007a443756bc747eb5ddfe069cb8309e7852916707704d52f76343b",
+        "scope": "content-bound input snapshot only; not a formal runtime revision or approved parent"
+      },
+      "stop_conditions": [
+        "本轮任何submit、recover、download、upload、reserve_image_attempt、生成、重投或预算写入企图立即停止。",
+        "没有绑定本次确切素材/用途/镜头和次数的有效授权证明时停止；历史余额、旧预算和旧0Token均不代替本次许可。",
+        "缺当前账户已存在且SHA/审核一致的motion_asset_id或任一reference asset ID时停止，不上传、不猜ID。",
+        "任一计划、prompt、guide、参考图或快照SHA与冻结清单不一致时停止，不用替代字节继续。",
+        "素材权利及用途的证据未绑定当前输入时停止，不代写授权。",
+        "无可核对的真实父版本/restore_ref，或把输入快照当作已验收父候选/正式revision manifest时停止。",
+        "prepare实现、工具版本或副作用不清楚，或会上传、预留、创建任务/供应商生成时停止。",
+        "认证preview失败、不可用或价格/币种/模式不明时停止；不使用历史报价、不重试preview或切旧legacy生成工具。",
+        "报价超过本次明确上限、计费模式变化、预算或用户授权撤销时停止，不扩大预算。",
+        "本轮prepare至多一次且不带delivery_policy；取得prepared后即停止，不自动submit。",
+        "公开capabilities不是认证或内容验收证据；不因connection_context未出现在脱敏投影而判归属失败。",
+        "max_images=0保持既有约束，不生成、不预留图片；有效竖屏及目标±1秒的输出门禁与请求范围5..15分开。"
+      ]
+    }
+  },
+  "missing": [
+    {
+      "code": "motion_asset_id_missing",
+      "detail": "本次6秒guide没有可核对的现有平台motion_asset_id。已读本地guide记录仅有source_asset_id=asset-reference，这不是guide的远程ID；不上传、不猜ID。"
+    },
+    {
+      "code": "current_owner_asset_binding_unverified",
+      "detail": "计划中的两张图有历史平台ID及匹配SHA，但本轮未认证核验当前账户归属，不能仅凭本地ID当有效。"
+    },
+    {
+      "code": "current_request_authorization_and_quote_unestablished",
+      "detail": "本轮未读/改实际预算授权，未用旧10Token余额/历史0Token作为本次许可。缺本次准确输入/用途对应的有效授权证明和当前认证报价；计费单位/模式及平台request_sha256留空。"
+    },
+    {
+      "code": "rights_binding_pending",
+      "detail": "本轮未取得绑定本次素材与用途的权利证据，不代写rights_authorized=true，也不否定已有授权；交宿主按现有真实证据核对。"
+    },
+    {
+      "code": "formal_parent_revision_not_present",
+      "detail": "原项目mode=new_replication、parent=null、production-plan.revision_manifest=null；未假造accepted父候选或运行创建正式revision。已做真实20文件输入快照和恢复演练，但它不是完整运行项目/正式vrd-revision@1。"
+    },
+    {
+      "code": "host_prepare_tool_not_exposed_here",
+      "detail": "当前Codex工具清单未提供vrd_prepare_platform_video；不能用legacy prepare_video_job替代。磁盘脚本内容一致不证明当前运行的bridge加载了该路径。"
+    }
+  ],
+  "local_host_followup_observation": {
+    "path": "C:\\Users\\boss0\\WorkBuddy\\2026-11-03-11-16-51\\readiness\\staging-project\\edit\\pilot-preflight.json",
+    "raw_sha256": "b35a6a7884db9951441beed7300f3e3ff576e228dced0a56a52a84386ab459a7",
+    "scope": "already present local host artifact; not new authority",
+    "prepare_called_reported": false,
+    "restore_ref_manifest_path": "edit/pilot-preflight.json",
+    "restore_ref_stated_sha256": "ba257e0d7b329d041ed8f5546f27eec79a8e3b7d65cede39c972a49370aa9a9c",
+    "actual_target_file_sha256": "b35a6a7884db9951441beed7300f3e3ff576e228dced0a56a52a84386ab459a7",
+    "hash_semantics": "stated hash matches canonical embedded revision_manifest list, not raw pointed-to file; keep scopes explicit",
+    "formal_plan_revision_manifest": null
+  },
+  "independent_source_audit": {
+    "spawn_model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "fork_turns": "none",
+    "task": "pilot_prepare_contract_audit",
+    "result": "prepare_has_preview_network_and_local_prepared_writes_no_upload_or_budget_reservation_in_prepare; submit_not_authorized"
+  },
+  "source_nonsecret_files_protected": 58,
+  "existing_reports_protected": 5,
+  "originals_unchanged": true,
+  "generation_calls": 0,
+  "provider_generation_calls": 0,
+  "submit_calls": 0,
+  "prepare_calls": 0,
+  "upload_calls": 0,
+  "budget_tool_calls": 0,
+  "budget_reserved_delta": 0,
+  "this_turn_network_requests": 0,
+  "this_turn_network_scope": "asset/host/platform preparation only; Codex coordination tools read threads separately",
+  "hypit_restricted_source_used": false,
+  "human_reporting_authorization": {
+    "source_thread_id": "01a18812-e080-7762-af86-076dbd40a3ff",
+    "turn_id": "01a19fbc-fde9-7251-8131-5a598620669d",
+    "user_message_id": "01a19fbd-004e-73a0-9924-225aa5657836",
+    "quote": "有些任务 我会直接发给执行对话框 她们也要能自觉向你反馈任务情况",
+    "verified_by": "mcp__codex_app__read_thread"
+  },
+  "report_delivery_status": "sent",
+  "report_delivery_evidence": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\.codex-tmp\\workbuddy-pilot-preparation-20261103\\report-delivery.json"
+}

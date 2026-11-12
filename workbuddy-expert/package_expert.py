@@ -47,6 +47,40 @@ def source_files() -> list[Path]:
     return files
 
 
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def build_manifest(name: str, version: str, archive: Path, files: list[Path], source_root: Path = SOURCE) -> dict:
+    return {
+        "version": version,
+        "archive": archive.name,
+        "sha256": sha256_file(archive),
+        "entry_count": len(files),
+        "entries": [
+            {
+                "path": f"{name}/{path.relative_to(source_root).as_posix()}",
+                "bytes": path.stat().st_size,
+                "sha256": sha256_file(path),
+            }
+            for path in files
+        ],
+    }
+
+
+def validate_manifest_archive(manifest: dict, archive: Path) -> None:
+    actual = sha256_file(archive)
+    if manifest.get("archive") != archive.name or manifest.get("sha256") != actual:
+        raise ValueError("manifest/archive fingerprint mismatch")
+    entries = manifest.get("entries")
+    if manifest.get("entry_count") != len(entries) or len({entry.get("path") for entry in entries}) != len(entries):
+        raise ValueError("manifest entry count mismatch")
+
+
 def build() -> tuple[Path, str, int]:
     name, version = read_manifest()
     files = source_files()
@@ -57,7 +91,11 @@ def build() -> tuple[Path, str, int]:
             relative = path.relative_to(SOURCE).as_posix()
             bundle.write(path, f"{name}/{relative}")
 
-    digest = hashlib.sha256(archive.read_bytes()).hexdigest().upper()
+    manifest = build_manifest(name, version, archive, files)
+    manifest_path = RELEASES / f"{name}-{version}.manifest.json"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    validate_manifest_archive(manifest, archive)
+    digest = manifest["sha256"].upper()
     (RELEASES / f"{name}-{version}.sha256").write_text(
         f"{digest}  {archive.name}\n", encoding="utf-8"
     )

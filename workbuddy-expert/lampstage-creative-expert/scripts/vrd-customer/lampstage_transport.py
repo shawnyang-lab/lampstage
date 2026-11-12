@@ -24,12 +24,47 @@ _JSON_LIMIT = 1024 * 1024
 _VIDEO_LIMIT = 150 * 1024 * 1024
 _IMAGE_LIMIT = 5 * 1024 * 1024
 _OUTPUT_LIMIT = 500 * 1024 * 1024
-_SAFE_CODES = frozenset({'not_found', 'invalid_api_key', 'unauthorized', 'forbidden',
-                         'invalid_request', 'rate_limited', 'insufficient_credits',
-                         'single_call_unavailable', 'quota_exceeded', 'asset_not_ready',
-                         'input_not_ready', 'output_not_ready', 'model_unavailable',
-                         'capability_unavailable', 'service_unavailable', 'not_ready',
-                         'video_call_not_ready', 'preview_unavailable'})
+# Only pass through first-party, named error codes.  Response bodies, URLs, and
+# provider-controlled free text remain private and are never returned verbatim.
+_SAFE_CODES = frozenset({
+    # Common HTTP/API and readiness errors.
+    'not_found', 'invalid_api_key', 'unauthorized', 'forbidden', 'invalid_request',
+    'invalid_json', 'request_too_large', 'rate_limited', 'insufficient_credits',
+    'video_call_unavailable', 'single_call_unavailable', 'quota_exceeded',
+    'asset_not_ready', 'input_not_ready', 'output_not_ready', 'model_unavailable',
+    'capability_unavailable', 'service_unavailable', 'not_ready',
+    'video_call_not_ready', 'preview_unavailable', 'unavailable',
+    'single_call_backend_unavailable', 'original_backend_unavailable',
+    'single_call_price_unconfigured', 'video_generation_paused',
+    'private_storage_unavailable', 'single_call_worker_unavailable',
+    'readiness_unavailable',
+    # Video-call input and identity contract errors.
+    'invalid_input', 'unknown_field', 'invalid_request_id', 'invalid_max_credits',
+    'invalid_motion_asset_id', 'invalid_prompt', 'invalid_duration',
+    'invalid_references', 'invalid_reference', 'invalid_reference_label',
+    'invalid_delivery_policy', 'invalid_original_input', 'invalid_review_binding',
+    'invalid_frozen_references', 'duplicate_references', 'duplicate_reference_content',
+    'max_credits_exceeded', 'request_id_conflict', 'review_binding_mismatch',
+    'invalid_original_identity', 'authorization_changed', 'delivery_policy_unavailable',
+    'video_job_limit',
+    # Asset and execution lifecycle errors intentionally exposed by the API.
+    'motion_asset_not_found', 'motion_audio_required', 'motion_content_changed',
+    'unsupported_motion_media', 'reference_asset_not_found', 'reference_content_changed',
+    'frozen_asset_changed', 'not_single_call', 'invalid_single_call',
+    'no_submission_to_reconcile', 'provider_permit_unavailable', 'submission_unknown',
+    'call_busy', 'manual_review_required', 'single_call_needs_reconciliation',
+    'single_call_failed', 'single_call_output_quality_failed',
+    # Provider classifications are emitted as fixed first-party codes only.
+    'provider_auth_rejected', 'provider_upload_rejected', 'provider_upload_malformed',
+    'provider_permit_unavailable', 'provider_submission_rejected', 'submission_conflict',
+    'submission_response_unknown', 'submission_http_unknown', 'submission_transport_unknown',
+    'provider_transport_unavailable', 'provider_http_unavailable', 'provider_http_rejected',
+    'provider_task_not_found', 'provider_task_failed', 'provider_response_unknown',
+    'provider_results_invalid', 'cancel_unsupported', 'not_single_call', 'invalid_single_call',
+    # Image-content errors can be returned by the asset endpoints used by this client.
+    'asset_not_found', 'file_too_large', 'invalid_image', 'invalid_image_location',
+    'invalid_multipart', 'missing_file', 'image_content_changed',
+})
 
 
 def _safe_id(value):

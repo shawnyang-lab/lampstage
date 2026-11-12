@@ -8,6 +8,8 @@
 
 ## 1. 核运行包与宿主入口
 
+本节受 [WorkBuddy 与 Lampstage 稳定运行基线](../../coordination/WORKBUDDY-LAMPSTAGE-STABILITY-20261107.md) 约束。候选包的 `.mcp.json` 是声明文件，不是要求宿主新增连接的指令。默认复用长期 `lampstage-customer-video`，不因更换 Agent、分支或候选包创建新连接。只有当前活跃安装无法证明包身份，且用户单独批准临时隔离测试并写明删除时点时，才允许使用带 `-d2test` 后缀的临时连接。
+
 使用下列已独立解包并逐项校验的本机私有运行目录；不会覆盖现用专家。PowerShell变量仅为本次指令简写：
 
 ```powershell
@@ -21,7 +23,7 @@ $F = "$R/workbuddy-expert/reports/source-visible-realtest-20261103"
 
 原archive：`$R/.codex-tmp/opencode-rework-20261104/c3-staging-full/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.zip`，SHA `53413fb3715746d42e751ec35b2cdf4c8a056ecb044b289bea1959a0a7b8c3ca`。旁置manifest SHA `39030e2ae3c361fa07c3171d81119b7886360a3998e2320da970ad48ceaf97ff`，67文件均匹配。版本0.12.2-vrd-dev.1，private_review/non_distributable；0.12.0仅为历史发行基线，不用旧白名单证明dev已商用。
 
-先核当前客户连接实际运行路径/SHA。如果当前连接已经加载同一候选的必要代码，复用现连接；否则只使用宿主**实际支持**的独立测试加载入口，完整沿用`$E/.mcp.json`中lampstage-customer-video声明。声明的stdio启动命令为：
+先核当前客户连接实际运行路径/SHA。如果当前连接已经加载同一候选的必要代码，复用现连接。如果当前连接与候选包不一致，停止并报告具体的版本、路径和文件 SHA 差异，不能覆盖现用安装，不能直接把候选包当作已加载。声明的stdio启动命令仅用于宿主已经批准的连接入口：
 
 ```powershell
 node "$C/lampstage-customer-stdio.mjs"

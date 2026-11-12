@@ -1,0 +1,35 @@
+{
+  "local_draft_id": "local-draft-kids-clothing-source-visible-20261103-v1",
+  "artifact_status": "draft_only_not_executable",
+  "generation_authorized": false,
+  "source": "materials/inputs/reference.mp4",
+  "source_asset_id": null,
+  "segments": [
+    {
+      "id": "seg-1",
+      "request_duration_s": 6,
+      "source_asset_id": null,
+      "source_sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f",
+      "source_window_s": [
+        0.0,
+        6.0
+      ],
+      "guide_retime": 1.0,
+      "fps": 30,
+      "audio_policy": "source_or_silence"
+    },
+    {
+      "id": "seg-2",
+      "request_duration_s": 5,
+      "source_asset_id": null,
+      "source_sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f",
+      "source_window_s": [
+        6.0,
+        10.750884
+      ],
+      "guide_retime": 1.052435715,
+      "fps": 30,
+      "audio_policy": "source_or_silence"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+ M video-production-director/HANDOFF.md
+ M video-production-director/adapters/workbuddy/manifest.json
+?? video-production-director/docs/2026-11-03-owner-receipt.md
+?? video-production-director/docs/2026-11-03-restored-motion-review.md

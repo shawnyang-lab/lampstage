@@ -1,4 +1,4 @@
-"""Fourteen strict customer MCP tools. Native environment is the sole credential source."""
+"""Fifteen strict customer MCP tools. Native environment is the sole credential source."""
 from __future__ import annotations
 import json
 import math
@@ -26,6 +26,7 @@ PREPARE=REQUEST|{'segment_id':IDENT,'prompt':TEXT,'plan_origin':{'type':'string'
     'reference_assets':{'type':'array','items':REF,'minItems':1,'maxItems':6},
     'max_platform_credits':{'type':'integer','minimum':1},'motion_file':TEXT,'motion_asset_id':IDENT,
     'delivery_policy':{'type':'string','enum':['bounded_retry@1']}}
+FOLLOW=REQUEST|{'max_polls':{'type':'integer','minimum':1,'maximum':100}}
 LOOKUP={'library_root':PATH,'source':PATH}
 SELECT=LOOKUP|{'analysis_id':IDENT,'current_parameters_file':PATH}
 TOOLS=[
@@ -33,6 +34,7 @@ TOOLS=[
  tool('vrd_upload_media','Upload and verify explicitly selected media bytes.',{'file_path':PATH,'kind':{'type':'string','enum':['image','video']}}),
  tool('vrd_prepare_platform_video','Review exact inputs and preview one call under an existing explicit Token budget; bounded retry requires three local video attempt slots.',PREPARE,[k for k in PREPARE if k not in ('motion_file','motion_asset_id','delivery_policy')]),
  tool('vrd_submit_platform_video','Submit one prepared call once; durable unknown submissions retain their original identity.',REQUEST|{'reserve_evidence':TEXT}),
+    tool('vrd_follow_platform_video','Poll the original submitted call and download one verified output when complete. Never submits or retries.',FOLLOW),
  tool('vrd_recover_video','Read the original call; explicit reconcile requires the latest allowed action.',REQUEST|{'reconcile':{'type':'boolean'}},list(REQUEST)),
  tool('vrd_download_video','Download original output, verify SHA and decode; candidate remains unreviewed.',REQUEST),
  tool('vrd_call_record','Read a customer call without generation.',REQUEST,readonly=True),
@@ -102,6 +104,7 @@ def execute(name,args):
         origin=values.pop('plan_origin')
         return (calls.prepare_original if origin=='original_script' else calls.prepare)(**values)
     if name=='vrd_submit_platform_video': return calls.submit_platform(**values)
+    if name=='vrd_follow_platform_video': return calls.follow(**values)
     if name=='vrd_recover_video': return calls.recover(**values)
     if name=='vrd_download_video': return calls.download(**values)
     raise ApiError('unknown_tool')

@@ -1,0 +1,55 @@
+{
+  "schema": "seg2-prepare-gate-report@1",
+  "project": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next/workbuddy-expert/projects/kids-clothing-source-visible-test-20261103-seg2-offline-revision-f4390a5cc3be0233c1f00c2429ef3cc8",
+  "revision_id": "revision-f4390a5cc3be0233c1f00c2429ef3cc8",
+  "request_id": "kids-source-visible-20261109-seg-2-v1",
+  "validator": {
+    "status": "PASS",
+    "exit_code": 0,
+    "evidence": "evidence/seg2-validator-output-corrected.json"
+  },
+  "plan_review": {
+    "status": "PASS",
+    "event_id": "plan-review-20261109-seg-2-offline-basic-pass-gated",
+    "plan_context_sha256": "ff2485b6cf935b9387dab241f7a93204f0ca1b1af309933e62fc31443147eac1"
+  },
+  "budget": {
+    "max_credits": 20,
+    "committed_credits": 20,
+    "remaining_credits": 0,
+    "video_attempts_max": 2,
+    "video_attempts_used": 2,
+    "video_attempts_remaining": 0,
+    "unit": "Token",
+    "read_only": true
+  },
+  "motion_asset_id": {
+    "status": "MISSING",
+    "value": null,
+    "source": "local plan has null; no existing remote seg-2 asset ID found; re-upload forbidden by current authorization"
+  },
+  "prepare": {
+    "performed": false,
+    "reason": "budget_gate_failed_and_motion_asset_id_missing"
+  },
+  "submit": {
+    "performed": false
+  },
+  "generation": {
+    "performed": false
+  },
+  "download": {
+    "performed": false
+  },
+  "retry": {
+    "performed": false
+  },
+  "platform_calls_this_step": [
+    "vrd_budget_status"
+  ],
+  "budget_read_only_receipt": {
+    "remaining_credits": 0,
+    "video_attempts_remaining": 0,
+    "unit": "Token"
+  }
+}

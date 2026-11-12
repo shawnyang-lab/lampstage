@@ -1,0 +1,117 @@
+{
+  "observed_at": "2026-11-03T11:34:30+08:00",
+  "source_tool": "mcp__lampstage_endpoint_test__capabilities",
+  "evidence_scope": "public capability declaration; no account quotation or provider generation verified",
+  "service": "lampstage-api",
+  "version": "v1",
+  "video_single_call": {
+    "id": "video.single_call",
+    "kind": "async_job",
+    "status": "available",
+    "delivery_policies": [
+      {
+        "id": "bounded_retry@1",
+        "max_provider_attempts": 3,
+        "backoff_seconds": [
+          30,
+          120
+        ]
+      }
+    ],
+    "capacity": {
+      "active_limit": 50,
+      "shared_with_video_jobs": true,
+      "draft_limit_independent": true,
+      "execution_concurrency_independent": true
+    },
+    "description": "One model call from a locally prepared motion clip and ordered references; local analysis and editing remain in the client. Check authenticated preview for current readiness and price.",
+    "limits": {
+      "durations_seconds": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "min_reference_images": 1,
+      "max_reference_images": 6,
+      "output_aspect_ratio": "9:16",
+      "output_resolution": "720P"
+    },
+    "modes": {
+      "reference_video": {
+        "omitted_request_fields": [
+          "input_contract",
+          "mode"
+        ],
+        "durations_seconds": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "min_reference_images": 1,
+        "max_reference_images": 6
+      },
+      "original_images": {
+        "input_contract": "video-call-input@2",
+        "durations_seconds": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "min_reference_images": 3,
+        "max_reference_images": 3,
+        "review_binding_required": true
+      }
+    },
+    "billing": {
+      "authority": "authenticated_account",
+      "internal_test_quoted_credits": 0,
+      "internal_test_charged_credits": 0,
+      "supplier_cost_status": "unknown",
+      "standard_price_requires_configuration": true
+    },
+    "recovery": {
+      "request_id_lookup": true,
+      "reconcile_existing_receipt": true,
+      "unknown_submission_resubmit": false
+    },
+    "endpoint_constraints": {
+      "reference_images": "soft_guidance",
+      "hard_first_last_frame_lock": false
+    },
+    "motion_audio": {
+      "required": true,
+      "purpose": "current_workflow_reference_encoder",
+      "synthetic_silence_allowed": true,
+      "delivery_audio": "separate_local_edit"
+    },
+    "readiness": "authenticated_preview_required"
+  },
+  "public_endpoints": {
+    "capabilities": "/api/v1/capabilities",
+    "authenticated_preview": "/api/v1/video-calls/preview"
+  }
+}

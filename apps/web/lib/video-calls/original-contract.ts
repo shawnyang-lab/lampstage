@@ -36,7 +36,7 @@ export function parseOriginalCallInput(value: unknown, preview = false): Origina
   if (Object.keys(value).some(k => !allowed.includes(k))) return fail("unknown_field");
   if ("delivery_policy" in value && !isDeliveryPolicy(value.delivery_policy)) return fail("invalid_delivery_policy");
   if (value.input_contract !== "video-call-input@2" || value.mode !== "original_images") return fail();
-  if (typeof value.prompt !== "string" || !value.prompt.trim() || value.prompt.length > 10000 || /[\u0000-\u0009\u000b-\u001f\u007f]/.test(value.prompt)) return fail("invalid_prompt");
+  if (typeof value.prompt !== "string" || !value.prompt.trim() || value.prompt.length > 10000 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value.prompt)) return fail("invalid_prompt");
   if (!isVideoDuration(value.duration)) return fail("invalid_duration");
   if (!Array.isArray(value.reference_assets) || value.reference_assets.length !== 3) return fail("invalid_references");
   const refs = [...value.reference_assets].map(r => {

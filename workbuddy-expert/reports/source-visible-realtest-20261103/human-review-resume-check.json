@@ -1,0 +1,95 @@
+{
+  "scope": "local continuation preparation only; no real human feedback received",
+  "checks": [
+    {
+      "check": "template_explicitly_pending",
+      "ok": true
+    },
+    {
+      "check": "template_no_invented_feedback",
+      "ok": true
+    },
+    {
+      "check": "template_no_invented_reviewer_time",
+      "ok": true
+    },
+    {
+      "check": "template_no_invented_playback_or_audio",
+      "ok": true
+    },
+    {
+      "check": "reference_media_sha_matches",
+      "ok": true
+    },
+    {
+      "check": "reference_whole_file_range_matches_probe",
+      "ok": true
+    },
+    {
+      "check": "guide_seg-1_media_sha_matches",
+      "ok": true
+    },
+    {
+      "check": "guide_seg-1_whole_file_range_matches_probe",
+      "ok": true
+    },
+    {
+      "check": "guide_seg-2_media_sha_matches",
+      "ok": true
+    },
+    {
+      "check": "guide_seg-2_whole_file_range_matches_probe",
+      "ok": true
+    },
+    {
+      "check": "actual_source_review_remains_pending",
+      "ok": true
+    },
+    {
+      "check": "pending_template_is_not_valid_human_review",
+      "ok": true
+    },
+    {
+      "check": "frozen_host_instruction_unchanged",
+      "ok": true
+    },
+    {
+      "check": "frozen_v1_manifest_unchanged",
+      "ok": true
+    },
+    {
+      "check": "formal_validator_honest_block",
+      "ok": true
+    },
+    {
+      "check": "actual_plan_and_plan_reviews_unchanged",
+      "ok": true
+    }
+  ],
+  "check_count": 16,
+  "command": [
+    "C:\\Python314\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\validate_plan.py",
+    "--project",
+    "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103",
+    "--plan",
+    "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\edit\\production-plan.json"
+  ],
+  "actual_validator_exit_code": 2,
+  "actual_validator_errors": [
+    {
+      "code": "source_review_incomplete",
+      "location": "source_review"
+    }
+  ],
+  "plan_sha256_before_and_after": "2eaa4d97f54bedaef01b787d590b42cd43cc3853b3093ac387a475dfdf08b92d",
+  "actual_plan_reviews_exists": false,
+  "frozen_host_instruction_sha256": "92aa9c0377ef54358f79f4b4d9d5e0bb90c7a1e4eb7e92b184c8f06040eb9e43",
+  "resume_instruction_sha256": "89b30ad52da81885872294f79f0d86bfce38ff1e13c3fce8caf4927de7783a5a",
+  "pending_template_sha256": "aecf38dddf7c9b7c55ee88b2d7d33fed27554fc5f019dfdc0360b62c6c2ff168",
+  "platform_calls_this_turn": 0,
+  "budget_authorization_body_read": false
+}

@@ -6,6 +6,13 @@
 
 > 本手册整理了 10-15 到 10-17 几次发布里实际用过的做法：冻结清单、同一镜像、先排空 worker、先备份。目的是让以后每次发布都按同一套步骤做。执行生产操作需要负责人授权。
 
+## 调试期常设许可
+
+- 发布构建时，如果根分区可用空间低于 15 GiB，可以执行 `docker builder prune`，范围只限 BuildKit 构建缓存。必须记录清理前后的可用空间、缓存记录数和回收量。
+- 禁止执行 image、container、volume prune，删除 releases 或 backups，或改动数据库卷。
+- WorkBuddy bridge 掉线时，可以重连或重启现有 `lampstage-customer-video` 连接。
+- 禁止新增连接条目或修改 `mcp.json`。
+
 ## 0. 原则
 
 1. **代码以 git 提交为准。** 从现在开始，生产只部署某个确定的提交，并打上 tag `release/YYYYMMDD-<主题>-NN`。之前那种"上传冻结文件清单"的做法只在过渡期使用：bootstrap 脚本是用 `git clone` 拉 master 的，但 master 远远落后于生产实际跑的代码，两者已经对不上了。
@@ -41,6 +48,8 @@
 - [ ] 在服务器上签出候选 tag：`git fetch && git checkout release/...`。过渡期如果还用文件清单，就按清单逐个文件核对哈希。
 - [ ] 补齐这次新增的环境变量，写进 `infra/tencent/.env.prod`。由运维执行，变量值不进仓库，也不贴到聊天里。
 - [ ] `docker compose --env-file infra/tencent/.env.prod -f infra/tencent/docker-compose.yml build`
+- [ ] 执行 `migrate deploy` 之前，先执行 `migrate status`，列出待执行迁移并与本次发布预期清单逐项核对。清单不一致就停止。
+- [ ] 服务器迁移目录必须来自完整候选提交。执行前核对候选迁移目录的文件数和每份 `migration.sql` 的 SHA-256，禁止手工叠加文件。
 - [ ] `docker compose ... run --rm web npx prisma migrate deploy`
 - [ ] 再执行一次 `migrate status`，确认迁移已全部执行。
 

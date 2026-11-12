@@ -1,0 +1,58 @@
+{
+  "local_draft_id": "local-draft-kids-clothing-source-visible-20261103-v1",
+  "artifact_status": "draft_only_not_executable",
+  "generation_authorized": false,
+  "schema": "source-visible-boundary@1",
+  "segment_order": [
+    "seg-1",
+    "seg-2"
+  ],
+  "boundary": {
+    "framing": "胸前近景，保持相同镜头方向/婴儿躺姿/衣物与枕头相对位置",
+    "garment": "前襟已呈三条红条横向连接外观；不倒推逐扣过程",
+    "hand": "指尖位于中间红条附近，下一段沿衣物继续向下",
+    "seg1_end_guide_pts_s": 5.966667,
+    "seg2_start_guide_pts_s": 0,
+    "source_boundary_pts_s": 6,
+    "allowed_transition": "同一胸前指示动作连续承接，无新增倒回开襟或终片定格"
+  },
+  "checks": [
+    {
+      "id": "B01",
+      "criterion": "seg1按E01/E02/E03/E04/E05/E06-S1顺序，无漏掉任一组袖口",
+      "status": "unknown"
+    },
+    {
+      "id": "B02",
+      "criterion": "seg1末端是胸前中间红条旁手指的近景，不提前全身收尾",
+      "status": "unknown"
+    },
+    {
+      "id": "B03",
+      "criterion": "seg2首帧与seg1末端在身份/衣着/构图/手指位置一致；仅原图草稿锚点不证明未来输出一致",
+      "status": "unknown"
+    },
+    {
+      "id": "B04",
+      "criterion": "E06-S2只继续向下，不重播开襟或袖口；E07/E08只在seg2",
+      "status": "unknown"
+    },
+    {
+      "id": "B05",
+      "criterion": "C07后才E09/E10全身展示，不再回到局部操作",
+      "status": "unknown"
+    },
+    {
+      "id": "B06",
+      "criterion": "整片E01–E10按顺序各覆盖一次；E06拆两段持续动作不双计",
+      "status": "unknown"
+    }
+  ],
+  "actual_outputs": {
+    "seg1": null,
+    "seg2": null,
+    "joined_candidate": null,
+    "sha256s": null
+  },
+  "notes": "结构满足不代表两次独立生成会自动连续；未来输出接不上则停止交付，需另行决定新输入/返修，不自动生成尾帧或拼接。"
+}

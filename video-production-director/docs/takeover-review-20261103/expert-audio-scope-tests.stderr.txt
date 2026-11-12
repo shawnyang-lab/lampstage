@@ -1,0 +1,21 @@
+test_agent_cannot_impersonate_the_human (test_source_audio_scope.SourceAudioScopeTests.test_agent_cannot_impersonate_the_human) ... ok
+test_all_three_media_bytes_are_required (test_source_audio_scope.SourceAudioScopeTests.test_all_three_media_bytes_are_required) ... ok
+test_binding_session_detects_late_media_change (test_source_audio_scope.SourceAudioScopeTests.test_binding_session_detects_late_media_change) ... ok
+test_cross_project_or_revision_is_denied (test_source_audio_scope.SourceAudioScopeTests.test_cross_project_or_revision_is_denied) ... ok
+test_default_projects_still_require_heard (test_source_audio_scope.SourceAudioScopeTests.test_default_projects_still_require_heard) ... ok
+test_evidence_must_be_in_visual_review (test_source_audio_scope.SourceAudioScopeTests.test_evidence_must_be_in_visual_review) ... ok
+test_input_scope_does_not_authorize_output_or_user_acceptance (test_source_audio_scope.SourceAudioScopeTests.test_input_scope_does_not_authorize_output_or_user_acceptance) ... ok
+test_local_identity_must_match (test_source_audio_scope.SourceAudioScopeTests.test_local_identity_must_match) ... ok
+test_missing_empty_or_modified_evidence_is_denied (test_source_audio_scope.SourceAudioScopeTests.test_missing_empty_or_modified_evidence_is_denied) ... ok
+test_normal_full_visual_review_is_still_required (test_source_audio_scope.SourceAudioScopeTests.test_normal_full_visual_review_is_still_required) ... ok
+test_outside_project_evidence_is_denied (test_source_audio_scope.SourceAudioScopeTests.test_outside_project_evidence_is_denied) ... ok
+test_plan_cannot_rebind_source_or_guide (test_source_audio_scope.SourceAudioScopeTests.test_plan_cannot_rebind_source_or_guide) ... ok
+test_plan_review_remains_bound_to_final_context (test_source_audio_scope.SourceAudioScopeTests.test_plan_review_remains_bound_to_final_context) ... ok
+test_rehashing_tampered_feedback_cannot_grant_permission (test_source_audio_scope.SourceAudioScopeTests.test_rehashing_tampered_feedback_cannot_grant_permission) ... ok
+test_scope_cannot_claim_audio_pass (test_source_audio_scope.SourceAudioScopeTests.test_scope_cannot_claim_audio_pass) ... ok
+test_scoped_unknown_is_allowed_without_changing_audio_fact (test_source_audio_scope.SourceAudioScopeTests.test_scoped_unknown_is_allowed_without_changing_audio_fact) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.228s
+
+OK

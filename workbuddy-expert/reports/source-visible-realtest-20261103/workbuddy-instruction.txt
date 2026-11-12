@@ -1,0 +1,56 @@
+请在本次正确的WorkBuddy客户宿主执行“源可见动作复刻一次实测”，不得用Codex历史create/prepare/render链替代。下面是一条完整接续指令；先完成真实输入审核，再按已获授权顺序实测，不要求用户重复批准相同金额、次数或必要guide接线。若确有前置不能完成，保留实际阻断并回报，不写假pass。
+
+一、唯一项目与授权
+工作根：C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next
+项目P：C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\projects\kids-clothing-source-visible-test-20261103
+本地project_id：project-6e5ad373465f46a9bd987c71d8f9d060
+本地revision_id：revision-02b33c16f36e47b8923f04b41d465315
+这些ID由init_expert_project实际生成，仅为本地专家身份，不是平台create_project回执；parent=null，无accepted父版本。
+预算B：P\budget
+真实人类授权证据：P\evidence\human-budget-authorization.json；已通过read_thread核见统筹thread 01a18812-e080-7762-af86-076dbd40a3ff、用户消息01a1a0bf-7cc4-7813-8c2f-fcc595790509答复“合计20 Token，每段最多10 Token”，问题明确6＋5秒各一次、不自动重试、超报价上限即停。
+已用customer_cost_report.py正式本地入口创建独立预算：authorization_id=kids-source-visible-realtest-20261103，总20、图片0、video_attempts最多2；当前已用0、预留0、remaining20/2。每段上限另由max_platform_credits=10控制。失败/退款不恢复尝试次数。授权不是实际费用；不复用旧服装或tz-huaping预算。
+本次方案A已确定：完整复刻源片能看到的动作、顺序和剪辑，不补源片省略的穿袖/穿腿/逐颗穿扣。seg-1 6秒至多一个候选；先技术/动作/胸前近景末态真实核验，通过才seg-2 5秒至多一个候选。没有自动重试，不使用bounded_retry@1，实际参数和body必须省略delivery_policy。
+
+二、宿主与输入真实审核
+先核当前宿主实际版本、客户14工具是否可见，使用vrd_check_connection认证只读检查；公开health/capabilities不能代替认证。历史13:48的宿主通过不是本次回执。若本宿主无客户工具即停并报工具/版本，不安装新包，不读取或输出密钥/env，不向用户索取聊天密钥。
+核本次P\project.json、edit\production-plan.json、edit\guide-manifest.json和原媒体SHA。原冻结v1在workbuddy-expert\reports\source-visible-replica-20261103，manifest原SHA=4c400563200a7365347884ab4bdda50b125f67a2cf8436df574f5dd1c41e3243；不得修改它、旧项目、旧报告、旧预算、accepted或拒收候选。
+当前七张本地参考已逐张目视并记录P\evidence\static-input-review.json，范围仅输入用途/可见特征，不是归属/权利/输出QA/用户接受。历史参考asset_id尚待本次认证归属及实际SHA校验，不批量重传；实际prepare负责校验当前引用，不能要求用户先猜账户再制造循环。若某张确实失效，报准确文件/SHA/ID及安全错误码，另交统筹处理，不上传替代图。
+源片P\inputs\reference.mp4，SHA=031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f，source_duration_s=10.750884。当前未在本轮正常速度完整播放/听音，source_review仍pending；现有validate_plan实际exit2、唯一错误source_review_incomplete。完整probe/解码不代表目视或听音。请对这份实际源片及两份guide正常速度完整播放并听音，记录真实观察者、含时区时间、实看范围/音频结果与项目内非空证据。若工具或人员不能真实完成此项，保持pending并停在prepare之前，不让源审阅与生成后输出审阅互相替代。
+完成后按现有source_bindings/review_contract契约更新本次plan的source_review：status=complete，visual_method=normal_playback，observed_ranges_s覆盖0至10.750884无缝全长；存在音轨须audio_result=heard，否则真实no_audio_track；reviewer实际kind/id/method，reviewed_at实际时间；evidence引用项目内真实观察文件及SHA。重跑现有validate_plan.py，必须真实ok=true才继续，不为变绿造审核。
+本机现有验证命令（不是平台调用）：C:\Python314\python.exe -X utf8 -B "C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\lampstage-creative-expert\scripts\vrd-customer\validate_plan.py" --project "C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\projects\kids-clothing-source-visible-test-20261103" --plan "C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\projects\kids-clothing-source-visible-test-20261103\edit\production-plan.json"。保留真实stdout/exit code。
+当前plan_reviews尚无pass。本次计划、两prompt、两guide实际完整审阅后，用现有vrd-plan-review@1记录每段的真实审核：唯一event_id、当前project_id/revision_id、segment_id、result及真实reviewer/时间/证据、当前validate_plan.plan_context_sha256(plan,segment_id)。输入还没审完不写pass；改plan后旧review会失效，应针对最终上下文重核。仅补实际记录，不修改校验器。
+
+三、guide最小接线（统筹已裁定必要范围，无需再次询问相同准备）
+白名单21项和本次P计划/guide记录中均没有已核真实motion_asset_id；asset-reference、local-guide-seg-1/2均是本地alias，不能上传到请求字段当远端ID。不得使用tz-huaping的cmw08u2v800s7o015twlc4wcz，该资产SHA不同。
+先核本次明确批准来源/现宿主的真实已返回guide回执能否复用同账户ID；不要扫描私密memory、未知预算或全账户其他素材。若已有正确ID，核回执归属及SHA后复用；若没有，已允许仅下列两份原guide在正确客户宿主分别上传至多一次：
+seg-1 file_path=C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\projects\kids-clothing-source-visible-test-20261103\inputs\guides\revision-02b33c16f36e47b8923f04b41d465315\guide_seg-1.mp4
+大小4616459 bytes；SHA256=5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c。
+seg-2 file_path=C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\projects\kids-clothing-source-visible-test-20261103\inputs\guides\revision-02b33c16f36e47b8923f04b41d465315\guide_seg-2.mp4
+大小4840377 bytes；SHA256=e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4。
+调用客户vrd_upload_media(file_path=<上述准确绝对路径>,kind="video")，逐文件保存非敏感回执asset_id/返回SHA/大小与本地相等结果；不传源整片、其他素材，不重切或重编码guide。优先先seg-1，后段实际需要时才处理seg-2。结果不明仅核原回执/原ID，不盲目再上传。两份新字节与原M09/M10完全相同，原路径见冻结source-materials.json。
+把真实ID记本次独立资产回执文件并填下节调用参数；不为存远端ID任意改plan语义导致plan_review失效。当前本地guide manifest和entry/probe已按新身份真实绑定、通过guide_entry双轨完整解码；本地alias不证明远端已存在。
+
+四、完整调用参数与新输入证明
+完整含prompt原文的参数已落：
+C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\reports\source-visible-realtest-20261103\seg-1-prepare-arguments.pending.json
+C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\reports\source-visible-realtest-20261103\seg-2-prepare-arguments.pending.json
+它们是本地待补参数，不是prepared请求/报价。读取其中arguments；project=P、budget_root=B、max_platform_credits=10、plan_origin=reference_analysis及reference_assets顺序/四字段均已填。request_id分别kids-source-visible-20261103-seg-1-v1、kids-source-visible-20261103-seg-2-v1。motion_file已指向新项目revision对应文件，唯一null为motion_asset_id，须填本节取得的真实ID。不得将外层status/tool/not_a_prepared_request等传进严格工具参数。
+prompt必须用P内绑定文件的read_bytes().decode('utf-8')，不可用默认read_text归一换行；再与参数文件arguments.prompt全文相等核对。两份原文含CRLF，实际UTF16=3690/3645；LF归一后3676/3631不是本次原文字节。均低于12000，不截断、不润色、不去掉DRAFT前缀、不回退旧r2。
+seg-1 prompt SHA=dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d。
+seg-2 prompt SHA=09f02d22ed22b1c9f5ae373e4dafe73a94f8ed3364a7e8978c0d805d0427076f。
+准备前重新核本次所有输入SHA、当前plan_context、source_review及plan_reviews。调用vrd_prepare_platform_video(**arguments)；不要调用历史prepare_video_job。引用参考图每项仅asset_id/file/role/label，最多6张，按plan原顺序，不混入review/sha等额外字段。
+成功后保存准确quote、unit、billing_mode、预计用量与request_sha256；检查本次requests/lampstage/<request_id>.json真实冻结的body.prompt与上述原文相等，inputs[0]的file/SHA与guide manifest entry相等，body.motion_asset_id为本次真实ID，reference_assets顺序相等，body.duration为6或5，且body无delivery_policy。用rec.canonical_hash(body)等于request_sha256，并核当前project/revision/plan_context。不得只凭call_record摘要宣称已用新prompt/guide，也不得把本地文件manifest/参数SHA当request_sha256。
+单段quote必须<=10、当前预算总committed+reserved+新预留不得>20，且视频次数足够。计费单位不匹配、报价或billing_mode在submit前变化、能力不符/引用不符均停并报告；公开internal_test=0不是准确报价或供应商实账。准备失败只报真实安全码/缺项，不改文本绕过，不循环试prepare或换request_id。
+
+五、顺序实测和内容关
+已有人类金额/次数授权，输入、宿主、预算及上述quote实际通过后，seg-1仅submit一次（vrd_submit_platform_video，project=P,budget_root=B,request_id对应本次；reserve_evidence引用本次人类预算证据及实际批准范围）。先核宿主直调工具不会自动晋升/覆盖accepted，所有结果保持隔离候选；当前QA v2仅开发区76测试通过，未证实宿主安装，不安装整包、不使用旧宽松promote入口。若无法禁用自动晋升，停在submit之前交统筹裁定最小必要更新。
+保存request/attempt/平台call及供应商task双ID、时间与结果；unknown只查询该原ID，不重新submit/换候选。完成后用客户download获取实际输出，原片/派生片各记SHA/版本/probe/完整解码；不把completed等同动作通过。
+seg-1按edit/event-matrix.json和cut-map核E01提起、E02盖身、E03第一组扶臂及袖口、E04另一组、E05全身开襟整理、E06-S1胸前近景。对应C01-C06逐项记实际区间/相邻帧/观察。末端须指尖在中间红条附近的胸前近景，不能提前全身收尾、缺动作/错序、倒回开襟；人物、商品及明显手部伪影也需核。技术、动作或末端不通过即停，不为凑整片继续seg-2，不重试。
+前段合格才核后段起态：start_from_segment=null及原静态start_state不证明真实连续；先取得本次seg-1尾帧/末端短窗、帧PTS/SHA、候选版本/SHA，与冻结guide2/原start_state的手位、目标身份、商品、构图实际对照。统筹已提前裁定：seg-1技术/内容/胸前近景末态真实合格，且上述实际对照未见实质冲突时，允许在本次已有金额/次数内用原冻结静态参考独立生成seg-2一次，不把新增尾帧上传设为生成未接受候选的必需前置。此时明确记录“运行时尾帧未绑定，连续性未保证”，不得宣称无缝连续；组合片仍须实际审边界再判动作/交付，不能造父ID。若对照有冲突或确需改变输入/新增上传，则停并交准确差异，不静默改v1、不硬凑。
+seg-2经上述继续条件通过后，才prepare/quote/submit一次：E06-S2同近景向下→E07下腹/裆部→E08翻内襟/回拢→C07直接切全身→E09退出手→E10展示。guide2本地切点3.433333→3.466667，不能将其时轴简单加6；不重复前段动作。
+对各实际输出的technical/visual/action/audio/playback/userAcceptance六层分别留真实证据；抽帧不冒充完整播放，音轨存在不冒充听音，用户未审明确接受则userAcceptance未知。组合版另有独立文件/版本/SHA/实际时轴，重新核十父事件、七切镜、跨段跳变/重复/音频及完整播放，不拼接两段QA作成片pass。未全通过不得晋升accepted。
+
+六、停止与回报
+真实无法播放/听音、源审核不完整、结构校验未通过、当前plan review缺失/过期、客户工具或认证不可用、资产/SHA不符、上传不明、quote单段>10/总>20、submit前报价变化、次数耗尽、原请求unknown、前段动作/末端不通过、真实衔接未解决、自动晋升无法隔离或用户撤回时停止受影响的后续动作。不得无限研究或重复问同一预算/次数；报告准确缺项即可。
+请回传实际宿主/工具版本、项目/修订、源/guide/prompt SHA、输入审核/校验、guide ID/上传次数、正式quote/request_sha256、双ID、各阶段调用数、真实费用观察/未明项、输出文件/六层/继续判定。不要包含密钥、签名URL、原始供应商敏感响应或私密身份。执行证据仅写本次P及workbuddy-expert/reports/source-visible-realtest-20261103/，不改旧现场/网站/生产/通用源码，不commit/push/安装/部署。
+本指令由专家交统筹转交宿主；当前尚未在本次执行任何平台调用/上传/prepare/submit/生成/预留，不能把指令当执行回执。

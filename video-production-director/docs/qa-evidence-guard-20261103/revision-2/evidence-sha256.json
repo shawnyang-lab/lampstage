@@ -1,0 +1,15 @@
+{
+  "docs/2026-11-03-qa-evidence-guard.md": "550f9ec1f117c71c1902c3e88b9740d7416cb14474b2460594b80d0755dc41a3",
+  "docs/qa-evidence-guard-20261103/revision-2/compileall.log": "db173a2d533fd2165d6f1a4a801bef3b973bd01fcb712027ce82b40693f9f0fd",
+  "docs/qa-evidence-guard-20261103/revision-2/full.log": "2f3dd327dc398889404fe8fa9b486b08926e9328226c5ea647770d6193be0cd9",
+  "docs/qa-evidence-guard-20261103/revision-2/incremental-patch-check.log": "db173a2d533fd2165d6f1a4a801bef3b973bd01fcb712027ce82b40693f9f0fd",
+  "docs/qa-evidence-guard-20261103/revision-2/patch-check.log": "db173a2d533fd2165d6f1a4a801bef3b973bd01fcb712027ce82b40693f9f0fd",
+  "docs/qa-evidence-guard-20261103/revision-2/red.log": "3a775c9f675ead0a8c251bb4271e4cda7b6f5da65fe89f4e96f78178f8455e89",
+  "docs/qa-evidence-guard-20261103/revision-2/targeted.log": "371b306c4540ec534cd98eb920a8b88ede4a9c9c87c47089434257a6e73069b8",
+  "docs/qa-evidence-guard-20261103/revision-2/changed-from-v1.json": "1cdd1bfb7e9667e3b7749cde5b00ad62bb2d42d84fc75cc83446d43ef991590b",
+  "docs/qa-evidence-guard-20261103/revision-2/payload-sha256.json": "b547a904b2c4c0d2c1932b63622ee6191ff833a5f43b613449f5fdfa837d0f6e",
+  "docs/qa-evidence-guard-20261103/revision-2/previous-payload-sha256.json": "41a304cb0ec567699bbc2c435ba98961c572bd6313fe56f61301d3df47e5569f",
+  "docs/qa-evidence-guard-20261103/revision-2/shared-protection-after.json": "bbbe4c6d77873930abb8d82051be49eddb44f84c8b544655bc3c5f68b4101941",
+  "docs/qa-evidence-guard-20261103/revision-2/shared-protection-before.json": "bbbe4c6d77873930abb8d82051be49eddb44f84c8b544655bc3c5f68b4101941",
+  "docs/qa-evidence-guard-20261103/revision-2/verification.json": "69200ef8e823a98f85e151cb6432fddee31820ffbb78c8755a45f7e7758be3ef"
+}

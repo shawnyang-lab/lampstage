@@ -1,0 +1,50 @@
+{
+  "exit_code": 0,
+  "files_stable_during_review": true,
+  "sha256": {
+    "workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\source_bindings.py": "b0f34db457c406a41937f82b24df5e19ad071cdaa3ab6fcbc799ec89bf67f747",
+    "workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\source_audio_scope.py": "e7b80e95767737ab95276d3aa5925f793cb528393ac759fc96c80a46538ca562",
+    "workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\review_contract.py": "18eb4fb78b45b383cab03b38aa6b629678f6238a33cf4f8da9c4970bbb236ac3",
+    "workbuddy-expert\\lampstage-creative-expert\\scripts\\vrd-customer\\validate_plan.py": "645fe93f2475abe97a4b08451a5819a6a1bb9a8dd0f54c8e2ea61ded004b13e0",
+    "workbuddy-expert\\validation\\test_source_audio_scope.py": "b291517e1f128e70480be3b74495b59d43055f0b8aacb9cb2958fe762193ff40",
+    "workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\edit\\production-plan.json": "18eb7f93096c609d582fbd0435647b78f2855559b0126cdf8c98d863d691276b",
+    "workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\evidence\\human-visual-audio-scope-20261103.json": "9c02d1d0fc1195f5f95d2bfb5a226dece9b7b671da6191e64644809206f6fdf8",
+    "workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\evidence\\plan-content-review-20261103.json": "6f905aadbbb5b4fcee4a29f320415e78029760d0c4aff4992abcc50fd67bd3cf",
+    "workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103\\records\\plan_reviews.jsonl": "86d9c6f908500c2ae03a51a6edae29fef29448400c569a9fc6da44da1eb056c4"
+  },
+  "plan_only_source_review_changed": true,
+  "plan_reviews": [
+    {
+      "segment": "seg-1",
+      "event_id": "plan-review-20261103-seg-1-audio-scope-v1",
+      "context": "b50b436b9edd7107622c59d1b6e1ef367c831040c02f75eeb1479bfbe482d135",
+      "evidence_sha": "6f905aadbbb5b4fcee4a29f320415e78029760d0c4aff4992abcc50fd67bd3cf",
+      "old_context_denied": true,
+      "source_review_change_denied": true,
+      "prompt_bytes_sha": "dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d",
+      "prompt_utf16_units": 3690,
+      "pending_prompt_exact": true,
+      "cap": 10,
+      "delivery_policy_absent": true,
+      "ordered_reference_count": 6
+    },
+    {
+      "segment": "seg-2",
+      "event_id": "plan-review-20261103-seg-2-audio-scope-v1",
+      "context": "b50b436b9edd7107622c59d1b6e1ef367c831040c02f75eeb1479bfbe482d135",
+      "evidence_sha": "6f905aadbbb5b4fcee4a29f320415e78029760d0c4aff4992abcc50fd67bd3cf",
+      "old_context_denied": true,
+      "source_review_change_denied": true,
+      "prompt_bytes_sha": "09f02d22ed22b1c9f5ae373e4dafe73a94f8ed3364a7e8978c0d805d0427076f",
+      "prompt_utf16_units": 3645,
+      "pending_prompt_exact": true,
+      "cap": 10,
+      "delivery_policy_absent": true,
+      "ordered_reference_count": 6
+    }
+  ],
+  "frozen_manifest_and_payloads_verified": 15,
+  "original_instruction_unchanged": true,
+  "output_action_qa_accepted_not_claimed": true,
+  "remote_motion_ids_still_null": true
+}

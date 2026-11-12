@@ -1,0 +1,279 @@
+--- a/video-production-director/HANDOFF.md
++++ b/video-production-director/HANDOFF.md
+@@ -2,6 +2,8 @@
+ 
+ - 所有者：Skill主研发 thread 01a18f42-adff-7a71-b42e-d8a29a47ef60；工单 motion-evidence-guard A项。
+ - 本文件所在隔离工作区：C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-qa-guard；分支 codex/qa-evidence-guard-20261103；基线6b4c2f4。下文旧工作区/阶段说明为历史，当前以本节、共享角色表和状态为准。
++- 修订2离线验证：专项30/30、完整76/76（原67+9）、compileall通过；当前补丁/哈希入口为docs/qa-evidence-guard-20261103/revision-2/，上一版补丁仅历史。
++- 修订2补齐JSON文件任意重复键拒绝，以及动作区间绑定实际有限正片长（end=duration允许）；已解析Mapping不能恢复上游丢失的同名项。上一版67项通过未覆盖这两点，修订2日志/patch单独冻结。
+ - 本候选统一六层QA及两个晋升入口，严格证据绑定与技术复核；原报告别名/数组保守读取，无证据、未知或拒收均不可accepted。CLI无需更改，沿用同一门禁。详情见 [契约](docs/QA-EVIDENCE-CONTRACT.md) 与 [交付/日志](docs/2026-11-03-qa-evidence-guard.md)。
+ - 仅离线软件行为候选；未复制回lamp-saas-mvp-next、未安装/部署/commit/push、未调用平台/供应商或付费。共享manifest与保护文件保持原样，待统筹选择性集成；不要整目录覆盖。
+ - 下一步：统筹复核准确patch/SHA及测试日志，必要时让专家按v2记录证据；旧三条仍内容拒收、技术completed。真实动作/宿主/Pilot及商业验收未由此通过。
+--- a/video-production-director/schemas/qa.schema.json
++++ b/video-production-director/schemas/qa.schema.json
+@@ -2,7 +2,7 @@
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://video-production-director.local/schemas/qa.schema.json",
+   "title": "QA evidence contract v2",
+-  "description": "规范输出；旧数组及acceptance别名由运行时保守读取。schema不能验证文件存在、哈希、时间真实性或start<end，须用运行时门禁。",
++  "description": "规范输出；旧数组及acceptance别名由运行时保守读取。JSON文件入口在对象折叠前拒绝任意重复键。schema不能验证实际文件、SHA、探针时长或证据真实性，须用运行时门禁。",
+   "type": "object",
+   "required": [
+     "schemaVersion",
+@@ -236,15 +236,18 @@
+               },
+               "start": {
+                 "type": "number",
+-                "minimum": 0
++                "minimum": 0,
++                "description": "有限数值；NaN/Infinity不是标准JSON数值，运行时同样拒绝已解析的非有限值。"
+               },
+               "end": {
+                 "type": "number",
+-                "exclusiveMinimum": 0
++                "exclusiveMinimum": 0,
++                "description": "有限数值且不大于实际媒体时长；上界由运行时校验。"
+               }
+             },
+             "additionalProperties": false
+-          }
++          },
++          "description": "动作证据区间单位为秒。运行时要求有限数值、0 <= start < end <= 当前探针有限正时长；end等于片长允许。缺有效片长为unknown；JSON Schema不能表达对实际媒体时长的动态上界。"
+         }
+       },
+       "allOf": [
+--- a/video-production-director/scripts/review/evidence.py
++++ b/video-production-director/scripts/review/evidence.py
+@@ -39,7 +39,8 @@
+ 
+ 
+ def evidence_issues(record: Mapping[str, Any], *, artifact: Path,
+-                    digest: str | None, version: str | None, layer: str) -> list[str]:
++                    digest: str | None, version: str | None, layer: str,
++                    duration: float | None = None) -> list[str]:
+     issues = []
+     if not valid_hash(digest) or record.get("sha256") != digest:
+         issues.append("sha256_unbound")
+@@ -72,6 +73,9 @@
+             if not exists:
+                 issues.append("evidence_unreadable")
+     if layer == "action":
++        duration_valid = type(duration) in (int, float) and isfinite(duration) and duration > 0
++        if not duration_valid:
++            issues.append("media_duration_unverified")
+         events = record.get("events")
+         if not isinstance(events, list) or not events:
+             issues.append("action_events_missing")
+@@ -85,6 +89,8 @@
+                         or type(start) not in (int, float) or type(end) not in (int, float)
+                         or not isfinite(start) or not isfinite(end) or not 0 <= start < end):
+                     issues.append("action_event_invalid")
++                elif duration_valid and end > duration:
++                    issues.append("action_event_outside_media")
+     checks = record.get("checks")
+     if checks is not None and (not isinstance(checks, Mapping) or any(v != "pass" for v in checks.values())):
+         issues.append("checks_not_pass")
+@@ -95,7 +101,8 @@
+ 
+ 
+ def evaluate_layer(report: Mapping[str, Any], layer: str, *, artifact: Path,
+-                   digest: str | None, version: str | None) -> tuple[str, dict[str, Any], tuple[str, ...]]:
++                   digest: str | None, version: str | None,
++                   duration: float | None = None) -> tuple[str, dict[str, Any], tuple[str, ...]]:
+     records = layer_records(report, layer)
+     if not records:
+         return "unknown", {}, ("requires evidence",)
+@@ -111,7 +118,7 @@
+         if isinstance(checks, Mapping) and any(v == "fail" for v in checks.values()):
+             return "fail", {}, ("failed check",)
+     issues = [issue for r in records for issue in evidence_issues(
+-        r, artifact=artifact, digest=digest, version=version, layer=layer)]
++        r, artifact=artifact, digest=digest, version=version, layer=layer, duration=duration)]
+     if issues:
+         return "unknown", {}, tuple(issues)
+     fields = {"artifact", "sha256", "version", "reviewer", "reviewedAt", "evidenceRefs", "checks", "events"}
+--- a/video-production-director/scripts/review/qa.py
++++ b/video-production-director/scripts/review/qa.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ from dataclasses import dataclass, field
+ from datetime import datetime, timezone
++from math import isfinite
+ from pathlib import Path
+ from typing import Any, Mapping
+ from scripts.media.local_media import inspect_media
+@@ -50,7 +51,8 @@
+                  "sha256": "pass" if valid_hash(info.sha256) else "fail",
+                  "nonEmpty": "pass" if info.size_bytes > 0 else "fail",
+                  "probe": "fail" if info.errors else "pass",
+-                 "videoMetadata": "pass" if info.format and info.duration and info.duration > 0
++                 "videoMetadata": "pass" if info.format and type(info.duration) in (int, float)
++                                  and isfinite(info.duration) and info.duration > 0
+                                   and info.width and info.width > 0 and info.height and info.height > 0 else "unknown"}
+     layers = []
+     binding_issues = []
+@@ -69,7 +71,8 @@
+     if expected.get("overall") not in (None, "pass"):
+         binding_issues.append("report_not_pass")
+     for name in LAYERS:
+-        status, record, notes = evaluate_layer(expected, name, artifact=artifact, digest=info.sha256, version=version)
++        status, record, notes = evaluate_layer(expected, name, artifact=artifact, digest=info.sha256,
++                                              version=version, duration=info.duration)
+         checks = dict(record.get("checks", {}))
+         if name == "technical":
+             checks.update(technical)
+--- a/video-production-director/scripts/media/delivery.py
++++ b/video-production-director/scripts/media/delivery.py
+@@ -11,10 +11,20 @@
+ REQUIRED_LAYERS = LAYERS
+ 
+ 
++def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
++    """在 JSON 对象折叠前拒绝同名键，错误信息不回显键或值。"""
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise ValueError("duplicate JSON object key")
++        result[key] = value
++    return result
++
++
+ def _load(value: Mapping[str, Any] | str | Path) -> dict[str, Any]:
+     if isinstance(value, Mapping):
+         return dict(value)
+-    return json.loads(Path(value).read_text(encoding="utf-8"))
++    return json.loads(Path(value).read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
+ 
+ 
+ def promotion_issues(candidate: Mapping[str, Any] | str | Path, *, media_root: str | Path | None = None,
+--- a/video-production-director/tests/unit/test_qa_evidence_guard.py
++++ b/video-production-director/tests/unit/test_qa_evidence_guard.py
+@@ -182,6 +182,98 @@
+             cli_main(["promote", str(candidate), str(self.root / "result.json")])
+         self.assertFalse((self.root / "result.json").exists())
+ 
++    def duplicate_acceptance_file(self):
++        import json
++        raw = json.dumps(self.candidate())
++        raw = raw.replace('"userAcceptance": ', '"userAcceptance": {"status": "rejected"}, "userAcceptance": ', 1)
++        candidate = self.root / "duplicate-candidate.json"
++        candidate.write_text(raw, encoding="utf-8")
++        return candidate
++
++    def test_json_file_duplicate_rejection_cannot_be_folded_into_pass(self):
++        candidate = self.duplicate_acceptance_file()
++        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
++            promotion_issues(candidate)
++        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
++            promote_candidate(candidate, self.root / "result.json")
++        self.assertFalse((self.root / "result.json").exists())
++
++    def test_cli_rejects_duplicate_json_keys_before_promotion(self):
++        from scripts.cli import main as cli_main
++        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
++            cli_main(["promote", str(self.duplicate_acceptance_file()), str(self.root / "result.json")])
++        self.assertFalse((self.root / "result.json").exists())
++
++    def test_file_rejects_any_duplicate_key_at_any_object_depth(self):
++        import json
++        normal = json.dumps(self.candidate())
++        payloads = [
++            '{"unused": 1, "unused": 1, ' + normal[1:],
++            '{"metadata": {"unused": 1, "unused": 2}, ' + normal[1:],
++            '{"metadata": [{"key": 1, "key": 2}], ' + normal[1:],
++            '{"metadata": {"userAcceptance": 1, "user\\u0041cceptance": 2}, ' + normal[1:],
++        ]
++        for raw in payloads:
++            with self.subTest(raw=raw[:75]):
++                candidate = self.root / "duplicate-anywhere.json"
++                candidate.write_text(raw, encoding="utf-8")
++                with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
++                    promotion_issues(candidate)
++
++    def test_unique_key_json_file_remains_promotable(self):
++        import json
++        candidate = self.root / "unique-candidate.json"
++        candidate.write_text(json.dumps(self.candidate()), encoding="utf-8")
++        self.assertFalse(promotion_issues(candidate))
++        self.assertTrue(promote_candidate(candidate, self.root / "result.json").exists())
++
++    def test_action_event_beyond_probed_duration_is_not_pass(self):
++        for start, end in ((100, 101), (1, 2.000001)):
++            with self.subTest(start=start, end=end):
++                self.qa["layers"]["action"]["events"] = [{"eventId": "outside-video", "start": start, "end": end}]
++                report = run_qa(self.media, self.qa, "v1")
++                self.assertNotEqual(next(x.status for x in report.layers if x.layer == "action"), "pass")
++                self.assertTrue(promotion_issues(self.candidate()))
++                with self.assertRaises(ValueError):
++                    promote(self.media, self.root / "out.mp4", qa=self.qa, version="v1")
++        self.assertFalse((self.root / "out.mp4").exists())
++
++    def test_action_event_end_equal_to_duration_is_valid(self):
++        self.qa["layers"]["action"]["events"] = [{"eventId": "ends-at-boundary", "start": 1, "end": 2}]
++        self.assertEqual(run_qa(self.media, self.qa, "v1").overall, "pass")
++        self.assertFalse(promotion_issues(self.candidate()))
++        self.assertTrue(promote(self.media, self.root / "out.mp4", qa=self.qa, version="v1").exists())
++
++    def test_action_with_no_finite_positive_media_duration_is_unknown(self):
++        from dataclasses import replace
++        for duration in (None, 0, -1, float("nan"), float("inf"), float("-inf"), True):
++            with self.subTest(duration=duration):
++                with patch("scripts.review.qa.inspect_media", return_value=replace(self.info, duration=duration)):
++                    report = run_qa(self.media, self.qa, "v1")
++                    self.assertEqual(next(x.status for x in report.layers if x.layer == "action"), "unknown")
++                    self.assertTrue(promotion_issues(self.candidate()))
++
++    def test_action_event_nan_and_infinity_are_unverified(self):
++        for start, end in ((float("nan"), 1), (0, float("nan")),
++                           (float("-inf"), 1), (0, float("inf"))):
++            with self.subTest(start=start, end=end):
++                self.qa["layers"]["action"]["events"] = [{"eventId": "non-finite", "start": start, "end": end}]
++                self.assertTrue(promotion_issues(self.candidate()))
++                self.assertNotEqual(run_qa(self.media, self.qa, "v1").overall, "pass")
++
++    def test_nonfinite_event_in_json_file_is_also_blocked(self):
++        import json
++        for end in (float("nan"), float("inf")):
++            with self.subTest(end=end):
++                self.qa["layers"]["action"]["events"] = [{"eventId": "nonfinite-file", "start": 0, "end": end}]
++                candidate = self.root / "nonfinite-event.json"
++                # 默认Python编码器允许此非标准JSON；文件门禁仍不得通过。
++                candidate.write_text(json.dumps(self.candidate()), encoding="utf-8")
++                self.assertTrue(promotion_issues(candidate))
++                with self.assertRaises(ValueError):
++                    promote_candidate(candidate, self.root / "result.json")
++        self.assertFalse((self.root / "result.json").exists())
++
+     def test_valid_bound_evidence_promotes_and_roundtrips(self):
+         report = run_qa(self.media, self.qa, "v1")
+         self.assertEqual(report.overall, "pass")
+--- a/video-production-director/docs/QA-EVIDENCE-CONTRACT.md
++++ b/video-production-director/docs/QA-EVIDENCE-CONTRACT.md
+@@ -13,14 +13,14 @@
+ - `version`：非空版本ID，与候选 clip.version（或候选顶层 version）一致。不同修订或不同输出不得复用审阅证据。
+ - `reviewer`：非空审阅者/自动工具标识；`reviewedAt`：ISO8601且含时区。
+ - `evidenceRefs`：至少一个实际存在的非空本地文件路径；路径解析以调用进程工作目录为准，不自动下载远程证据。
+-- action另有非空 `events`：每项含非空eventId、有限数字start/end，0 <= start < end，单位秒。
++- action另有非空 `events`：每项含非空eventId、有限数字start/end，0 <= start < end <= 当前媒体探针时长，单位秒；允许end恰等于片长。当前探针时长必须为有限正数（bool不算数字），无可用时长时动作unknown并阻断；不能只凭事件本身为正区间通过。
+ - audio另有 `checks.listened=pass`；playback另有 `checks.normalSpeed=pass`、`checks.completePlayback=pass`。
+ 
+ 任何已有checks若非明确pass，不能通过；明确fail子项优先保留失败。参考完整合成例见 `tests/qa_fixtures.py`，仅用于测试，不可用于真实候选验收。Schema规定规范输出形状；文件存在/哈希/版本/时间时区及时间先后关系由运行时验证，Schema不能替代门禁。
+ 
+ ## 技术与内容边界
+ 
+-技术检查重新运行本地inspect_media/ffprobe，验证文件存在、非空、SHA、探针无错误及有效视频格式/时长/尺寸；有错误为fail、无有效元数据为unknown。直接run_qa可以为实际执行的元数据探针产生工具标识、时间和产物引用，仍必须传非空version才记technical pass。探针范围仅元数据，不声明全片解码或观看成功。
++技术检查重新运行本地inspect_media/ffprobe，验证文件存在、非空、SHA、探针无错误及有效视频格式/有限正时长/尺寸；有错误为fail、无有效元数据为unknown。直接run_qa可以为实际执行的元数据探针产生工具标识、时间和产物引用，仍必须传非空version才记technical pass。探针范围仅元数据，不声明全片解码或观看成功。
+ 
+ 晋升时六层输入证据均不可缺，技术证据也不能由“其他五层pass”代替；实时技术检查只可收紧已有报告，不能覆盖拒收或失败。存在音轨不自动判听音通过，文件非空不自动判正常播放；无审阅记录时audio/playback保持unknown。身份未知不会自动填成错误或通过。
+ 
+@@ -31,6 +31,10 @@
+ - 历史 `layers` 数组、`acceptance` 别名、平铺审阅项仍可读，映射到userAcceptance。重复或冲突记录全部参与判定，fail/rejected优先，unknown/pending/skipped或非法状态不被后面的pass覆盖。没有绑定证据的历史pass保守变unknown，不自动迁移为accepted。
+ - v2只输出规范对象结构；历史记录不原地重写，输入额外元数据仍留原归档；规范层输出只保留契约证据字段。旧qaId/provenance如需保留应置于调用方项目归档，不塞入规范输出。
+ 
++JSON文件入口使用object_pairs_hook在对象键折叠前拒绝任意深度、任意名称的重复键，包括相同值和转义后相同名称；promotion_issues、promote_candidate及CLI共用入口。发现重复抛ValueError（只给固定错误，不回显键或值），不生成Result。不只检查已解析dict。
++
++**已解析Mapping的边界**：调用者若先用其他解析器把重复键折叠成dict，再传给本接口，原重复项/拒收信息已经丢失，本程序无法恢复或识别；调用方负责使用无重复键的解析器或直接传JSON文件路径。本实现不宣称能发现解析前已丢失的信息。外部QA映射同样遵守该边界。动作时长取本次实际probe值，不信任报告自填时长；未知/NaN/Infinity/非正片长使动作unknown，越界事件同样不可pass。这是客观区间绑定，不是timeline动作语义推理。
++
+ 原46项测试中两项夹具/预期需要跟随契约：旧五层无证据正例补六层绑定合成证据并明确mock探针，保留result kind/accepted断言；placeholder原overall unknown改为技术fail且其他内容unknown，仍检查完整六层，acceptance改规范名userAcceptance。没有删除测试或放宽失败门禁。
+ 
+ ## 限制

@@ -1,0 +1,35 @@
+18:01宿主回执后的最小续行说明（补充既有冻结指令，不替换它）
+
+本次只解决真实人员输入播放/听音证据。原项目、冻结v1、6＋5秒各一次、总20 Token/每段10、无自动重试及条件guide接线许可保持原范围，不让用户再填预算或编辑JSON。冻结workbuddy-instruction.txt的SHA仍为92aa9c0377ef54358f79f4b4d9d5e0bb90c7a1e4eb7e92b184c8f06040eb9e43。
+项目P=C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\projects\kids-clothing-source-visible-test-20261103；project_id=project-6e5ad373465f46a9bd987c71d8f9d060，revision_id=revision-02b33c16f36e47b8923f04b41d465315。
+
+1. 真实反馈由统筹取得；当前尚无反馈，保持pending
+统筹直接呈现以下三份实际媒体，并保存“呈现路径+媒体SHA→具体人类回复”的对应，不要求用户核哈希或写JSON：
+源片：P\inputs\reference.mp4；SHA031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f；整文件/音轨10.750884秒，视频流10.733333秒。
+guide-1：P\inputs\guides\revision-02b33c16f36e47b8923f04b41d465315\guide_seg-1.mp4；SHA5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c；整文件/视频/音轨6秒。
+guide-2：P\inputs\guides\revision-02b33c16f36e47b8923f04b41d465315\guide_seg-2.mp4；SHAe13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4；整文件/音轨5秒，视频流4.966667秒。看听至播放器自然结束，不因最后视频帧先结束而漏记声音尾部。
+所需自然语言反馈：明确哪几条已正常速度从头到尾看完、哪几条已实际打开声音并听完，以及实际听到/看出的异常或尚未完成项。若用户明确一次说明“三条均已正常速度完整看完并听完”，且上下文唯一对应上述三份，执行者可逐份记录同一真实回复；不强迫重复三次答复。只说“已点开”“看过了”或没有音频/完整范围含义时，不能补成已完播听音，统筹只澄清那一项。反馈是输入观察，不是新视频接受、素材权利确认或再次生成审批。
+统筹应保留实际thread/message ID、原话及其真实含时区消息时间。真人可使用非敏感稳定别名，不需要姓名或其他个人资料；reviewer.id可明确为本条消息的真实用户，例如human-user@<实际thread_id>。不要求用户回忆精确开始/结束时刻：若回复明确刚完成审阅，可用该真实确认消息的时间记reviewed_at，注明basis=human_confirmation_message_time；这只是审核确认时间，不冒充播放器起止时间。若只能取得接收时间或用户说是以前看过，分别记录，不能把当前时间伪称播放时间；对不清楚的本次媒体/完成范围保留未知。
+
+2. 真实证据落盘与source_review的范围
+旁边human-input-review.pending.json仅为待填格式，含expected_full_file_range_s而实际观察/听音确认均null；它不是已完成证据，不得直接应用。收到足够的实际反馈后，由执行者另写P\evidence\human-input-review-<实际事件ID>.json（或同范围独立文件），忠实记录三份媒体SHA、用户原话/来源/时间/真实观察者、每份实际正常速度/完整播放/听音范围和异常。原话中的fail/unknown不改pass；没有新反馈时不写complete或计划pass。
+该证据须真实非空、在项目P内，写完后用review_contract.evidence_item(P,<项目相对文件>,"observation")取得{file,sha256,kind}；SHA绑定实际证据文件字节，不是源片SHA，源片SHA另在证据媒体项中保留。若一份真实证据包含三份反馈，可以共用文件并分别明确各媒体观察范围。
+source_bindings.source_review_valid只验证plan.source指向的源片；两guide的人工观察是本次执行要求的独立证据，不把guide时轴拼进源片observed_ranges，不篡改guide manifest/probe去声明其已经人审。
+仅源片真实条件齐全后，将P\edit\production-plan.json中的source_review按现有字段更新：
+  status="complete"；visual_method="normal_playback"；
+  observed_ranges_s=真实完整连续范围（完整一次确认对应[[0,10.750884]]；分段观察则据实排列，须从0无缝至10.750884）；
+  audio_result="heard"（本源有音轨，必须真实听审；音轨存在不证明已听，不能写no_audio_track）；
+  reviewer={kind:"human",id:<真实用户非敏感别名>,method:<真实正常速度完整观看并听音方法及反馈来源>}；
+  reviewed_at=<上述真实含时区审核确认时间>；evidence=[<项目内真实观察证据的file/sha256/kind>]。
+若人类只确认源片，source_review只反映源片真实情况；两guide未完成的独立状态继续pending，本次后续操作仍等待这部分真实反馈，不能用源片complete推定两guide已听完。若用户听到静音、异常或无法听清，按原话记录；没开声音/未听/未知不得伪填heard。ASR、probe、抽帧或机器解码不替代这条人类证据。
+
+3. 真实验证后再完成当前plan_reviews
+更新source_review只改本次独立项目，保护原plan快照；不改源/guide/prompt字节、冻结v1或任何校验源码/门槛。然后运行：
+C:\Python314\python.exe -X utf8 -B "C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\lampstage-creative-expert\scripts\vrd-customer\validate_plan.py" --project "C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\projects\kids-clothing-source-visible-test-20261103" --plan "C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp-next\workbuddy-expert\projects\kids-clothing-source-visible-test-20261103\edit\production-plan.json"
+保存实际stdout/exit code；当前基线应为exit2、唯一source_review_incomplete。未来只有实际ok=true才能继续；出现其他缺项如实处理，不改测试或造pass。
+三份输入真实反馈已完整、正式validator真实ok=true后，执行者实际审阅当前计划、原文prompt、事件/切镜/边界、参考用途及真实人类输入观察，形成独立项目内计划审核证据。validate_plan通过不是计划内容自动pass，输入人审也不是输出/用户接受。
+对seg-1、seg-2分别向records/plan_reviews.jsonl追加现有vrd-plan-review@1事件：schema、唯一event_id、project_id、revision_id、segment_id、result（实际审阅通过才pass）、reviewed_at（真实含时区）、reviewer（实际审核者kind/id/method，可为实际执行计划审阅的agent；不能冒名human）、evidence（真实计划审核文件的file/sha256/kind）和plan_context_sha256。该SHA用validate_plan.plan_context_sha256(final_plan,segment_id)在所有本次plan字段最终更新后计算，不能用补人审前的旧值；同一event_id不可重复。用source_bindings.latest_plan_review(P,final_plan,segment_id)核两个记录当前有效。此后再改plan，需针对变化重新审阅/绑定，不沿用过期pass。
+上述输入记录、验证和plan review齐备后，按原冻结指令已有权限接续条件guide接线/正式prepare/quote核对/顺序实测；不再增设一次相同预算或生成意图的审批。本轮交付只准备格式和说明，并未执行这些后续动作。上传不明/请求unknown仍只核原ID，不重投；总20/单段10/每段至多一次/省略delivery_policy保持不变。
+
+4. 回传
+回传实际人类反馈来源与时间、三媒体SHA/实际范围/听音及异常、项目内证据文件SHA、source_review真实状态、validator实际输出/exit、两个当前plan_review事件/上下文绑定和仍缺项。消息不含凭据、授权正文、私密身份或签名URL。不得把这份续行说明或pending模板当已经审阅、prepared、生成、扣费或用户接受的回执。

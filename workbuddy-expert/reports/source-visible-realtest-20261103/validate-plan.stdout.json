@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "errors": [
+    {
+      "code": "source_review_incomplete",
+      "location": "source_review"
+    }
+  ],
+  "ready_for_review": [],
+  "waiting_for_candidate": [],
+  "generation_authorized": false,
+  "legacy_read_only": false,
+  "scope": "local structure and declared evidence only; not visual or API acceptance"
+}

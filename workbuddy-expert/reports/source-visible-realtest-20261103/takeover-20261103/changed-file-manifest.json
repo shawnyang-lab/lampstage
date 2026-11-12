@@ -1,0 +1,37 @@
+[
+  {
+    "file": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/source_bindings.py",
+    "bytes": 24287,
+    "sha256": "b0f34db457c406a41937f82b24df5e19ad071cdaa3ab6fcbc799ec89bf67f747"
+  },
+  {
+    "file": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/source_audio_scope.py",
+    "bytes": 3447,
+    "sha256": "e7b80e95767737ab95276d3aa5925f793cb528393ac759fc96c80a46538ca562"
+  },
+  {
+    "file": "workbuddy-expert/validation/test_source_audio_scope.py",
+    "bytes": 9040,
+    "sha256": "b291517e1f128e70480be3b74495b59d43055f0b8aacb9cb2958fe762193ff40"
+  },
+  {
+    "file": "workbuddy-expert/projects/kids-clothing-source-visible-test-20261103/evidence/human-visual-audio-scope-20261103.json",
+    "bytes": 2709,
+    "sha256": "9c02d1d0fc1195f5f95d2bfb5a226dece9b7b671da6191e64644809206f6fdf8"
+  },
+  {
+    "file": "workbuddy-expert/projects/kids-clothing-source-visible-test-20261103/evidence/plan-content-review-20261103.json",
+    "bytes": 7919,
+    "sha256": "6f905aadbbb5b4fcee4a29f320415e78029760d0c4aff4992abcc50fd67bd3cf"
+  },
+  {
+    "file": "workbuddy-expert/projects/kids-clothing-source-visible-test-20261103/edit/production-plan.json",
+    "bytes": 22359,
+    "sha256": "18eb7f93096c609d582fbd0435647b78f2855559b0126cdf8c98d863d691276b"
+  },
+  {
+    "file": "workbuddy-expert/projects/kids-clothing-source-visible-test-20261103/records/plan_reviews.jsonl",
+    "bytes": 1714,
+    "sha256": "86d9c6f908500c2ae03a51a6edae29fef29448400c569a9fc6da44da1eb056c4"
+  }
+]

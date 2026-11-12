@@ -1,0 +1,125 @@
+{
+  "local_draft_id": "local-draft-kids-clothing-source-visible-20261103-v1",
+  "artifact_status": "draft_only_not_executable",
+  "generation_authorized": false,
+  "schema": "source-visible-execution-gates@1",
+  "text_preparation_status": "ready_for_readonly_review",
+  "formal_execution_status": "BLOCKED",
+  "pending": [
+    {
+      "id": "P01",
+      "field": "new_platform_identity",
+      "status": "not_obtained",
+      "reason": "新project/revision及正式修订来源/恢复关系未创建；本local_draft_id不是平台身份"
+    },
+    {
+      "id": "P02",
+      "field": "media_materialization_binding",
+      "status": "not_obtained",
+      "reason": "文本包没有复制媒体；原source/guide/参考图SHA仅为来历。真实素材路径/当前归属与远程ID及新绑定待正式授权阶段核"
+    },
+    {
+      "id": "P03",
+      "field": "current_plan_and_reference_reviews",
+      "status": "not_obtained",
+      "reason": "需对本次改动后的计划上下文、提示词、guide、人物/商品/场景输入实际审阅并取得新的真实审核记录；旧pass不自动沿用。此为输入审阅，不要求预先付费生成；新输出六层审核另见P07。"
+    },
+    {
+      "id": "P04",
+      "field": "source_review_binding",
+      "status": "not_obtained",
+      "reason": "本轮只有静态观察，不冒充新项目normal_playback或听音记录；正式完整源审阅绑定尚未取得"
+    },
+    {
+      "id": "P05",
+      "field": "spend_and_attempt_scope",
+      "status": "not_obtained",
+      "reason": "新生成的次数/段范围/平台额度/供应商费用约束和prepare/submit授权均未授予，不读取旧授权凑齐"
+    },
+    {
+      "id": "P06",
+      "field": "prepare_receipt",
+      "status": "not_obtained",
+      "reason": "本次request_id/request_sha256/实际报价/计费模式/账本回执均未取得，旧或tz-huaping数据不适用"
+    },
+    {
+      "id": "P07",
+      "field": "output_and_user_acceptance",
+      "status": "not_obtained",
+      "reason": "没有新输出SHA/版本/事件观察/六层审核/用户接受；三旧候选仍拒收"
+    },
+    {
+      "id": "P08",
+      "field": "host_runtime",
+      "status": "not_obtained",
+      "reason": "QA v2仅开发工作区离线集成，未安装宿主；真实宿主工具/版本及执行契约待后续独立核验"
+    }
+  ],
+  "stops": [
+    {
+      "id": "SC01",
+      "condition": "当前卡禁止的任何平台/供应商/upload/prepare/submit/recover/download/生成/预留调用即停止"
+    },
+    {
+      "id": "SC02",
+      "condition": "原素材或草稿manifest任一SHA不符即停止，不静默替换/重绑"
+    },
+    {
+      "id": "SC03",
+      "condition": "目标/人物/商品/场景范围改变，或6+5秒/原guide不足则列证据交统筹，不改媒体/时长"
+    },
+    {
+      "id": "SC04",
+      "condition": "新身份/素材归属/审核绑定/次数预算授权未齐，正式执行保持BLOCKED"
+    },
+    {
+      "id": "SC05",
+      "condition": "误用拒收候选2/旧预算/tz-huaping许可或旧request当新依据则停止"
+    },
+    {
+      "id": "SC06",
+      "condition": "未来输出事件缺失/乱序/错误切镜/前段提前结束/跨段失配则不晋升、不自动重试"
+    },
+    {
+      "id": "SC07",
+      "condition": "人物不确定/任一六层未知或用户拒收保持未接受，不制造pass"
+    },
+    {
+      "id": "SC08",
+      "condition": "未取得一次具体prepare回执前不填request_sha/报价，不由本地manifest冒充"
+    },
+    {
+      "id": "SC09",
+      "condition": "原Skill只读交叉审查或统筹指出实质冲突先修本人文本并重新冻结，不改他人文件"
+    },
+    {
+      "id": "SC10",
+      "condition": "用户撤回/改变范围立即停止相应工作，保留已有证据"
+    }
+  ],
+  "not_obtained": {
+    "project_id": null,
+    "revision_id": null,
+    "accepted_parent_revision_id": null,
+    "request_id": null,
+    "request_sha256": null,
+    "quoted_amount": null,
+    "billing_unit": null,
+    "billing_mode": null,
+    "max_attempts": null,
+    "budget_authorization": null,
+    "new_output_sha256": null
+  },
+  "calls": {
+    "platform": 0,
+    "supplier": 0,
+    "upload": 0,
+    "prepare": 0,
+    "submit": 0,
+    "recover": 0,
+    "download": 0,
+    "generate": 0,
+    "retry": 0,
+    "reserve": 0
+  }
+}

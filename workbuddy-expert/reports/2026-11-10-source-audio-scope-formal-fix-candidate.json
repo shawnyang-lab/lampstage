@@ -1,0 +1,43 @@
+{
+  "schema": "workbuddy-source-audio-scope-candidate@1",
+  "recorded_at": "2026-11-10T07:59:48+08:00",
+  "workspace": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next",
+  "branch": "codex/opencode-longrun-20261104",
+  "status": "candidate_offline_verified",
+  "changed_files": [
+    "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/source_audio_scope.py",
+    "workbuddy-expert/validation/test_source_audio_scope.py",
+    "workbuddy-expert/reports/2026-11-10-source-audio-scope-formal-fix-candidate.md",
+    "workbuddy-expert/reports/2026-11-10-source-audio-scope-formal-fix-candidate.json"
+  ],
+  "approved_revision_bindings": [
+    "revision-02b33c16f36e47b8923f04b41d465315",
+    "revision-f4390a5cc3be0233c1f00c2429ef3cc8"
+  ],
+  "tests": {
+    "command": "python -B -m unittest discover -s workbuddy-expert/validation -p test_source_audio_scope.py -v",
+    "exit_code": 0,
+    "passed": 17,
+    "failed": 0,
+    "py_compile_exit_code": 0,
+    "diff_check_exit_code": 0
+  },
+  "offline_plan_validation": {
+    "project": "workbuddy-expert/projects/kids-clothing-source-visible-test-20261103-seg2-offline-revision-f4390a5cc3be0233c1f00c2429ef3cc8",
+    "cli_exit_code": 0,
+    "ok": true,
+    "errors": [],
+    "ready_for_review": ["seg-1", "seg-2"],
+    "generation_authorized": false
+  },
+  "active_install_changed": false,
+  "platform_calls": 0,
+  "prepare": 0,
+  "submit": 0,
+  "generation": 0,
+  "download": 0,
+  "retry": 0,
+  "budget_mutation": false,
+  "hypit_source_touched_for_replication": false,
+  "f3_environment_note": "既有 connection_budget FAIL，宿主只读回执仍缺 checked_at；本候选不修改环境门禁。"
+}

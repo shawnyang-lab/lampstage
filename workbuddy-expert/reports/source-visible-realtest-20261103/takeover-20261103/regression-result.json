@@ -1,0 +1,10 @@
+{
+  "command": "C:/Python314/python.exe -X utf8 -B -m unittest discover -s workbuddy-expert/validation -p 'test_*.py'",
+  "exit_code": 0,
+  "tests_run": 131,
+  "passed": 130,
+  "skipped": 1,
+  "stderr_tail": "Ran 131 tests in 64.524s\n\nOK (skipped=1)",
+  "new_tests": 16,
+  "count_note": "本次按validation目录完整discover；原测试未修改，新增16项。历史109项结果不是本次discover数量。"
+}

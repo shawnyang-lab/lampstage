@@ -1,0 +1,5 @@
+{
+  "command": "C:/Python314/python.exe -X utf8 -B workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/validate_plan.py --project workbuddy-expert/projects/kids-clothing-source-visible-test-20261103 --plan workbuddy-expert/projects/kids-clothing-source-visible-test-20261103/edit/production-plan.json",
+  "exit_code": 0,
+  "stdout": "{\r\n  \"ok\": true,\r\n  \"errors\": [],\r\n  \"ready_for_review\": [\r\n    \"seg-1\",\r\n    \"seg-2\"\r\n  ],\r\n  \"waiting_for_candidate\": [],\r\n  \"generation_authorized\": false,\r\n  \"legacy_read_only\": false,\r\n  \"scope\": \"local structure and declared evidence only; not visual or API acceptance\"\r\n}\r\n"
+}

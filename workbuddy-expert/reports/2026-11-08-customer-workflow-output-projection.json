@@ -1,0 +1,75 @@
+{
+  "schema": "workbuddy-expert-output-projection-receipt@1",
+  "date": "2026-11-08",
+  "status": "candidate_rebuilt_not_installed",
+  "scope": "follow output projection for verified download, failure and idempotent resume",
+  "hypit_source_touched": false,
+  "host_or_supplier_calls": 0,
+  "tests": {
+    "command": "C:/Python314/python.exe -X utf8 -B -m unittest workbuddy-expert.lampstage-creative-expert.scripts.vrd-customer.test_transport workbuddy-expert.validation.test_lampstage_transport -v",
+    "exit_code": 0,
+    "passed": 22,
+    "failed": 0,
+    "py_compile_exit_code": 0,
+    "diff_check_exit_code": 0
+  },
+  "behavior": {
+    "success": {
+      "provider_status": "completed",
+      "download_status": "verified",
+      "output_verified": true,
+      "candidate_acceptance": "pending_local_review",
+      "output_verification_fields": [
+        "file_path",
+        "sha256",
+        "size_bytes",
+        "duration",
+        "width",
+        "height",
+        "fps",
+        "frame_count",
+        "has_audio",
+        "asset_id"
+      ]
+    },
+    "failure": {
+      "download_status": "failed",
+      "failure_code": true,
+      "original_ids_preserved": true,
+      "client_retry": false
+    },
+    "idempotent_follow": {
+      "existing_output_reused": true,
+      "repeat_download": false,
+      "repeat_charge": false
+    },
+    "raw_execution_separated": true
+  },
+  "candidate_package": {
+    "archive": "workbuddy-expert/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.zip",
+    "archive_sha256": "d6c5b98f310b997ceff6c9e824034cb899e5335c3aa50ecd2c399518a347b3b3",
+    "manifest": "workbuddy-expert/releases/lampstage-creative-expert-0.12.2-vrd-dev.1.manifest.json",
+    "manifest_sha256": "32eae0be426ec63aaa919b61d2dd37e5ab864d94e5989089f2c2c33e0141ebd3",
+    "entry_count": 69,
+    "zip_manifest_match": true,
+    "distribution_authorized": false
+  },
+  "changed_files": [
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/lampstage_call_core.py",
+      "sha256": "3bbe80f9165fa01d5bd912c1019737905a006bf7d2c0ddc36f4ac025ad87418a"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/lampstage_customer_calls.py",
+      "sha256": "e54f4e90067d872525888e82253a286d78965f57c1b71e8f17f3de0362e0231b"
+    },
+    {
+      "path": "workbuddy-expert/lampstage-creative-expert/scripts/vrd-customer/test_transport.py",
+      "sha256": "bfb29e39fe589ab7b134e62d91e8b5063ed5c6ad10c507555cb398b2bc1814e2"
+    }
+  ],
+  "active_package_overwritten": false,
+  "mcp_json_modified": false,
+  "real_calls": 0,
+  "compatibility_patch": "reproject_existing_local_output_metadata"
+}

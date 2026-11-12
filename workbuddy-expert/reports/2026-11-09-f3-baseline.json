@@ -1,0 +1,24 @@
+{
+  "schema": "lampstage-f3-baseline-receipt@1",
+  "date": "2026-11-09",
+  "status": "fail_and_unknown",
+  "workspace": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next",
+  "branch": "codex/opencode-longrun-20261104",
+  "changed_files": [
+    "scripts/check_baseline.py",
+    "scripts/tests/test_check_baseline.py",
+    "workbuddy-expert/reports/2026-11-09-f3-baseline.md",
+    "workbuddy-expert/reports/2026-11-09-f3-baseline.json"
+  ],
+  "tests": {"command": "C:/Python314/python.exe -X utf8 -B -m unittest scripts.tests.test_check_baseline -v", "exit_code": 0, "passed": 4, "failed": 0, "py_compile_exit_code": 0, "diff_check_exit_code": 0},
+  "checks": {
+    "connection_budget": {"status": "FAIL", "owner": "Codex统筹", "reason": "existing check_connection_budget.py C3 observed 7 Lampstage node processes > 1 enabled stdio entry"},
+    "customer_bridge": {"status": "UNKNOWN", "owner": "WorkBuddy专家宿主", "reason": "host-on-demand bridge not observed; drama and local-upload-only excluded"},
+    "active_package": {"status": "PASS", "owner": "Codex专家代码负责人", "file_count": 69, "manifest_sha256": "32eae0be426ec63aaa919b61d2dd37e5ab864d94e5989089f2c2c33e0141ebd3", "archive_sha256": "d6c5b98f310b997ceff6c9e824034cb899e5335c3aa50ecd2c399518a347b3b3"},
+    "host_readonly_evidence": {"status": "PASS", "owner": "WorkBuddy专家宿主", "evidence": "workbuddy-expert/reports/2026-11-08-customer-workflow-host-follow-acceptance.json"}
+  },
+  "mismatch_fixture": {"status": "FAIL", "scope": "one changed file SHA", "test": "test_manifest_match_then_minimal_file_change_fails"},
+  "forbidden_actions_performed": [],
+  "workbuddy_instruction_prepared": true,
+  "hypit_source_touched": false
+}

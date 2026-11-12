@@ -1,12 +1,12 @@
 # Video Production Director 专属协作边界
 
-更新时间：2026-11-02（Asia/Shanghai）
+更新时间：2026-11-03（Asia/Shanghai）。用户明确接替指令已核验，见[接替回执](2026-11-03-takeover-receipt.md)。
 
 唯一全局角色表为 [根 docs/THREAD-COORDINATION.md](../../docs/THREAD-COORDINATION.md)。本文件只维护本 Skill 的专属边界和交接规则，不再维护重复的全局角色表。
 
 ## 本目录责任
 
-- 线程：`01a18f42-adff-7a71-b42e-d8a29a47ef60`
+- 线程：`01a1a1cc-7f96-75f2-a486-0498b38b5300`，用户明确接替旧 `01a18f42-adff-7a71-b42e-d8a29a47ef60`；旧所有者已停止写入。
 - 角色：Skill 主研发。
 - 工作根：`video-production-director/`
 - 负责：Skill 文档、schemas、adapters、scripts、tests、离线 Mock Provider、WorkBuddy 交接协议和 HANDOFF；按计划推进语义组件层、局部编辑契约、Provider adapter 的离线实现。
@@ -15,7 +15,7 @@
 
 ## 专家交接导航
 
-当前专家：“WorkBuddy 专家｜执行与证据（新对话）”，thread `01a197b0-feb2-7241-9f5c-df8669ba630e`。旧 `01a18862-a7ac-7e32-adf3-687a587a8dc8` 已不可用，不再作为执行入口。全局归属与变更以根协调表为准。
+当前专家接替 thread `01a1a1c5-2de9-7df1-b98a-e522a262132c`，负责 `workbuddy-expert/`；旧 `01a197b0-feb2-7241-9f5c-df8669ba630e` 与更早专家 ID 为历史。本 Skill 只读专家目录，不代写其代码、项目或测试；全局归属与变更以根协调表及最新用户接替指令为准。
 
 Skill 提供契约与离线验证证据，专家负责宿主执行证据。交接包含路径、运行模式、实际验证结果、失败原因和待人工动作；真实执行前必须有明确授权和原生凭据配置。
 
@@ -30,7 +30,7 @@ Skill 提供契约与离线验证证据，专家负责宿主执行证据。交�
 
 ## 当前验收边界
 
-- Task 1–4 离线基础和 Task 5 preflight 已完成，最近离线核验 46/46；不再从 Task 1 开始，不能写成真实生成通过。
+- Task 1–4 离线基础和 Task 5 preflight 已完成；QA证据/晋升候选集成后离线核验76/76，不再从Task1开始，不能写成真实生成通过。本次新音频例外的专家专项及本地validator独立记录在[契约审查](2026-11-03-audio-visual-contract-review.md)，不得拿旧回归代新路径验证。
 - 2026-11-02 统筹更正：三片 6.583333 秒有效竖屏的失败来自旧 ±0.5 秒输出门槛；旧“最多 5.17 秒”判断撤回。输出 ±1 秒与有效竖屏校验已上线，三条原结果恢复 `completed`，不再阻塞本 Skill 离线验证；这是历史恢复，不是新 live Pilot。
-- 连续 5–15 秒和诊断 UI 网站发布进行中，取得收据前不记上线。
+- 网站5–15秒及诊断UI发布事实统一读取根STATUS，本目录不维护重复发布状态。
 - 正式 WorkBuddy 宿主、真实 Provider transport、live Pilot 和商业验收仍待。离线/fake 验证不能代替它们。

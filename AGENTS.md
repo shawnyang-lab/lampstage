@@ -1,8 +1,6 @@
-# AGENTS.md — Lampstage 执行规则
+# AGENTS.md - Lampstage execution rules
 
-本文件只保存长期规则。迁移备份已保全，用户已授权当前电脑继续工作；新设备仍须先按 [恢复步骤](docs/RECOVERY.md) 完成实机验证。2026-11-04 用户进一步明确将原计划在 Codex 执行的工作转交 OpenCode，当前入口为 [自主推进总工单](tasks/2026-11-04-opencode-autonomous-execution.md)。当前生产版本和任务状态统一看 [docs/STATUS.md](docs/STATUS.md)，不要把历史发布段落当作现状。
-
-2026-11-04 C0–C5及D1–D4本地补缺已执行，当前最新实现提交 `23e5bb9`；统筹最终验收仍保留。D1 payload/失败时间、D2完整宿主指令、D3双PID恢复、D4逐项处置均有新增日志；candidate policy审批、真实WorkBuddy prepare/生成/内容验收和生产发布仍独立未发生。任务仍由用户手动发送，未代发/启动；不把候选、离线通过或清点完成称作已上线/内容验收/工作区清理完成。
+Current status, package fingerprint, platform baseline, cumulative counts, owners, and next step are defined only by docs/coordination/current.json. This file stores long-term execution rules; old status and handoff snapshots are archived under docs/archive/f1-f2-pre-20261108/.
 
 ## 1. 开始前读什么
 
@@ -11,6 +9,7 @@
 3. [docs/STATUS.md](docs/STATUS.md) 与 [HANDOFF.md](HANDOFF.md)：当前事实和接手动作。
 4. [PROJECT_GUARDRAILS.md](PROJECT_GUARDRAILS.md)：方向、变更与清理判断。
 5. [DECISIONS.md](DECISIONS.md)、[主 PRD](docs/product/2026-10-21-lampstage-platform-prd.md)、[SPEC 导航](tasks/README.md)：只读本任务相关部分。
+6. **连接预算（长期规则）**：[CONNECTION-BUDGET-POLICY.md](docs/opencode/2026-11-05/CONNECTION-BUDGET-POLICY.md)。常驻 lampstage 连接固定为 4 条白名单 + 至多 1 条带删除时点的 `-d2test` 临时条目；包内 `.mcp.json` 只是声明文档，**不得**作为候选包验证前置要求用户新增/信任连接；新增连接必须写明删除时点。交接前后跑 `python scripts/check_connection_budget.py`（只读，0/1/2 = PASS/FAIL/UNKNOWN），FAIL 即回归，UNKNOWN 不得当 PASS。
 
 最新用户指令优先；产品定义优先于历史快照。文档、代码、线上行为不一致时记录差异和证据，不猜测。重要结论必须落盘，不能只留在聊天中。
 
@@ -27,13 +26,13 @@ Lampstage 为电商内容创作建设自有视频生产 Skill，以 WorkBuddy �
 
 ## 3. 协作与授权
 
-[四对话框分工](docs/THREAD-COORDINATION.md)是唯一当前角色表。同一文件只有一个写入者；统筹理解需求、拆分、裁决并最终验收，开发者只改授权目录。跨区交付记录接口版本、commit、文件范围、验证和未做项。
+[对话框职责表](docs/THREAD-COORDINATION.md)是长期职责入口，当前 thread ID 只以 docs/coordination/current.json 为准。同一文件只有一个写入者；统筹理解需求、拆分、裁决并最终验收，开发者只改授权目录。跨区交付记录接口版本、commit、文件范围、验证和未做项。
 
 **写入前必须核对角色与范围**：新任务或阶段第一次修改前，记录当前角色、任务所有者、工作区/分支、允许写入文件和交付物。统筹可只读跨区审计、复核已有测试和维护治理文档，不直接实施 `apps/web/`、`video-production-director/` 或 `workbuddy-expert/` 的代码与所属测试；应交给角色表中的既有执行对话。用户说“继续推进/全部做完”保留推进授权，不自动改变分工。临时子代理继承派出者边界，不能被当作替换既有负责对话的依据；统筹派出的跨区子代理限只读审查。只有用户明确指派接管具体范围，才记录例外后实施。
 
 **当前明确接管例外（2026-11-04）**：用户已指定 OpenCode 完整执行上述总工单。OpenCode 是总工单列明的本地业务实现、测试、集成和收尾文件的唯一执行者；原网站、Skill、专家对话在此范围转只读交接，统筹继续裁决和最终验收，不代写业务实现。本例外覆盖旧“仅只读试跑/必须由原三个对话实施”的限制；未列明工作、生产发布、数据库、费用和秘密边界仍按具体授权。OpenCode 没有 Codex thread ID 时记录宿主/实际 session，不编造接单或消息。
 
-**任务发送方式（用户最新更正）**：“这次任务也是我来发 以后都是我来发 你整理好了 给我就行”。后续任务均由用户手动发送；统筹只准备完整工单、可复制指令和验收要求，不自动向 OpenCode 或其他执行对话派发/续发任务，不后台启动。既有执行者主动状态回报授权继续有效，但不能当作新的派工许可。
+**任务发送方式**：用户于 2026-11-09 明确“codex内部对话框的任务 你直接发吧”。统筹直接向既有 Codex 执行对话发送授权范围内的工单并核对接单、交付与验收。WorkBuddy 原生宿主操作与外部宿主指令由用户手动转交。执行者主动状态回报授权继续有效。
 
 **随时可接回是长期要求**：用户明确指出 OpenCode 可能未开工即模型报错、执行中途报错，或本次成功但以后不可用。项目记忆、成果与断点必须独立于任何模型和聊天保存。每项任务从开工起按[中断与接回规约](docs/maintenance/CONTEXT_MAINTENANCE.md#6-执行中断与随时接回长期规则)保全基线、步骤意图、实际差异/验证和唯一下一步，不能等结束才整理。突发中断没有最终报告时，先保留现场、核对最后有效断点与磁盘差异；外部调用不明按 unknown 查原ID，不重复消费。统筹始终保留需求记忆、复核和接回准备；切回任务仍由用户发送，按实际指派恢复角色，不自动双写或重问已批范围。
 
@@ -78,6 +77,6 @@ TypeScript 严格模式；标识符英文，注释/文档中文。最小修改�
 
 实施卡沿用 `[待执行] / [执行中] / [待验收] / [已完成]`；执行者交付改为待验收，追加改动、文件、实际验证、限制及待决问题，不自行代用户标已完成。
 
-统筹只在事实变化时更新 `docs/STATUS.md`；关键决定写 `DECISIONS.md`，下一步/边界变化更新根 `HANDOFF.md`。状态用 DONE/IN_PROGRESS/BLOCKED/TODO/DEPRECATED/UNKNOWN，并注明实现、测试、部署、实际验收的层次。开发窗口交各自报告，不同时改全局状态。
+统筹只更新 docs/coordination/current.json 和 journal。长期规则与历史证据分别维护在对应文档和归档目录。开发窗口交各自报告，不复制当前状态到其他文档。
 
 重要里程碑做一次代码/文档/生产对照和无历史上下文交接检查，归档旧记录并保存哈希。不每轮全面审计、不机械按聊天轮数换窗口。具体维护规则见 [上下文维护协议](docs/maintenance/CONTEXT_MAINTENANCE.md)。

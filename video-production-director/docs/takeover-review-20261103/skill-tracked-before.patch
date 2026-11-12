@@ -1,0 +1,721 @@
+diff --git a/video-production-director/HANDOFF.md b/video-production-director/HANDOFF.md
+index 54ce265..1ed0c6f 100644
+--- a/video-production-director/HANDOFF.md
++++ b/video-production-director/HANDOFF.md
+@@ -1,5 +1,15 @@
+ # HANDOFF — Video Production Director
+ 
++## 当前QA证据门禁集成（2026-11-03）
++
++统筹已验收修订2为离线软件候选，并明确授权Skill主研发选择性集成到本工作区 `lamp-saas-mvp-next` / `codex/next-phase-20261103`。仅同步QA证据/两晋升入口/schema/行为测试/契约的精确任务差异；保留下面既有所有者回执及历史原文，manifest和网站保护文件不改。
++
++本版拒绝JSON文件重复键，动作事件绑定实际有限正片长，六层证据完整才能晋升；已解析Mapping无法恢复上游已丢失的键。集成后已在本工作区实际完整离线76/76通过（0跳过），compileall及差异检查退出0；共享保护8/8 SHA不变。当前交付见[集成报告](docs/2026-11-03-qa-evidence-guard-integration.md)，冻结修订2及原始日志见[研发报告](docs/2026-11-03-qa-evidence-guard.md)。未安装宿主/部署/调用平台/生成/付费/commit/push，旧候选内容拒收与技术completed保留；真实Pilot/动作及商业验收不因此通过。
++
++## 当前所有者回执（2026-11-03）
++
++Skill 主研发已在 `lamp-saas-mvp-next`、`codex/next-phase-20261103`、基线 `6b4c2f4` 接单恢复无付费工作。manifest SHA 单字段修正经所有者复核建议保留，冻结 SHA 未变；本轮 46/46 测试、42 文件内存编译及严格 offline readiness 通过。详见 [所有者回执](docs/2026-11-03-owner-receipt.md)。宿主通过状态仅引用用户转交报告；真实 Provider transport、live Pilot 和商业验收仍待。下文旧路径、暂停和“宿主未验”等为历史阶段记录，当前全局事实以根 STATUS 为准。
++
+ - 版本：0.2.6-dev（P0/P1 offline engine）
+ - 更新时间：2026-11-02（Asia/Shanghai）
+ - 项目根目录：C:\Users\boss0\Desktop\05-项目文件夹\网站制作\lamp-saas-mvp\video-production-director
+diff --git a/video-production-director/adapters/workbuddy/manifest.json b/video-production-director/adapters/workbuddy/manifest.json
+index 1547109..254f5e0 100644
+--- a/video-production-director/adapters/workbuddy/manifest.json
++++ b/video-production-director/adapters/workbuddy/manifest.json
+@@ -6,7 +6,7 @@
+   "files": [
+     {
+       "path": "SKILL.md",
+-      "sha256": "8e34d6fc4e4db591932dc2fe23f3a55c003a3af6085bb49c4503cb03df120bd6"
++      "sha256": "2ac071b2166852b90ced857bdeee2c8256aabc69b8aab3506226c7904256e91f"
+     }
+   ],
+   "runtime": {
+diff --git a/video-production-director/schemas/qa.schema.json b/video-production-director/schemas/qa.schema.json
+index 27f1a73..a8d9057 100644
+--- a/video-production-director/schemas/qa.schema.json
++++ b/video-production-director/schemas/qa.schema.json
+@@ -1,16 +1,37 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "https://video-production-director.local/schemas/qa.schema.json",
+-  "title": "qa",
++  "title": "QA evidence contract v2",
++  "description": "规范输出；旧数组及acceptance别名由运行时保守读取。JSON文件入口在对象折叠前拒绝任意重复键。schema不能验证实际文件、SHA、探针时长或证据真实性，须用运行时门禁。",
+   "type": "object",
+   "required": [
+-    "qaId",
++    "schemaVersion",
++    "artifact",
++    "sha256",
++    "version",
+     "layers",
+-    "provenance"
++    "overall"
+   ],
+   "properties": {
+-    "qaId": {
+-      "type": "string"
++    "schemaVersion": {
++      "const": 2
++    },
++    "artifact": {
++      "type": "string",
++      "minLength": 1
++    },
++    "sha256": {
++      "type": [
++        "string",
++        "null"
++      ],
++      "pattern": "^[0-9a-f]{64}$"
++    },
++    "version": {
++      "type": [
++        "string",
++        "null"
++      ]
+     },
+     "layers": {
+       "type": "object",
+@@ -22,18 +43,116 @@
+         "playback",
+         "userAcceptance"
+       ],
+-      "additionalProperties": {
+-        "$ref": "#/$defs/check"
+-      }
+-    },
+-    "evidenceRefs": {
+-      "type": "array",
+-      "items": {
+-        "$ref": "common.schema.json#/$defs/ref"
+-      }
++      "properties": {
++        "technical": {
++          "$ref": "#/$defs/check"
++        },
++        "visual": {
++          "$ref": "#/$defs/check"
++        },
++        "action": {
++          "allOf": [
++            {
++              "$ref": "#/$defs/check"
++            },
++            {
++              "if": {
++                "properties": {
++                  "status": {
++                    "const": "pass"
++                  }
++                }
++              },
++              "then": {
++                "required": [
++                  "events"
++                ]
++              }
++            }
++          ]
++        },
++        "audio": {
++          "allOf": [
++            {
++              "$ref": "#/$defs/check"
++            },
++            {
++              "if": {
++                "properties": {
++                  "status": {
++                    "const": "pass"
++                  }
++                }
++              },
++              "then": {
++                "required": [
++                  "checks"
++                ],
++                "properties": {
++                  "checks": {
++                    "required": [
++                      "listened"
++                    ],
++                    "properties": {
++                      "listened": {
++                        "const": "pass"
++                      }
++                    }
++                  }
++                }
++              }
++            }
++          ]
++        },
++        "playback": {
++          "allOf": [
++            {
++              "$ref": "#/$defs/check"
++            },
++            {
++              "if": {
++                "properties": {
++                  "status": {
++                    "const": "pass"
++                  }
++                }
++              },
++              "then": {
++                "required": [
++                  "checks"
++                ],
++                "properties": {
++                  "checks": {
++                    "required": [
++                      "normalSpeed",
++                      "completePlayback"
++                    ],
++                    "properties": {
++                      "normalSpeed": {
++                        "const": "pass"
++                      },
++                      "completePlayback": {
++                        "const": "pass"
++                      }
++                    }
++                  }
++                }
++              }
++            }
++          ]
++        },
++        "userAcceptance": {
++          "$ref": "#/$defs/check"
++        }
++      },
++      "additionalProperties": false
+     },
+-    "provenance": {
+-      "$ref": "common.schema.json#/$defs/provenance"
++    "overall": {
++      "enum": [
++        "pass",
++        "fail",
++        "unknown"
++      ]
+     }
+   },
+   "$defs": {
+@@ -45,42 +164,113 @@
+       "properties": {
+         "status": {
+           "enum": [
+-            "pending",
+             "pass",
+             "fail",
+-            "unknown"
++            "rejected",
++            "unknown",
++            "pending",
++            "skipped"
+           ]
+         },
++        "artifact": {
++          "type": "string",
++          "minLength": 1
++        },
++        "sha256": {
++          "type": "string",
++          "pattern": "^[0-9a-f]{64}$"
++        },
++        "version": {
++          "type": "string",
++          "minLength": 1
++        },
++        "reviewer": {
++          "type": "string",
++          "minLength": 1
++        },
++        "reviewedAt": {
++          "type": "string",
++          "format": "date-time"
++        },
++        "evidenceRefs": {
++          "type": "array",
++          "minItems": 1,
++          "items": {
++            "type": "string",
++            "minLength": 1
++          }
++        },
+         "checks": {
++          "type": "object",
++          "additionalProperties": {
++            "enum": [
++              "pass",
++              "fail",
++              "rejected",
++              "unknown",
++              "pending",
++              "skipped"
++            ]
++          }
++        },
++        "notes": {
+           "type": "array",
++          "items": {
++            "type": "string"
++          }
++        },
++        "events": {
++          "type": "array",
++          "minItems": 1,
+           "items": {
+             "type": "object",
+             "required": [
+-              "name",
+-              "status"
++              "eventId",
++              "start",
++              "end"
+             ],
+             "properties": {
+-              "name": {
+-                "type": "string"
++              "eventId": {
++                "type": "string",
++                "minLength": 1
+               },
+-              "status": {
+-                "enum": [
+-                  "pass",
+-                  "fail",
+-                  "unknown"
+-                ]
++              "start": {
++                "type": "number",
++                "minimum": 0,
++                "description": "有限数值；NaN/Infinity不是标准JSON数值，运行时同样拒绝已解析的非有限值。"
+               },
+-              "evidence": {
+-                "type": "string"
+-              },
+-              "notes": {
+-                "type": "string"
++              "end": {
++                "type": "number",
++                "exclusiveMinimum": 0,
++                "description": "有限数值且不大于实际媒体时长；上界由运行时校验。"
+               }
+             },
+             "additionalProperties": false
+-          }
++          },
++          "description": "动作证据区间单位为秒。运行时要求有限数值、0 <= start < end <= 当前探针有限正时长；end等于片长允许。缺有效片长为unknown；JSON Schema不能表达对实际媒体时长的动态上界。"
+         }
+       },
++      "allOf": [
++        {
++          "if": {
++            "properties": {
++              "status": {
++                "const": "pass"
++              }
++            }
++          },
++          "then": {
++            "required": [
++              "artifact",
++              "sha256",
++              "version",
++              "reviewer",
++              "reviewedAt",
++              "evidenceRefs"
++            ]
++          }
++        }
++      ],
+       "additionalProperties": false
+     }
+   },
+diff --git a/video-production-director/scripts/media/delivery.py b/video-production-director/scripts/media/delivery.py
+index 6d1c10c..da18365 100644
+--- a/video-production-director/scripts/media/delivery.py
++++ b/video-production-director/scripts/media/delivery.py
+@@ -1,46 +1,44 @@
+-"""Candidate-to-result promotion gates for the local production engine."""
++"""统一六层、产物绑定证据与实时技术检查的本地晋升门禁。"""
+ from __future__ import annotations
+-
+ import json
+-from datetime import datetime, timezone
+ from hashlib import sha256
++from datetime import datetime, timezone
+ from pathlib import Path
+ from typing import Any, Iterable, Mapping
++from scripts.review.qa import run_qa
++from scripts.review.evidence import LAYERS, layer_records, valid_hash
+ 
+-REQUIRED_LAYERS = ("technical", "visual", "action", "audio", "playback")
++REQUIRED_LAYERS = LAYERS
+ 
+ 
+-def _file_hash(path: Path) -> str:
+-    digest = sha256()
+-    with path.open("rb") as stream:
+-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+-            digest.update(chunk)
+-    return digest.hexdigest()
++def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
++    """在 JSON 对象折叠前拒绝同名键，错误信息不回显键或值。"""
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise ValueError("duplicate JSON object key")
++        result[key] = value
++    return result
+ 
+ 
+ def _load(value: Mapping[str, Any] | str | Path) -> dict[str, Any]:
+     if isinstance(value, Mapping):
+         return dict(value)
+-    return json.loads(Path(value).read_text(encoding="utf-8"))
+-
++    return json.loads(Path(value).read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
+ 
+-def _layer_status(qa: Mapping[str, Any], layer: str) -> str | None:
+-    layers = qa.get("layers", {})
+-    if isinstance(layers, Mapping):
+-        item = layers.get(layer)
+-        if isinstance(item, Mapping):
+-            return str(item.get("status")) if item.get("status") is not None else None
+-    return None
+ 
+-
+-def promotion_issues(candidate: Mapping[str, Any] | str | Path, *, media_root: str | Path | None = None, required_layers: Iterable[str] = REQUIRED_LAYERS, allow_unknown: bool = False) -> list[str]:
++def promotion_issues(candidate: Mapping[str, Any] | str | Path, *, media_root: str | Path | None = None,
++                     required_layers: Iterable[str] = REQUIRED_LAYERS, allow_unknown: bool = False) -> list[str]:
+     data = _load(candidate)
+     root = Path(media_root).resolve() if media_root else None
+-    issues: list[str] = []
++    issues = []
+     clips = data.get("clips", data.get("segments", []))
+     if not isinstance(clips, list) or not clips:
+-        issues.append("candidate_has_no_clips")
+-        return issues
++        return ["candidate_has_no_clips"]
++    # 兼容参数只可加严，不能缩减六层或把 unknown 当 accepted。
++    extras = set(required_layers) - set(REQUIRED_LAYERS)
++    if extras:
++        issues.append("unsupported_required_layers")
+     for clip in clips:
+         if not isinstance(clip, Mapping):
+             issues.append("clip_record_invalid")
+@@ -49,41 +47,57 @@ def promotion_issues(candidate: Mapping[str, Any] | str | Path, *, media_root: s
+         path = Path(str(clip.get("path", clip.get("source", ""))))
+         if root and not path.is_absolute():
+             path = root / path
+-        if not path.exists() or not path.is_file():
++        if not path.is_file():
+             issues.append(f"{clip_id}:artifact_missing")
+-        else:
+-            expected = clip.get("sha256")
+-            if expected and _file_hash(path) != expected:
+-                issues.append(f"{clip_id}:artifact_hash_mismatch")
+-        qa = clip.get("qa", {})
++            continue
++        try:
++            hasher = sha256()
++            with path.open("rb") as stream:
++                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
++                    hasher.update(chunk)
++            actual_digest = hasher.hexdigest()
++        except OSError:
++            issues.append(f"{clip_id}:artifact_unreadable")
++            continue
++        version = clip.get("version", data.get("version"))
++        digest = clip.get("sha256")
++        if not valid_hash(digest):
++            issues.append(f"{clip_id}:artifact_hash_missing_or_invalid")
++        elif digest != actual_digest:
++            issues.append(f"{clip_id}:artifact_hash_mismatch")
++        if not isinstance(version, str) or not version.strip():
++            issues.append(f"{clip_id}:artifact_version_missing")
++        qa = clip.get("qa")
+         if not isinstance(qa, Mapping):
+             issues.append(f"{clip_id}:qa_missing")
+             continue
+-        if qa.get("overall") == "fail":
+-            issues.append(f"{clip_id}:qa_overall_fail")
+-        for layer in required_layers:
+-            status = _layer_status(qa, layer)
+-            if status == "fail":
+-                issues.append(f"{clip_id}:{layer}_fail")
+-            elif status in {None, "unknown", "pending"} and not allow_unknown:
+-                issues.append(f"{clip_id}:{layer}_unverified")
++        for layer in REQUIRED_LAYERS:
++            if not layer_records(qa, layer):
++                issues.append(f"{clip_id}:{layer}_evidence_missing")
++        # 传完整报告重新验证，不从整体pass或历史层名投影生成通过。
++        report = run_qa(path, expected=qa, version=version)
++        if report.sha256 != digest:
++            issues.append(f"{clip_id}:artifact_hash_mismatch")
++        for layer in report.layers:
++            if layer.status != "pass":
++                issues.append(f"{clip_id}:{layer.layer}_{layer.status}")
+     return issues
+ 
+ 
+-def promote_candidate(candidate: Mapping[str, Any] | str | Path, result: str | Path, *, media_root: str | Path | None = None, required_layers: Iterable[str] = REQUIRED_LAYERS, allow_unknown: bool = False) -> Path:
++def promote_candidate(candidate: Mapping[str, Any] | str | Path, result: str | Path, *,
++                      media_root: str | Path | None = None, required_layers: Iterable[str] = REQUIRED_LAYERS,
++                      allow_unknown: bool = False) -> Path:
+     data = _load(candidate)
+     issues = promotion_issues(data, media_root=media_root, required_layers=required_layers, allow_unknown=allow_unknown)
+     if issues:
+         raise ValueError("candidate cannot be promoted: " + ", ".join(issues))
+     output = dict(data)
+-    output["kind"] = "result"
+-    output["resultStatus"] = "accepted"
+-    output["promotedAt"] = datetime.now(timezone.utc).isoformat()
+-    output["promotion"] = {"requiredLayers": list(required_layers), "allowUnknown": allow_unknown, "issues": []}
++    output.update(kind="result", resultStatus="accepted", promotedAt=datetime.now(timezone.utc).isoformat())
++    output["promotion"] = {"requiredLayers": list(REQUIRED_LAYERS), "allowUnknown": False,
++                           "contractVersion": 2, "issues": []}
+     destination = Path(result)
+     destination.parent.mkdir(parents=True, exist_ok=True)
+     destination.write_text(json.dumps(output, indent=2, sort_keys=True), encoding="utf-8")
+     return destination
+ 
+-
+ __all__ = ["REQUIRED_LAYERS", "promotion_issues", "promote_candidate"]
+diff --git a/video-production-director/scripts/review/delivery.py b/video-production-director/scripts/review/delivery.py
+index 141bedd..5d5ee4e 100644
+--- a/video-production-director/scripts/review/delivery.py
++++ b/video-production-director/scripts/review/delivery.py
+@@ -1,24 +1,26 @@
+-"""Offline candidate to result promotion with content hash and layered QA gates."""
++"""直接文件晋升也使用与候选清单相同的证据门禁。"""
+ from __future__ import annotations
+-import json
+ from pathlib import Path
+ from typing import Any
+-from scripts.review.qa import run_qa, LAYERS
++from scripts.media.delivery import promotion_issues
+ 
+-def promote(candidate: str | Path, result: str | Path, *, qa: dict[str, Any] | None = None, expected_sha256: str | None = None) -> Path:
+-    src=Path(candidate); dst=Path(result)
+-    report = run_qa(src, expected=qa or {})
+-    supplied_layers = (qa or {}).get("layers") if isinstance(qa, dict) else None
+-    if supplied_layers is not None:
+-        statuses = {str(x.get("layer")): str(x.get("status")) for x in supplied_layers if isinstance(x, dict)}
+-        if set(statuses) != set(LAYERS) or any(statuses.get(layer) != "pass" for layer in LAYERS):
+-            raise ValueError("all QA layers must pass")
+-    elif report.overall != "pass" or any(layer.status != "pass" for layer in report.layers):
+-        raise ValueError(f"candidate QA not promotable: {report.overall}")
+-    if expected_sha256 and report.sha256 != expected_sha256: raise ValueError("candidate hash mismatch")
++
++def promote(candidate: str | Path, result: str | Path, *, qa: dict[str, Any] | None = None,
++            expected_sha256: str | None = None, version: str | None = None) -> Path:
++    src, dst = Path(candidate), Path(result)
++    evidence = qa if isinstance(qa, dict) else {}
++    clip = {"id": "candidate", "path": str(src), "version": version,
++            "sha256": expected_sha256 if expected_sha256 is not None else evidence.get("sha256"), "qa": evidence}
++    issues = promotion_issues({"clips": [clip]})
++    if issues:
++        raise ValueError("candidate QA not promotable: " + ", ".join(issues))
++    # 媒体复制不改变内容；manifest并非可通过视频技术检查的产物。
++    payload = src.read_bytes()
++    from hashlib import sha256
++    if sha256(payload).hexdigest() != clip["sha256"]:
++        raise ValueError("candidate hash changed after QA")
+     dst.parent.mkdir(parents=True, exist_ok=True)
+-    if src.suffix.lower() in {".json", ".manifest"}: payload=json.loads(src.read_text(encoding="utf-8")); payload["promotion"]={"from":str(src),"sha256":report.sha256,"qa":report.to_dict()}; dst.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+-    else: dst.write_bytes(src.read_bytes())
++    dst.write_bytes(payload)
+     return dst
+ 
+-__all__=["promote"]
++__all__ = ["promote"]
+diff --git a/video-production-director/scripts/review/qa.py b/video-production-director/scripts/review/qa.py
+index 4b8d468..942f20f 100644
+--- a/video-production-director/scripts/review/qa.py
++++ b/video-production-director/scripts/review/qa.py
+@@ -1,48 +1,98 @@
+-"""Layered, offline QA report for candidates and results."""
++"""分层离线 QA：探针只证明媒体元数据，内容通过必须有绑定审阅证据。"""
+ from __future__ import annotations
+-from dataclasses import dataclass, asdict
++from dataclasses import dataclass, field
++from datetime import datetime, timezone
++from math import isfinite
+ from pathlib import Path
+ from typing import Any, Mapping
+ from scripts.media.local_media import inspect_media
++from scripts.review.evidence import LAYERS, evaluate_layer, layer_records, valid_hash
+ 
+-LAYERS = ("technical", "visual", "action", "audio", "playback", "acceptance")
+ @dataclass(frozen=True)
+ class LayerResult:
+     layer: str
+     status: str
+     checks: Mapping[str, str]
+     notes: tuple[str, ...] = ()
+-    def to_dict(self): return {"layer": self.layer, "status": self.status, "checks": dict(self.checks), "notes": list(self.notes)}
++    evidence: Mapping[str, Any] = field(default_factory=dict)
++
++    def to_dict(self):
++        return {**self.evidence, "status": self.status, "checks": dict(self.checks), "notes": list(self.notes)}
++
+ @dataclass(frozen=True)
+ class QAReport:
+     artifact: str
+     sha256: str | None
+     layers: tuple[LayerResult, ...]
+     version: str | None = None
+-    def to_dict(self): return {"artifact": self.artifact, "sha256": self.sha256, "version": self.version, "layers": [x.to_dict() for x in self.layers], "overall": self.overall}
++
++    def to_dict(self):
++        return {"schemaVersion": 2, "artifact": self.artifact, "sha256": self.sha256,
++                "version": self.version, "layers": {x.layer: x.to_dict() for x in self.layers},
++                "overall": self.overall}
++
+     @property
+     def overall(self) -> str:
+         statuses = {x.status for x in self.layers}
+-        if "fail" in statuses: return "fail"
+-        if "unknown" in statuses: return "unknown"
+-        if "skip" in statuses: return "partial"
+-        return "pass"
++        if statuses & {"fail", "rejected"}:
++            return "fail"
++        return "pass" if statuses == {"pass"} and len(self.layers) == len(LAYERS) else "unknown"
++
+ 
+ def run_qa(path: str | Path, expected: Mapping[str, Any] | None = None, version: str | None = None) -> QAReport:
+-    expected = expected or {}; info = inspect_media(path); layers: list[LayerResult] = []
+-    technical = {"exists": "pass" if info.exists else "fail", "sha256": "pass" if info.sha256 else "fail"}
+-    if info.exists and info.size_bytes == 0: technical["non_empty"] = "fail"
+-    else: technical["non_empty"] = "pass" if info.exists else "fail"
+-    layers.append(LayerResult("technical", "fail" if "fail" in technical.values() else "pass", technical, info.errors))
+-    # Visual/motion/acceptance require human or model evidence; unknown is explicit.
+-    for name in ("visual", "action", "acceptance"):
+-        evidence = expected.get(name)
+-        if evidence is None: layers.append(LayerResult(name, "unknown", {}, ("requires evidence",)))
+-        else: layers.append(LayerResult(name, "pass" if bool(evidence) else "fail", {"evidence": "pass" if bool(evidence) else "fail"}))
+-    audio_checks = {"has_audio": "pass" if info.has_audio is True else ("fail" if expected.get("audio_required") and info.has_audio is False else "unknown")}
+-    layers.append(LayerResult("audio", "fail" if "fail" in audio_checks.values() else ("pass" if "unknown" not in audio_checks.values() else "unknown"), audio_checks))
+-    playback = "pass" if info.exists and info.size_bytes > 0 else "fail"
+-    layers.append(LayerResult("playback", playback, {"readable_file": playback}))
+-    return QAReport(str(Path(path)), info.sha256, tuple(layers), version)
++    expected = expected if isinstance(expected, Mapping) else {}
++    artifact = Path(path).resolve()
++    try:
++        info = inspect_media(artifact)
++    except (OSError, ValueError):
++        # 不将探针不可用降级成文件存在即通过。
++        return QAReport(str(artifact), None, tuple(LayerResult(n, "fail" if n == "technical" else "unknown", {}, ("inspection_failed",)) for n in LAYERS), version)
++    technical = {"exists": "pass" if info.exists else "fail",
++                 "sha256": "pass" if valid_hash(info.sha256) else "fail",
++                 "nonEmpty": "pass" if info.size_bytes > 0 else "fail",
++                 "probe": "fail" if info.errors else "pass",
++                 "videoMetadata": "pass" if info.format and type(info.duration) in (int, float)
++                                  and isfinite(info.duration) and info.duration > 0
++                                  and info.width and info.width > 0 and info.height and info.height > 0 else "unknown"}
++    layers = []
++    binding_issues = []
++    for key, actual in (("artifact", str(artifact)), ("sha256", info.sha256), ("version", version)):
++        if key in expected:
++            value = expected[key]
++            if key == "artifact":
++                try:
++                    matches = isinstance(value, str) and Path(value).resolve() == artifact
++                except (OSError, ValueError):
++                    matches = False
++            else:
++                matches = value == actual
++            if not matches:
++                binding_issues.append(key + "_mismatch")
++    if expected.get("overall") not in (None, "pass"):
++        binding_issues.append("report_not_pass")
++    for name in LAYERS:
++        status, record, notes = evaluate_layer(expected, name, artifact=artifact, digest=info.sha256,
++                                              version=version, duration=info.duration)
++        checks = dict(record.get("checks", {}))
++        if name == "technical":
++            checks.update(technical)
++            if "fail" in technical.values():
++                status = "fail"
++            elif "unknown" in technical.values():
++                status = "unknown" if status not in ("fail", "rejected") else status
++            elif not layer_records(expected, name):
++                # 自动探针有真实执行者/时间，声明范围仅元数据；不声称完整解码。
++                status = "pass" if isinstance(version, str) and version.strip() else "unknown"
++                record = {"artifact": str(artifact), "sha256": info.sha256, "version": version,
++                          "reviewer": "local.ffprobe-metadata", "reviewedAt": datetime.now(timezone.utc).isoformat(),
++                          "evidenceRefs": [str(artifact)]}
++                if status != "pass":
++                    record.pop("version", None)
++            notes += tuple(info.errors)
++        if binding_issues:
++            status = status if status in ("fail", "rejected") else "unknown"
++            notes += tuple(binding_issues)
++        layers.append(LayerResult(name, status, checks, notes, record))
++    return QAReport(str(artifact), info.sha256, tuple(layers), version)
+ 
+ __all__ = ["LAYERS", "LayerResult", "QAReport", "run_qa"]
+diff --git a/video-production-director/tests/unit/test_engine_quality.py b/video-production-director/tests/unit/test_engine_quality.py
+index fe23f0e..37d43a4 100644
+--- a/video-production-director/tests/unit/test_engine_quality.py
++++ b/video-production-director/tests/unit/test_engine_quality.py
+@@ -63,8 +63,11 @@ class EngineQualityTests(unittest.TestCase):
+             output = write_placeholder_manifest(Path(tmp) / "placeholder.json", operation="cut", inputs=[])
+             self.assertTrue(inspect_media(output, use_ffprobe=False).exists)
+             report = run_qa(output)
+-            self.assertEqual(report.overall, "unknown")
+-            self.assertEqual({layer.layer for layer in report.layers}, {"technical", "visual", "action", "audio", "playback", "acceptance"})
++            # placeholder不是视频；探针失败须保留技术失败，其余内容无证据仍未知。
++            self.assertEqual(report.overall, "fail")
++            self.assertNotEqual(next(layer.status for layer in report.layers if layer.layer == "technical"), "pass")
++            self.assertTrue(all(layer.status == "unknown" for layer in report.layers if layer.layer != "technical"))
++            self.assertEqual({layer.layer for layer in report.layers}, {"technical", "visual", "action", "audio", "playback", "userAcceptance"})
+ 
+ if __name__ == "__main__": unittest.main(verbosity=2)
+ 
+diff --git a/video-production-director/tests/unit/test_media_pipeline.py b/video-production-director/tests/unit/test_media_pipeline.py
+index dcfd517..eae3271 100644
+--- a/video-production-director/tests/unit/test_media_pipeline.py
++++ b/video-production-director/tests/unit/test_media_pipeline.py
+@@ -4,15 +4,15 @@ import json
+ import tempfile
+ import unittest
+ from pathlib import Path
++from unittest.mock import patch
++from tests.qa_fixtures import evidence_report
++from scripts.media.local_media import MediaInspection
+ 
+ from scripts.media.delivery import promote_candidate, promotion_issues
+ from scripts.media.edl import EDLClip, map_time, validate_edl
+ 
+ 
+ class MediaPipelineTests(unittest.TestCase):
+-    def _qa(self):
+-        return {"overall": "pass", "layers": {name: {"status": "pass"} for name in ("technical", "visual", "action", "audio", "playback")}}
+-
+     def test_edl_uses_half_open_source_ranges(self):
+         clip = EDLClip("a", "a.mp4", 0, 2, 0, 2)
+         self.assertEqual(map_time(clip, 1), 1)
+@@ -37,8 +37,11 @@ class MediaPipelineTests(unittest.TestCase):
+             media.write_bytes(b"candidate")
+             from hashlib import sha256
+             digest = sha256(media.read_bytes()).hexdigest()
+-            candidate = {"candidateId": "c1", "clips": [{"id": "a", "path": "clip.bin", "sha256": digest, "qa": self._qa()}]}
+-            output = promote_candidate(candidate, root / "result.json", media_root=root)
++            candidate = {"candidateId": "c1", "clips": [{"id": "a", "path": "clip.bin", "sha256": digest, "version": "v1", "qa": evidence_report(media, media)}]}
++            # 明确模拟成功元数据探针；bin本身不是真实可播放媒体。
++            info = MediaInspection(str(media), True, media.stat().st_size, digest, "video/mp4", "mp4", 2, 720, 1280, 30, True)
++            with patch("scripts.review.qa.inspect_media", return_value=info):
++                output = promote_candidate(candidate, root / "result.json", media_root=root)
+             result = json.loads(output.read_text(encoding="utf-8"))
+             self.assertEqual(result["kind"], "result")
+             self.assertEqual(result["resultStatus"], "accepted")

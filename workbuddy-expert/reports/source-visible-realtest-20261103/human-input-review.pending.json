@@ -1,0 +1,69 @@
+{
+  "schema": "local-human-input-review-preparation@1",
+  "artifact_role": "pending_template_not_review_evidence_not_for_automatic_apply",
+  "status": "pending_real_human_feedback",
+  "project_id": "project-6e5ad373465f46a9bd987c71d8f9d060",
+  "revision_id": "revision-02b33c16f36e47b8923f04b41d465315",
+  "project": "C:\\Users\\boss0\\Desktop\\05-项目文件夹\\网站制作\\lamp-saas-mvp-next\\workbuddy-expert\\projects\\kids-clothing-source-visible-test-20261103",
+  "feedback_source": {
+    "thread_id": "01a18812-e080-7762-af86-076dbd40a3ff",
+    "actual_user_message_ids": [],
+    "verbatim_feedback": null,
+    "feedback_received_at": null,
+    "review_confirmed_at": null,
+    "timestamp_basis": null
+  },
+  "human_reviewer": {"kind": "human", "id": null, "method": null},
+  "media": [
+    {
+      "id": "reference",
+      "file": "inputs/reference.mp4",
+      "sha256": "031af9a662abaa50d3e3c5fd27f9ed3f248dc164f0abd0f9441c64b02b20566f",
+      "expected_full_file_range_s": [0, 10.750884],
+      "has_audio_track_from_actual_probe": true,
+      "human_confirmed_normal_speed": null,
+      "human_confirmed_complete_playback": null,
+      "human_confirmed_listened": null,
+      "actually_observed_ranges_s": [],
+      "audio_observation_verbatim": null,
+      "visible_actions_or_edit_observation_verbatim": null,
+      "problems_or_unknowns_verbatim": null,
+      "reviewed_at": null
+    },
+    {
+      "id": "guide_seg-1",
+      "file": "inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-1.mp4",
+      "sha256": "5f79563a4761bcd7b20e5a53a3c5eac826f563ae120ea6e1347dc51efcf3200c",
+      "expected_full_file_range_s": [0, 6.0],
+      "has_audio_track_from_actual_probe": true,
+      "human_confirmed_normal_speed": null,
+      "human_confirmed_complete_playback": null,
+      "human_confirmed_listened": null,
+      "actually_observed_ranges_s": [],
+      "audio_observation_verbatim": null,
+      "visible_actions_or_edit_observation_verbatim": null,
+      "problems_or_unknowns_verbatim": null,
+      "reviewed_at": null
+    },
+    {
+      "id": "guide_seg-2",
+      "file": "inputs/guides/revision-02b33c16f36e47b8923f04b41d465315/guide_seg-2.mp4",
+      "sha256": "e13c33d1e56763015c2029a5f4e9f8e3bf47ce173b7804dbcc6755e23d21aea4",
+      "expected_full_file_range_s": [0, 5.0],
+      "video_stream_duration_s": 4.966667,
+      "has_audio_track_from_actual_probe": true,
+      "human_confirmed_normal_speed": null,
+      "human_confirmed_complete_playback": null,
+      "human_confirmed_listened": null,
+      "actually_observed_ranges_s": [],
+      "audio_observation_verbatim": null,
+      "visible_actions_or_edit_observation_verbatim": null,
+      "problems_or_unknowns_verbatim": null,
+      "reviewed_at": null
+    }
+  ],
+  "formal_source_review_status": "pending",
+  "formal_source_review_evidence": [],
+  "plan_review_status": {"seg-1": "pending", "seg-2": "pending"},
+  "instructions": "统筹直接呈现三份原媒体并获取自然语言真实反馈；用户不编辑本JSON。仅点开/看到播放器/机器解码/ASR/含音轨不能填完播听音确认。收到真实反馈后由执行者另写项目内真实证据；本模板永不当作已完成审阅。"
+}

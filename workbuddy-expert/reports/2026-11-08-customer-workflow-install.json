@@ -1,0 +1,63 @@
+{
+  "schema": "workbuddy-expert-install-receipt@1",
+  "date": "2026-11-08",
+  "status": "active_switched_protocol_verified_waiting_for_host_process",
+  "authorized_by_user": true,
+  "active_path": "C:\\Users\\boss0\\.workbuddy\\plugins\\marketplaces\\my-experts\\plugins\\lampstage-creative-expert",
+  "backup_root": "C:\\Users\\boss0\\.workbuddy\\backups\\lampstage-creative-expert-0.12.2-vrd-dev.1-20261108-181114",
+  "backup_hold_path": "C:\\Users\\boss0\\.workbuddy\\backups\\lampstage-creative-expert-0.12.2-vrd-dev.1-20261108-181114\\active-original-hold",
+  "backup_manifest": "C:\\Users\\boss0\\.workbuddy\\backups\\lampstage-creative-expert-0.12.2-vrd-dev.1-20261108-181114\\backup-manifest.json",
+  "staging_path_consumed": "C:\\Users\\boss0\\.workbuddy\\staging\\lampstage-creative-expert-0.12.2-vrd-dev.1-20261108-181114\\lampstage-creative-expert",
+  "old_active_file_count": 68,
+  "candidate_file_count": 69,
+  "active_file_count": 69,
+  "manifest_match": true,
+  "candidate_zip_sha256": "5cebf88df82a3ebe68899b407caef089da39ae64251a32b503b9dd960d9737e3",
+  "candidate_manifest_sha256": "991c68f1c718fc70fbd77c23342d4575ff59086869c0d2c3d594f5b86ef63ab0",
+  "plugin": {
+    "name": "lampstage-creative-expert",
+    "version": "0.12.2-vrd-dev.1"
+  },
+  "active_hashes": {
+    "scripts/vrd-customer/lampstage_customer_mcp.py": "464356f5f59fe6494d42729fb67cb4f449d05b4ef3b8838faf4aa78f6e2bb5a0",
+    "scripts/vrd-customer/lampstage_customer_calls.py": "d9b8029990ae9339e5206d07fe5e633134d847954e9b7d123d0a010e5366e7b1"
+  },
+  "tool_count": 15,
+  "follow_tool_present": true,
+  "stopped_customer_bridge_pids": [
+    22228,
+    30632
+  ],
+  "customer_bridge_after_switch": {
+    "process_count": 0,
+    "pids": []
+  },
+  "local_upload_only_pids_left_untouched": [
+    35520,
+    20276,
+    40808,
+    49400,
+    26432,
+    3356
+  ],
+  "host_calls_during_install_verification": 0,
+  "provider_calls_during_install_verification": 0,
+  "manual_next_action": "在 WorkBuddy 连接器面板重新启用 lampstage-customer-video（Lampstage 客户视频），不要发送预填提示词。重连后只核 bridge 命令行和 tools/list。",
+  "rollback": {
+    "needed": false,
+    "backup_preserved": true
+  },
+  "hypit_source_touched": false,
+  "note": "实际脚本工具声明为15个，但活动 .mcp.json 描述仍写14项。本次未扩大安装范围修正文案。",
+  "host_bridge_persistent_process_count": 0,
+  "host_bridge_persistent_pids": [],
+  "direct_entrypoint_protocol_check": {
+    "entrypoint": "C:\\Users\\boss0\\.workbuddy\\plugins\\marketplaces\\my-experts\\plugins\\lampstage-creative-expert\\scripts\\vrd-customer\\lampstage-customer-stdio.mjs",
+    "initialize_protocol": "2025-03-26",
+    "server_name": "vrd-lampstage-customer",
+    "server_version": "0.1.2-dev",
+    "tools_list_count": 15,
+    "follow_present": true,
+    "customer_tool_calls": 0
+  }
+}

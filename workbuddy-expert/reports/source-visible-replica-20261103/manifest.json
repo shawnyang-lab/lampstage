@@ -1,0 +1,82 @@
+{
+  "local_draft_id": "local-draft-kids-clothing-source-visible-20261103-v1",
+  "artifact_status": "draft_only_not_executable",
+  "generation_authorized": false,
+  "schema": "local-text-payload-manifest@1",
+  "not_formal_revision_manifest": true,
+  "files": [
+    {
+      "path": "boundary-checklist.json",
+      "bytes": 2052,
+      "sha256": "48f17f8e3b1ac5ab5881253ecd0c3a7db8feb38061cb5f64b17549cd42ecb00e"
+    },
+    {
+      "path": "cut-map.json",
+      "bytes": 5460,
+      "sha256": "45b4f7921e22c23f72a0d07cf9293f7e758f6de793e2735fbbec51d9c62e0d94"
+    },
+    {
+      "path": "draft-identity.json",
+      "bytes": 1641,
+      "sha256": "382d490c3bd5d7b08cf2a7f6d2b33f5c587bbdcfbcc7b07109402e95ecf74d77"
+    },
+    {
+      "path": "event-matrix.json",
+      "bytes": 17250,
+      "sha256": "7a8b16b6422257c6bac0ef582e7d01f92f667ea78026e6db025966565ae54fc9"
+    },
+    {
+      "path": "output-review-template.json",
+      "bytes": 7414,
+      "sha256": "0a2579713b41b22705545876c9b61f94cf3f646f0e82302736aeaee55ed20c83"
+    },
+    {
+      "path": "pending-and-stops.json",
+      "bytes": 4522,
+      "sha256": "322cddeef76ee15ef1a9dbd8d31472831e83562f36176abc37a5bbc22ee35f81"
+    },
+    {
+      "path": "production-plan.draft.json",
+      "bytes": 15689,
+      "sha256": "0e38056e4c19ef41409195eba02c9be3aead9f40f90eae0c31bb8a5b58d4623a"
+    },
+    {
+      "path": "prompts/seg-1.txt",
+      "bytes": 3706,
+      "sha256": "dc2d072cbab74f8223d29443dfc3e5ab01c6d89d3e2c76dd6f225af414b9dd0d"
+    },
+    {
+      "path": "prompts/seg-2.txt",
+      "bytes": 3659,
+      "sha256": "09f02d22ed22b1c9f5ae373e4dafe73a94f8ed3364a7e8978c0d805d0427076f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2707,
+      "sha256": "67df1a43b1e0bdc8bcd5a179749bb10a19d13f6f46f7e59a914c65aaa85f05a8"
+    },
+    {
+      "path": "segment-plan.draft.json",
+      "bytes": 973,
+      "sha256": "5d8577f94a2347a0ab991c8d44133c8312bef381b6ff258356c31de880e71fdf"
+    },
+    {
+      "path": "segments/seg-1.plan.json",
+      "bytes": 6053,
+      "sha256": "c821fe159940e50035b399fbf0b7571f9b8c9ceaa5a2e0e975596939a425561c"
+    },
+    {
+      "path": "segments/seg-2.plan.json",
+      "bytes": 5895,
+      "sha256": "77f8a59f6f00ee89c6b3902868332a502ad4e8c5738b3af7b7126e493ff52190"
+    },
+    {
+      "path": "source-materials.json",
+      "bytes": 10494,
+      "sha256": "7f3a38893c17d15d1e6ed5ccc38c4d5d91a78be178631ffce9ee5a47b59ab1e7"
+    }
+  ],
+  "file_count": 14,
+  "payload_index_sha256": "fb86da41a63359d213d64120dfd263986d65b63b684202a078ac660528c0208a",
+  "hash_semantics": "canonical file-list hash, not request_sha256; manifest itself excluded from list"
+}
