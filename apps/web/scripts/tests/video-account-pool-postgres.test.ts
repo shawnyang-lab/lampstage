@@ -126,6 +126,14 @@ async function isolatedPostgres() {
       for (const statement of pool.split(";").map(sql => sql.trim()).filter(Boolean)) {
         await schemaClient.$executeRawUnsafe(statement);
       }
+      // 当前账号池实现依赖后续的加法字段；隔离库只补测试所需列，不改正式迁移。
+      for (const statement of [
+        'ALTER TABLE "VideoPermitAccount" ADD COLUMN "account_type" TEXT NOT NULL DEFAULT \'video\'',
+        'ALTER TABLE "VideoPermitAccount" ADD COLUMN "api_base_url" TEXT',
+        'ALTER TABLE "VideoPermitAccount" ADD COLUMN "model" TEXT',
+        'ALTER TABLE "VideoPermitAccount" ADD COLUMN "secret_ciphertext" TEXT',
+        'ALTER TABLE "VideoPermitAccount" ADD COLUMN "deleted_at" TIMESTAMP(3)',
+      ]) await schemaClient.$executeRawUnsafe(statement);
     } finally { await schemaClient.$disconnect(); }
     return { url, cleanup };
   } catch (error) {
@@ -189,6 +197,35 @@ test("并发 acquire 不会超卖：2 个账号各上限 2，10 个并发请求�
       await cluster.cleanup();
     }
   });
+
+test("真实 PostgreSQL upsert 不会因 advisory lock 的 void 返回值失败", { skip: !enabled, timeout: 180_000 }, async () => {
+  const { upsertPoolAccount } = await import("../../lib/video/account-pool-store");
+  const cluster = await isolatedPostgres();
+  const client = new PrismaClient({ datasourceUrl: cluster.url });
+  const previousSecret = process.env.API_KEY_ENCRYPTION_SECRET;
+  process.env.API_KEY_ENCRYPTION_SECRET = "isolated-account-pool-test-secret";
+  try {
+    const row = await upsertPoolAccount({
+      id: "pool.upsert",
+      accountType: "video",
+      provider: "runninghub",
+      label: "isolated-upsert",
+      apiKey: "synthetic-provider-key",
+      maxConcurrency: 2,
+      weight: 100,
+      enabled: false,
+      capabilities: ["single_call"],
+    }, client);
+    assert.equal(row.id, "pool.upsert");
+    assert.equal(row.provider, "runninghub");
+    assert.notEqual(row.secret_ciphertext, null);
+  } finally {
+    if (previousSecret === undefined) delete process.env.API_KEY_ENCRYPTION_SECRET;
+    else process.env.API_KEY_ENCRYPTION_SECRET = previousSecret;
+    await client.$disconnect();
+    await cluster.cleanup();
+  }
+});
 
 test("同一个 attemptId 重复 acquire 返回原账号，不新占名额", { skip: !enabled, timeout: 180_000 }, async () => {
   const { acquirePooledPermit } = await import("../../lib/video/account-pool-store");

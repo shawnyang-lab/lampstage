@@ -94,7 +94,7 @@ export async function upsertPoolAccount(input: UpsertAccountInput, db: PoolDb): 
     catch { return poolFail("credential_encryption_unconfigured"); }
   }
   return db.$transaction(async tx => {
-    await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${input.id}))`;
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${input.id}))`;
     await tx.$queryRaw`SELECT id FROM "VideoPermitAccount" WHERE id = ${input.id} FOR UPDATE`;
     const existing = await tx.videoPermitAccount.findUnique({ where: { id: input.id } });
     if (existing?.deleted_at) poolFail("account_deleted");

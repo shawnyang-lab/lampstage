@@ -13,6 +13,7 @@ test("原生 Key 加密保存；留空编辑保留密钥；占用中的账号禁
   let stored: Record<string, any> | null = null;
   let busy = false;
   const tx = {
+    $executeRaw: async () => 0,
     $queryRaw: async () => [],
     videoPermit: { count: async () => busy ? 1 : 0 },
     videoPermitAccount: {
