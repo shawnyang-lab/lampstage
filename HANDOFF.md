@@ -1,11 +1,71 @@
 # Lampstage 新窗口接管
 
-当前事实唯一来源是 [docs/coordination/current.json](docs/coordination/current.json)。
+本文件是新窗口的最短接手入口。当前阶段、负责人、阻塞、预算、包指纹和唯一下一步只以 [docs/coordination/current.json](docs/coordination/current.json) 为准；本文件解释如何读它，不另存一份会滚动失真的状态。
 
-新 agent 只做三步：
+## 开始前
 
-1. 读取 `docs/coordination/current.json`。
-2. 运行 F3 基线检查脚本；若尚未交付，先按工单回报实际文件路径。
-3. 按 `current.next_action` 继续，不重复搭建连接、认证、上传或历史审计。
+1. 读取 [current.json](docs/coordination/current.json)，确认 `phase`、`mode`、`handoff.next_action`、`stop_boundaries` 和最新 `last_governance_check`。
+2. 查看本文件的验收矩阵，先判断自己要做的是设计、实现、离线验证、部署、真实场景验收还是商业验收。
+3. 按角色读取 [对话框职责](docs/THREAD-COORDINATION.md)、[任务路由门禁](docs/coordination/TASK-ROUTING-GATE.md) 和 [双模式规则](docs/coordination/MODES.md)。规格定位再看 [tasks/README.md](tasks/README.md)，产品要求看[主 PRD](docs/product/2026-10-21-lampstage-platform-prd.md)。
+4. 只在有明确工单和证据入口时继续；不要因为隔离 worktree 是干净的，就把主工作区当成干净。
 
-角色和路由见 [docs/THREAD-COORDINATION.md](docs/THREAD-COORDINATION.md) 与 [docs/coordination/TASK-ROUTING-GATE.md](docs/coordination/TASK-ROUTING-GATE.md)。旧交接内容已归档到 `docs/archive/f1-f2-pre-20261108/`。
+## 当前快照
+
+- 阶段：`folder_cleanup_complete`；开发模式仍在用，专家包已冻结（70 个文件、15 个工具）。
+- 生产：单次输出路由和账户池保存修复均有已部署版本和生产检查记录；生产健康通过不等于真实成片或商业验收通过。
+- seg2：已提交并产生费用，远端完成但下载 `not_found`，后续调查已由用户关闭；没有重试、重生成或新的原片读取授权。
+- 当前唯一下一步：用户下次尝试账户池保存时，按已部署版本做一次用户界面验证；此前保持三项无关 lint 修复和协调记录未提交。
+- 主工作区仍有未提交的三项无关 lint 修复以及 `current.json`、`journal.jsonl` 协调记录。本隔离窗口只保存治理整理，不能把本窗口状态当作主工作区状态，也不能代替主工作区提交这些文件。
+- 阶段边界：专家包归档仍待用户指令；文件夹清理第 6、7 步已经完成。预算、连接、unknown 和禁止动作以 `current.json` 为准。
+
+## CR01–CR11 产品验收矩阵
+
+状态必须按六层分别记录：**设计、实现、离线验证、部署、真实场景验收、商业验收**。`待核对` 表示当前没有足够证据，不得按“未发现问题”处理；`未验收` 不等于失败。
+
+| 需求 | 设计 | 实现 | 离线验证 | 部署 | 真实场景验收 | 商业验收 | 负责人 / 证据入口 / 下一步 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CR01 参考复刻 | PRD 与 A02/案例规格已有 | Skill、专家链有实现，但整条产品链未收口 | 包/F3 与本地链路证据，不代表内容正确 | 平台相关版本已部署 | seg1 审片拒绝；seg2 无可取视频字节，未通过 | 未验收 | Skill + WorkBuddy；`docs/coordination/current.json`、`docs/coordination/journal.jsonl`、`workbuddy-expert/reports/`；另行授权新 revision 后再做内容验收 |
+| CR02 人物替换 | PRD CR02 与 A02 规格 | 有规划与局部制作能力，组合场景未确认 | 无独立通过证据 | 未单独证明 | 未验收 | 未验收 | Skill + WorkBuddy；先补单独素材、保留项和通过标准，再安排真实场景 |
+| CR03 场景替换 | PRD CR03 与 A02 规格 | 有规划与局部制作能力，组合场景未确认 | 无独立通过证据 | 未单独证明 | 未验收 | 未验收 | Skill + WorkBuddy；同 CR02，不能用其他场景结果代替 |
+| CR04 产品替换 | PRD CR04 与 A02 规格 | 产品绑定与检查存在，但完整替换流程未收口 | 有局部产品保持证据，非完整 CR04 通过 | 未单独证明 | 未验收 | 未验收 | Skill + WorkBuddy；需要独立产品替换场景与审片记录 |
+| CR05 按反馈修改 | PRD CR05、revision 规则和根因审计已定义 | revision/父版本与根因审计已有记录 | 有离线契约与审计记录，非成片质量通过 | 未单独证明 | seg1 反馈已记录并归因；后续版本不能因无字节而宣布通过 | 未验收 | WorkBuddy + Skill；新 revision 必须使用新 request_id 并逐项复审 |
+| CR06 专家完成流程 | PRD CR06、S1/S6 与宿主规格 | 冻结包已安装，工具清单 15 个 | F3 包指纹通过；宿主证据过期/bridge 为 unknown | 包已安装冻结，网站版本另行记录 | 未完成一条可复核的新会话闭环 | 未验收 | WorkBuddy；先按 F3 与连接门禁补齐只读证据，禁止重复调用 |
+| CR07 完整成片交付 | PRD CR07、A02c/B02 输出合同 | 输出路由和交付分类已实现 | 路由静态 1/1、视频回归 19/19；不等于有成片 | 输出路由 release `release/20261113-single-call-output-02` 已部署 | 原 artifact 仍无视频字节，未验收 | 未验收 | 网站负责人 + WorkBuddy；不得绕过用户关闭的 original-id 调查 |
+| CR08 可靠任务与客户隔离 | PRD CR08、S1/S2/S3 合同 | 任务 ID、请求号、项目锁和隔离规则已有实现/规格 | 本地契约与回归证据存在，需按当前版本复核 | 网站版本已部署 | 原始任务异常使整条实际恢复链未闭合 | 未验收 | 网站负责人 + Skill；新问题按错误码路由，unknown 只查原 ID |
+| CR09 费用与限制 | PRD CR09、S4/S6 与预算门禁 | 账户池锁修复已部署，客户额度与内部成本仍分层 | 账户池统一 3/3、隔离 PostgreSQL 5/5；开发授权只读核验通过 | `release/20261113-account-pool-lock-01` 已部署 | 真实账户写入仍待用户操作；seg2 费用 10 已记录 | 未验收 | 网站负责人；用户下次保存时做一次界面验证，不自动写真实账户 |
+| CR10 同参考片快速复用 | PRD CR10 与复用规格 | 规格和方向已定义，当前无足够实现收口证据 | 无当前独立性能/质量通过证据 | 未部署为可宣称能力 | 未验收 | 未验收 | Skill + WorkBuddy；先制定跨会话同片复用场景、对照组和预算 |
+| CR11 自主策划带货视频 | PRD CR11 与原创规格 | 规格和方向已定义，当前无足够实现收口证据 | 无当前独立内容/转化通过证据 | 未部署为可宣称能力 | 未验收 | 未验收 | Skill + WorkBuddy；先制定无参考片的脚本、制作、审片和数据口径 |
+
+技术测试、生产部署、真实宿主成片和商业效果是四类不同事实。任何一类通过，都不能替换矩阵中的其他层；传播和成交必须用发布后的真实数据另验。
+
+## 阶段性复核规约
+
+为避免每轮全面审计，只在下列条件触发一次定向复核：
+
+- 阶段、模式、负责人或唯一下一步改变；
+- 用户新增授权、撤销授权，或出现一次付费/unknown/失败结果；
+- 专家包、连接、生产 release、数据库/迁移或正式输入清单改变；
+- 生产错误码需要路由，或新证据与 `current.json`、HANDOFF、journal 互相矛盾；
+- 文件夹/工作区治理达到一个明确步骤的退出点；
+- 重要里程碑需要交接，或上下文即将中断。
+
+每次只检查固定项目：
+
+1. `git status`：隔离 worktree 与主工作区分别记录，主工作区只读；确认未覆盖他人改动。
+2. `current.json` 与最近 journal：阶段、负责人、预算、包指纹、unknown、阻塞和唯一下一步是否一致。
+3. 连接预算/F3/包指纹：按当前模式执行只读检查；开发模式 C3 是警告，验收模式 C1/C2/C3 都是硬门禁。
+4. 本矩阵：把新增证据放入正确层级，禁止把离线通过写成真实或商业通过。
+5. 允许范围与停止边界：没有业务代码、数据库、生产配置、凭据、供应商调用或重复付费动作被本轮治理触碰。
+6. `git diff --check` 与 JSON/JSONL 可解析；证据路径存在，缺失项明确写 `待核对`。
+
+复核退出条件是：没有未解释的状态冲突；`current.handoff.next_action` 只有一个可执行动作；每个新增结论都能回指文件、报告、release 或 journal 事件；未验证事项仍保留为待核对；并在 [docs/coordination/journal.jsonl](docs/coordination/journal.jsonl) 追加一条记录。当前事实只写 `current.json`，接手说明和矩阵只写本文件，规格导航只写 `tasks/README.md`，不要把同一滚动状态复制到 STATUS、PROJECT_CARD 或长期规则文件。
+
+## 禁止事项与恢复原则
+
+- 不自动重试 unknown，不重复 submit、generation、download 或 reupload；需要新授权时停下。
+- 不读取、打印、复制凭据；不新增连接，不修改 `mcp.json`。
+- 不把健康 200、类型检查、静态测试、包安装或生产部署写成成片质量或商业效果通过。
+- 不使用 `git reset --hard`、`git clean -fd` 或删除未知文件清理现场。
+- 需要恢复时沿用 `current.json` 的 request_id、release、备份和归档证据；先核原 ID，不盲重投。
+
+如需继续，先在对应角色窗口按路由接单，并把实际文件、命令、退出码、证据入口和未做项回写；统筹最后检查本文件、current 和 journal 是否仍然一致。

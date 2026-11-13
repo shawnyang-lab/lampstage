@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
   "current": {
-    "checkpoint_at": "2026-11-12T09:34:10+08:00",
-    "phase": "folder_cleanup_step6_confirmation_pending",
+    "checkpoint_at": "2026-11-13T23:24:31+08:00",
+    "phase": "folder_cleanup_complete",
     "workspace": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next",
     "branch": "codex/development-mode-handoff-20261112",
     "mode": {
@@ -32,20 +32,109 @@
       "connection_budget": "C1/C2 hard gates in both modes; C3 warning in development and hard gate in acceptance",
       "development_baseline": "C3 warning does not block; active package manifest match and bridge path checks remain required",
       "stage3": "complete_and_frozen",
-      "stage4_prepare": "cancelled_by_user_before_use",
-      "stage5_archive": "deferred_until_user_directive"
+      "stage4_prepare": "acceptance_prepare_exercise_cancelled_by_user_before_use",
+      "stage5_archive": "expert_package_archive_deferred_until_user_directive; folder_cleanup_steps6_7_complete"
     },
     "project_lock_rule": "One WorkBuddy expert session per project at a time; prevent duplicates with project lock, unique request_id, and budget cap.",
     "seg2": {
-      "status": "prepared_held",
+      "status": "submitted_completed_download_blocked_not_found",
       "project": "kids-clothing-source-visible-test-20261103",
       "revision_id": "revision-f4390a5cc3be0233c1f00c2429ef3cc8",
       "request_id": "kids-source-visible-20261109-seg-2-v1",
       "authorization_id": "tb_0c98b69cfe7b443398ddcddd577cf21f",
       "quote_platform_credits": 10,
-      "submit": "user decides directly in expert session",
-      "generation": false,
-      "download": false
+      "submit": "already_submitted_at_2026-11-12T14:48:09+08:00_not_by_this_session",
+      "video_call_id": "vc_5f9075e7632a06f0f382251bcb7a8099949a7fa40aae70bc7e1bc0cbcb4106b7",
+      "remote_status": "completed",
+      "output_sha256_expected": "4c88f27f6b9ea42daf7565ee6901f0da4f9c7262b677ef217aa6e79893b2a952",
+      "download": "failed:not_found_before_release; post_release_readonly_check=401_auth_unavailable",
+      "output_verified": false,
+      "generation": "charged_10_no_retrievable_bytes",
+      "download_bytes": false,
+      "blocker_owner": "网站负责人",
+      "next": "Investigation closed by user after post-release 401 read-only check; preserve not_found/unauthenticated evidence and do not retry or regenerate."
+    },
+    "debug_session": {
+      "date": "2026-11-12",
+      "executor": "WorkBuddy expert",
+      "record": "workbuddy-expert/projects/dev-kids-clothing/records/2026-11-12.md",
+      "baseline": {
+        "command": "python -B scripts/check_baseline.py --mode development",
+        "exit_code": 1,
+        "status": "FAIL",
+        "customer_bridge": "PASS",
+        "active_package": "PASS",
+        "c2": "PASS",
+        "c3": "PASS",
+        "c1": "FAIL white_list_extra: lampstage-trial",
+        "evidence": "workbuddy-expert/projects/dev-kids-clothing/evidence/baseline-dev-20261112.json"
+      },
+      "usage": {
+        "platform_credits_used_by_this_session": 0,
+        "platform_credits_charged_to_seg2_authorization": 10,
+        "upload": 0,
+        "prepare": 0,
+        "submit": 0,
+        "generation": 0,
+        "download_bytes": 0,
+        "development_authorization_used": 0,
+        "development_authorization_remaining": 100,
+        "seg2_authorization_used": 10,
+        "seg2_authorization_remaining": 0
+      },
+      "round2": {
+        "started_at": "2026-11-12T17:03:00+08:00",
+        "baseline_rerun": "PASS exit_code=0",
+        "baseline_evidence": "workbuddy-expert/projects/dev-kids-clothing/evidence/baseline-dev-20261112-rerun.json",
+        "submit_attempted": false,
+        "submit_skipped_reason": "same request_id already submitted and completed at 14:48; budget 10/10 committed and video_attempts 1/1 used",
+        "follow_result": "remote_status=completed, download_status=failed, failure_code=not_found, output_verified=false",
+        "local_copy_found": false,
+        "review_deliverables": "not_produced_because_no_bytes"
+      },
+      "outcome": "stopped_at_download_not_found_after_website_route_candidate_prepared",
+      "blocker_owner": "网站负责人",
+      "next_action": "Closed by user: preserve not_found/unauthenticated evidence; do not retry, regenerate, or perform further original-id reads without a new directive.",
+      "website_not_found": {
+        "status": "technical_route_fix_complete_original_artifact_unverified_closed_by_user",
+        "cause_candidate": "public single-call projection pointed to an output route absent from the candidate tree; the root output/ ignore rule also hid this source path from Git",
+        "files": [
+          ".gitignore",
+          "apps/web/app/api/v1/video-calls/[id]/output/route.ts",
+          "apps/web/scripts/tests/video-call-output-route-static.test.mjs"
+        ],
+        "checks": {
+          "static_test": "1/1 pass",
+          "git_diff_check": "pass",
+          "typecheck_formal": "blocked_missing_node_modules_tsc_exit1",
+          "route_sha256": "57933ee18e3daa52747dea60ac810e8e87cc11db078122df3401d6bf163488b9",
+          "static_test_sha256": "2d6575b8585460b2d35ba135fe7166b6452fd520f9ba0852e2176464712d3795"
+        },
+        "deployment": "deployed_2026-11-13",
+        "provider_calls": 0,
+        "new_generation": 0,
+        "retry": 0,
+        "next_action": "Closed by user: preserve evidence, do not retry, regenerate, or perform further original-id reads.",
+        "commit": "f219477088c25771dce2f534cb477eeee499bd8d",
+        "tag": "release/20261113-single-call-output-02",
+        "formal_allowlist_blocker": {
+          "source_check": "apps/web/scripts/check-video-execution-mode.mjs formal graph allowlist",
+          "policy_file": "infra/tencent/formal-input-policy.json",
+          "required_source_entry": "apps/web/app/api/v1/video-calls/[id]/output/route.ts",
+          "derived_artifacts": [
+            "formal-input/policy.json",
+            "formal-input/manifest.json",
+            ".dockerignore",
+            "stage-status manifest hash"
+          ],
+          "database_migration_env_compose_impact": false
+        },
+        "image": "lampstage-formal-release:single-call-output-20261113-01",
+        "image_digest": "sha256:58d2f9935544c8fc78a2f67b42e9c875e65e70363429dbbe3e2aae64ac258ef9",
+        "formal_stage_manifest_sha256": "3057f095981fdfa35804bc99d5f142070545a45231d51f75a160cbd3acbd0b04",
+        "route_check": "401 private/no-store no-referrer; route loaded",
+        "original_id_readonly_check": "401 due unavailable production authentication; 131-byte error response; no video bytes"
+      }
     },
     "handoff": {
       "executor": "WorkBuddy expert",
@@ -53,7 +142,20 @@
       "website_owner": "wake only for server-side error codes",
       "coordinator": "suspended until user requests a transition to acceptance",
       "skill_research": "suspended until user requests a package change",
-      "next_action": "Await user confirmation of the external lampstage-migration-staging destination before moving production configuration files."
+      "next_action": "唯一下一步：用户下次尝试账户池保存时，按已部署版本做一次用户界面验证；此前保持三项无关 lint 修复和协调记录未提交。",
+      "source_state": "Latest main-workspace coordination files were read-only compared before this isolated reconciliation; main workspace business and coordination changes remain untouched.",
+      "uncommitted_main_changes": {
+        "coordination": [
+          "docs/coordination/current.json",
+          "docs/coordination/journal.jsonl"
+        ],
+        "unrelated_lint_fixes": [
+          "apps/web/lib/agent-model/sampler.ts",
+          "apps/web/lib/agent-session/read/repository.ts",
+          "apps/web/lib/desktop-auth/contracts.ts"
+        ],
+        "governance_rule": "Do not treat the isolated worktree as proof that the main workspace is clean; do not commit these unrelated changes from this governance task."
+      }
     },
     "stop_boundaries": [
       "No automatic retries.",
@@ -63,9 +165,10 @@
       "Do not change production or the frozen expert package during debugging."
     ],
     "history": {
-      "seg2_prepared_request_untouched": true,
+      "seg2_prepared_request_untouched": false,
       "historical_unknown_count_preserved": 2,
-      "development_prepare_exercise": "cancelled before any call; the first real debugging clip is the smoke test"
+      "development_prepare_exercise": "acceptance_stage_exercise_cancelled_before_use; separate development_debug_prepare evidence is retained in debug_session and journal",
+      "seg2_request_lifecycle": "prepared_then_submitted_2026-11-12; completed_remote; download_not_found; investigation_closed_without_retry"
     },
     "folder_cleanup": {
       "archive_root": "C:/Users/boss0/Desktop/05-项目文件夹/_归档/20261111",
@@ -75,23 +178,95 @@
       "step3_named_worktrees_removed": 7,
       "step4_directories_moved": 7,
       "step4_upload_source_check": "PASS all observed lampstage-http processes came from lamp-saas-mvp, none from sixref or qa-guard",
-      "step5_worktrees_remaining": "lamp-saas-mvp and lamp-saas-mvp-next only",
+      "step5_worktrees_remaining": "named desktop worktrees only: lamp-saas-mvp and lamp-saas-mvp-next; transient Codex worktrees are excluded from this count",
       "step5_prune": "executed",
       "step6_proposed_destination": "C:/Users/boss0/Desktop/05-项目文件夹/_生产配置留存/lampstage-migration-staging-20261112",
-      "step6_status": "awaiting_user_confirmation",
-      "step7_pending_approval": [
-        ".playwright-cli (57 files, about 1.36 MB)",
+      "step6_status": "done_user_confirmed_2026-11-12T21:54+08:00",
+      "step6_result": "moved 10 files, SHA256 identical before/after, no code or process references; hashes at _归档/20261111/records/step-6-move-hashes-20261112.json",
+      "step7_status": "done_user_approved_2026-11-12T21:56+08:00",
+      "step7_deleted": [
+        ".playwright-cli (57 files, 1424567 bytes; file list at _归档/20261111/records/step-7-deleted-playwright-cli-20261112.json)",
         ".agents (empty)",
-        ".git (empty)"
+        ".git (empty; both repos verified to use their own .git)"
       ],
       "preserved_in_place": [
         "output",
-        "_maintenance",
-        "lampstage-migration-staging"
-      ]
+        "_maintenance"
+      ],
+      "step5_scope": "desktop project folder named worktrees; not every transient worktree registered by the current host"
+    },
+    "closure": {
+      "original_output_investigation": "closed_by_user_2026-11-13",
+      "technical_route_fix": "deployed_and_verified_loaded",
+      "business_artifact": "unverified_no_video_bytes",
+      "further_reads": "forbidden_without_new_user_directive",
+      "new_direction": "deferred_by_user",
+      "original_project_next": "local validation complete; three unrelated lint fixes remain uncommitted; account-pool fix is separately deployed and user-facing verification remains pending.",
+      "account_pool_save_500": "deployed_and_production_checks_pass; real_account_write_verification_pending_user_action"
+    },
+    "local_validation": {
+      "dependencies": "restored via npm ci",
+      "typecheck_formal": "pass",
+      "lint": "pass_no_errors_existing_warnings_only",
+      "output_route_static": "1/1 pass",
+      "video_regressions": "19/19 pass",
+      "diff_check": "pass",
+      "lint_fix_files": [
+        "apps/web/lib/agent-model/sampler.ts",
+        "apps/web/lib/agent-session/read/repository.ts",
+        "apps/web/lib/desktop-auth/contracts.ts"
+      ],
+      "production_release_unchanged": "release/20261113-single-call-output-02"
+    },
+    "account_pool_save_500": {
+      "root_cause": "Prisma  attempted to deserialize PostgreSQL void from pg_advisory_xact_lock",
+      "fix": "replace Prisma $queryRaw with $executeRaw for pg_advisory_xact_lock so PostgreSQL void is not deserialized",
+      "files": [
+        "apps/web/lib/video/account-pool-store.ts",
+        "apps/web/scripts/tests/unified-account-pool.test.ts",
+        "apps/web/scripts/tests/video-account-pool-postgres.test.ts"
+      ],
+      "tests": "unified 3/3; isolated PostgreSQL 5/5; typecheck pass; lint pass with warnings only; video regression 19/19; diff check pass",
+      "production": "deployed_2026-11-13; production_checks_pass; real_account_write_verification_pending_user_action",
+      "authorization": "user_authorized_commit_tag_deploy_2026-11-13",
+      "status": "deployed",
+      "commit": "e28f233ae59bc4096f53ccf9b8b47dfacbe6ee59",
+      "tag": "release/20261113-account-pool-lock-01",
+      "image": "lampstage-formal-release:account-pool-lock-20261113-01",
+      "image_digest": "sha256:711590a4691dc40e7adbb00dab5d07a1b45617f81e7839fc6a1347d10bd5cf9e",
+      "formal_stage_manifest_sha256": "6ffc2ec9e5503169e163bd7c3b9756f7a2a46f857ef02dbbf335e955e6942552",
+      "rollback_release": "release/20261113-single-call-output-02",
+      "production_checks": "pass",
+      "real_account_write_verification": false
+    },
+    "last_governance_check": {
+      "checked_at": "2026-11-13T23:24:31+08:00",
+      "scope": "governance_reconciliation_source_main_and_isolated_readonly",
+      "connection_budget_development": "PASS exit0",
+      "f3_development": "UNKNOWN exit2",
+      "f3_customer_bridge": "UNKNOWN process_count_0",
+      "f3_active_package": "PASS manifest_match_70_files",
+      "f3_host_readonly_evidence": "WARNING development_evidence_expired_24h",
+      "forbidden_actions_performed": [],
+      "source_main_state": {
+        "connection_budget_development": "PASS exit0",
+        "f3_development": "UNKNOWN exit2",
+        "f3_customer_bridge": "UNKNOWN process_count_0",
+        "f3_active_package": "PASS manifest_match_70_files",
+        "f3_host_readonly_evidence": "WARNING development_evidence_expired_24h"
+      },
+      "isolated_revalidation": {
+        "workspace": "C:/Users/boss0/.codex/worktrees/b250/lamp-saas-mvp-next",
+        "connection_budget_development": "PASS exit0",
+        "f3_development": "UNKNOWN exit2",
+        "f3_customer_bridge": "UNKNOWN process_count_0",
+        "f3_active_package": "FILE_MISSING expected_manifest_13997e...; package is external to isolated worktree",
+        "f3_host_readonly_evidence": "WARNING development_evidence_expired_24h",
+        "forbidden_actions_performed": []
+      }
     }
   },
   "journal_path": "docs/coordination/journal.jsonl",
   "archive_path": "docs/archive/f1-f2-pre-20261108/",
-  "authority_note": "Current mode and status live here. Mode rules live only in docs/coordination/MODES.md. Phase 5 archive and folder cleanup are deferred by user instruction."
+  "authority_note": "Current mode and status live here. Mode rules live only in docs/coordination/MODES.md. The expert-package archive remains deferred by user; folder-cleanup steps 6 and 7 are complete."
 }

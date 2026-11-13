@@ -1,6 +1,6 @@
 # SPEC 导航：当前执行入口
 
-更新：2026-11-02。产品需求仍用[现有主 PRD](../docs/product/2026-10-21-lampstage-platform-prd.md)；任务事实只在 [STATUS](../docs/STATUS.md)，当前职责看[四对话框分工](../docs/THREAD-COORDINATION.md)。不另建第二份总 SPEC。
+更新：2026-11-13。产品需求仍用[现有主 PRD](../docs/product/2026-10-21-lampstage-platform-prd.md)；阶段、负责人、阻塞和下一步唯一以[current.json](../docs/coordination/current.json)为准，接手入口与 CR01–CR11 验收矩阵见[根交接](../HANDOFF.md)，职责路由见[四对话框分工](../docs/THREAD-COORDINATION.md)。本页只做规格导航，不另建第二份总 SPEC。
 
 | 当前主题 | 执行规格/技术资料 | 使用边界 |
 |---|---|---|
