@@ -98,6 +98,10 @@ export function SiteHeader({ active }: { active?: "cases" | "help" | "credits" |
               </button>
               {accountOpen && <nav id={accountMenuId} className="account-popover" aria-label={lang === "zh" ? "账户菜单" : "Account menu"}>
                 <Link href="/account" onClick={() => setAccountOpen(false)}>{lang === "zh" ? "账户中心" : "Account center"}</Link>
+                {user?.is_admin && <>
+                  <Link href="/admin" onClick={() => setAccountOpen(false)}>{lang === "zh" ? "后台总览" : "Admin overview"}</Link>
+                  <Link href="/admin#users" onClick={() => setAccountOpen(false)}>{lang === "zh" ? "用户与额度" : "Users & credits"}</Link>
+                </>}
                 <Link href="/account#billing" onClick={() => setAccountOpen(false)}>{lang === "zh" ? "余额与充值" : "Balance & recharge"}</Link>
                 <button type="button" onClick={() => void signOut()} disabled={signingOut} aria-busy={signingOut}>
                   {signingOut ? (lang === "zh" ? "退出中…" : "Signing out…") : (lang === "zh" ? "退出登录" : "Sign out")}

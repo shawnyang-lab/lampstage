@@ -99,6 +99,15 @@ export default function AdminPage() {
   const onForbidden = useCallback(() => setForbidden(true), []);
 
   useEffect(() => {
+    const selectFromHash = () => {
+      if (window.location.hash === "#users") setTab("users");
+    };
+    selectFromHash();
+    window.addEventListener("hashchange", selectFromHash);
+    return () => window.removeEventListener("hashchange", selectFromHash);
+  }, []);
+
+  useEffect(() => {
     let active = true;
     void fetch("/api/admin/admins", { cache: "no-store" })
       .then((response) => {

@@ -32,8 +32,7 @@ function unsafeProjection(projection: Projection, credential: string): boolean {
 export function createDeepSeekJsonSampler(configuration: SamplerOptions): PreparedJsonSampler {
   const config = validateConfiguration(configuration);
   const compiler = config ? createDeepSeekRequestCompiler(config) : null;
-  let sampler: PreparedJsonSampler;
-  sampler = Object.freeze({
+  const sampler: PreparedJsonSampler = Object.freeze({
     async sample(messages: readonly TextMessage[], options?: Readonly<{ signal?: AbortSignal }>): Promise<SampleResult> {
       let prepared: PreparedTextRequest;
       try { prepared = sampler.prepare(messages); }

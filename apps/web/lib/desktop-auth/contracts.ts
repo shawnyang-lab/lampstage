@@ -100,7 +100,7 @@ export interface DesktopAuthState {
   refresh: Map<string, DesktopRefreshRow>
   access: Map<string, DesktopAccessRow>
 }
-export interface DesktopAuthRepository extends DesktopAuthRecordRepository {}
+export type DesktopAuthRepository = DesktopAuthRecordRepository;
 // 只供内存测试检查状态，PG不实现此入口。
 export interface DesktopAuthMemoryRepository extends DesktopAuthRepository {
   transaction<T>(operation: (state: DesktopAuthState) => T): Promise<T>

@@ -2,7 +2,7 @@ import type { Prisma, PrismaClient } from "@prisma/client";
 import type { ActorContext, RunStatus } from "../../agent/contracts";
 import type { ImageStorageConfig } from "../../jobs/image-storage-port";
 import { AgentReadError, assertReadActive, assertReadActor, assertReadId, type AgentReadRepository, type AssetDTO,
-  type ListKind, type PageRequest, type ReadPage } from "./contracts";
+  type ListKind, type PageRequest } from "./contracts";
 import { assertPage, encodeCursor } from "./pagination";
 import { artifactSelect, ASSET_MAX_BYTES, assetSelect, checkedArtifact, checkedAsset, IMAGE_MIMES } from "./records";
 
