@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "current": {
-    "checkpoint_at": "2026-11-13T23:24:31+08:00",
+    "checkpoint_at": "2026-11-14T15:12:33+08:00",
     "phase": "folder_cleanup_complete",
     "workspace": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next",
     "branch": "codex/development-mode-handoff-20261112",
@@ -240,18 +240,18 @@
       "real_account_write_verification": false
     },
     "last_governance_check": {
-      "checked_at": "2026-11-13T23:24:31+08:00",
-      "scope": "governance_reconciliation_source_main_and_isolated_readonly",
+      "checked_at": "2026-11-14T15:12:33+08:00",
+      "scope": "expert_mainline_preflight_rerun_readonly",
       "connection_budget_development": "PASS exit0",
-      "f3_development": "UNKNOWN exit2",
-      "f3_customer_bridge": "UNKNOWN process_count_0",
+      "f3_development": "PASS exit0",
+      "f3_customer_bridge": "PASS process_count_2",
       "f3_active_package": "PASS manifest_match_70_files",
       "f3_host_readonly_evidence": "WARNING development_evidence_expired_24h",
       "forbidden_actions_performed": [],
       "source_main_state": {
         "connection_budget_development": "PASS exit0",
-        "f3_development": "UNKNOWN exit2",
-        "f3_customer_bridge": "UNKNOWN process_count_0",
+        "f3_development": "PASS exit0",
+        "f3_customer_bridge": "PASS process_count_2",
         "f3_active_package": "PASS manifest_match_70_files",
         "f3_host_readonly_evidence": "WARNING development_evidence_expired_24h"
       },

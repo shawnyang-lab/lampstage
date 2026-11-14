@@ -1,0 +1,77 @@
+{
+  "schema": "lampstage-baseline-check@1",
+  "status": "PASS",
+  "exit_code": 0,
+  "workspace": "C:\\Users\\boss0\\Desktop\\05-��Ŀ�ļ���\\��վ����\\lamp-saas-mvp-next",
+  "mode": "development",
+  "branch_expected": "codex/development-mode-handoff-20261112",
+  "checks": {
+    "connection_budget": {
+      "status": "PASS",
+      "owner": "Codexͳ��",
+      "detail": "���� scripts/check_connection_budget.py",
+      "exit_code": 0,
+      "command": [
+        "C:\\Python314\\python.exe",
+        "C:\\Users\\boss0\\Desktop\\05-��Ŀ�ļ���\\��վ����\\lamp-saas-mvp-next\\scripts\\check_connection_budget.py",
+        "--mode",
+        "development"
+      ],
+      "output": "=== �����е� lampstage ��Ŀ ===\r\n  [perm] lampstage                              streamable-http  key=6dceb67b21  https://lampstage.com/api/mcp\r\n  [perm] lampstage-customer-video               stdio            key=6dceb67b21  C:\\Users\\boss0\\.workbuddy\\plugins\\marketplaces\\my-experts\\plugins\\lampst\r\n  [perm] lampstage-drama                        streamableHttp   key=572fb16855  https://lampstage.com/api/mcp\r\n  [perm] lampstage-local-upload                 stdio            key=6dceb67b21  C:\\Users\\boss0\\.workbuddy\\plugins\\marketplaces\\my-experts\\plugins\\lampst\r\n  [off ] lampstage-trial                        stdio            key=6dceb67b21\r\nC1 PASS  ��פ 4/4����ʱ 0/1\r\nC2 PASS  4 �� (key, endpoint) ���ظ�\r\nC3 PASS  ������ 1 <= ���õ� stdio ��Ŀ 2\r\n\r\nRESULT: PASS\r\n"
+    },
+    "customer_bridge": {
+      "status": "PASS",
+      "owner": "WorkBuddyר������",
+      "detail": "customer bridge ������������ָ�� active_path",
+      "process_count": 2,
+      "processes": [
+        {
+          "pid": 40208,
+          "name": "node.exe",
+          "command_line": "node C:\\Users\\boss0\\.workbuddy\\plugins\\marketplaces\\my-experts\\plugins\\lampstage-creative-expert\\scripts\\vrd-customer\\lampstage-customer-stdio.mjs"
+        },
+        {
+          "pid": 29324,
+          "name": "python.exe",
+          "command_line": "python -E -s -B C:\\Users\\boss0\\.workbuddy\\plugins\\marketplaces\\my-experts\\plugins\\lampstage-creative-expert\\scripts\\vrd-customer\\lampstage_customer_mcp.py"
+        }
+      ],
+      "excluded_projects": [
+        "lampstage-drama",
+        "�̾������Ŀ"
+      ]
+    },
+    "active_package": {
+      "status": "PASS",
+      "owner": "Codexר�Ҵ��븺����",
+      "detail": "active ��װ�� manifest ���ļ�ƥ��",
+      "expected_file_count": 70,
+      "actual_file_count": 70,
+      "manifest_path": "C:\\Users\\boss0\\Desktop\\05-��Ŀ�ļ���\\��վ����\\lamp-saas-mvp-next\\workbuddy-expert\\releases\\lampstage-creative-expert-0.12.2-vrd-dev.1.manifest.json",
+      "manifest_sha256": "13997e3000ab8663eed2310c5aa6db70a659c3f1c45801917bd4617aa208b4c5",
+      "archive_path": "C:\\Users\\boss0\\Desktop\\05-��Ŀ�ļ���\\��վ����\\lamp-saas-mvp-next\\workbuddy-expert\\releases\\lampstage-creative-expert-0.12.2-vrd-dev.1.zip",
+      "archive_sha256": "ceb26f07b4cd1e6b282f29c3b3c7171088cd6d56f5fcd8c92f28b9a9a8c93c7d"
+    },
+    "host_readonly_evidence": {
+      "status": "WARNING",
+      "owner": "WorkBuddyר������",
+      "detail": "development ģʽ����������ִ24Сʱ��Ч��"
+    }
+  },
+  "search": {
+    "commands": [
+      "python scripts/check_connection_budget.py --mode development"
+    ],
+    "searched": [
+      "C:\\Users\\boss0\\Desktop\\05-��Ŀ�ļ���\\��վ����\\lamp-saas-mvp-next\\workbuddy-expert\\releases"
+    ]
+  },
+  "workbuddy_instruction": null,
+  "forbidden_actions_performed": [],
+  "owners": {
+    "connection_budget": "Codexͳ��",
+    "customer_bridge": "WorkBuddyר������",
+    "active_package": "Codexר�Ҵ��븺����",
+    "host_readonly_evidence": "WorkBuddyר������"
+  }
+}

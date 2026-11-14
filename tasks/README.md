@@ -8,6 +8,7 @@
 | 单次任务、恢复、输出/客户隔离 | [B02契约](2026-10-25-b02-contract-spec.md)、[S3](2026-10-21-video-direct-backend-spec.md)、[S6](2026-10-21-vendor-concealment-spec.md) | 输出±1/竖屏、连续5–15的最新决定覆盖相应旧项，旧4秒读兼容保留；当前专项卡由网站维护 |
 | 自有Skill/Pilot | [子模块SPEC](../video-production-director/docs/SPEC.md)、[架构](../video-production-director/docs/ARCHITECTURE.md)、[集成](../video-production-director/docs/INTEGRATION.md) | 46项离线证据与真实transport/宿主/Pilot分开；来源和费用边界不变 |
 | 同片复用与产品自主创作 | [CR10/11规格](2026-10-25-reuse-and-product-creation-spec.md) | 实现/实际提速/内容与转化分别验收 |
+| 专家复刻质量诊断 | [复刻质量问题定位 SPEC](2026-11-14-expert-replica-quality-diagnostics-spec.md) | 成片生成后旁路定位；不阻塞专家测试，不自动重试或重生成 |
 | 上下文交接 | [维护协议](../docs/maintenance/CONTEXT_MAINTENANCE.md)、[根交接](../HANDOFF.md) | 统筹单写全局，开发者写自己的实施卡/报告 |
 
 ## 历史规格映射（2026-10-26快照）
