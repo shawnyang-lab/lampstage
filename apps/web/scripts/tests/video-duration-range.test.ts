@@ -48,10 +48,10 @@ test("原创冻结输入拒绝时长变更；报价和预算仍使用同一笔�
     assert.match(originalInputDigest(input, refs), /^[a-f0-9]{64}$/);
     assert.throws(() => originalInputDigest({ ...input, duration: duration === 5 ? 15 : 5 }, refs), /review_binding_mismatch/);
     for (const version of [1, 2] as const) {
-      const policy = callBillingPolicy(false, env, version === 2);
-      const call = { version, quote_credits: policy.credits!, max_credits: policy.credits!, billing: { mode: "standard" as const, charged_credits: policy.credits!, refunded_credits: 0 } };
-      assert.equal(callBillingAuthorized(call, false, env), true);
-      assert.equal(callBillingAuthorized({ ...call, max_credits: call.max_credits - 1 }, false, env), false);
+      const policy = callBillingPolicy(env, version === 2);
+      const call = { version, quote_credits: policy.credits!, max_credits: policy.credits!, billing: { mode: "standard" as const, charged_credits: policy.credits!, refunded_credits: 0, debit_id: "debit" } };
+      assert.equal(callBillingAuthorized(call, env), true);
+      assert.equal(callBillingAuthorized({ ...call, max_credits: call.max_credits - 1 }, env), false);
     }
   }
 });

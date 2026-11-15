@@ -23,14 +23,15 @@ test("视频账本单次扣款退款去重且不写GenerationJob FK", async () =
   assert.equal(f.rows.size, 2);
   assert.equal(f.locks(), 4);
 });
-test("内测免扣不产生虚构扣款与退款", async () => {
+test("免扣账户标记不改变视频调用的标准余额扣费", async () => {
   const f = fake(true);
   const result = await consumeVideoCallCredits(f.tx, "user", "vc_job", 12);
-  assert.equal(result.chargedCredits, 0);
-  assert.equal(result.billingMode, "internal_test");
+  assert.equal(result.chargedCredits, 12);
+  assert.equal(result.billingMode, "standard");
+  assert.equal(f.balance(), 18);
   await refundVideoCallCredits(f.tx, "user", "vc_job", 12);
   assert.equal(f.balance(), 30);
-  assert.equal(f.rows.size, 0);
+  assert.equal(f.rows.size, 2);
 });
 test("退款后不能再扣款，改变金额也不能复用扣款引用", async () => {
   const f = fake();
@@ -41,12 +42,9 @@ test("退款后不能再扣款，改变金额也不能复用扣款引用", async
   await assert.rejects(consumeVideoCallCredits(f.tx, "user", "vc_job", 13));
 });
 
-test("零金额仅服务端免扣账户可消费，不制造零值账本", async () => {
+test("零金额视频扣费始终拒绝，不制造零值账本", async () => {
   const free = fake(true);
-  const result = await consumeVideoCallCredits(free.tx, "user", "vc_zero", 0);
-  assert.equal(result.billingMode, "internal_test");
-  assert.equal(result.chargedCredits, 0);
-  await refundVideoCallCredits(free.tx, "user", "vc_zero", 0);
+  await assert.rejects(consumeVideoCallCredits(free.tx, "user", "vc_zero", 0), /invalid_video_call_debit/);
   assert.equal(free.rows.size, 0);
   const paid = fake();
   await assert.rejects(consumeVideoCallCredits(paid.tx, "user", "vc_zero", 0), /invalid_video_call_debit/);

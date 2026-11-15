@@ -23,7 +23,7 @@
 | vrd_recover_video | project, budget_root, request_id | reconcile可选boolean；原ID读取及有条件对账 |
 | vrd_download_video | project, budget_root, request_id | 下载原输出并核SHA/解码，仍待审 |
 | vrd_call_record | project, budget_root, request_id | 只读本地安全投影 |
-| vrd_budget_status | budget_root | 只读现有Token/图片计数预算 |
+| vrd_budget_status | budget_root | 读取认证账户余额；budget_root仅用于查看历史本地记录，图片计数预算仍单独读取 |
 | vrd_project_status | project | 只读本地准备状态，不生成/接受 |
 | vrd_reserve_image_attempt | budget_root, attempt_id, request_sha256, image_count | image_count为1–4；预留计数，不生成图片 |
 | vrd_find_analysis | library_root, source | 当前认证归属下查找观察 |
@@ -33,7 +33,7 @@
 
 request_id、segment_id、asset_id、attempt_id、analysis_id均遵循实际标识符限制；SHA为64位小写十六进制。reference_assets每项只含asset_id/file/role/label，不接收图片专用绑定字段。对外费用统一为Token；max_platform_credits为不可改名的实际schema参数，未知/过旧回执不代表零费用。
 
-省略delivery_policy保持单次上游尝试。选用bounded_retry@1时，客户预算须显式设置max-video-attempts且至少剩余3个名额；本地一次原子预留3个视频尝试名额，Token只预留一次。服务端负责有界重试，客户连接仅create一次，未知结果按原request_id恢复，不新建请求重投。
+省略delivery_policy保持单次上游尝试，视频Token只按认证账户余额和本次max_platform_credits上限检查。选用bounded_retry@1时，仍须显式设置max-video-attempts且至少剩余3个名额；本地只原子预留视频尝试次数，不再把本地Token余额当作视频费用来源。服务端负责有界重试，客户连接仅create一次，未知结果按原request_id恢复，不新建请求重投。
 
 `video_readiness` 的合同版本为 `lampstage-video-readiness@1`，包含检查时间及独立的 `reference_video`、`original_images` 模式；按所走模式读取 `available` 和公开 `reasons`。缺字段、未知版本、旧服务和畸形结果保守视为不可用。每个新视频任务及恢复后，首张生成图前调用 `vrd_check_connection {}` 核该模式；已认证不等于可接视频。不可用时停止新增生成，保留已有素材，不调用历史视频链。此快照不替代prepare阶段的preview/报价、预算、素材或最终受理；客户端不展示供应商成本，未知费用不虚报0。14项工具名称与输入schema不因输出就绪字段改变。
 

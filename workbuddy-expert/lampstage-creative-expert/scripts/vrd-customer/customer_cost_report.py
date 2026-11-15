@@ -65,6 +65,34 @@ def report(root):
     out=status(root)
     return {k:v for k,v in out.items() if k not in ('unit','attempts')} | {'unit':'Token'}
 
+def report_account(root, connection):
+    """Project status backed by the authenticated account balance.
+
+    The account balance is authoritative for new requests. A local authorization
+    file is only read when present so historical projects remain inspectable.
+    """
+    raw=connection.request('GET','/account/usage')
+    billing=raw.get('billing') if isinstance(raw,dict) else None
+    if (not isinstance(billing,dict) or billing.get('unit')!='platform_credits'
+            or billing.get('mode') not in ('standard','internal_test')
+            or type(billing.get('credit_balance')) is not int or billing['credit_balance'] < 0):
+        raise ApiError('account_balance_unavailable')
+    balance=billing['credit_balance']
+    result={'source':'account_balance','billing_mode':billing['mode'],
+            'account_balance':balance,'unit':'Token',
+            'max':{'credits':balance,'images':0},'committed':{'credits':0,'images':0},
+            'reserved':{'credits':0,'images':0},'remaining':{'credits':balance,'images':0},
+            'exceeded':{'credits':0,'images':0}}
+    auth_path=rec.safe_absolute_path(root)/'authorization.json'
+    if auth_path.exists():
+        # A stale/corrupt local ledger must not block the authenticated account
+        # balance. Keep it visible as historical diagnostics only.
+        try:
+            result['legacy_local_budget']=report(root)
+        except ApiError as error:
+            result['legacy_local_budget']={'status':'unavailable','error':error.code}
+    return result
+
 def reserve_images(root,attempt_id,request_sha256,image_count):
     status(root)
     if not identifier(attempt_id) or not digest(request_sha256) or type(image_count) is not int or not 1<=image_count<=4:

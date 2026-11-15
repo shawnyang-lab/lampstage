@@ -11,6 +11,7 @@ import { heartbeatLease, LeaseLostError, patchJob, releaseInterruptedJob } from 
 import { privateDownloadTo, privateUploadFile } from "../video/storage";
 import { videoData } from "../video/types";
 import { callBillingAuthorized, isSingleCallJob, sha256, VideoCallError } from "./contract";
+import { chargeVideoCallLocked } from "./settlement";
 import { runSingleCall } from "./engine";
 
 export async function processSingleCall(initial: VideoJob, workerId: string, options: { signal?: AbortSignal } = {}): Promise<"safe" | "needs_review"> {
@@ -71,8 +72,22 @@ export async function processSingleCall(initial: VideoJob, workerId: string, opt
         const current = await prisma.videoJob.findFirst({ where: { id: job.id } });
         if (paidBoundaryProblem(current ? { leaseOwner: current.lease_owner, leaseUntil: current.lease_until, revision: current.revision } : null, { workerId, revision: job.revision })) throw new LeaseLostError();
         const stored = videoData(current!.data).singleCall;
-        const user = await prisma.user.findUnique({ where: { id: job.user_id }, select: { credits_unlimited: true } });
-        if (!stored || stored.input_digest !== call.input_digest || JSON.stringify(stored) !== JSON.stringify(call) || !user || !callBillingAuthorized(call, user.credits_unlimited)) throw new VideoCallError("authorization_changed", 409);
+        if (!stored || stored.input_digest !== call.input_digest || JSON.stringify(stored) !== JSON.stringify(call) || !callBillingAuthorized(call, process.env)) throw new VideoCallError("authorization_changed", 409);
+        if (!call.billing.debit_id && call.billing.mode === "standard") {
+          job = await prisma.$transaction(async tx => {
+            await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${job.user_id} FOR UPDATE`;
+            await tx.$queryRaw`SELECT id FROM "VideoJob" WHERE id = ${job.id} FOR UPDATE`;
+            const locked = await tx.videoJob.findUniqueOrThrow({ where: { id: job.id } });
+            if (locked.lease_owner !== workerId || locked.revision !== job.revision) throw new LeaseLostError();
+            const charged = await chargeVideoCallLocked(tx, locked);
+            const updated = await tx.videoJob.updateMany({ where: { id: job.id, revision: locked.revision, lease_owner: workerId, lease_until: { gt: new Date() } },
+              data: { data: charged.data as unknown as Prisma.InputJsonValue, revision: { increment: 1 } } });
+            if (updated.count !== 1) throw new LeaseLostError();
+            return tx.videoJob.findUniqueOrThrow({ where: { id: job.id } });
+          });
+          Object.assign(call, videoData(job.data).singleCall);
+          data.singleCall = call;
+        }
         await assertVideoPermitMaySubmit(permitId);
       },
       save: () => save(),

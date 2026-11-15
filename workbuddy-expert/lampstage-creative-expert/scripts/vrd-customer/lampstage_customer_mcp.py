@@ -32,13 +32,13 @@ SELECT=LOOKUP|{'analysis_id':IDENT,'current_parameters_file':PATH}
 TOOLS=[
  tool('vrd_check_connection','Authenticate the current native connection; enable private library only with a verified owner contract.',{},readonly=True),
  tool('vrd_upload_media','Upload and verify explicitly selected media bytes.',{'file_path':PATH,'kind':{'type':'string','enum':['image','video']}}),
- tool('vrd_prepare_platform_video','Review exact inputs and preview one call under an existing explicit Token budget; bounded retry requires three local video attempt slots.',PREPARE,[k for k in PREPARE if k not in ('motion_file','motion_asset_id','delivery_policy')]),
+ tool('vrd_prepare_platform_video','Review exact inputs and preview one call against the authenticated account balance; max_platform_credits is only this request cap.',PREPARE,[k for k in PREPARE if k not in ('motion_file','motion_asset_id','delivery_policy')]),
  tool('vrd_submit_platform_video','Submit one prepared call once; durable unknown submissions retain their original identity.',REQUEST|{'reserve_evidence':TEXT}),
     tool('vrd_follow_platform_video','Poll the original submitted call and download one verified output when complete. Never submits or retries.',FOLLOW),
  tool('vrd_recover_video','Read the original call; explicit reconcile requires the latest allowed action.',REQUEST|{'reconcile':{'type':'boolean'}},list(REQUEST)),
  tool('vrd_download_video','Download original output, verify SHA and decode; candidate remains unreviewed.',REQUEST),
  tool('vrd_call_record','Read a customer call without generation.',REQUEST,readonly=True),
- tool('vrd_budget_status','Read existing customer Token and image-count budget.',{'budget_root':PATH},readonly=True),
+ tool('vrd_budget_status','Read the authenticated account balance; budget_root is retained only to locate historical project records.',{'budget_root':PATH},readonly=True),
  tool('vrd_project_status','Read local project readiness without generation or acceptance.',{'project':PATH},readonly=True),
  tool('vrd_reserve_image_attempt','Reserve image count once; does not generate or grant a new budget.',{'budget_root':PATH,'attempt_id':IDENT,'request_sha256':SHA,'image_count':{'type':'integer','minimum':1,'maximum':4}}),
  tool('vrd_find_analysis','Find existing reviewed source observations under the authenticated owner.',LOOKUP,readonly=True),
@@ -86,7 +86,7 @@ def session():
 
 def execute(name,args):
     values=dict(checked_args(name,args))
-    if name=='vrd_budget_status': return budget.report(values['budget_root'])
+    if name=='vrd_budget_status': return budget.report_account(values['budget_root'],session())
     if name=='vrd_reserve_image_attempt': return budget.reserve_images(values['budget_root'],values['attempt_id'],values['request_sha256'],values['image_count'])
     if name=='vrd_project_status':
         import expert_status

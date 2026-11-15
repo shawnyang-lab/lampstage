@@ -163,10 +163,9 @@ export async function lockVideoCallKey(tx: Prisma.TransactionClient, userId: str
   if (keys.length && keys[0].user_id !== userId) throw new Error("video_call_key_conflict");
 }
 export async function consumeVideoCallCredits(tx: Prisma.TransactionClient, userId: string, callId: string, amount: number, attribution: CreditAttribution = {}) {
-  if (!Number.isSafeInteger(amount) || amount < 0 || !/^vc_[A-Za-z0-9_-]+$/.test(callId)) throw new Error("invalid_video_call_debit");
-  const rows = await tx.$queryRaw<{ credit_balance: number; credits_unlimited: boolean }[]>`SELECT "credit_balance", "credits_unlimited" FROM "User" WHERE id = ${userId} FOR UPDATE`;
+  if (!Number.isSafeInteger(amount) || amount <= 0 || !/^vc_[A-Za-z0-9_-]+$/.test(callId)) throw new Error("invalid_video_call_debit");
+  const rows = await tx.$queryRaw<{ credit_balance: number }[]>`SELECT "credit_balance" FROM "User" WHERE id = ${userId} FOR UPDATE`;
   if (!rows.length) throw new Error("user_not_found");
-  if (amount === 0 && !rows[0].credits_unlimited) throw new Error("invalid_video_call_debit");
   const id = videoCallLedgerId(userId, callId, "consume");
   const existing = await tx.creditTransaction.findUnique({ where: { id } });
   if (existing) {
@@ -174,7 +173,6 @@ export async function consumeVideoCallCredits(tx: Prisma.TransactionClient, user
       existing.related_video_job_id !== callId || existing.refund_of_transaction_id !== null || (existing.api_key_id ?? null) !== (attribution.apiKeyId ?? null)) throw new Error("video_call_debit_conflict");
     return { balanceAfter: rows[0].credit_balance, chargedCredits: amount, billingMode: "standard" as const, transactionId: id };
   }
-  if (rows[0].credits_unlimited) return { balanceAfter: rows[0].credit_balance, chargedCredits: 0, billingMode: "internal_test" as const, transactionId: undefined };
   if (rows[0].credit_balance < amount) throw new InsufficientCreditsError();
   const apiKeyId = attribution.apiKeyId ?? null;
   if (apiKeyId) {

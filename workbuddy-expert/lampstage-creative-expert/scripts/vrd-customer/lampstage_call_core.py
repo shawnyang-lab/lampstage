@@ -127,6 +127,16 @@ class CallCore:
     def _platform_quote_valid(self, credits, mode):
         return type(credits) is int and credits > 0 and mode == "standard"
 
+    def _uses_local_budget(self):
+        return True
+
+    def _check_platform_quote(self, quote):
+        return None
+
+    def _reserve_platform_attempt(self, record, amount, video_units):
+        return test_budget.reserve_once(self.budget_root, record['attempt_id'], record['request_sha256'], amount, 0,
+                                        video_units=video_units)
+
     def _observation_failed(self, record, error):
         record["state"] = "submission_unknown"
 
@@ -162,7 +172,7 @@ class CallCore:
             raise ApiError('invalid_local_record') from None
         if any(e.get('state') in {'submitting','submission_unknown','remote_observed'} for e in events) and r['state'] == 'prepared':
             r['state'] = 'submission_unknown'
-        if r['state'] == 'prepared':
+        if r['state'] == 'prepared' and self._uses_local_budget():
             # The authorization ledger is shared across copies/projects. A claim may survive a
             # crash before this project's intent was written. It never grants a second dispatch.
             try:
@@ -306,6 +316,7 @@ class CallCore:
                 or type(quote.get('credits')) is not int or quote['credits'] < 0):
             raise ApiError('invalid_platform_quote')
         if platform:
+            self._check_platform_quote(quote)
             if not self._platform_quote_valid(quote['credits'], raw.get('billing_mode')):
                 raise ApiError('invalid_platform_quote')
             if maximum is not None and quote['credits'] > maximum:
@@ -468,13 +479,21 @@ class CallCore:
                     raise ApiError(self._legacy_reservation_error)
                 amount = record['body']['max_credits'] if platform else legacy_reserve
                 video_units = 3 if record['body'].get('delivery_policy') == 'bounded_retry@1' else 1
-                test_budget.reserve_once(self.budget_root, record['attempt_id'], record['request_sha256'], amount, 0,
-                                         video_units=video_units)
+                if platform:
+                    self._reserve_platform_attempt(record, amount, video_units)
+                else:
+                    test_budget.reserve_once(self.budget_root, record['attempt_id'], record['request_sha256'], amount, 0,
+                                             video_units=video_units)
             except test_budget.BudgetError as exc:
                 if exc.code == 'attempt_already_reserved':
                     record['state'] = 'submission_unknown'
                     self._record(project, record)
                     return self._summarize(record)
+                if platform and not self._uses_local_budget():
+                    # Customer platform credits come from the authenticated
+                    # account. A local ledger is consulted only for the
+                    # explicitly opted-in bounded-retry attempt cap.
+                    raise ApiError(exc.code) from None
                 raise ApiError('budget_reservation_failed') from None
             record['budget_root'] = str(self.budget_root)
             record['platform_reserved' if platform else 'legacy_reserved'] = amount

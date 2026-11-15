@@ -1,7 +1,7 @@
 import { isVideoDuration } from "../video/duration";
 import type { Prisma, PrismaClient, VideoJob } from "@prisma/client";
 import { prisma } from "../db";
-import { consumeVideoCallCredits, lockVideoCallKey, type CreditAttribution } from "../credits";
+import { lockVideoCallKey, type CreditAttribution } from "../credits";
 import { videoMaintenanceReason } from "../video/control";
 import { privateStorageReady } from "../video/storage";
 import { videoData, VIDEO_JOB_LIMIT } from "../video/types";
@@ -61,8 +61,8 @@ export async function readVideoCallView(userId: string, id: string, db: PrismaCl
     return callView(job, projectVideoReceipt(job, settlement, ledger));
   }, { isolationLevel: "RepeatableRead" });
 }
-export async function callAvailability(creditsUnlimited = false, original = false) {
-  const { credits } = callBillingPolicy(creditsUnlimited, process.env, original);
+export async function callAvailability(original = false) {
+  const { credits } = callBillingPolicy(process.env, original);
   const reasons: string[] = [];
   if (original) { try { configuredOriginalCallRoute(); } catch { reasons.push("original_backend_unavailable"); } }
   else if (singleCallRouteUnavailable()) reasons.push("single_call_backend_unavailable");
@@ -75,14 +75,15 @@ export async function callAvailability(creditsUnlimited = false, original = fals
     ...(original ? { id: { startsWith: ORIGINAL_WORKER_PREFIX }, video_ready: true, detail: originalWorkerDetail(originalProductionConfig().configurationId) }
       : direct ? { id: { startsWith: DIRECT_WORKER_PREFIX }, video_ready: true, detail: directWorkerDetail(directProductionConfig().configurationId) }
       : { id: { startsWith: "video-single-call-v1-" }, sixref_ready: true }) } });
-  if (!worker) reasons.push("single_call_worker_unavailable");
-  return { available: reasons.length === 0, reasons, quote: credits === null ? null : { credits, unit: "platform_credits" as const } };
+  // Worker liveness is a queue/runtime signal. A missing worker must not reject
+  // an already authorized request; it remains queued until a worker returns.
+  return { available: reasons.length === 0, reasons, worker_available: Boolean(worker), quote: credits === null ? null : { credits, unit: "platform_credits" as const } };
 }
 export async function previewVideoCall(userId: string, input: AnyCallInput) {
   if (!isVideoDuration(input.duration)) throw new VideoCallError("invalid_duration");
-  const user = await prisma.user.findUnique({ where: { id: userId }, select: { credits_unlimited: true } });
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
   if (!user) throw new VideoCallError("not_found", 404);
-  const availability = await callAvailability(user.credits_unlimited, isOriginalInput(input));
+  const availability = await callAvailability(isOriginalInput(input));
   let policyReady = false;
   if (input.delivery_policy) {
     let direct = false;
@@ -100,17 +101,17 @@ export async function previewVideoCall(userId: string, input: AnyCallInput) {
     if (isOriginalInput(input)) {
       const assets = await inspectOriginalCallAssets(userId, input);
       return { ...availability, input_contract: input.input_contract, mode: input.mode, frozen_input_digest: assets.frozen_input_digest,
-        billing_mode: user.credits_unlimited ? "internal_test" : "standard", charged_credits: 0,
+        billing_mode: "standard", charged_credits: 0,
         supplier_cost: null, supplier_cost_status: "unknown", duration: input.duration, motion_asset: null,
         reference_assets: assets.references.map((r, i) => ({ picture: i + 1, asset_id: r.asset_id, sha256: r.sha256, role: r.role, label: r.label })), ...policyPreview };
     }
     const assets = await inspectCallAssets(userId, input);
-    return { ...availability, billing_mode: user.credits_unlimited ? "internal_test" : "standard", charged_credits: 0,
+    return { ...availability, billing_mode: "standard", charged_credits: 0,
       supplier_cost: null, supplier_cost_status: "unknown", duration: input.duration,
       motion_asset: { asset_id: assets.motion.asset_id, sha256: assets.motion.sha256, duration: assets.media.duration },
       reference_assets: assets.references.map((r, i) => ({ picture: i + 1, asset_id: r.asset_id, sha256: r.sha256, role: r.role, label: r.label })), ...policyPreview };
   } catch (error) {
-    if (error instanceof VideoCallError) return { ...availability, available: false, reasons: [...availability.reasons, error.code], billing_mode: user.credits_unlimited ? "internal_test" : "standard", charged_credits: 0, supplier_cost: null, supplier_cost_status: "unknown" };
+    if (error instanceof VideoCallError) return { ...availability, available: false, reasons: [...availability.reasons, error.code], billing_mode: "standard", charged_credits: 0, supplier_cost: null, supplier_cost_status: "unknown" };
     throw error;
   }
 }
@@ -119,9 +120,9 @@ export function matchExistingCall(job: VideoJob, digest: string, version?: 1 | 2
   return job;
 }
 export const deliveryPolicyAvailable = (env: Partial<NodeJS.ProcessEnv> = process.env) => env.VIDEO_DIRECT_BOUNDED_RETRY_ENABLED === "true";
-/** 用户行锁串行化同键竞争；扣款、账本、受理意图在同一事务中提交。 */
+/** 用户行锁串行化同键竞争；任务先持久化排队，worker 受理前再完成扣款与账本。 */
 export async function acceptVideoCall(tx: Prisma.TransactionClient, userId: string, id: string, call: SingleCall, attribution: CreditAttribution = {}) {
-  const users = await tx.$queryRaw<{ credits_unlimited: boolean }[]>`SELECT "credits_unlimited" FROM "User" WHERE id = ${userId} FOR UPDATE`;
+  const users = await tx.$queryRaw<{ id: string }[]>`SELECT "id" FROM "User" WHERE id = ${userId} FOR UPDATE`;
   const existing = await tx.videoJob.findFirst({ where: { id, user_id: userId } });
   if (existing) return { job: matchExistingCall(existing, call.input_digest, call.version), reused: true };
   if (!isVideoDuration(call.input.duration)) throw new VideoCallError("invalid_duration");
@@ -132,15 +133,12 @@ export async function acceptVideoCall(tx: Prisma.TransactionClient, userId: stri
   if (call.version === 2) {
     if (originalInputDigest(call.input, call.references) !== call.input_digest || call.input.request_id !== call.request_id ||
       callIdentity(userId, call.request_id) !== id || call.input.max_credits !== call.max_credits) throw new VideoCallError("invalid_original_identity", 409);
-    const policy = callBillingPolicy(users[0].credits_unlimited, process.env, true);
+    const policy = callBillingPolicy(process.env, true);
     if (policy.credits === null || call.billing.mode !== policy.mode || call.quote_credits !== policy.credits) throw new VideoCallError("authorization_changed", 409);
-    const worker = await tx.videoWorker.findFirst({ where: { id: { startsWith: ORIGINAL_WORKER_PREFIX }, video_ready: true,
-      heartbeat_at: { gt: new Date(Date.now() - 60000) }, detail: originalWorkerDetail(originalProductionConfig().configurationId) } });
-    if (!worker) throw new VideoCallError("single_call_worker_unavailable", 503);
   }
-  if (users[0].credits_unlimited) call.quote_credits = 0;
-  else if (call.billing.mode !== "standard" || !Number.isSafeInteger(call.quote_credits) || call.quote_credits <= 0) throw new VideoCallError("authorization_changed", 409);
+  if (call.billing.mode !== "standard" || !Number.isSafeInteger(call.quote_credits) || call.quote_credits <= 0) throw new VideoCallError("authorization_changed", 409);
   if (call.quote_credits > call.max_credits) throw new VideoCallError("max_credits_exceeded", 409);
+  if (attribution.apiKeyId && !call.billing.api_key_id) call.billing.api_key_id = attribution.apiKeyId;
   const capacity = await readVideoCapacity(tx, userId);
   if (capacity.usage.active.count >= VIDEO_JOB_LIMIT) throw new VideoCallError("video_job_limit", 409);
   await lockVideoCallKey(tx, userId, id, attribution.apiKeyId ?? null);
@@ -150,8 +148,6 @@ export async function acceptVideoCall(tx: Prisma.TransactionClient, userId: stri
     source_asset_id: call.version === 1 ? call.motion.asset_id : null, product_asset_id: call.references[0].asset_id,
     title: "单次视频模型调用", instructions: call.input.prompt, preserve_audio: false, status: "queued", phase: "render", stage: "等待单次视频生成",
     data: data as unknown as Prisma.InputJsonValue } });
-  const debit = await consumeVideoCallCredits(tx, userId, id, call.quote_credits, attribution);
-  call.billing = { mode: debit.billingMode, charged_credits: debit.chargedCredits, refunded_credits: 0, ...(debit.transactionId ? { debit_id: debit.transactionId } : {}) };
   const job = await tx.videoJob.update({ where: { id }, data: { data: data as unknown as Prisma.InputJsonValue } });
   await writeVideoSettlement(tx, job, null);
   return { job, reused: false };
@@ -168,13 +164,13 @@ export async function createVideoCall(userId: string, input: AnyCallInput, attri
     catch { throw new VideoCallError("request_id_conflict", 409); }
     return { job: matchExistingCall(existing, digest), reused: true };
   }
-  const user = await prisma.user.findUnique({ where: { id: userId }, select: { credits_unlimited: true } });
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
   if (!user) throw new VideoCallError("not_found", 404);
-  const readiness = await callAvailability(user.credits_unlimited, isOriginalInput(input));
+  const readiness = await callAvailability(isOriginalInput(input));
   if (!readiness.available || !readiness.quote) throw new VideoCallError(readiness.reasons[0] ?? "unavailable", 503);
   if (readiness.quote.credits > input.max_credits!) throw new VideoCallError("max_credits_exceeded", 409);
   const common = { kind: "single_call" as const, request_id: input.request_id!, quote_credits: readiness.quote.credits, max_credits: input.max_credits!,
-    billing: { mode: user.credits_unlimited ? "internal_test" as const : "standard" as const, charged_credits: 0, refunded_credits: 0 } };
+    billing: { mode: "standard" as const, charged_credits: 0, refunded_credits: 0, ...(attribution.apiKeyId ? { api_key_id: attribution.apiKeyId } : {}) } };
   let call: SingleCall;
   if (isOriginalInput(input)) {
     const assets = await inspectOriginalCallAssets(userId, input, id);

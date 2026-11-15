@@ -33,7 +33,7 @@ export interface ReferenceSingleCall {
   references: (FrozenAsset & { role?: string; label?: string })[];
   quote_credits: number;
   max_credits: number;
-  billing: { mode: "standard" | "internal_test"; charged_credits: number; refunded_credits: number; debit_id?: string; refund_id?: string };
+  billing: { mode: "standard" | "internal_test"; charged_credits: number; refunded_credits: number; debit_id?: string; refund_id?: string; /** 创建时保存，worker 扣费时用于 API key 额度归属。 */ api_key_id?: string };
   submission_intent_at?: string;
   build_id?: string;
   provider_task_id?: string;
@@ -84,15 +84,19 @@ export function callQuote(env: Partial<NodeJS.ProcessEnv> = process.env): number
   const n = Number(value);
   return Number.isSafeInteger(n) && n <= 100000 ? n : null;
 }
-/** 免扣资格只取服务端账户状态；平台零积分不代表供应商免费。 */
-export function callBillingPolicy(creditsUnlimited: boolean, env: Partial<NodeJS.ProcessEnv> = process.env, original = false) {
-  return creditsUnlimited ? { credits: 0, mode: "internal_test" as const } : { credits: callQuote(original ? { VIDEO_SINGLE_CALL_QUOTE_CREDITS: env.VIDEO_ORIGINAL_QUOTE_CREDITS } : env), mode: "standard" as const };
+/** 所有新视频请求统一按认证账户余额计费；管理员通过充值或赠送余额获得额度。 */
+export function callBillingPolicy(env: Partial<NodeJS.ProcessEnv> = process.env, original = false) {
+  return { credits: callQuote(original ? { VIDEO_SINGLE_CALL_QUOTE_CREDITS: env.VIDEO_ORIGINAL_QUOTE_CREDITS } : env), mode: "standard" as const };
 }
-export function callBillingAuthorized(call: Pick<SingleCall, "quote_credits" | "max_credits" | "billing"> & { version?: 1 | 2 }, creditsUnlimited: boolean, env: Partial<NodeJS.ProcessEnv> = process.env) {
-  const policy = callBillingPolicy(creditsUnlimited, env, call.version === 2);
+export function callBillingAuthorized(call: Pick<SingleCall, "quote_credits" | "max_credits" | "billing"> & { version?: 1 | 2 }, env: Partial<NodeJS.ProcessEnv> = process.env) {
+  // 历史内测记录仍可读取和恢复；新调用只能走认证余额的标准路径。
+  if (call.billing.mode === "internal_test") return call.quote_credits === 0 && call.max_credits === 0 &&
+    call.billing.charged_credits === 0 && call.billing.refunded_credits === 0 && !call.billing.debit_id && !call.billing.refund_id;
+  const policy = callBillingPolicy(env, call.version === 2);
   if (policy.credits === null || policy.mode !== call.billing.mode || policy.credits !== call.quote_credits || call.quote_credits > call.max_credits || call.billing.refunded_credits !== 0) return false;
-  if (policy.mode === "internal_test") return call.billing.charged_credits === 0 && !call.billing.debit_id && !call.billing.refund_id;
-  return call.billing.charged_credits === call.quote_credits;
+  // worker 不在线时任务可以先排队，此时不产生扣账；worker 提交前必须立即扣费。
+  return (call.billing.charged_credits === 0 && call.billing.refunded_credits === 0 && !call.billing.debit_id && !call.billing.refund_id) ||
+    (call.billing.charged_credits === call.quote_credits && Boolean(call.billing.debit_id) && !call.billing.refund_id);
 }
 export function submissionAction(call: { submission_intent_at?: string; build_id?: string }) {
   return call.build_id ? "inspect" : call.submission_intent_at ? "unknown" : "submit";

@@ -37,7 +37,7 @@ _SAFE_CODES = frozenset({
     'single_call_backend_unavailable', 'original_backend_unavailable',
     'single_call_price_unconfigured', 'video_generation_paused',
     'private_storage_unavailable', 'single_call_worker_unavailable',
-    'readiness_unavailable',
+    'readiness_unavailable', 'account_balance_unavailable', 'insufficient_account_balance',
     # Video-call input and identity contract errors.
     'invalid_input', 'unknown_field', 'invalid_request_id', 'invalid_max_credits',
     'invalid_motion_asset_id', 'invalid_prompt', 'invalid_duration',

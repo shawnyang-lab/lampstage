@@ -76,7 +76,7 @@ test("图片失败原因：供应商原文换成平台说法，普通原因原�
 });
 
 test("单次视频调用视图：不含供应商名和供应商任务号，内部仍保留任务号", () => {
-  const input = parseCallInput({ request_id: "one", motion_asset_id: "motion", reference_assets: [{ asset_id: "image" }], prompt: "p", duration: 4, max_credits: 20 });
+  const input = parseCallInput({ request_id: "one", motion_asset_id: "motion", reference_assets: [{ asset_id: "image" }], prompt: "p", duration: 5, max_credits: 20 });
   const call: SingleCall = { version: 1, kind: "single_call", request_id: "one", input_digest: inputDigest(input), input,
     motion: { asset_id: "motion", key: "videos/vc/motion.mp4", sha256: "a".repeat(64), mime: "video/mp4", size_bytes: 1 },
     references: [{ asset_id: "image", key: "videos/vc/ref.png", sha256: "b".repeat(64), mime: "image/png", size_bytes: 1 }],
@@ -89,7 +89,7 @@ test("单次视频调用视图：不含供应商名和供应商任务号，内�
   assert.deepEqual(leaks(text), []);
   assert.doesNotMatch(text, /1987654321098765432/);
   assert.deepEqual(view.provider_receipt, { submitted_at: "2026-10-21T10:00:00.000Z" });
-  assert.equal(view.stage, PUBLIC_TEXT.renderQueued);
+  assert.equal(view.stage, "处理中");
   assert.equal(call.provider_task_id, "1987654321098765432");
 });
 

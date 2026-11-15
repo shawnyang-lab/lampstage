@@ -1,7 +1,7 @@
 import { deliveryPolicy, isDeliveryPolicy } from "../../video-calls/delivery-policy";
 import type { Prisma, PrismaClient, VideoJob } from "@prisma/client";
 import { lockVideoCallKey } from "../../credits";
-import { refundAndSettleVideoCallLocked, verifiedSingleCall } from "../../video-calls/settlement";
+import { chargeVideoCallLocked, refundAndSettleVideoCallLocked, verifiedSingleCall } from "../../video-calls/settlement";
 import { callBillingAuthorized } from "../../video-calls/contract";
 import { acquirePooledPermit, toPoolAccount } from "../account-pool-store";
 import { skipReason } from "../account-pool";
@@ -55,8 +55,9 @@ export class DirectCallStore {
     if (changed.count !== 1) fail();
     return tx.videoJob.findUniqueOrThrow({ where: { id: this.job.id } });
   }
-  private async mutate(fn: (tx: Prisma.TransactionClient, data: VideoJobData, job: VideoJob) => Promise<Prisma.VideoJobUpdateManyMutationInput | void | false>, refund = false) {
+  private async mutate(fn: (tx: Prisma.TransactionClient, data: VideoJobData, job: VideoJob) => Promise<Prisma.VideoJobUpdateManyMutationInput | void | false>, refund = false, userFirst = false) {
     const next = await this.db.$transaction(async tx => {
+      if (userFirst) await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${this.job.user_id} FOR UPDATE`;
       if (refund) {
         await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${this.job.user_id} FOR UPDATE`;
         await lockVideoCallKey(tx, this.job.user_id, this.job.id);
@@ -67,7 +68,7 @@ export class DirectCallStore {
       const fields = await fn(tx, data, job);
       if (fields === false) return job;
       return this.write(tx, data, fields ?? {});
-    });
+    }, { maxWait: 15_000, timeout: 15_000 });
     this.job = next;
   }
   async reserve() {
@@ -143,12 +144,15 @@ export class DirectCallStore {
         (this.runtime.accountConfigured && !this.runtime.accountConfigured(account.id, b.credentialRef, account.max_concurrency))) return;
       const permit = await tx.videoPermit.findUnique({ where: { attempt_id: b.attemptId } });
       if (!permit || permit.status !== "active" || permit.account_id !== b.accountId || permit.job_id !== this.job.id || permit.segment_index !== 0 || permit.backend_id !== b.backendId) return;
-      const user = await tx.user.findUnique({ where: { id: this.job.user_id } });
-      if (!user || !callBillingAuthorized(data.singleCall!, user.credits_unlimited, this.runtime.env)) return;
+      if (!callBillingAuthorized(data.singleCall!, this.runtime.env)) return;
+      if (data.singleCall!.billing.mode === "standard" && !data.singleCall!.billing.debit_id) {
+        const charged = await chargeVideoCallLocked(tx, job);
+        Object.assign(data.singleCall!.billing, charged.data.singleCall!.billing);
+      }
       b.intentAt = new Date().toISOString(); b.state = "submitting";
       data.singleCall!.submission_intent_at = b.intentAt;
       result = "claimed";
-    });
+    }, false, true);
     return result;
   }
   async accepted(taskId: string) {

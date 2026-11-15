@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { Prisma, VideoCallSettlement, VideoJob } from "@prisma/client";
-import { refundVideoCallCredits, videoCallLedgerId } from "../credits";
+import { consumeVideoCallCredits, refundVideoCallCredits, videoCallLedgerId, type CreditAttribution } from "../credits";
 import { videoData } from "../video/types";
 import { callIdentity, inputDigest, parseStoredCallInput, type SingleCall } from "./contract";
 import { originalInputDigest } from "./original-contract";
@@ -11,7 +11,7 @@ export const videoLedgerSelect = { id: true, user_id: true, type: true, amount: 
 export type VideoLedger = Prisma.CreditTransactionGetPayload<{ select: typeof videoLedgerSelect }>;
 export type SettlementFacts = Pick<VideoCallSettlement, "billing_mode" | "state" | "charged" | "refunded" | "debit_id" | "refund_id">;
 export type BillingReceipt = { id: string; revision: number; unit: "platform_credits";
-  billing_mode: "standard" | "internal_test" | null; state: "charged" | "refunded" | "no_charge" | "unknown";
+  billing_mode: "standard" | "internal_test" | null; state: "pending" | "charged" | "refunded" | "no_charge" | "unknown";
   charged: number | null; refunded: number | null; net: number | null; debit_id: string | null; refund_id: string | null; observed_at: string };
 export type ReceiptProjection = { billing_receipt: BillingReceipt | null; billing_receipt_status: "available" | "unavailable" };
 const conflict = (): never => { throw new Error("video_settlement_conflict"); };
@@ -57,6 +57,11 @@ export function videoSettlementFacts(job: Pick<VideoJob, "id" | "user_id" | "dat
   if (b.mode === "internal_test") {
     if (call.quote_credits !== 0 || ledger.length || b.charged_credits || b.refunded_credits || b.debit_id || b.refund_id) return conflict();
     return { billing_mode: b.mode, state: "no_charge", charged: 0, refunded: 0, debit_id: null, refund_id: null };
+  }
+  // 新受理任务可在 worker 不在线时排队；状态明确为 pending，直到 worker
+  // 领取并准备提交前都不产生扣账。
+  if (!debit && b.charged_credits === 0 && b.refunded_credits === 0 && !b.debit_id && !b.refund_id) {
+    return { billing_mode: b.mode, state: "pending", charged: 0, refunded: 0, debit_id: null, refund_id: null };
   }
   if (!debit || b.debit_id !== debitId || b.charged_credits !== -debit.amount || call.quote_credits !== -debit.amount ||
     b.refunded_credits !== (refund?.amount ?? 0) || (b.refund_id ?? null) !== (refund?.id ?? null) || ledger.length !== (refund ? 2 : 1)) return conflict();
@@ -129,6 +134,27 @@ export async function writeVideoSettlement(tx: Prisma.TransactionClient, job: Vi
     return { ...previous, ...facts, revision: previous.revision + 1 };
   }
   return tx.videoCallSettlement.create({ data: { video_job_id: job.id, user_id: job.user_id, revision: 1, ...facts } });
+}
+
+/** 调用方必须持有 VideoJob 行锁；在提交供应商前只允许原子扣费一次。 */
+export async function chargeVideoCallLocked(tx: Prisma.TransactionClient, job: VideoJob, attribution: CreditAttribution = {}) {
+  const call = verifiedSingleCall(job);
+  const previous = await lockVideoSettlement(tx, job);
+  const ledger = await readVideoLedger(tx, job.user_id, job.id);
+  if (call.billing.mode === "internal_test") return { job, data: videoData(job.data) };
+  if (ledger.some(row => row.id === videoCallLedgerId(job.user_id, job.id, "consume"))) {
+    if (call.billing.charged_credits !== call.quote_credits || call.billing.refunded_credits !== 0 || call.billing.debit_id !== videoCallLedgerId(job.user_id, job.id, "consume")) return conflict();
+    return { job, data: videoData(job.data) };
+  }
+  if (call.billing.charged_credits !== 0 || call.billing.refunded_credits !== 0 || call.billing.debit_id || call.billing.refund_id) return conflict();
+  const apiKeyId = call.billing.api_key_id ?? attribution.apiKeyId ?? null;
+  const debit = await consumeVideoCallCredits(tx, job.user_id, job.id, call.quote_credits, { apiKeyId });
+  const data = videoData(structuredClone(job.data));
+  data.singleCall!.billing = { ...data.singleCall!.billing, charged_credits: debit.chargedCredits, refunded_credits: 0,
+    ...(debit.transactionId ? { debit_id: debit.transactionId } : {}) };
+  const next = { ...job, data: data as unknown as Prisma.JsonValue };
+  await writeVideoSettlement(tx, next, previous);
+  return { job: next, data };
 }
 
 /** The only refund orchestration: caller holds User/Key/Permit/Job, and must CAS/save returned JSON in this transaction. */

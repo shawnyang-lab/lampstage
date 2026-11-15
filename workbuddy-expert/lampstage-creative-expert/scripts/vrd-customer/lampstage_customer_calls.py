@@ -83,7 +83,14 @@ class ConnectionSession:
             owner=store._OwnerContext()
             store._OWNERS[owner]=('https://lampstage.com',dict(context),self,self.generation)
             self._owner=owner
-        return {'authenticated':True,'billing_unit':'Token',
+        billing=raw.get('billing')
+        safe_billing=None
+        if (isinstance(billing,dict) and billing.get('unit')=='platform_credits'
+                and billing.get('mode') in ('standard','internal_test')
+                and type(billing.get('credit_balance')) is int and billing['credit_balance'] >= 0):
+            safe_billing={'mode':billing['mode'],'unit':'platform_credits',
+                          'credit_balance':billing['credit_balance']}
+        return {'authenticated':True,'billing_unit':'Token','billing':safe_billing,
             'private_library':'available' if available else 'owner_context_unavailable',
             'video_readiness':_video_readiness(raw.get('video_readiness'))}
     def owner(self):
@@ -272,24 +279,68 @@ class CustomerCalls(CallCore):
         write_json(state_path(project, request_id), record)
         return enriched
     def _platform_authorization(self,record=None):
-        current=budget.status(self.budget_root)
-        if record is not None:
-            if record.get('budget_root')!=str(self.budget_root) or record.get('budget_authorization_id')!=current['authorization_id']:
-                raise ApiError('budget_authorization_mismatch')
-            claim=current['attempts'].get(record['attempt_id'])
-            if claim is not None and claim['request_hash']!=record['request_sha256']: raise ApiError('budget_request_conflict')
-        return current
+        if self.transport is None:
+            if (record is not None
+                    and record.get('budget_authorization_id') == 'account_balance'):
+                preview = record.get('preview') if isinstance(record.get('preview'), dict) else {}
+                return {'authorization_id':'account_balance','unit':'platform_credits',
+                        'billing_mode':preview.get('billing_mode'),
+                        'account_balance':None,'remaining':None,'attempts':{}}
+            current=budget.status(self.budget_root)
+            if record is not None:
+                if record.get('budget_root')!=str(self.budget_root) or record.get('budget_authorization_id')!=current['authorization_id']:
+                    raise ApiError('budget_authorization_mismatch')
+                claim=current['attempts'].get(record['attempt_id'])
+                if claim is not None and claim['request_hash']!=record['request_sha256']:
+                    raise ApiError('budget_request_conflict')
+            return current
+        raw=self.transport.request('GET','/account/usage')
+        billing=raw.get('billing') if isinstance(raw,dict) else None
+        if (not isinstance(billing,dict) or billing.get('unit')!='platform_credits'
+                or billing.get('mode') not in ('standard','internal_test')
+                or type(billing.get('credit_balance')) is not int
+                or billing['credit_balance'] < 0):
+            raise ApiError('account_balance_unavailable')
+        return {'authorization_id':'account_balance','unit':'platform_credits',
+                'billing_mode':billing['mode'],
+                'account_balance':billing['credit_balance'],
+                'remaining':billing['credit_balance'],'attempts':{}}
+
+    def _uses_local_budget(self):
+        return False
+
+    def _check_platform_quote(self, quote):
+        current=self._platform_authorization()
+        if quote['credits'] > current['account_balance']:
+            raise ApiError('insufficient_account_balance')
+
+    def _reserve_platform_attempt(self, record, amount, video_units):
+        current=self._platform_authorization(record)
+        if current['billing_mode']=='internal_test' and amount != 0:
+            raise ApiError('authorization_changed')
+        if amount > current['account_balance']:
+            raise ApiError('insufficient_account_balance')
+        local_attempt = None
+        if video_units > 1:
+            # Bounded retry is an explicit opt-in. Keep its separate local
+            # attempt cap without making the local credit ledger the source of
+            # truth for normal account-backed video calls.
+            local_attempt = test_budget.reserve_once(
+                self.budget_root, record['attempt_id'], record['request_sha256'],
+                0, 0, video_units=video_units)
+        return {'source':'account_balance','billing_mode':current['billing_mode'],
+                'account_balance':current['account_balance'],
+                'reserved_credits':0,'video_units':video_units,
+                'local_attempt':local_attempt is not None}
     def _observation_failed(self,record,error):
         if isinstance(error,ApiError) and error.code!="network_error": raise error
         record["state"]="submission_unknown"
         record["workflow"] = workflow.merge(record)
     def _load(self,project,request_id):
-        budget.project_gate(project,self.budget_root)
         raw=read_json(state_path(project,request_id))
         if raw.get('audience')!='customer' or raw.get('budget_unit')!='platform_credits': raise ApiError('customer_budget_unit_mismatch')
         return super()._load(project,request_id)
     def _record(self,project,record):
-        budget.project_gate(project,self.budget_root)
         record['audience']='customer'
         record['workflow'] = workflow.merge(record)
         rec.append(project,'jobs',{'job_id':record['request_id'],'attempt_id':record['attempt_id'],
@@ -302,8 +353,6 @@ class CustomerCalls(CallCore):
             return
         bill=_current_receipt(record)
         if bill is None or bill['state']=='unknown': return
-        current=self._platform_authorization(record); claim=current['attempts'].get(record['attempt_id'])
-        if claim is None: raise ApiError('budget_attempt_missing')
         # Idempotent crash repair: one cost row per receipt revision, then exact net settlement.
         rows=rec.read(project,'cost')
         same=[r for r in rows if r.get('attempt_id')==record['attempt_id'] and r.get('receipt_revision')==bill['revision']]
@@ -312,17 +361,16 @@ class CustomerCalls(CallCore):
             'receipt_revision':bill['revision'],'state':bill['state'],'charged':bill['charged'],'refunded':bill['refunded'],'net':bill['net']}
         if same and any(any(old.get(k)!=v for k,v in row.items()) for old in same): raise ApiError('receipt_revision_conflict')
         if not same: rec.append(project,'cost',row)
-        if claim['actual_credits']!=bill['net']: test_budget.settle(self.budget_root,record['attempt_id'],bill['net'],0)
+        # The account ledger is the source of truth. Local budget settlement is
+        # intentionally skipped for new account-backed requests.
     def _observed(self,raw,record,known_id=None):
         observed = project_response(raw,record,known_id)
         observed['workflow'] = workflow.merge(record, observed)
         return observed
     def prepare(self,**args):
-        budget.project_gate(checked_project(args['project']),self.budget_root)
         if args.get('max_platform_credits') is None: raise ApiError('customer_authorization_required')
         return super().prepare(**args)
     def prepare_original(self,**args):
-        budget.project_gate(checked_project(args['project']),self.budget_root)
         if args.get('max_platform_credits') is None: raise ApiError('customer_authorization_required')
         return super().prepare_original(**args)
     def recover(self,project,request_id,*,reconcile=False):

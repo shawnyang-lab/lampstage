@@ -16,6 +16,7 @@ SCRIPT_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_ROOT))
 
 from lampstage_call_core import ApiError, CallCore  # noqa: E402
+import customer_cost_report as budget  # noqa: E402
 from lampstage_customer_calls import CustomerCalls  # noqa: E402
 import customer_workflow as workflow  # noqa: E402
 import vrd_records as rec  # noqa: E402
@@ -32,6 +33,62 @@ class FakeResponse:
             size = len(self._body)
         body, self._body = self._body[:size], self._body[size:]
         return body
+
+
+class AccountUsageTransport:
+    def __init__(self, balance, mode="standard"):
+        self.balance = balance
+        self.mode = mode
+
+    def request(self, method, path, payload=None):
+        self.assertion = (method, path)
+        if path != '/account/usage':
+            raise AssertionError(path)
+        return {'billing': {'mode': self.mode, 'unit': 'platform_credits',
+                            'credit_balance': self.balance}}
+
+
+class AccountBalanceBudgetTests(unittest.TestCase):
+    def test_account_balance_is_authoritative_without_local_authorization(self):
+        transport = AccountUsageTransport(100)
+        calls = CustomerCalls(transport, Path(tempfile.mkdtemp()))
+        current = calls._platform_authorization()
+        self.assertEqual(current['authorization_id'], 'account_balance')
+        self.assertEqual(current['account_balance'], 100)
+        self.assertFalse(calls._uses_local_budget())
+
+    def test_account_balance_rejects_a_quote_above_balance(self):
+        calls = CustomerCalls(AccountUsageTransport(5), Path(tempfile.mkdtemp()))
+        with self.assertRaises(ApiError) as raised:
+            calls._check_platform_quote({'credits': 10})
+        self.assertEqual(raised.exception.code, 'insufficient_account_balance')
+
+    def test_internal_test_balance_is_supported_and_zero_quote_is_required(self):
+        calls = CustomerCalls(AccountUsageTransport(0, mode="internal_test"), Path(tempfile.mkdtemp()))
+        current = calls._platform_authorization()
+        self.assertEqual(current['billing_mode'], 'internal_test')
+        self.assertEqual(current['account_balance'], 0)
+        calls._check_platform_quote({'credits': 0})
+        with self.assertRaises(ApiError) as raised:
+            calls._reserve_platform_attempt({'attempt_id': 'a', 'request_sha256': 'b' * 64}, 1, 1)
+        self.assertEqual(raised.exception.code, 'authorization_changed')
+
+    def test_corrupt_legacy_budget_does_not_override_remote_balance(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'authorization.json').write_text('{}', encoding='utf-8')
+            result = budget.report_account(root, AccountUsageTransport(7))
+            self.assertEqual(result['account_balance'], 7)
+            self.assertEqual(result['legacy_local_budget']['status'], 'unavailable')
+
+    def test_historical_account_backed_record_is_readable_without_local_budget(self):
+        calls = CustomerCalls(None, Path(tempfile.mkdtemp()))
+        current = calls._platform_authorization({
+            'budget_authorization_id': 'account_balance',
+            'preview': {'billing_mode': 'standard'},
+        })
+        self.assertEqual(current['authorization_id'], 'account_balance')
+        self.assertIsNone(current['account_balance'])
 
 
 class SafeCodeTests(unittest.TestCase):

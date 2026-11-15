@@ -47,20 +47,19 @@ test("未知意图永不重投，已知回执仅查询，旧任务不进入singl
 test("零上限只是请求格式；免扣资格及零报价来自服务端账户", () => {
   assert.equal(parseCallInput({ ...input, max_credits: 0 }).max_credits, 0);
   assert.throws(() => parseCallInput({ ...input, max_credits: -1 }));
-  assert.deepEqual(callBillingPolicy(true, {}), { credits: 0, mode: "internal_test" });
-  assert.deepEqual(callBillingPolicy(false, {}), { credits: null, mode: "standard" });
-  assert.deepEqual(callBillingPolicy(false, { VIDEO_SINGLE_CALL_QUOTE_CREDITS: "12" }), { credits: 12, mode: "standard" });
+  assert.deepEqual(callBillingPolicy({}, false), { credits: null, mode: "standard" });
+  assert.deepEqual(callBillingPolicy({ VIDEO_SINGLE_CALL_QUOTE_CREDITS: "12" }), { credits: 12, mode: "standard" });
 });
 
 test("提交前免扣模式撤销或标准报价/上限变化均拒绝，供应商状态恢复不变", () => {
   const free = { quote_credits: 0, max_credits: 0, billing: { mode: "internal_test" as const, charged_credits: 0, refunded_credits: 0 } };
-  assert.equal(callBillingAuthorized(free, true, {}), true);
-  assert.equal(callBillingAuthorized(free, false, {}), false);
-  assert.equal(callBillingAuthorized({ ...free, billing: { ...free.billing, charged_credits: 1 } }, true, {}), false);
-  const paid = { quote_credits: 12, max_credits: 12, billing: { mode: "standard" as const, charged_credits: 12, refunded_credits: 0 } };
+  assert.equal(callBillingAuthorized(free, {}), true);
+  assert.equal(callBillingAuthorized({ ...free, billing: { ...free.billing, charged_credits: 1 } }, {}), false);
+  const paid = { quote_credits: 12, max_credits: 12, billing: { mode: "standard" as const, charged_credits: 12, refunded_credits: 0, debit_id: "debit" } };
   const env = { VIDEO_SINGLE_CALL_QUOTE_CREDITS: "12" };
-  assert.equal(callBillingAuthorized(paid, false, env), true);
-  assert.equal(callBillingAuthorized({ ...paid, max_credits: 0 }, false, env), false);
-  assert.equal(callBillingAuthorized(paid, false, {}), false);
-  assert.equal(callBillingAuthorized(paid, true, env), false);
+  assert.equal(callBillingAuthorized(paid, env), true);
+  assert.equal(callBillingAuthorized({ ...paid, max_credits: 0 }, env), false);
+  assert.equal(callBillingAuthorized(paid, {}), false);
+  assert.equal(callBillingAuthorized({ ...paid, billing: { ...paid.billing, debit_id: undefined, charged_credits: 0 } }, env), true);
+  assert.equal(callBillingAuthorized({ ...paid, billing: { ...paid.billing, refund_id: "refund" } }, env), false);
 });

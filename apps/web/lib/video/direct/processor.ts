@@ -8,6 +8,7 @@ import { DirectCallStore } from "./store";
 import { DirectOutputQualityError } from "./output-errors";
 import { safeCollectionFailure } from "../admin-operations";
 import { validRetryableFailure } from "./failure";
+import { InsufficientCreditsError } from "../../credits";
 
 /** 单次有限轮询；等待时释放 worker 租约，保留供应商名额与原 taskId。 */
 export async function processDirectSingleCall(initial: VideoJob, owner: string,
@@ -112,6 +113,10 @@ export async function processDirectSingleCall(initial: VideoJob, owner: string,
     collectingCompletedOutputs = false;
     return "safe";
   } catch (error) {
+    if (error instanceof InsufficientCreditsError) {
+      try { await store.finish(); return "safe"; }
+      catch { return "needs_review"; }
+    }
     // 只处理本轮已确认供应商completed、收取器完整解码后的质量结论。
     // 下载/恢复/提交异常和租约丢失不能据此释放供应商名额。
     if (collectingCompletedOutputs && !finalizingCompletedOutput && !stopped() && error instanceof DirectOutputQualityError) {

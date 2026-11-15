@@ -14,5 +14,5 @@ export async function GET(request: Request) { const response = await lifecycleHt
   try { billing = accountCreditSnapshot(auth.auth.user); }
   catch { console.warn("Account credit snapshot unavailable"); }
   return apiJson({ usage: await getVideoJobUsage(auth.auth.user.id), billing, connection_context: accountConnectionContext(auth.auth.user.id),
-    video_readiness: await readVideoReadiness(auth.auth.user.credits_unlimited === true) });
+    video_readiness: await readVideoReadiness() });
 }); response.headers.set("Cache-Control", "private, no-store"); return response; }

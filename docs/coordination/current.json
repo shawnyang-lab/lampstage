@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "current": {
-    "checkpoint_at": "2026-11-14T15:12:33+08:00",
+    "checkpoint_at": "2026-11-15T09:39:32+08:00",
     "phase": "folder_cleanup_complete",
     "workspace": "C:/Users/boss0/Desktop/05-项目文件夹/网站制作/lamp-saas-mvp-next",
     "branch": "codex/development-mode-handoff-20261112",
@@ -142,7 +142,7 @@
       "website_owner": "wake only for server-side error codes",
       "coordinator": "suspended until user requests a transition to acceptance",
       "skill_research": "suspended until user requests a package change",
-      "next_action": "唯一下一步：用户下次尝试账户池保存时，按已部署版本做一次用户界面验证；此前保持三项无关 lint 修复和协调记录未提交。",
+      "next_action": "obtain explicit website release authorization for the reviewed account-balance and worker-queue candidate before commit/tag/deploy; preserve the pending account-pool UI verification",
       "source_state": "Latest main-workspace coordination files were read-only compared before this isolated reconciliation; main workspace business and coordination changes remain untouched.",
       "uncommitted_main_changes": {
         "coordination": [
@@ -264,6 +264,14 @@
         "f3_host_readonly_evidence": "WARNING development_evidence_expired_24h",
         "forbidden_actions_performed": []
       }
+    },
+    "balance_worker_decoupling": {
+      "status": "local_complete_pending_release",
+      "worker_gate": "decoupled_from_acceptance",
+      "billing": "pending_until_worker_claim",
+      "verification": "typecheck_formal_pass; lint_pass_existing_warnings; video_regressions_34_34; readiness_mode_test_1_1; customer_adapter_21_21; package_trial_9_9; py_compile_pass; diff_check_pass",
+      "deployment": "not_performed",
+      "next": "explicit website release authorization"
     }
   },
   "journal_path": "docs/coordination/journal.jsonl",
