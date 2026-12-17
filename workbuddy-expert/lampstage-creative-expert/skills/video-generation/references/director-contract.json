@@ -1,7 +1,21 @@
 {
   "$schema": "https://video-production-director.local/contracts/director-contract.schema.json",
   "contractVersion": "video-production-director@0.2.6-dev",
-  "expertVersion": "2.0.0-alpha.3",
+  "expertVersion": "2.0.0-alpha.3.1",
+  "research": {
+    "objective": "跨品类电商带货视频复刻",
+    "benchmark": "Hypit",
+    "stage": {
+      "version": "2.0.0-alpha.3.1",
+      "capability": "evaluation",
+      "gap": "现有同题实验比较了导演指南，仍缺相同输入下从参考片到新商品整片的 Hypit 官方输出对照。",
+      "question": "怎样把单品修复、跨品类复核和同题对标分开，避免一条样片改变专家目标？",
+      "test": "同一商品的重复试片不能算跨品类。更换商品和参考片后，检查卖点、动作、商品真实性、完整成片及复用成本。",
+      "next": "先冻结未参与调试的商品与参考片，再对照双方从拆片、改编到整片交付的实际差距。",
+      "comparison": "not_run",
+      "scope": "method"
+    }
+  },
   "executionModes": ["offline", "dry-run", "live"],
   "requiredRecords": [
     "project",

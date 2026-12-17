@@ -16,6 +16,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 from validation.fail_closed_evidence import EXPECTED_TOOLS
+from package_expert import research_direction
 
 
 NAME = "lampstage-creative-expert"
@@ -31,7 +32,7 @@ EXPECTED_CONNECTOR_SHA256_0110 = "06c94e293638fcbf6a1e31acda0cc21bb282a38bcd94fa
 VRD_VERSION = "0.12.2-vrd-dev.4"
 # dev.4 沿用 dev.3 归档里已核对的三连接声明。
 EXPECTED_CONNECTOR_SHA256_VRD = "13bf02e5f55636bb9bf2e8269be010cb9dc89f012d82073a28a89e99f55719bb"
-CUSTOMER_EXPERT_VERSION = "2.0.0-alpha.3"
+CUSTOMER_EXPERT_VERSION = "2.0.0-alpha.3.1"
 # 1.0.5–1.0.24 客户包沿用已冻结的远端 + local-upload + customer-video 三连接声明。
 EXPECTED_CONNECTOR_SHA256_105 = "99de84d69280971f3a1beccfeb735574f6c9fd715286d6089764645d3ab144f5"
 LOCAL_UPLOAD_TOOLS = frozenset(("upload_local_asset", "check_local_upload_connection"))
@@ -42,7 +43,7 @@ CUSTOMER_EXPERT_SPECS = {
         "customer_bridge_version": "0.1.2-dev" if version in ("1.0.5", "1.0.6", "1.0.7", "1.0.8", "1.0.9") else version,
         "http_bridge_version": "0.12.0",
     }
-    for version in ("1.0.5", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.0.10", "1.0.11", "1.0.12", "1.0.13", "1.0.14", "1.0.15", "1.0.16", "1.0.17", "1.0.18", "1.0.19", "1.0.20", "1.0.21", "1.0.22", "1.0.23", "1.0.24", "1.0.25", "1.0.26", "1.0.27", "1.0.28", "1.0.29", "1.0.30", "1.0.31", "2.0.0-alpha.1", "2.0.0-alpha.2", "2.0.0-alpha.3")
+    for version in ("1.0.5", "1.0.6", "1.0.7", "1.0.8", "1.0.9", "1.0.10", "1.0.11", "1.0.12", "1.0.13", "1.0.14", "1.0.15", "1.0.16", "1.0.17", "1.0.18", "1.0.19", "1.0.20", "1.0.21", "1.0.22", "1.0.23", "1.0.24", "1.0.25", "1.0.26", "1.0.27", "1.0.28", "1.0.29", "1.0.30", "1.0.31", "2.0.0-alpha.1", "2.0.0-alpha.2", "2.0.0-alpha.3", "2.0.0-alpha.3.1")
 }
 VRD_TOOLS = frozenset({
     "vrd_check_connection", "vrd_upload_media", "vrd_prepare_platform_video",
@@ -247,6 +248,11 @@ def validate(archive: Path, source: Path, manifest: Path, expected_sha256: str,
         sources = source_files(source)
         require(set(sources) == set(expected), "source_mismatch")
         check_registration(source, set(expected), expected_version)
+        try:
+            direction = research_direction(source, expected_version)
+        except (ValueError, OSError, TypeError, AttributeError) as exc:
+            raise Rejected("invalid_research_direction") from exc
+        require(spec.get("research") == direction, "research_manifest_mismatch")
         with zipfile.ZipFile(archive) as bundle:
             members = bundle.infolist()
             require(len(members) == count, "archive_mismatch")
@@ -280,6 +286,8 @@ def validate(archive: Path, source: Path, manifest: Path, expected_sha256: str,
                             server_name="lampstage-http", failure_code="node_failed")
             return {"status": "verified", "installed": False, "version": expected_version,
                     "entry_count": count, "sha256": actual_sha,
+                    "research_scope": direction["stage"]["scope"] if direction else None,
+                    "content_acceptance": "unverified", "benchmark_parity": "unverified",
                     "tool_count": len(VRD_TOOLS),
                     "customer_video_tool_count": len(VRD_TOOLS),
                     "local_upload_tool_count": len(LOCAL_UPLOAD_TOOLS),

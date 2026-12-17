@@ -5,6 +5,8 @@ description: Use for reviewed customer reference-video or original-product video
 
 # 客户视频工作流
 
+研发、评测及恢复时，先读 [director-contract.json](references/director-contract.json) 的 `research` 和[研发基准](references/director-contract.md#研发基准)。工作顺序是理解卖点和原片策略、按新商品事实改编、选择逐镜做法、制作整片、核对交付。近期高频品类只提供案例。发现某镜持续失败时，先还原原片要证明的卖点，区分通用缺陷与品类例外。没有新证据或可检验的路线变化时停止相同条件的重复尝试。
+
 ## 每条片先做整片方案
 
 从同一份工程继续。原片、目标、已观察的事实、导演决定、实际报审版要能互相对应。用户反馈单镜时，先固定未改变的目标，把反馈放回整条片判断。换话题、换会话时先核这几项，不能从最后一个局部问题推断整个任务。拍法相似与商品作用相同是两件事。

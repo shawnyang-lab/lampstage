@@ -2,7 +2,7 @@
 
 本候选先按[整片方案](skills/video-generation/SKILL.md#每条片先做整片方案)理解和改编，优先保留可用素材。可在本地尝试[整片预剪](#整片预剪)。专家包处于 2.0 试验期，尚未通过真实宿主和跨品类生成验收。
 
-版本 `2.0.0-alpha.3`，沿用 `lampstage-creative-expert` 身份。当前用途为 `private_review`，`non_distributable=true`，来源状态待逐项审阅，不能分发。实际候选内容以明确输入清单及旁置构建报告为准；历史资料不会自动进入候选。
+版本 `2.0.0-alpha.3.1`，沿用 `lampstage-creative-expert` 身份。当前用途为 `private_review`，`non_distributable=true`，来源状态待逐项审阅，不能分发。实际候选内容以明确输入清单及旁置构建报告为准；历史资料不会自动进入候选。
 
 ## 在 WorkBuddy 中试用
 

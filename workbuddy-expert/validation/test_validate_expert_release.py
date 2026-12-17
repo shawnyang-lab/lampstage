@@ -1,5 +1,6 @@
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -11,6 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import validate_expert_release as validator
+import package_expert as pack
 
 
 class OfflineValidatorTests(unittest.TestCase):
@@ -216,6 +218,131 @@ class OfflineValidatorTests(unittest.TestCase):
             result = validator.validate(self.archive, self.source, self.manifest, self.digest, "0.10.1", self.node)
         self.assertEqual(result["status"], "failed")
         self.assertNotIn("private", json.dumps(result))
+
+
+class ResearchDirectionTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.source = self.root / "lampstage-creative-expert"
+        self.contract = self.source / pack.CONTRACT
+        self.contract.parent.mkdir(parents=True)
+        self.data = json.loads((pack.SOURCE / pack.CONTRACT).read_text(encoding="utf8"))
+        self.version = self.data["expertVersion"]
+        self.stage = self.data["research"]["stage"]
+        for entry in ("agents/lampstage-creative-expert.md", "skills/video-generation/SKILL.md",
+                      ".codebuddy-plugin/plugin.json", ".mcp.json"):
+            path = self.source / entry
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((pack.SOURCE / entry).read_bytes())
+        self.save()
+
+    def save(self):
+        self.contract.write_text(json.dumps(self.data), encoding="utf8")
+
+    def sample(self, tag, category, group, route="keep"):
+        if not shutil.which("ffprobe"):
+            self.skipTest("Need ffprobe for decoded frame checks")
+        folder = self.root / tag
+        folder.mkdir()
+        src, edit = folder / "source.y4m", folder / "edit.y4m"
+        for i, file in enumerate((src, edit)):
+            pixels = bytes([ord(tag) + 10*i])*24
+            file.write_bytes(b"YUV4MPEG2 W4 H4 F10:1 Ip A1:1 C420jpeg\n"+(b"FRAME\n"+pixels)*2)
+        data = {"schema": "lampstage-director-pass@1", "times": [0, .1, .2],
+                "source_hashes": {"source": pack.sha256_file(src), "candidate": pack.sha256_file(edit)},
+                "shots": [{"start_frame": 0, "end_frame": 2, "observation": {
+                    "intent": "打开盖子", "seen": "盖子保持打开", "frames": [0,1], "route": route}}]}
+        (folder / "director.json").write_text(json.dumps(data), encoding="utf8")
+        return category, group, src, edit, folder
+
+    def test_mission_and_benchmark_cannot_silently_drift(self):
+        for key in ("objective", "benchmark"):
+            original = self.data["research"][key]
+            self.data["research"][key] = "只优化本次样片"
+            self.save()
+            with self.assertRaisesRegex(ValueError, "baseline_changed"):
+                pack.research_direction(self.source, self.version)
+            self.data["research"][key] = original
+
+    def test_previous_question_requires_a_current_stage(self):
+        self.stage["version"] = "old"
+        self.save()
+        with self.assertRaisesRegex(ValueError, "stage_stale"):
+            pack.research_direction(self.source, self.version)
+        self.stage["version"] = self.version
+        self.stage["gap"] = " "
+        self.save()
+        with self.assertRaisesRegex(ValueError, "stage_incomplete"):
+            pack.research_direction(self.source, self.version)
+
+    def test_agent_must_be_able_to_find_the_contract(self):
+        (self.source / "agents/lampstage-creative-expert.md").write_text("lost", encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "entry_missing"):
+            pack.research_direction(self.source, self.version)
+
+    def test_case_build_allowed_but_no_transfer_without_evidence(self):
+        self.stage["scope"] = "transfer_review"
+        self.save()
+        target = self.root / "out"
+        with self.assertRaisesRegex(ValueError, "insufficient_transfer_evidence"):
+            pack.build(source_root=self.source, output_dir=target)
+        self.assertFalse(target.exists())
+        self.stage["scope"] = "case"
+        self.save()
+        _, manifest, _ = pack.build(source_root=self.source, output_dir=target)
+        result = json.loads(manifest.read_text(encoding="utf8"))
+        self.assertEqual(result["research"]["stage"]["scope"], "case")
+
+    def test_relabeling_same_clip_and_repeated_single_category(self):
+        a = self.sample("a", "Apparel", "development")
+        b = self.sample("b", " APPAREL ", "holdout")
+        self.assertIn("need_different_categories", pack.transfer_check([a,b])["issues"])
+        self.assertIn("reused_footage", pack.transfer_check([a,("tools","holdout",*a[2:])])["issues"])
+        self.assertIn("need_unseen_product", pack.transfer_check([a])["issues"])
+
+    def test_transfer_needs_review_of_all_shots_and_original_bytes(self):
+        a = self.sample("a", "apparel", "development")
+        b = self.sample("b", "tools", "holdout", "redo")
+        self.assertIn("open_shot_reviews", pack.transfer_check([a,b])["issues"])
+        b[3].write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "media_mismatch"):
+            pack.transfer_check([a,b])
+
+    def test_guide_comparison_is_not_official_service_comparison(self):
+        self.stage["comparison"] = "matched_outputs"
+        self.save()
+        a = self.sample("a", "tools", "development")
+        for comparison in (None, a[3]):
+            with self.assertRaisesRegex(ValueError, "independent_comparison_output"):
+                pack.build(source_root=self.source, output_dir=self.root/"out",
+                           cases=[a], comparison_output=comparison)
+
+    def test_eligibility_is_neither_acceptance_nor_parity(self):
+        cases = [self.sample("a", "apparel", "development"), self.sample("b", "tools", "holdout")]
+        outcome = pack.transfer_check(cases)
+        self.assertTrue(outcome["eligible_for_review"])
+        self.assertEqual(outcome["acceptance"], "unverified")
+        self.assertEqual(outcome["benchmark_parity"], "unverified")
+
+    def test_incomplete_review_cannot_hide_the_end_of_the_video(self):
+        case = self.sample("a", "apparel", "development")
+        report = case[-1]/"director.json"
+        data = json.loads(report.read_text("utf8"))
+        data["shots"][0]["end_frame"] = 1
+        data["times"].pop()
+        report.write_text(json.dumps(data), encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "incomplete_timeline"):
+            pack.transfer_check([case])
+
+    def test_an_unrelated_text_file_is_not_a_benchmark_video(self):
+        case = self.sample("a", "apparel", "development")
+        with self.assertRaisesRegex(ValueError, "decodable_video_required"):
+            pack.transfer_check([case], case[-1]/"director.json")
+
+    def test_previous_package_can_still_be_verified(self):
+        self.assertIsNone(pack.research_direction(self.root, "2.0.0-alpha.3"))
 
 
 if __name__ == "__main__":

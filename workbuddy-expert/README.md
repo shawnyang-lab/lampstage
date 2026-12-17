@@ -4,7 +4,7 @@
 
 这个 WorkBuddy 专家把任务分成整片规划、逐镜生成与成片复核。以穿衣演示为例，既要保留手穿过袖口和拉动拉链的先后顺序，也要检查参考衣服的帽耳有没有被带到新商品上。每次调整可以回到具体镜头、动作和输入帧，合格的片段可以继续用。
 
-**2.0.0-alpha.3 · 源码预览**　这个分支展示专家、离线测试和实验示例。安装包仍限内部审阅，未通过 WorkBuddy 原生导入和跨品类成片验收。生成视频需要用户授权的外部服务，下面的离线示例无需账号。
+**2.0.0-alpha.3.1 · 源码预览**　这个分支展示专家、离线测试和实验示例。安装包仍限内部审阅，未通过 WorkBuddy 原生导入和跨品类成片验收。生成视频需要用户授权的外部服务，下面的离线示例无需账号。
 
 | 想看什么 | 从这里开始 |
 | --- | --- |
@@ -15,6 +15,24 @@
 | 怎样局部改剪并保留已经通过的片段 | [本地预剪](lampstage-creative-expert/scripts/vrd-customer/film_edit.py) |
 | 怎样处理结果未知的生成请求，减少重复扣费 | [任务恢复](lampstage-creative-expert/skills/video-generation/references/customer-recovery.md) |
 | 怎样复现下面的输入处理 | [动作导引示例](examples/motion-guide/motion_guide.py) · [自动测试](examples/motion-guide/test_motion_guide.py) |
+
+## 研发基准
+
+每轮从同一个问题开始。换成没调试过的商品，专家还能理解原片的销售逻辑、把真实卖点拍清楚，并独立交出整片吗？
+
+新版本或换人接手时，在仓库根目录执行以下只读命令。固定定位与对标对象保存在[导演契约](lampstage-creative-expert/skills/video-generation/references/director-contract.json)的 `research` 中，[判定规则](lampstage-creative-expert/skills/video-generation/references/director-contract.md#研发基准)随专家包携带。每版只更新 `stage` 中的研究问题、方法、证据范围和下一步。单个案例的改进不自动升级为通用结论。
+
+```bash
+python workbuddy-expert/package_expert.py --direction
+```
+
+申请跨品类复核时，使用已获授权的独立原片、候选整片与对应的逐镜复核目录。示例路径需换为实际路径。先指定未参与调参的盲测商品，改过参数后不能把该商品继续作为盲测。
+
+```bash
+python workbuddy-expert/package_expert.py --direction --case apparel development a.mp4 a-edit.mp4 review-a --case kitchen holdout b.mp4 b-edit.mp4 review-b
+```
+
+相同输入复用、同品类、没有盲测、镜头未审完或需要返工时，命令返回非零。两类完整样本是进入复核的最低条件。程序能核对文件摘要与逐镜记录，品类归属、盲测独立性和实际效果仍需复核。用 `transfer_review` 范围打包时也要传入同样的 `--case` 参数。局部解决与方法试验可照常构建，不能据此承诺通用能力。声明同题实际输出对照时，另用 `--comparison-output` 指向与首组同题的独立基准成片。工具使用 ffprobe 检查视频可解码、基准输出独立、原片与预剪的实际帧数对应完整复核记录。服务来源与同题条件须单独核实。请把这些素材放在专家源码目录之外，核对参数不会把路径和视频写入安装包。
 
 ## 一件棉服，两个可检验的问题
 
@@ -54,6 +72,8 @@ python workbuddy-expert/examples/motion-guide/motion_guide.py --input reference.
 示例生成静音动作导引，只复现视频输入处理。实际对照沿用了同一音轨。重跑示例不会调用模型，也不能复现模型的随机输出。
 
 ## 离线验证
+
+研发接手时先读[研发基准](#研发基准)。常规离线测试和跨品类复核的结论分别记录。
 
 完整测试还需要 Node.js，以及支持 libx264、FFV1 和 AAC 的 FFmpeg 和 ffprobe。从仓库根目录进入专家目录后运行。
 

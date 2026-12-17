@@ -12,6 +12,8 @@ import hashlib
 import json
 import re
 import argparse
+import subprocess
+import unicodedata
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -19,6 +21,101 @@ from zipfile import ZIP_DEFLATED, ZipFile
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "lampstage-creative-expert"
 RELEASES = HERE / "releases"
+BASELINE = {"objective": "跨品类电商带货视频复刻", "benchmark": "Hypit"}
+CONTRACT = "skills/video-generation/references/director-contract.json"
+
+
+def research_direction(source: Path, version: str) -> dict | None:
+    """从固定位置读取本版试验目标。旧包保持原有校验口径。"""
+    if version.startswith(("0.", "1.")) or version in {
+            "2.0.0-alpha.1", "2.0.0-alpha.2", "2.0.0-alpha.3"}:
+        return None
+    data = json.loads((source / CONTRACT).read_text("utf-8"))
+    research = data.get("research")
+    if (not isinstance(research, dict) or set(research) != {*BASELINE, "stage"}
+            or any(research.get(k) != v for k, v in BASELINE.items())):
+        raise ValueError("research_baseline_changed")
+    stage = research["stage"]
+    if (not isinstance(stage, dict) or stage.get("version") != version
+            or data.get("expertVersion") != version):
+        raise ValueError("research_stage_stale")
+    if (set(stage) != {"version", "capability", "gap", "question", "test", "next", "scope", "comparison"}
+            or stage["capability"] not in ("analysis", "adaptation", "direction", "generation",
+                                          "editing", "evaluation", "reuse")
+            or stage["scope"] not in ("method", "case", "transfer_review")
+            or stage["comparison"] not in ("not_run", "public_workflow", "matched_outputs")
+            or any(not isinstance(stage[k], str) or not stage[k].strip()
+                   for k in ("gap", "question", "test", "next"))):
+        raise ValueError("research_stage_incomplete")
+    for entry in ("agents/lampstage-creative-expert.md", "skills/video-generation/SKILL.md"):
+        if "director-contract.json" not in (source / entry).read_text("utf-8"):
+            raise ValueError("research_entry_missing")
+    return research
+
+
+def video_frame_count(path: Path) -> int:
+    """按解码帧数核实整片覆盖，拒绝拿一张截图或空文件当成片。"""
+    result = subprocess.run(
+        ["ffprobe", "-v", "error", "-protocol_whitelist", "file,pipe",
+         "-select_streams", "v:0", "-count_frames", "-show_entries", "stream=nb_read_frames",
+         "-of", "csv=p=0", str(path.resolve(strict=True))],
+        capture_output=True, timeout=180)
+    count = result.stdout.strip()
+    if result.returncode or result.stderr or not count.isdigit() or int(count) < 2:
+        raise ValueError("decodable_video_required")
+    return int(count)
+
+
+def transfer_check(cases, comparison_output=None) -> dict:
+    """检查可比较的整片证据。品类和盲测归属由试验者声明，不能自动判定达标。"""
+    categories, assets, issues = set(), set(), set()
+    holdout = False
+    for category, group, reference, candidate, review in cases:
+        category = unicodedata.normalize("NFKC", category).strip().casefold()
+        if not category or group not in ("development", "holdout"):
+            raise ValueError("invalid_case_label")
+        holdout |= group == "holdout"
+        categories.add(category)
+        report = json.loads((Path(review) / "director.json").read_text("utf-8"))
+        hashes = {"source": sha256_file(Path(reference)), "candidate": sha256_file(Path(candidate))}
+        if (report.get("schema") != "lampstage-director-pass@1"
+                or report.get("source_hashes") != hashes):
+            raise ValueError("review_media_mismatch")
+        if hashes["source"] == hashes["candidate"] or assets.intersection(hashes.values()):
+            issues.add("reused_footage")
+        assets.update(hashes.values())
+        rows, times = report.get("shots"), report.get("times")
+        if (not isinstance(rows, list) or not rows or not isinstance(times, list) or len(times) < 2
+                or not all(type(t) in (int, float) for t in times)
+                or not all(a < b for a, b in zip(times, times[1:]))):
+            raise ValueError("missing_full_film")
+        cursor = 0
+        for row in rows:
+            end = row.get("end_frame")
+            if row.get("start_frame") != cursor or type(end) is not int or end <= cursor:
+                raise ValueError("incomplete_timeline")
+            note = row.get("observation")
+            if (not isinstance(note, dict) or note.get("route") != "keep"
+                    or not all(isinstance(note.get(k), str) and note[k].strip() for k in ("intent", "seen"))
+                    or not isinstance(note.get("frames"), list) or not note["frames"]
+                    or any(type(i) is not int or not cursor <= i < end for i in note["frames"])):
+                issues.add("open_shot_reviews")
+            cursor = end
+        if (cursor != len(times)-1 or video_frame_count(Path(reference)) != cursor
+                or video_frame_count(Path(candidate)) != cursor):
+            raise ValueError("incomplete_timeline")
+    if comparison_output is not None:
+        comparison = Path(comparison_output)
+        if not assets or not comparison.stat().st_size or sha256_file(comparison) in assets:
+            raise ValueError("independent_comparison_output_required")
+        video_frame_count(comparison)
+    if len(categories) < 2:
+        issues.add("need_different_categories")
+    if not holdout:
+        issues.add("need_unseen_product")
+    return {"eligible_for_review": not issues, "issues": sorted(issues),
+            "category_count": len(categories), "acceptance": "unverified",
+            "benchmark_parity": "unverified"}
 
 
 def read_manifest(source_root: Path) -> tuple[str, str]:
@@ -109,7 +206,8 @@ def _check_header_versions(source_root: Path, version: str) -> None:
 
 
 def build(*, source_root: Path = SOURCE, output_dir: Path = RELEASES,
-          version: str | None = None, flat: bool = False) -> tuple[Path, Path, int]:
+          version: str | None = None, flat: bool = False, cases=(),
+          comparison_output=None) -> tuple[Path, Path, int]:
     source_root = Path(source_root).resolve()
     output_dir = Path(output_dir).resolve()
     name, source_version = read_manifest(source_root)
@@ -117,6 +215,15 @@ def build(*, source_root: Path = SOURCE, output_dir: Path = RELEASES,
     if version != source_version:
         raise ValueError("requested version does not match plugin.json")
     _check_header_versions(source_root, version)
+    direction = research_direction(source_root, version)
+    if direction:
+        stage = direction["stage"]
+        if stage["comparison"] == "matched_outputs" and comparison_output is None:
+            raise ValueError("independent_comparison_output_required")
+        if cases or comparison_output is not None or stage["scope"] == "transfer_review":
+            evidence = transfer_check(cases, comparison_output)
+            if stage["scope"] == "transfer_review" and not evidence["eligible_for_review"]:
+                raise ValueError("insufficient_transfer_evidence: " + ", ".join(evidence["issues"]))
     files = source_files(source_root)
     output_dir.mkdir(parents=True, exist_ok=True)
     suffix = "-flat.zip" if flat else ".zip"
@@ -133,6 +240,8 @@ def build(*, source_root: Path = SOURCE, output_dir: Path = RELEASES,
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     else:
         manifest = build_manifest(name, version, archive, files, source_root)
+    if direction:
+        manifest["research"] = direction
     if flat:
         manifest["flat_archive"] = archive.name
         manifest["flat_sha256"] = sha256_file(archive)
@@ -156,9 +265,20 @@ if __name__ == "__main__":
     parser.add_argument("--out-dir", type=Path, default=RELEASES)
     parser.add_argument("--version")
     parser.add_argument("--flat", action="store_true")
+    parser.add_argument("--direction", action="store_true", help="只读本版目标、验证方法与下一步")
+    parser.add_argument("--comparison-output", type=Path, help="与首组案例同题的独立基准成片，仅本地核对")
+    parser.add_argument("--case", action="append", nargs=5, default=[],
+                        metavar=("CATEGORY", "GROUP", "REFERENCE", "CANDIDATE", "REVIEW_DIR"),
+                        help="整片对照，可重复。GROUP 填 development 或 holdout")
     args = parser.parse_args()
+    if args.direction:
+        direction = research_direction(args.source, read_manifest(args.source)[1])
+        result = transfer_check(args.case, args.comparison_output) if args.case or args.comparison_output else None
+        print(json.dumps({"research": direction, "transfer": result}, ensure_ascii=False, indent=2))
+        raise SystemExit(1 if result and not result["eligible_for_review"] else 0)
     archive, manifest, count = build(source_root=args.source, output_dir=args.out_dir,
-                                     version=args.version, flat=args.flat)
+                                     version=args.version, flat=args.flat, cases=args.case,
+                                     comparison_output=args.comparison_output)
     digest = sha256_file(archive).upper()
     print(f"created {archive} ({count} files)")
     print(f"sha256 {digest}")
