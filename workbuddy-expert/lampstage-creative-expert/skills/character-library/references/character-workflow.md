@@ -1,6 +1,6 @@
 # 独立人物库与固定版本
 
-C001 等人物档案保存“谁出现”，T001 等动作模板保存动作、时间窗、依赖与工作流。两者可独立保存。先查看真实服务 `characters.library` 是否 `available`，并核对六个工具的 live schema；本地工具列表不能证明服务器已部署。能力缺失时明确说明，不能猜接口、自动改用上传副本或生成探测任务。
+C001 等人物档案保存所选人物资料及固定版本；保存人物与视频制作独立。先查看真实服务 `characters.library` 是否 `available`，并核对六个工具的 live schema；本地工具列表不能证明服务器已部署。能力缺失时明确说明，不能猜接口、自动改用上传副本或生成探测任务。
 
 ## 选图与明确保存
 
@@ -37,33 +37,11 @@ save_character {
 
 调用 `get_character {character_id,version_id?}` 取得 `{character,versions,selected_version}`。版本详情含描述、内容摘要及有序 `reference_assets`；每项有 `index,asset_id,label,image_url,sha256,size_bytes,width,height`。固定所选版本的真实ID及图片 `index`，不把最新版本替换进用户选择的旧版本，不按图片URL或名称猜身份。
 
-在六参考视频的顶层或每段 `reference_assets` 中，用所选版本的真实资产和索引：
+图片生成的有序 reference_assets 可以使用固定版本的真实 asset_id、role:"character"、label、character_version_id、image_index。版本与索引必须成对，index为0–5且对应返回图片，不能用最新版本替换用户选定版本；普通临时图片省略绑定字段，不传null。归档人物不可作为新的普通选择，服务端拒绝时按实际合同处理，不绕过归属或状态检查。
 
-```text
-{ asset_id: 所选版本中该图片的asset_id,
-  role: "character", label: "妈妈正面",
-  character_version_id: 所选固定版本ID, image_index: 0 }
-```
+详见[多参考图片](../../image-generation/references/multi-reference-images.md)。所有参考合计1–6张，image_count另指1–4张输出，不自动拼图或丢图。人物元数据不保证身份稳定，重要外观要求应写入本次可见提示词并审阅真实输出。
 
-`image_index` 是0–5的整数，且必须存在于该版本返回的图片列表。所填 `asset_id` 必须与该固定版本/索引一致；服务器会核对，不能双写不一致。宝宝、妈妈等不同人物分别选择各自版本/图片，映射到明确槽位；角色图片仍计入每段最多6张，不能自动拼图、丢图或改变角色顺序。
-
-视频人物绑定仅支持 `six_references`，不注入legacy/direct任务。旧的普通图片参考仍可只有 `asset_id,role,label`；单独 `image_index` 非法。`start_state` 或 `end_state` 不能伪装成人物绑定槽，也不能用人物图替换本次已审阅前段的真实接续尾帧。
-
-图片生成也可以在有序 `reference_assets` 中选用上述真实资产、固定版本和索引，详见 [多参考图片流程](../../image-generation/references/multi-reference-images.md)。先检查 live `image.generate` 的数组能力；所有图合计1–6张，`image_count`另指1–4张输出。妈妈、宝宝、商品、场景可分别提交，不要求先拼成首帧。图片接口的版本/索引必须成对且只用于character，临时普通图片省略二者，**不能使用下文视频模板替换专用的null**。不把动作模板、旧付费状态或人物描述自动注入图片请求；生成结果仍须检查。
-
-人物描述是固定版本元数据，不会由worker偷偷附加到提示词。重要的身份要求应整理到用户能看到的新计划和适当的全局/分段字段中；仍遵守全局2000、分段1600、前后态各400等限制。若超限，重新编辑并审阅，不复制整段描述造成截断，不承诺人物档案能锁定每次生成结果。
-
-## 与动作模板组合
-
-读取 T-code 详情后，固定动作模板版本和所选人物版本。旧模板 `recipe_schema_version:1` 继续使用；含人物绑定的新模板为schema2。服务端存储的schema2只在绑定槽保存人物版本/索引及角色标签，不复制人物图片或完整资料。**给专家的 `create_payload` 已解析回实际 `asset_id`，并保留绑定字段**；直接按此创建，不要求专家自己重建内部配方。
-
-`selected_version.character_bindings` 展示绑定的 `segment_index,reference_index,character_id,code,name,character_version_id,version,image_index`；顶层引用的 `segment_index` 为-1。检查顶层和逐段覆盖列表，不能只替顶层而漏掉片段的旧人物。身份可在兼容槽位替换，动作时间窗/依赖/音频/角色顺序仍按 [视频模板规则](../../video-generation/references/video-templates.md) 保留。
-
-用户明确要求“这次临时换照片，不保存人物”时，使用新图实际ID和角色标签，写 **`character_version_id:null`，不带 `image_index`**。这表示本次临时引用，不建人物、不存人物版本。schema2原来绑定的槽不能直接漏掉字段；漏写会返回409 `character_binding_required`，不得通过删除字段或解除模板关联来绕过。仅保存这次动作模板也不会自动创建人物。
-
-归档人物不允许新选入普通新任务。若该固定版本已经由用户明确选择的动作模板版本绑定，可原样沿用；其他归档版本不能借同一C编号混入。归档不破坏既有任务和模板固定引用，不需要自动恢复档案。服务端拒绝时核对实际版本/模板关系，不绕过。
-
-新任务照常创建一次、保存job ID、prepare、核对当前参考快照与报价、取得本次预算授权、生成与逐段验收。旧候选/接受状态/尾帧/token/回执/许可不继承。原有30–60秒有界查询、完整视频和全部分段交付继续执行。保存人物、动作模板与同意付费生成是不同的用户意图。
+新视频按[客户工作流](../../video-generation/references/customer-workflow.md)创建本次审核和预算。客户视频reference_assets项只有asset_id、file、role、label，不能沿用图片专用绑定字段或历史视频模板配方。固定人物版本的选择证据保存在本地素材记录，实际图片和动作必须重新核验；不继承旧候选、尾帧通过标记或费用授权。历史视频create/prepare/render/assemble不能用于新制作或回退。
 
 ## 存储和隐私说明
 

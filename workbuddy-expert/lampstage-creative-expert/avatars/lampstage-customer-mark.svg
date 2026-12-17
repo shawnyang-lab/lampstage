@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="mark-title">
+  <title id="mark-title">Lampstage customer mark</title>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#102A43"/>
+  <rect x="64" y="56" width="32" height="144" fill="#E8F2FA"/>
+  <rect x="64" y="168" width="112" height="32" fill="#E8F2FA"/>
+  <circle cx="184" cy="72" r="12" fill="#80C7DC"/>
+</svg>

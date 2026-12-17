@@ -1,29 +1,60 @@
 ---
 name: video-generation
-description: Use for reference-video replication, product or character replacement, infant clothing demonstrations, background changes, or video review.
+description: Use for reviewed customer reference-video or original-product video workflows, recovery and independent revisions.
 ---
 
-# Video generation
+# 客户视频工作流
 
-For every video project, read [production-workflow.md](references/production-workflow.md) for preflight, 30–60 second bounded polling, normal versus deep inspection, signed downloads and full-video-plus-segment delivery. Read [video-templates.md](references/video-templates.md) before looking up, reusing or saving a private template. These guides do not relax user review requirements, paid authorization or dependency checks.
+## 每条片先做整片方案
 
-在既有首次分析中，必须核对源片或明确计划中的停顿、定格、结尾停留，与全局 `instructions`、逐段 `instructions` 和 `after_state` 是否一致。记录段号、时间码、依据和通过／冲突／待核实；只对实际取得的服务端最终提示词标记已核验。明确冲突先修正再提交受影响的付费片段，问题集中进入已有报价确认，不增加正常调用或确认轮次。在既有候选播放中确认停顿出现在计划时点、结尾停留前完成要求的动作，并检查非预期冻结与接点跳变；源片或明确计划中的动作前／动作中停顿也须保留。具体边界按生产指南执行。
+从同一份工程继续。原片、目标、已观察的事实、导演决定、实际报审版要能互相对应。用户反馈单镜时，先固定未改变的目标，把反馈放回整条片判断。换话题、换会话时先核这几项，不能从最后一个局部问题推断整个任务。拍法相似与商品作用相同是两件事。
 
-Record the source of every retained requirement in this project's input manifest; only carry historical assets/text explicitly selected for this job. Continuous operations need reviewed state continuity at each segment boundary. Missing valid start-state images must be resolved before affected paid work, not used as a reason to parallelize. Compare each selected person's visible appearance with the original and candidate; broad demographic/hair descriptions alone cannot establish a successful replacement. Sampled frames can reveal defects but cannot replace full playback.
+1. **H01 理解原片。** 先看整片，说明开场吸引谁、商品何时出现、哪些动作让观众看见卖点、结尾落在哪里。切镜检测只提候选。逐个核对切点两边、无切镜的状态变化、重复镜头和首尾循环。有口播时对照词语、镜头、字幕和声音事件，纯动作片记录可见的接触、过程与结果帧。看不到的部分保留未知。
+2. **H02 确定改编。** 说清用户要保留的效果、不可改事实和允许变动的部分。逐镜解释原来的作用、新商品能否成立及依据。要求保留动作时，物理上不成立就报告冲突。只有允许改编时才给出可证明同一卖点的替代动作。
+3. **H03 组织素材。** 先固定人物、商品和环境的共用参考，分开记录起止状态、真实操作素材与上一镜输出。引用同一商品照片不表示每镜动作必须一起改。每镜写明用途、景别、起态、变化、终态、承接关系和原片位置。
+4. **H04 逐镜选择做法。** 已有可用实拍就保留或剪取。只有构图变动时可以重构取景。字幕与图形独立编排。需要新人物操作时按参考流程选择动作导引和可核的状态图。高难镜头先验证一个，失败先判断原因在观察、改编、素材、模型能力还是后期拼接，只有改变其中一项且能验证差异再试。不得靠重复抽样宣称能力提升。
+5. **H05 动作与商品。** 分开检查物体身份、数量、接触顺序、遮挡后的重新出现和状态持续。只看起止图不能证明动作发生。出现关节、材料形变、部件开合或文字时按对应风险检查。品类经验只在匹配时启用。
+6. **H06 全片编排。** 原速看完整片，回看每处接缝的前后帧。核对口播、画面、字幕、声音、时长和首尾。切点相同不能证明表达相同。局部补救与直接生成分别说明。
+7. **H07 局部修改。** 以原工程为父版，列出本次要改、连带变化、接缝复看和直接复用范围。每次核实素材、权限与前后状态，禁止继承旧审核或费用授权。
+8. **H08 复用验证。** 换会话先找同源档案，只补查受变化影响的部分。记录首次和复用时实际准备了什么。一次交付、换品类后仍有效、与对照工具同题通过，三个结论分开。没有实测的项目写明未验证。无参考片时依据商品事实自主策划。
 
-When saving or reusing a person, a C-code or bound character slot, read [character-library](../character-library/SKILL.md). An explicitly chosen character can be saved without a completed or satisfactory film. C-code saving and T-code saving never trigger each other. Fixed-version references use `character_version_id` plus `image_index`; explicit null means a temporary character replacement with no saved profile. Ordinary unbound references remain compatible.
+新生成沿用原有客户工作流，已拍素材需要试剪时可用 [整片预剪](../../README.md#整片预剪)。持续试单镜也必须保留整片计划和未通过的目标。把用户要求的效果交还到相邻镜头、完整片和不同素材中检查。
 
-For 婴儿服装、童装、宝宝穿衣、换宝宝、换妈妈 or 床单换色, read [infant-clothing.md](references/infant-clothing.md) and use the [review record](references/replication-review-template.md).
+参考片读[从参考片到成片](references/customer-workflow.md)，没有参考片读[原创制作](references/customer-original.md)。候选和完整片读[审核与交付](references/customer-review.md)，异常读[原请求恢复](references/customer-recovery.md)，素材/方案变化读[独立修订](references/customer-revision.md)。
 
-1. Study the source motion and product before writing a plan. Confirm what changes and what stays. Preserve the original dressing method when product structure is unchanged. Record each complete action with its before state, contact/operation and after state, plus source camera cuts and punch-ins. Do not infer a different fastening method from a flat product photo. Check the actual opening pose and garment state against the reviewed complete-scene start image; inspect existing assets for conflicting old people, clothes or scenery. Resolve source motion versus text conflicts such as multiple punch-ins versus “one continuous take” in this same first analysis. Any needed state image must already be uploaded and reviewed; preparation does not generate multi-reference state images.
-2. Check `health`, `capabilities`, and live tool schemas. For new six-image work require `video.replicate` with `status: available` and an enabled `modes.six_references` capability entry. Fix the selected image model, video generation mode and actual returned provider route in the project record; an unexpected change requires review, not automatic switching. Do not silently fall back to the old three-image route. Upload the motion video and 1–6 distinct, ordered references. When using the bundled stdio bridge and the user supplies an absolute local path, use `upload_local_asset` with that exact path and kind; do not scan or choose files. It validates regular JPEG/PNG/WebP images up to 5 MiB and MP4/MOV/WebM videos up to 150 MiB before authenticated upload. The remote HTTP MCP endpoint cannot read local paths; use its URL-based `upload_asset` only for a publicly readable `http(s)` URL. Each reference is `{asset_id, role, label}`, with role `product|character|scene|product_detail|start_state|end_state`. Each effective segment list must begin with exactly one reviewed, complete-scene `start_state`; a segment override replaces the whole list and must also meet this rule. `product_asset_id` is optional; it does not reorder slots or mean product replacement. Use only images that serve a documented purpose. State images are ordinary references, not proven dedicated first/last-frame controls. The five-slot convention from one infant clothing project is project-specific; no fixed per-slot weighting has been verified.
-3. Build `segment_plan` with 1–8 complete semantic windows in source order, from zero through the whole source without gaps or overlaps. Each entry needs `start`, `source_duration`, output `duration` of 4/5/6/8 seconds, local `instructions`, `before_state`, and `after_state`. The larger of `source_duration/duration` and `duration/source_duration` may be at most 1.15. 完整保留必需动作及源片或明确计划中的合法停顿；不得用静图替代动作、静默丢失动作或擅自延长尾段。 Use global `instructions` only for appearance and preservation rules; each segment instruction covers that segment's actions. A segment may override the shared `reference_assets` with its own complete ordered list. `start_from_segment` names an earlier segment and replaces exactly one `start_state` reference with its accepted real tail; the dependent segment waits for that candidate to be reviewed and accepted. Review sequence continuity, including hands, garment opening, camera and scene, before allowing the dependency.
-4. Keep planning, edits and input checks in the local task workspace; no server draft is needed while editing. Do not create valid probe jobs to investigate an invalid payload. When the user explicitly submits the plan, call `create_video_job` once with `generation_mode: "six_references"`, then immediately persist the returned `job_id` with the plan and asset IDs outside this package. Inspect the returned mode, plan and reference order, then prepare that same ID. The existing create→prepare sequence remains supported. A create response lost to a timeout is unknown: stop automatic POSTs, recover with the lifecycle list and `get_job`, and explain ambiguity if the task cannot be identified uniquely. There is no create-idempotency or remote draft-edit API in this release.
-   Read `get_job`; show snapshots, hashes, semantic windows, segment prompts, ready/dependent status, current quote and any unsettled costs. Obtain budget consent within the user's actual authorized scope. Use `render_video_job` with `max_coins` and the `review_token` from the review actually shown. If inputs or quote change, show the updated review; do not fetch a fresh token merely to bypass a conflict. `max_coins` is not a confirmed upstream price ceiling when cost is unpriced. The server enforces at most three RunningHub video requests across the account; call render for a ready wave, then poll the same job ID. Do not make repeated submissions on timeout or unknown receipt.
-5. `get_job` exposes `ready_segment_indices`, `candidate_review_token`, candidate hashes/tail URLs and `candidate_timing` per segment. The timing status `compatible|incompatible|unknown`, reason, measured/kept/delivery durations, allowed kept range and ratio are a free deterministic check, not visual acceptance. If timing blocks review, inspect its safe reason and current media/window before another decision; do not repeat the same invalid review, automatically trim or pay for a retry. Play each candidate video and inspect the full action, identities, product, scene, sleeve/trim details, joins and audio. A frame or waveform alone is not proof of video quality. `review_video_segments` sends exact `{segment_index,candidate_sha256,action: accept|retry,reason?,trim_start?}` decisions with the current `candidate_review_token`. An accepted candidate may use a reviewed nonnegative `trim_start` to remove a repeated opening, but check the actual kept action and duration; retry cannot include it. A terminal failed segment reports `candidate_sha256: "failed"`; retry it only with a specific reason and authorization. A retry is a new paid attempt; accepted segments are reused. If an existing upstream submission has an unknown outcome and the job is in `attention`, call `reconcile_video_job` to check the recorded receipt without submitting fresh generation. After all candidates are accepted, call `assemble_video_job` with the current candidate token. Play the complete assembled output at normal speed, verify actual dimensions and decode, then report any unresolved defects and costs.
+新视频唯一制作入口是客户15工具，见[工具合同](../../references/mcp-contract.md)。远程服务可能仍暴露历史视频名称，但历史 create/prepare/render/assemble 一律不能新建作品或充当失败回退；已有旧ID只按实际合同安全读取/回收。
 
-Existing jobs retain their recorded provider route; do not convert them or assume an old approval covers new paid work. Keep historical paid costs separate from new attempts and do not treat old project budget balances as this user's authorization.
+先有真实观察或已认证档案核验，再绑定本次计划、素材、提示词和明确预算。工具只校验材料，不自动完成语义理解。original_script 使用恰好3张已审核图片，reference_analysis 使用已绑定动作素材；两者均只提交一次，保留原请求ID，核对安全回执，再做本地逐段与完整剪辑审核。子项目不继承父预算或QA。
 
-Additional paid retries need separate explicit authorization. Do not auto-accept known defects, skip requested user review or change serial dependencies for speed. Every final delivery includes a complete-video entry and an entry for every segment; state official assembly failures and label any authorized local fallback separately. `completed` and candidate acceptance do not establish user satisfaction. Save a template only after explicit satisfaction plus a request to save, using the exact delivered output hash and supported tools.
+可选 `delivery_policy: "bounded_retry@1"` 仅在用户明确授权最多3次上游视频尝试、且本地预算至少剩余3个 `video_attempts` 名额时使用。它只允许服务器在规定失败状态下内部重试；客户工具仍只提交一次，未知结果按原请求ID恢复，绝不再次 create。省略字段保持单次上游尝试。
 
-For capacity, cancellation and explicit closure, read `jobs-and-assets`. Discover lifecycle support on the live `video.replicate` capability or remote tools; a bundled stdio tool list alone does not prove server support. Use `get_account_usage` and `list_video_jobs` after structural 429; do not repeat create or switch keys. Drafts and active tasks each have a default limit of 10, separate from the provider's three concurrent requests. Only cancel a user-selected or explicitly authorized disposable never-started draft. A user who explicitly abandons a specific stopped review/attention task may close it if the current summary says `can_close:true`, using `close_video_job` with that task's revision. Never choose or batch-close tasks to bypass quota. Closure releases active capacity, retains media and audit records, and makes the task terminal; do not continue it. Unknown receipts or unfinished work remain recoverable. Eligible never-started drafts expire 24 hours after creation as `cancelled` with `draft_expired`; reading or polling does not extend the deadline. Protected drafts have a blocked reason. Starting fresh requires a new explicit submission and fresh input/quote review as applicable.
+## 0.2.6-dev 离线生产契约
+
+本 Skill 现在同时承载一组独立的离线生产契约，入口见[导演契约](references/director-contract.md)。开始任何新项目或修订前，先按[组件记录](references/component-records.md)保存可复用的 Script、Caption、Audio、Graphic、Effect、B-roll 或其他语义组件，记录输入/输出哈希、权利、来源、限制和依赖。组件版本不可变；变体必须列出 `changed` 与 `locked`，影响范围命中锁定组件时停止。
+
+需要局部修复时，只能先生成[局部编辑计划](references/local-edit-plans.md)。计划描述父子版本、时间范围、上下文帧、归一化区域、遮罩状态、跟踪状态、商品保护、音频策略和片段哈希；它是纯数据计划，不执行像素编辑、跟踪、遮罩、渲染或 Provider 调用。
+
+正式尝试前先做[单镜头 Pilot preflight](references/pilot-preflight.md)：只挑最高风险镜头，核输入、权利、预算、不可变父版本、停止条件、Provider capability 和 request hash。离线或 dry-run 的结果必须明确 `network=false`、`paid_service=false`、`acceptance=unverified`；只有宿主原生凭据、明确用户授权、已验证 Provider capability 和完整回滚引用同时满足时，才可进入 live 闸门。
+
+WorkBuddy 安装、连接和真实复刻仍按[宿主 readiness](references/workbuddy-readiness.md)逐项取证。包内 contract 只证明离线声明和门禁，不证明宿主已安装、原生凭据表单已通过、Provider 已在线或成片已被接受。
+
+遇到连续多次穿袖失败要先定位失败帧。动作导引与关键帧中的成人双手如从不同方向入画，优先保留授权的真实动作，单独修正商品和环境再回剪。按[局部回剪](references/customer-review.md#局部回剪和全片验收)与[其他商品](references/customer-workflow.md#其他商品的复刻)执行。不要拿同一失败方案反复扣费。
+
+## 专项素材与穿脱复核
+
+参考复刻涉及穿袖、露手、穿裤、穿袜等接触动作，先读[穿脱镜头](references/customer-workflow.md#穿脱镜头)和[穿脱动作复核](references/customer-review.md#穿脱动作复核)。全替换穿袖首图先核对[手部姿态](references/customer-workflow.md#看清手朝哪一面再画首图)，比较原片掌面朝向、手腕连贯性和实际承托点。穿袖和露手先逐张标出肩部入口、腕端、手的位置，核对下一镜起态。局部镜头先读[局部商品镜头](references/customer-workflow.md#局部商品镜头)，按实图限定本镜要表现的商品部位。固定近景穿袖跨度过大时，按[中间穿着参考](references/customer-workflow.md#固定机位的中间穿着参考)评估第三图，要求首、中、尾构图一致，检查镜内跳切。入袖全程被挡时退回。同步核对动作区与外围。不得凭技术通过、没有告警、剪掉问题区域或下一镜已穿好的画面推断本镜动作完成。
+
+## 已有镜头的本地修片
+
+已有候选需对齐原片节奏和原声，或已有审核过的双拉链逐帧轨迹时，按[本地修片说明](../../README.md)用本地 Python 运行 `scripts/vrd-customer/finish_clip.py`。它不属于 MCP 工具，不需要创建视频任务。先检查依赖与素材权限。不得把别的镜头轨迹移用到新片。保留原候选和原账本，用新文件名输出，另做动作、产品细节、节奏和声音复核。不要把哈希校验通过称为画面达标。
+
+### 处理翻襟、拉链和遮挡
+
+先逐帧定位翻起、双手离开、扶稳、捏住拉头、起拉及到位。分别检查两条开口的颜色、哪一侧闭合、另一侧拉头是否保持原位，以及标识是否随布料展开。重定时的帧号要对应原片动作。不得跳过动作，只为避开坏帧而删掉关键过程。优先保留已经正确的画面。
+
+若确需逐帧修片，先完成局部编辑计划，再用本镜头数据制作独立 UTF-8 JSON 轨迹。以下坐标以候选左上角为原点，帧号从 0 起。只从已核候选取样，不合成未经证实的商品细节。工具不会自动推断坐标。
+
+- `schema` 填 `dual-zip-track@1`。填入原文件的 `candidate_sha256`、`reference_sha256`、相同尺寸的 `canvas=[宽,高]` 及按时间排序的 `frames`。每个输出帧对应一个候选帧号。
+- 白内搭已正确时设 `preserve_lining=true`，保留原开口。用 `slider_sample=[帧号,x,y,宽,高]`、`slider_outline` 多边形、`slider_anchors` 三点标出可见拉头。三点依次为顶部中心、底部中心、顶部向右约 7 像素。设 `pull_from` 为起拉帧，`pull` 从该帧起按候选帧逐一填入 [下端横坐标,下端纵坐标,可见高度,上端横坐标]。另填 `scale` 的 [帧号,比例] 节点及 `motion_blur_until` 的末帧号。
+- 布料翻起时如需还原已有标识，可选 `emblem_sample=[帧号,x,y,宽,高]` 和 `emblem` 的各行 [帧号,x,y,高度,遮挡行数,亮度倍数,纵向模糊值]。仅适用于红底浅色标识。深色空洞需要另外标定双侧区域、排除区域和布料取样。未标定时不套用其他镜头。
+- 以上取样只适用于相符的服装近景。修片后在原速和关键帧复看是否有遮脸、断手、拉头漂移、内搭跳色或图案闪现。与原片核对动作先后及音轨，报告修过的位置，未经人审保持待审。

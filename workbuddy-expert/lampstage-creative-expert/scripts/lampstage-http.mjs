@@ -8,9 +8,11 @@ import net from "node:net";
 import path from "node:path";
 import { lstat, readFile } from "node:fs/promises";
 import { PublicApiError, publicApiError, safeErrorText, unknownApiOutcome } from "./lifecycle-errors.mjs";
+import { isExactAbsoluteFilePath } from "./local-upload-path.mjs";
 
 const base = (process.env.LAMPSTAGE_API_BASE_URL || "https://lampstage.com/api/v1").replace(/\/$/, "");
 const key = process.env.LAMPSTAGE_API_KEY || "";
+const localUploadOnly = process.argv.includes("--local-upload-only");
 
 const tools = [
   { name: "get_account_usage", description: "Read your account's independent draft and active video capacity. Limits are simultaneous counts, not daily production limits; this request does not create or cancel a job.", inputSchema: { type: "object", properties: {}, additionalProperties: false } },
@@ -32,15 +34,19 @@ const tools = [
   { name: "capabilities", description: "List Lampstage API capabilities", inputSchema: { type: "object", properties: {} } },
   { name: "upload_asset", description: "Upload an image or video asset", inputSchema: { type: "object", properties: { source_url: { type: "string" }, kind: { type: "string", enum: ["image", "video"] } }, required: ["source_url"] } },
   { name: "upload_local_asset", description: "Stdio bridge only: upload the exact user-supplied absolute local image/video file path. The remote MCP endpoint cannot read client files.", inputSchema: { type: "object", properties: { file_path: { type: "string", minLength: 1 }, kind: { type: "string", enum: ["image", "video"] } }, required: ["file_path", "kind"], additionalProperties: false } },
-  { name: "create_image_job", description: "Create an image job with one asset or 1–6 ordered reference images. image_count is the requested number of outputs, not the number of reference inputs. Each character binding requires both character_version_id and image_index.", inputSchema: { type: "object", properties: { asset_id: { type: "string", minLength: 1, maxLength: 128 }, reference_assets: { type: "array", minItems: 1, maxItems: 6, items: { type: "object", properties: { asset_id: { type: "string", minLength: 1, maxLength: 128 }, role: { type: "string", enum: ["character", "product", "product_detail", "scene", "start_state", "end_state"] }, label: { type: "string", minLength: 1, maxLength: 80 }, character_version_id: { type: "string", minLength: 1, maxLength: 128 }, image_index: { type: "integer", minimum: 0, maximum: 5 } }, required: ["asset_id", "role", "label"], additionalProperties: false } }, custom_prompt: { type: "string", minLength: 1, maxLength: 12000 }, image_count: { type: "integer", minimum: 1, maximum: 4 }, image_model: { type: "string", enum: ["nano_banana_21", "image_25"], default: "nano_banana_21" }, platform_style: { type: "string", enum: ["domestic_ecommerce", "brand_site"] }, aspect_ratio: { type: "string", enum: ["1_1"] } }, required: ["custom_prompt", "image_count"], oneOf: [{ required: ["asset_id"] }, { required: ["reference_assets"] }], additionalProperties: false } },
+  { name: "create_image_job", description: "Create an image job with one asset or 1–6 ordered reference images. image_count is the requested number of outputs, not the number of reference inputs. Each character binding requires both character_version_id and image_index.", inputSchema: { type: "object", properties: { asset_id: { type: "string", minLength: 1, maxLength: 128 }, reference_assets: { type: "array", minItems: 1, maxItems: 6, items: { type: "object", properties: { asset_id: { type: "string", minLength: 1, maxLength: 128 }, role: { type: "string", enum: ["character", "product", "product_detail", "scene", "start_state", "end_state"] }, label: { type: "string", minLength: 1, maxLength: 80 }, character_version_id: { type: "string", minLength: 1, maxLength: 128 }, image_index: { type: "integer", minimum: 0, maximum: 5 } }, required: ["asset_id", "role", "label"], additionalProperties: false } }, custom_prompt: { type: "string", minLength: 1, maxLength: 12000 }, image_count: { type: "integer", minimum: 1, maximum: 4 }, image_model: { type: "string", enum: ["lampstage_standard", "lampstage_hifi"], default: "lampstage_standard", description: "lampstage_standard = 创境·标准画质; lampstage_hifi = 创境·高保真." }, image_size: { type: "string", enum: ["2K"], description: "Explicit native 2K for lampstage_standard; inspect actual output pixels." }, platform_style: { type: "string", enum: ["domestic_ecommerce", "brand_site"] }, aspect_ratio: { type: "string", enum: ["1_1", "9_16"] } }, required: ["custom_prompt", "image_count"], oneOf: [{ required: ["asset_id"] }, { required: ["reference_assets"] }], additionalProperties: false } },
   { name: "create_video_job", description: "Create a video job. six_references requires 1–6 ordered images and a reviewed semantic segment_plan; product_asset_id is optional and does not force an image slot.", inputSchema: { type: "object", properties: { source_asset_id: { type: "string" }, template_version_id: { type: "string", minLength: 1, maxLength: 128 }, product_asset_id: { type: "string" }, title: { type: "string", maxLength: 80 }, instructions: { type: "string", maxLength: 2000 }, preserve_audio: { type: "boolean" }, generation_mode: { type: "string", enum: ["direct_references", "six_references", "legacy_frames"] }, reference_assets: { type: "array", minItems: 1, maxItems: 6, items: { type: "object", properties: { asset_id: { type: "string" }, role: { type: "string", enum: ["product", "character", "scene", "product_detail", "start_state", "end_state"] }, label: { type: "string", minLength: 1, maxLength: 80 }, character_version_id: { type: ["string", "null"], maxLength: 128 }, image_index: { type: "integer", minimum: 0, maximum: 5 } }, required: ["asset_id", "role", "label"], additionalProperties: false } }, segment_plan: { type: "array", minItems: 1, maxItems: 8, items: { type: "object", properties: { start: { type: "number", minimum: 0 }, source_duration: { type: "number", exclusiveMinimum: 0 }, duration: { type: "integer", enum: [4, 5, 6, 8] }, instructions: { type: "string", minLength: 1, maxLength: 1600 }, before_state: { type: "string", minLength: 1, maxLength: 400 }, after_state: { type: "string", minLength: 1, maxLength: 400 }, reference_assets: { type: "array", minItems: 1, maxItems: 6, items: { type: "object", properties: { asset_id: { type: "string" }, role: { type: "string", enum: ["product", "character", "scene", "product_detail", "start_state", "end_state"] }, label: { type: "string", minLength: 1, maxLength: 80 }, character_version_id: { type: ["string", "null"], maxLength: 128 }, image_index: { type: "integer", minimum: 0, maximum: 5 } }, required: ["asset_id", "role", "label"], additionalProperties: false } }, start_from_segment: { type: "integer", minimum: 0 } }, required: ["start", "source_duration", "duration", "instructions", "before_state", "after_state"], additionalProperties: false } } }, required: ["source_asset_id"] } },
   { name: "prepare_video_job", description: "Prepare a video job. direct_references freezes the three ordered image references and slices the source video without generating opening/ending frames; legacy jobs may generate paid frames.", inputSchema: { type: "object", properties: { job_id: { type: "string" } }, required: ["job_id"] } },
-  { name: "render_video_job", description: "After reviewing all references, source windows and coin quote with explicit budget consent, render through RunningHub Minimax H3. review_token must be the exact value returned by get_job for the review you showed the user; if the reference, windows, segment set or price changed since then, the server refuses with 409 review_changed and the review must be shown again.", inputSchema: { type: "object", properties: { job_id: { type: "string" }, max_coins: { type: "number" }, review_token: { type: "string", minLength: 64, maxLength: 64 } }, required: ["job_id", "max_coins", "review_token"] } },
+  { name: "render_video_job", description: "After reviewing all references, source windows and coin quote with explicit budget consent, render through 创境渲染 (Lampstage managed rendering). review_token must be the exact value returned by get_job for the review you showed the user; if the reference, windows, segment set or price changed since then, the server refuses with 409 review_changed and the review must be shown again.", inputSchema: { type: "object", properties: { job_id: { type: "string" }, max_coins: { type: "number" }, review_token: { type: "string", minLength: 64, maxLength: 64 } }, required: ["job_id", "max_coins", "review_token"] } },
   { name: "review_video_segments", description: "Accept or retry exact candidates after playing their videos; use candidate_sha256='failed' only for a terminal failed segment retry with a reason. Accept may specify a reviewed leading trim_start.", inputSchema: { type: "object", properties: { job_id: { type: "string" }, candidate_review_token: { type: "string", minLength: 64, maxLength: 64 }, decisions: { type: "array", minItems: 1, items: { type: "object", properties: { segment_index: { type: "integer", minimum: 0 }, candidate_sha256: { type: "string", minLength: 6, maxLength: 64 }, action: { type: "string", enum: ["accept", "retry"] }, reason: { type: "string" }, trim_start: { type: "number", minimum: 0 } }, required: ["segment_index", "candidate_sha256", "action"], additionalProperties: false } } }, required: ["job_id", "candidate_review_token", "decisions"] } },
   { name: "assemble_video_job", description: "Assemble only after every segment candidate is accepted; use the current candidate_review_token.", inputSchema: { type: "object", properties: { job_id: { type: "string" }, candidate_review_token: { type: "string", minLength: 64, maxLength: 64 } }, required: ["job_id", "candidate_review_token"] } },
-  { name: "reconcile_video_job", description: "Recover existing unknown RunningHub submissions for an attention job; sends no new generation request.", inputSchema: { type: "object", properties: { job_id: { type: "string" } }, required: ["job_id"] } },
+  { name: "reconcile_video_job", description: "Recover existing unconfirmed render submissions for an attention job; sends no new generation request.", inputSchema: { type: "object", properties: { job_id: { type: "string" } }, required: ["job_id"] } },
   { name: "get_job", description: "Read an image or video job", inputSchema: { type: "object", properties: { job_id: { type: "string" } }, required: ["job_id"] } },
   { name: "download_output", description: "Resolve the latest output URL for a job", inputSchema: { type: "object", properties: { job_id: { type: "string" } }, required: ["job_id"] } },
+];
+const localUploadTools = [
+  tools.find(tool => tool.name === "upload_local_asset"),
+  { name: "check_local_upload_connection", description: "Verify this local-upload connector's configured key with an authenticated, read-only account usage request.", inputSchema: { type: "object", properties: {}, additionalProperties: false } },
 ];
 
 async function callApi(path, init = {}) {
@@ -67,13 +73,14 @@ function imageRequest(args) {
   const id = value => typeof value === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(value);
   const multiple = present(args, "reference_assets");
   if (multiple && (present(args, "asset_id") || present(args, "uploaded_asset_id"))) invalid("ambiguous_image_references");
-  const allowed = ["asset_id", "reference_assets", "custom_prompt", "image_count", "image_model", "platform_style", "aspect_ratio"];
+  const allowed = ["asset_id", "reference_assets", "custom_prompt", "image_count", "image_model", "image_size", "platform_style", "aspect_ratio"];
   if (Object.keys(args).some(field => !allowed.includes(field))) invalid("unknown field");
   // Both tool paths require an explicit count; never inherit REST's paid default.
   if (typeof args.custom_prompt !== "string" || !args.custom_prompt.trim() || args.custom_prompt.trim().length > 12000) invalid("custom_prompt");
   if (!Number.isInteger(args.image_count) || args.image_count < 1 || args.image_count > 4) invalid("image_count");
-  if (args.image_model !== undefined && !["nano_banana_21", "image_25"].includes(args.image_model)) invalid("image_model");
-  if (args.aspect_ratio !== undefined && args.aspect_ratio !== "1_1") invalid("aspect_ratio");
+  if (args.image_model !== undefined && !["lampstage_standard", "lampstage_hifi"].includes(args.image_model)) invalid("image_model");
+  if (args.aspect_ratio !== undefined && !["1_1", "9_16"].includes(args.aspect_ratio)) invalid("aspect_ratio");
+  if (args.image_size !== undefined && (args.image_size !== "2K" || (args.image_model ?? "lampstage_standard") !== "lampstage_standard")) invalid("image_size");
   if (args.platform_style !== undefined && !["domestic_ecommerce", "brand_site"].includes(args.platform_style)) invalid("platform_style");
   if (!multiple) {
     if (!id(args.asset_id)) invalid("asset_id");
@@ -158,21 +165,28 @@ async function uploadAsset(args) {
 }
 
 async function uploadLocalAsset(args) {
-  if (!args || typeof args.file_path !== "string" || !path.isAbsolute(args.file_path) ||
-      path.normalize(args.file_path) !== args.file_path || !["image", "video"].includes(args.kind) ||
-      Object.keys(args).some(key => !["file_path", "kind"].includes(key))) throw new Error("file_path must be an exact absolute path and kind must be image or video");
+  if (localUploadOnly && !key) throw new Error("LAMPSTAGE_API_KEY is not configured");
+  const preflight = (reason, message) => { throw new PublicApiError({ error: "local_asset_preflight_failed",
+    reason, stage: "local_preflight", upload_attempted: false, retryable: false, message }); };
+  if (!args || typeof args !== "object" || Array.isArray(args) || typeof args.file_path !== "string" ||
+      !["image", "video"].includes(args.kind) || Object.keys(args).some(key => !["file_path", "kind"].includes(key))) {
+    preflight("invalid_arguments", "Supply only file_path and kind (image or video). No upload was attempted.");
+  }
+  if (!isExactAbsoluteFilePath(args.file_path)) {
+    preflight("invalid_path", "Use the exact absolute file path without relative or ambiguous components. Windows accepts forward or backslashes. No upload was attempted.");
+  }
   const extension = path.extname(args.file_path).toLowerCase();
   const imageTypes = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
   const videoTypes = { ".mp4": "video/mp4", ".mov": "video/quicktime", ".webm": "video/webm" };
   const types = args.kind === "image" ? imageTypes : videoTypes;
   const mime = types[extension];
-  if (!mime) throw new Error("Unsupported local file format for kind");
+  if (!mime) preflight("unsupported_format", "The selected extension is unsupported for this asset kind. No upload was attempted.");
   const max = args.kind === "image" ? 5 * 1024 * 1024 : 150 * 1024 * 1024;
   const stat = await lstat(args.file_path);
-  if (!stat.isFile()) throw new Error("file_path must name a regular file");
-  if (stat.size < 12 || stat.size > max) throw new Error("Local file size is outside the allowed range");
+  if (!stat.isFile()) preflight("not_regular_file", "Select one regular file. No upload was attempted.");
+  if (stat.size < 12 || stat.size > max) preflight("size_out_of_range", "The selected file size is outside the allowed range. No upload was attempted.");
   const bytes = await readFile(args.file_path, { signal: AbortSignal.timeout(60_000) });
-  if (bytes.byteLength < 12 || bytes.byteLength > max) throw new Error("Local file size changed or is outside the allowed range");
+  if (bytes.byteLength < 12 || bytes.byteLength > max) preflight("size_out_of_range", "The read file size is outside the allowed range. No upload was attempted.");
   const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
   const png = bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
   const webp = bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP";
@@ -181,10 +195,34 @@ async function uploadLocalAsset(args) {
   const magic = mime === "image/jpeg" ? jpeg : mime === "image/png" ? png : mime === "image/webp" ? webp :
     mime === "video/mp4" ? isoVideo && bytes.toString("ascii", 8, 12) !== "qt  " :
     mime === "video/quicktime" ? isoVideo && bytes.toString("ascii", 8, 12) === "qt  " : webm;
-  if (!magic) throw new Error("Local file header does not match its declared format");
+  if (!magic) preflight("format_mismatch", "The file header does not match its declared format. No upload was attempted.");
   const form = new FormData();
   form.set("file", new Blob([bytes], { type: mime }), path.basename(args.file_path));
   return callApi(args.kind === "video" ? "/video-assets" : "/assets", { method: "POST", body: form, signal: AbortSignal.timeout(60_000) });
+}
+
+async function invokeLocalUpload(name, args) {
+  if (name === "check_local_upload_connection") {
+    if (!args || typeof args !== "object" || Array.isArray(args) || Object.keys(args).length !== 0) {
+      throw new Error("check_local_upload_connection requires empty object arguments");
+    }
+    return callApi("/account/usage");
+  }
+  if (name !== "upload_local_asset") throw new Error("Unknown local-upload tool");
+  try {
+    return await uploadLocalAsset(args);
+  } catch (error) {
+    if (error instanceof PublicApiError || error?.message === "LAMPSTAGE_API_KEY is not configured") throw error;
+    if (error?.code === "EACCES" || error?.code === "EPERM") {
+      throw new PublicApiError({ error: "local_asset_access_denied", retryable: false,
+        message: "Host access to the selected local asset was denied. Stop and use the native permission flow; do not retry with another tool." });
+    }
+    if (error?.code === "ENOENT" || error?.code === "ENOTDIR") {
+      throw new PublicApiError({ error: "local_asset_not_found", retryable: false,
+        message: "The selected local asset was not found. Verify the path before requesting another upload." });
+    }
+    throw new Error("Local upload failed; verify the selected file path, format, size, and API connection");
+  }
 }
 
 async function assertVideoModeAvailable(mode, requireCharacters = false) {
@@ -494,7 +532,7 @@ async function invoke(name, args = {}) {
   }
   if (name === "health" || name === "capabilities") return callApi(`/${name}`);
   if (name === "upload_asset") return uploadAsset(args);
-  if (name === "upload_local_asset") return uploadLocalAsset(args);
+  if (name === "upload_local_asset") return invokeLocalUpload(name, args);
   if (name === "create_image_job") {
     const payload = imageRequest(args);
     try {
@@ -552,10 +590,13 @@ rl.on("line", async (line) => {
   if (!line.trim()) return;
   let request; try { request = JSON.parse(line); } catch { return; }
   if (request.method === "notifications/initialized") return;
-  if (request.method === "initialize") return respond(request.id, { protocolVersion: "2024-11-05", capabilities: { tools: {} }, serverInfo: { name: "lampstage-http", version: "0.10.1" } });
-  if (request.method === "tools/list") return respond(request.id, { tools });
+  if (request.method === "initialize") return respond(request.id, { protocolVersion: "2024-11-05", capabilities: { tools: {} }, serverInfo: { name: localUploadOnly ? "lampstage-local-upload" : "lampstage-http", version: "0.12.0" } });
+  if (request.method === "tools/list") return respond(request.id, { tools: localUploadOnly ? localUploadTools : tools });
   if (request.method === "tools/call") {
-    try { const value = await invoke(request.params?.name, request.params?.arguments || {}); return respond(request.id, { content: [{ type: "text", text: JSON.stringify(value) }], structuredContent: value }); }
+    try { const value = localUploadOnly
+      ? await invokeLocalUpload(request.params?.name, request.params?.arguments)
+      : await invoke(request.params?.name, request.params?.arguments || {});
+      return respond(request.id, { content: [{ type: "text", text: JSON.stringify(value) }], structuredContent: value }); }
     catch (error) { return respond(request.id, null, error); }
   }
   respond(request.id, null, `Unsupported method: ${request.method}`);

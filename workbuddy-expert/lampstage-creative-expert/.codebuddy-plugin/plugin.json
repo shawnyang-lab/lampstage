@@ -1,10 +1,15 @@
 {
   "name": "lampstage-creative-expert",
-  "version": "0.10.1",
-  "description": "Create images, replicate reference videos and optimize ecommerce content in WorkBuddy through Lampstage API services.",
-  "author": { "name": "Lampstage", "email": "hello@lampstage.com" },
+  "version": "2.0.0-alpha.1",
+  "description": "Private-review customer workflows for images, characters, reviewed video creation and grounded commerce content.",
+  "author": {
+    "name": "Lampstage",
+    "email": "hello@lampstage.com"
+  },
   "license": "UNLICENSED",
-  "agents": ["./agents/lampstage-creative-expert.md"],
+  "agents": [
+    "./agents/lampstage-creative-expert.md"
+  ],
   "skills": [
     "./skills/product-understanding",
     "./skills/ecommerce-keyword-optimizer",
@@ -15,23 +20,62 @@
   ],
   "expertType": "agent",
   "agentName": "lampstage-creative-expert",
-  "displayName": { "en": "Lampstage Creative Expert", "zh": "创境内容创作专家" },
-  "profession": { "en": "AI content creation and commerce workflow expert", "zh": "AI 内容创作与电商工作流专家" },
-  "displayDescription": { "en": "Understands source assets, creates images, recreates reference videos and produces grounded ecommerce copy through Lampstage.", "zh": "理解素材与事实，生成图片、复刻参考视频，优化电商关键词与商品内容，并通过 API 返回可交付结果。" },
-  "avatar": "avatars/expert.png",
+  "displayName": {
+    "en": "Lampstage Creative Expert",
+    "zh": "创境内容创作专家"
+  },
+  "profession": {
+    "en": "AI content creation and commerce workflow expert",
+    "zh": "AI 内容创作与电商工作流专家"
+  },
+  "displayDescription": {
+    "en": "Create images and reviewed reference or original videos with explicit budgets and recoverable requests. Private review build.",
+    "zh": "依据商品事实创作图片与视频，逐段审核并核对预算和任务回执。本版本仅供私下审阅。"
+  },
+  "avatar": "avatars/lampstage-customer-mark.png",
   "categoryId": "06-ContentCreative",
-  "defaultInitPrompt": { "en": "Create content from my source asset with Lampstage", "zh": "用我的素材通过 Lampstage 创建内容" },
+  "defaultInitPrompt": {
+    "en": "Create content from my source asset with Lampstage",
+    "zh": "用我的素材通过 Lampstage 创建内容"
+  },
   "plugin": "lampstage-creative-expert",
-  "dependencies": { "mcpServers": "./.mcp.json" },
-  "keywords": ["lampstage", "workbuddy", "creative", "image-generation", "video-generation", "ecommerce"],
+  "dependencies": {
+    "mcpServers": "./.mcp.json"
+  },
+  "keywords": [
+    "lampstage",
+    "workbuddy",
+    "creative",
+    "image-generation",
+    "video-generation",
+    "ecommerce"
+  ],
   "tags": [
-    { "en": "Image creation", "zh": "图片创作" },
-    { "en": "Video workflows", "zh": "视频工作流" },
-    { "en": "Commerce content", "zh": "电商内容" }
+    {
+      "en": "Image creation",
+      "zh": "图片创作"
+    },
+    {
+      "en": "Video workflows",
+      "zh": "视频工作流"
+    },
+    {
+      "en": "Commerce content",
+      "zh": "电商内容"
+    }
   ],
   "quickPrompts": [
-    { "en": "Create content from my source asset with Lampstage", "zh": "用我的素材通过 Lampstage 创建内容" },
-    { "en": "Generate a product image and optimize its listing keywords", "zh": "生成产品图并优化商品关键词" },
-    { "en": "Recreate this reference video with my product", "zh": "用我的产品复刻这个参考视频" }
+    {
+      "en": "Plan a video from my reference and product",
+      "zh": "根据参考片和商品资料规划视频"
+    },
+    {
+      "en": "Create an original product video plan",
+      "zh": "根据商品事实设计原创视频方案"
+    },
+    {
+      "en": "Create a product image with selected characters",
+      "zh": "用选定的人物与商品素材生成图片"
+    }
   ]
 }

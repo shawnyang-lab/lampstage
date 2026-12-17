@@ -5,7 +5,8 @@ Lampstage 为 WorkBuddy Creative Expert 提供可复用的素材、图片、视�
 - 网站：[lampstage.com](https://lampstage.com)
 - 开发者接入：[/developers](https://lampstage.com/developers)
 - 个人密钥：[/account](https://lampstage.com/account)
-- WorkBuddy Expert：[0.10.1 安装包](workbuddy-expert/releases/lampstage-creative-expert-0.10.1.zip)、[SHA-256](workbuddy-expert/releases/lampstage-creative-expert-0.10.1.sha256)、[源码](workbuddy-expert/lampstage-creative-expert)
+- [创境视频专家 2.0.0-alpha.1 源码预览](workbuddy-expert/README.md) · 参考视频拆解、动作导引、逐镜复核与可离线运行的棉服实验
+- WorkBuddy Expert 历史版本：[0.10.1 安装包](workbuddy-expert/releases/lampstage-creative-expert-0.10.1.zip)、[SHA-256](workbuddy-expert/releases/lampstage-creative-expert-0.10.1.sha256)、[源码](workbuddy-expert/lampstage-creative-expert)
 
 ## 本次源码同步
 

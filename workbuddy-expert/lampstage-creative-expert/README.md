@@ -1,33 +1,70 @@
-# Lampstage Creative Expert · 0.10.1
+# 创境内容创作专家
 
-0.10.1 在既有首次分析中明确核对停顿、定格与结尾停留是否同全局指令、逐段动作及 `after_state` 一致，并在既有候选播放中检查停顿是否出现在计划时点、结尾停留前是否完成要求的动作。保留合法停顿，禁止用静图替代必需动作；不增加正常调用、轮询、生成或人工确认轮次。只核对实际取得的提示词，不把不可见的上游最终提示词记为已核验。详见[生产检查](skills/video-generation/references/production-workflow.md)。
+本候选先按[整片方案](skills/video-generation/SKILL.md#每条片先做整片方案)理解和改编，优先保留可用素材。可在本地尝试[整片预剪](#整片预剪)。专家包处于 2.0 试验期，尚未通过真实宿主和跨品类生成验收。
 
-Version 0.10.0 requires a reviewed, complete-scene `start_state` in the first reference slot of every new six-reference segment. The Expert checks source action and camera changes against that image during the existing first analysis, then reads deterministic `candidate_timing` from the current job before candidate decisions. The local bridge retains allowlisted review failure reasons and safe timing fields. Official assembly may hold the final frame for at most one 30 fps frame (1/30 second) for frame quantization; explicit reviewed trim and the 15% retime limit remain in force. Timing compatibility alone does not establish visual quality, and no automatic trim or paid retry is introduced.
+版本 `2.0.0-alpha.1`，沿用 `lampstage-creative-expert` 身份。当前用途为 `private_review`，`non_distributable=true`，来源状态待逐项审阅，不能分发。实际候选内容以明确输入清单及旁置构建报告为准；历史资料不会自动进入候选。
 
-Version 0.9.0 added explicit closure of stopped review/attention video jobs. Select the exact job, confirm the user has abandoned it, read `can_close` and its revision, then call `close_video_job`; never close work automatically to bypass quota. A closed job cannot continue.
+## 在 WorkBuddy 中试用
 
-This WorkBuddy Expert combines product understanding, ecommerce copy, image generation, reference-video replication, and job/asset handling through the Lampstage API.
+在专家导入入口选择文件名以 `-flat.zip` 结尾的包。需要单一顶层目录的导入器使用不带 `-flat` 的配套包。只选其一。若已装有同名专家，先保留可回退的旧包。在原生表单配置[三个连接](references/connector-setup.md)，只在本机选择素材和输出目录。
 
-Version 0.8.0 adds [ordered multi-reference image creation](skills/image-generation/references/multi-reference-images.md). Supply 1–6 separate character/product/scene/state images, optionally with fixed character bindings, and request 1–4 outputs independently. A mother, baby, product and scene can create one complete scene without a pre-composed collage. Model choice is explicit; both current models have an application reference cap of 6 and advertise only square `1_1` output. The bridge schema and required fields match remote MCP. Single-asset input remains supported with explicit prompt and output count. Inputs are checked before submission; an unknown image-create outcome never triggers an automatic repeat or video-list recovery.
+第一句话可用「先检查三条连接的登录状态、视频可用性和余额。只检查，不提交。」准备参考视频和商品图后再说「保留参考片动作，换人物、商品和场景。先指出最难的一段，展示动作和关键帧，先报这段价格。」订单中断时说「只跟踪原项目的原请求，核对费用和下载结果，不要新建任务。」
 
-Four/six-reference OpenLux acceptance and visual quality have not been live verified; offline tests confirm the connector contract, not real generation results or upstream maxima. Check live `image.generate` before using the new fields. This archive does not deploy the API or update an installed Expert automatically.
+## 已有候选的本地修片
+## 整片预剪
 
-The independent [character library](skills/character-library/SKILL.md) from 0.7 remains: explicit saving of selected owned images, immutable versions, search and metadata/archive management, fixed character bindings in supported image/video references, and video-specific temporary replacement. Character saves keep a stable idempotency key across uncertain outcomes and never create video feedback or action templates. Templates never create characters automatically. Server-side deduplication shares identical original image bytes within one account; existing image URLs retain their public-media behavior and historical duplicates are not deleted.
+`scripts/vrd-customer/film_edit.py` 仅使用本地已有视频。它按实际帧号裁切、拼接和复用中间片段，输出始终是待审预览。它不会创建平台任务，不能替代新镜头生成、客户授权、正式组装与整片验收。依赖 Python 3.10 以上以及带 libx264、FFV1 和 AAC 的 FFmpeg、ffprobe。
 
-Character versions fix the selected inputs; current person-replacement output quality has not been verified. Stronger prompts do not guarantee the requested appearance. Upstream AI App role-slot semantics remain unknown unless documented by the actual public contract; do not infer face-replacement behavior from a local role label or image position.
+在素材所在目录保存 UTF-8 的 `original.film`。内容为 JSON，顶层 `format` 填 `lampstage-film@1`，`intent` 记录整片意图，`audio` 选 `source` 保留对应分段原声（非连续拼接两侧各做最多 4 毫秒淡变）或 `silent` 无声，`shots` 是按播放顺序排列的镜头数组。每镜写唯一 `id`、叙事作用 `role`、源文件相对路径 `file`、实际文件内容 `sha256`、从零起算且不含结束帧的 `frames` 数组、起态 `before`、终态 `after`、需检查接续的前序镜号数组 `links`。仅用有权处理、相同分辨率和固定帧率、时间从零开始、无旋转的 MP4。缺原声时不得假设已有声音。镜头的说明由实际看过素材的创作者填写。
 
-Full-video and segment delivery, output-bound feedback, private action templates and strict input preflight remain available. The [production workflow](skills/video-generation/references/production-workflow.md) uses bounded 30–60-second polling, keeps full playback and action/audio checks, limits deep diagnostics to specific concerns, and preserves signed URLs exactly. It records each project's actual input provenance, checks selected-person appearance beyond generic labels, and requires reviewed continuity between dependent actions. The [template workflow](skills/video-generation/references/video-templates.md) saves only after the user explicitly chooses “satisfied and save”; every reuse creates a fresh task with new preparation, budget authorization and candidate review. Second-run time savings have not been measured.
+```text
+python scripts/vrd-customer/film_edit.py "D:/film/original.film" --out "D:/film/take-1"
+python scripts/vrd-customer/film_edit.py "D:/film/shorter.film" --reuse "D:/film/take-1"
+python scripts/vrd-customer/film_edit.py "D:/film/shorter.film" --reuse "D:/film/take-1" --out "D:/film/take-2"
+```
 
-Lifecycle management remains available through `get_account_usage`, `list_video_jobs`, `cancel_video_job` and `close_video_job`, with structured capacity/conflict errors in the stdio bridge. Plan and edit locally first; explicit submission creates one task, whose ID is saved and reused. Capacity errors lead to usage/list recovery, not repeated creation or switching keys. Cancel only a user-selected or explicitly authorized disposable draft that the server accepts as safe. Close only a particular stopped review/attention task the user explicitly abandons, when its current summary says `can_close:true`; pass its revision. Draft and active capacity each default to 10 concurrent records; eligible never-started drafts expire 24 hours after creation. Draft cancellation does not free active capacity; safe closure does. Neither deletes media. There is no remote draft-edit or create-idempotency API in this release, and uncertain create responses must be resolved before any new submission.
+复制原工程为 `shorter.film`，保持未改的镜号和取帧。省略 `--out` 先看处理范围。输出目录必须全新且在工程内，`timeline.edit` 保存镜头来源和实际帧区间，`preview.mp4` 供核对。明确选择父版且中间文件可验证时才能复用。检查接缝、听音和商品表现后再决定是否使用。使用镜头级复用只节省前处理，最终视频仍需完整编码。不要手改中间文件或执行记录。
 
-Lifecycle management requires server capability `video.replicate.lifecycle.version: 1`; closure additionally requires `lifecycle.closing` or `close_video_job` in the live remote tool list. A bundled bridge's tool list alone does not establish server support. Existing create→prepare remains compatible. Keep local project records outside the installation and release package, with no credentials. Public health/capabilities cannot verify a key; use supported native credential configuration and an authenticated read-only management request.
 
-Delivery and templates require live `video.delivery` and `video.templates` capabilities marked available; characters additionally require `characters.library`. The remote catalog has 27 tools; the bundled stdio bridge adds local upload for 28. This package does not deploy those APIs or automatically update an installed Expert. Unsupported capabilities must be reported as unavailable; never strip selected character bindings to force an old server to accept a request. Templates and character records are account-private, immutable by version and archived without media deletion; names may repeat, so select by actual code and ID. Signed preview/download URLs are temporary and must not be kept in persistent project records.
+在解压目录运行以下命令，使用 Python 3.10 以上、含 libx264 的 FFmpeg 和 ffprobe。macOS 使用 python3。无需登录或视频费用。
 
-Import this directory as the Expert package, connect its `lampstage` MCP dependency, and enter a personal API key from the Lampstage account page in WorkBuddy's token dialog. The root `.mcp.json` declares the streamable HTTP endpoint at `https://lampstage.com/api/mcp`; retain it when packaging. The bundled stdio bridge is available for environments using it. Provider credentials remain server-side.
+```text
+python -B scripts/vrd-customer/finish_clip.py --check
+python -B scripts/vrd-customer/finish_clip.py --reference "原片镜头.mp4" --candidate "候选.mp4" --out "待审.mp4"
+```
 
-For new reference-video jobs, the Expert checks `video.replicate` capability `modes.six_references`, studies the product and source actions, uploads the source plus 1–6 ordered, labeled references, and submits a semantic `segment_plan` of 1–8 complete windows. Each segment identifies before/after state, local action, source window and 4/5/6/8-second output. Common appearance/preservation instructions stay global. A segment can override references; a dependent segment can use an accepted real tail in place of one `start_state` reference. Preparation freezes existing inputs; it does not generate new state images. The [video skill](skills/video-generation/SKILL.md) and [MCP contract](references/mcp-contract.md) give the exact workflow and fields.
+常规模式将同宽高比的竖片或横片对齐到参考片帧数、帧率和尺寸。仅用恒定帧率、60 秒内、单路 AAC 或无声的参考镜头。它会替换候选音轨，使用前应确认原声可用。时长对齐不能补出遗漏动作。输出文件必须为新路径。
 
-Rendering requires review of the actual references, plan and current quote, then the review token and budget. The account-wide scheduler permits at most three RunningHub requests at once. Inspect each candidate video before accepting or retrying it with `review_video_segments`; only accepted candidates may be assembled. Check the final encoded output at normal speed and confirm dimensions, audio and complete actions. Old jobs retain their recorded provider route. The six-image route and prior successful infant clothing case do not prove every new person, garment or scene will succeed on the first attempt.
+双拉链修片另需在同一 Python 环境提供 NumPy（BSD）、OpenCV（Apache 2.0）、SciPy（BSD）。这些可选库不随包分发。检查结果中 `dual_zip` 为真且已有对应的逐帧编辑轨迹时，在第二条命令末尾追加 `--track "镜头.track.json"`。只用与轨迹绑定的两份原文件。轨迹指定衣物开口、取样区、拉头坐标及遮挡处理，换素材须重新标注。脚本仅生成独立待审副本，需按[审核流程](skills/video-generation/references/customer-review.md)复核。包中不含客户素材、轨迹、密钥或订单。
 
-The bundled stdio bridge's `upload_local_asset` accepts an explicitly supplied absolute file path and uploads a validated JPEG, PNG, WebP, MP4, MOV or WebM file through the authenticated asset API. It reads only that path, with 5 MiB image and 150 MiB video limits. The remote streamable HTTP MCP endpoint cannot read a client's local path; its `upload_asset` accepts a publicly readable `http(s)` URL. Real jobs require a healthy production API, database, storage and worker. Reimport this version to update an older installed Expert; local edits do not update installed packages automatically.
+
+支持商品事实梳理、电商文案、有序多参考图片、固定版本人物库，以及经审核的参考片/原创视频工作流。新视频只使用客户连接的15工具；远程服务仍可能列出历史视频工具，禁止用历史 create/prepare/render/assemble 新建作品或作故障回退。
+
+先读[连接配置](references/connector-setup.md)和[实际工具合同](references/mcp-contract.md)。视频从[参考片工作流](skills/video-generation/references/customer-workflow.md)或[原创工作流](skills/video-generation/references/customer-original.md)开始。已有任务按[恢复流程](skills/video-generation/references/customer-recovery.md)处理。0.2.6-dev 的离线生产契约、组件记录、局部编辑和 Pilot 门禁见[导演契约](skills/video-generation/references/director-contract.md)及其配套参考；这些材料不表示已连接真实 Provider 或已完成宿主验收。
+
+运行前提：外置 Node.js 20 或符合现有声明的兼容版本、可运行所附 Python 代码的 Python 3（本地验收版本另记）、FFmpeg 和 ffprobe。未捆绑、安装解释器或二进制；Pillow 仅用于可选联系表。缺少工具时报告具体前提，不搜索个人配置或自动安装。Python 桥使用 Windows 的 python、其他平台的 python3；仅使用已明确可用的解释器。
+
+本地标准输入输出验证不证明 WorkBuddy 已安装、原生表单已出现、远程2K已部署或真实生成已通过。分阶段人工验收顺序：核包与清单 → 原生导入及头像显示 → 三连接表单 → 各自认证只读检查 → 实际工具发现 → 非付费本地链 → 用户另行授权真实生成、费用与画面验收。包构建完成也不代表原生安装、认证或实际生成已经验收。
+
+## 局部修复和跨商品复刻
+
+当生成的穿着动作出现跳切、重影、第二个袖口或手指方向错误，先查看原片内可沿用的真实动作。按原片帧号跟踪手、衣边、腕口与背景，做出同帧率、同画幅的局部修片。跟踪与遮挡修边需要单独制作。下列回剪命令不会自动生成修片。使用已获授权的本地素材。若替换人物，复核每帧均无旧人物露出。
+
+在包目录运行，需 Python、FFmpeg、ffprobe 和 NumPy。例中第 69 至 91 帧共 23 帧，帧号从 0 开始。输出路径须为新文件。
+
+```text
+python scripts/vrd-customer/repair_cut.py --base master.mp4 --patch 69 92 sleeve.mp4 --out review.mp4
+python scripts/vrd-customer/product_cuts.py --reference reference.mp4 --target target.mp4 --shot 0 50 0 0 100 100 --shot 50 124 13 8 62 62 --shot 124 192 0 0 100 100 --output product.mp4
+```
+
+第二例的参考片共 192 帧，目标商品已有真实运动素材。每组参数依次是起帧、结束帧、左、上、宽、高。后四项使用目标画面的百分比，宽高取相同比例。所有区间要连续覆盖参考片。默认静音，仅在原声适用并获授权时加 `--keep-audio`。可选 `--warm-window 74 97` 只做渐暖调色。剪辑不能证明开灯、承重、变形等功能，也不能从一张图得到实拍动作。详见[复核规则](skills/video-generation/references/customer-review.md)。
+
+## 穿脱专项与局部取景
+
+穿袖先核对原片掌面朝向、肘腕衔接与成人托点，再看肩部入口和唯一腕端，再逐帧核对动作，最后检查下一镜是否接得上。详见 [生成前检查](skills/video-generation/references/customer-workflow.md#穿脱镜头) 和 [逐帧复核](skills/video-generation/references/customer-review.md#穿脱动作复核)。[局部商品镜头](skills/video-generation/references/customer-workflow.md#局部商品镜头)先筛选本镜的商品描述，再逐区核对是否有细节移位。固定机位可用第三图引导中间动作，不能锁帧。检查机位跳变和遮挡。浅色块提示仅辅助定位，动作结果须有可见帧和独立观察。
+
+局部取景需要 NumPy 和 OpenCV，`finish_clip.py --check` 内 `reframe` 应为 true。示例仅用于 720×1280 的特定镜头。参考和候选指定同一个文件，输出新文件。前两个数字为起止帧，结束帧不计入。之后两组三个数是初末取景框的左、上、宽，按原宽高比计算高度。`--protect` 指定动作必须保留的左、上、宽、高，单位均为像素。调整前先逐帧确认保护区域，手部移动超出固定区域时需扩大保护框。输出仅为待审副本。
+
+```text
+python scripts/vrd-customer/finish_clip.py --reference input.mp4 --candidate input.mp4 --reframe 69 92 132 0 558 68 0 473 --protect 145 78 390 680 --out preview.mp4
+```

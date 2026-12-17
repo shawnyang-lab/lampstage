@@ -1,39 +1,66 @@
-# Lampstage WorkBuddy Expert
+# Lampstage · 电商视频创作专家
 
-`lampstage-creative-expert` is the WorkBuddy Expert package for creating images, recreating reference videos and producing grounded ecommerce content. It uses Lampstage's authenticated API for asset uploads, image jobs and video jobs. Product understanding and ecommerce keyword optimization run in the Expert; provider credentials and paid rendering stay server-side.
+**给一条参考视频和一组商品图，怎样保留演示动作，同时让人物、商品和场景都能换掉？**
 
-The package follows WorkBuddy's Expert manifest contract: the manifest includes a marketplace avatar, category, three tags, three quick prompts and an Agent file with YAML frontmatter. Its primary MCP dependency is the HTTPS streamable endpoint at `/api/mcp`; the dependency-free stdio bridge remains in the package for local validation and fallback use.
+这个 WorkBuddy 专家把任务分成整片规划、逐镜生成与成片复核。以穿衣演示为例，既要保留手穿过袖口和拉动拉链的先后顺序，也要检查参考衣服的帽耳有没有被带到新商品上。每次调整可以回到具体镜头、动作和输入帧，合格的片段可以继续用。
 
-Before publishing, configure the MCP adapter with:
+**2.0.0-alpha.1 · 源码预览**　这个分支展示专家、离线测试和实验示例。安装包仍限内部审阅，未通过 WorkBuddy 原生导入和跨品类成片验收。生成视频需要用户授权的外部服务，下面的离线示例无需账号。
 
-- `LAMPSTAGE_API_KEY` — the user's personal Lampstage API key, entered in WorkBuddy's token dialog
+| 想看什么 | 从这里开始 |
+| --- | --- |
+| 怎样先规划整条片，再挑最难的镜头试拍 | [创作流程](lampstage-creative-expert/skills/video-generation/SKILL.md) |
+| 怎样把动作描述对应到输出帧 | [动作与帧映射](lampstage-creative-expert/scripts/vrd-customer/action_matrix.py) |
+| 怎样局部改剪并保留已经通过的片段 | [本地预剪](lampstage-creative-expert/scripts/vrd-customer/film_edit.py) |
+| 怎样处理结果未知的生成请求，减少重复扣费 | [任务恢复](lampstage-creative-expert/skills/video-generation/references/customer-recovery.md) |
+| 怎样复现下面的输入处理 | [动作导引示例](examples/motion-guide/motion_guide.py) · [自动测试](examples/motion-guide/test_motion_guide.py) |
 
-Each WorkBuddy user registers at `https://lampstage.com`, creates a personal key at `/account`, and binds that key to the Expert connector. The MCP endpoint forwards to the versioned `/api/v1` endpoints while the Expert keeps the user's facts and creative intent consistent across image, video and commerce outputs.
+## 一件棉服，两个可检验的问题
 
-## Package and import
+同一件商品做了三组配对实验，共六条有效输出。每对固定图片顺序、提示词、模型和生成流程，只改动作参考视频。帽子实验分别在两种提示词下进行。每个条件只有一次有效生成，未锁随机种子。
 
-当前本地增量为 **0.10.1**：[安装包](releases/lampstage-creative-expert-0.10.1.zip)、[发布说明](releases/lampstage-creative-expert-0.10.1.release.md)、[验证记录](releases/lampstage-creative-expert-0.10.1.validation.json)。它在现有首次分析与候选播放中内置停顿／全局／分段／`after_state` 冲突检查，并同步工具目录：远端 27、本地 28。0.10 的质量修复后端仍待部署，本地包不证明生产能力或 WorkBuddy 已安装。
+| 问题 | 对照条件 | 观察与取舍 |
+| --- | --- | --- |
+| 新衣服没有帽耳，生成后却长出了帽耳 | 在 72 帧导引中，把画面上方 35% 盖成中性灰，保留下方动作 | 两组原导引都出现多余帽耳，两组遮挡版都未出现，推进镜头仍在。其中一组开头有轻微位移。 |
+| 手移开后，胸标也跟着消失 | 保留全部 52 个源帧，把手挡住胸标时的 3 个重复帧移到手离开后 | 遮挡时间从 0.500 秒缩短到 0.375 秒。改后第 40 帧起胸标重新可见，但起始跳变和成人袖子消失仍在，未选进预剪。 |
 
-已保存的 0.10.0 及更早归档保留。校验与安装分别记录；任何命令或工具被拒、输出为空、读取失败，都不能显示校验通过。原生审计中心尚未确认拒绝的具体规则或资源时，不推断整个目录无权限，不重试或换命令绕过。离线校验器不负责安装；只有在目标环境已有明确访问权限时才可使用，实际安装仍走宿主支持的导入流程。
+这些观察只能说明该商品的这几次输出。遮挡也可能丢失重要动作。换商品时需要重新标出目标区域和时间段，再检查身份、动作和剪接连续性。原始视频、客户图像和订单不随示例提交。
 
-实际取证入口与纯证据判定器的区别、参数和失败处理见[离线校验器说明](validation/offline-validator.md)；0.10 接管发现、0.10.1 修正与旧诊断摘要的归属见[审查记录](validation/2026-10-16-quality-handoff-review.md)。宿主权限拒绝的已知证据见[脱敏诊断](../docs/implementation/2026-10-16-workbuddy-sandbox-diagnosis.md)，本地校验通过不能替代宿主导入验证。
+## 复现实验中的帧分配
 
-历史 0.8.0 引入有序 1–6 图输入、显式模型和 1–4 张输出、固定人物绑定及图片未知结果恢复规则；[历史包](releases/lampstage-creative-expert-0.8.0.zip)、[发布记录](releases/lampstage-creative-expert-0.8.0.release.md)与[验证记录](releases/lampstage-creative-expert-0.8.0.validation.json)仅供追溯。妈妈、宝宝、商品和场景可分别输入，无需先拼图。两模型的应用参考上限为 6，目前只声明方图 `1_1`；四／六参考 OpenLux 实际接收与效果尚未实测。使用前核对线上 `image.generate` 能力，归档不更新安装缓存或部署后端；[0.7.0 历史包](releases/lampstage-creative-expert-0.7.0.zip)也保留。
-
-Full-output plus segment delivery, explicit user feedback and private template save/list/detail/update/reuse remain supported, with strict creation preflight and safe reference-validation errors. Generation guidance uses bounded 30–60-second checks, preserves necessary playback/action/audio review, and reserves deep matrices for specific issues. Signed media URLs remain byte-for-byte unchanged. Templates save repeated planning; second-run savings are not yet measured. Check live `video.delivery`, `video.templates` and `characters.library` capabilities before their respective flows; this archive alone does not establish API deployment. The prior [0.6.0 archive](releases/lampstage-creative-expert-0.6.0.zip) remains available.
-
-Draft/active usage, paginated job recovery, safe selected-draft cancellation and structured lifecycle errors remain supported. Planning stays local until explicit submission creates one task; save and reuse its ID. Quota errors and uncertain responses do not trigger repeated POSTs or key switching. Lifecycle functions require server capability version 1 or the tools from the live remote server. Draft/active limits default independently to 10; only eligible never-started drafts expire after 24 hours, without deleting media. No remote draft editing or create-idempotency is claimed. Existing installations require reimport through WorkBuddy's actual import/update flow; this build does not modify an installed package or connector secrets.
-
-The six-reference route remains: 1–6 ordered images, complete semantic segment plans, candidate review before assembly, and account-wide video scheduling up to three requests. Its bundled stdio bridge can upload an explicitly supplied absolute local file path; the remote MCP upload still accepts a public URL. The Expert requires a server advertising an enabled `video.replicate.modes.six_references` capability entry. This package does not deploy the server or prove new production video quality. The [knowledge record](../docs/knowledge/video-replication/README.md) distinguishes local implementation from the historical user-accepted sample and its remaining sleeve detail drift. The archive keeps the top-level directory and hidden `.mcp.json`; both are required for WorkBuddy to discover the connector. Local project state belongs outside the packaged source directory. To rebuild it after a source change, run:
+在仓库根目录运行，使用 Python 3.10 或以上版本。帧号从 0 开始，两个区间都包含末帧。
 
 ```bash
-python workbuddy-expert/package_expert.py
+python workbuddy-expert/examples/motion-guide/motion_guide.py --source 52 --frames 72 --fps 24 --avoid 23 31 --recover 33 36
 ```
 
-The script validates that the source directory, `plugin.json.name`, and archive prefix all use `lampstage-creative-expert`, then writes the matching SHA-256 file beside the archive.
+```text
+52 source frames -> 72 guide frames @ 24 fps
+Occlusion: 12 -> 9 frames (0.500 -> 0.375 s)
+Exposure changes: 24:-1 27:-1 29:-1 33:+1 34:+1 36:+1
+```
 
-After changing a source file, rebuild and compare the full archive entry set and each entry's bytes against the source directory. A valid ZIP checksum proves the archive's integrity, not that it contains the latest source. Record the comparison time and current digest in the release validation record. ZIP metadata includes source file timestamps, so matching source content across different environments need not produce the same archive digest.
+示例优先保留每个源帧，恢复区没有足够位置时会停止。可用带 libx264 的 FFmpeg 和 ffprobe 处理自己的竖屏片段。下例假设输入是已经摆正、宽高均为偶数的 72 帧视频。
 
-## Maintaining replication knowledge
+```bash
+python workbuddy-expert/examples/motion-guide/motion_guide.py --input reference.mp4 --output masked.mp4 --frames 72 --fps 24 --mask-top 35
+```
 
-The [video replication knowledge base](../docs/knowledge/video-replication/README.md) keeps original research snapshots, provenance and a template for further cases outside the customer package. The distilled guide and review template live inside `skills/video-generation/references` and are loaded by the Agent and video skill. Update the guide from verified evidence, increment the manifest version, rebuild and validate the archive, then reimport or distribute the new package through the actual release channel. Existing installations do not automatically sync local edits.
+示例生成静音动作导引，只复现视频输入处理。实际对照沿用了同一音轨。重跑示例不会调用模型，也不能复现模型的随机输出。
+
+## 离线验证
+
+完整测试还需要 Node.js，以及支持 libx264、FFV1 和 AAC 的 FFmpeg 和 ffprobe。从仓库根目录进入专家目录后运行。
+
+```bash
+cd workbuddy-expert
+python -B -m unittest discover -s validation -p "test_*.py"
+python -B -m unittest discover -s examples/motion-guide -p "test_*.py"
+```
+
+[专家使用说明](lampstage-creative-expert/README.md) · [连接配置](lampstage-creative-expert/references/connector-setup.md) · [离线校验](validation/offline-validator.md)
+
+## 版本记录
+
+[0.10.1 历史安装包](releases/lampstage-creative-expert-0.10.1.zip) · [历史校验值](releases/lampstage-creative-expert-0.10.1.sha256) · [原版说明及更早版本记录](https://github.com/shawnyang-lab/lampstage/blob/836334892752ac1eea264fd26828c42f01f4b5db/workbuddy-expert/README.md)
+
+这个目录下的 2.0 源码与历史安装包属于不同版本。安装历史包不会获得本分支的新增能力。
