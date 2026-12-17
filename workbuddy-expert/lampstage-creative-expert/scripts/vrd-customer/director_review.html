@@ -24,6 +24,11 @@ h2{font-size:15px;font-weight:650;margin:0}#shots{display:grid;gap:5px;margin:12
 #shots button.active{background:#1b3938;border-color:#498879;color:var(--a)}#shots button small{white-space:nowrap}#shots button em{font-style:normal;font-size:12px}
 #note{cursor:text;display:block;margin:8px 0;width:100%;resize:vertical;min-height:64px}#export{padding:5px 9px}#hint{margin:12px 0 0;color:var(--muted);font-size:12px}#help{margin:0 0 16px}
 @media(max-width:820px){main{grid-template-columns:1fr}img{height:clamp(210px,72vw,470px)}header{padding:10px 0}article{padding:9px}button{padding:6px 8px}figcaption{left:4px;top:4px}#shots{max-height:210px}}
+#judgment{padding:10px 12px;border-radius:9px;background:#232c36;line-height:1.7;margin-bottom:9px}
+#judgment:empty,#states:empty{display:none}#states{margin:10px 0}#states button{width:100%;font-size:13px;line-height:1.45;text-align:left;margin:3px 0}
+#states small{display:block;margin-top:6px}#states button.active{border-color:var(--a);color:var(--a)}
+#bands{display:flex;gap:1px;margin:8px 0}#bands div{border-radius:3px;height:7px}
+#shots button{grid-template-columns:40px 1fr auto}#shots{max-height:42vh}
 </style>
 <header><h1><span>Lampstage</span>逐镜复核</h1><div id="summary" class="dim"></div></header>
 <main>
@@ -32,21 +37,24 @@ h2{font-size:15px;font-weight:650;margin:0}#shots{display:grid;gap:5px;margin:12
 <div id="ticks"></div>
 <input id="timeline" type="range" min="0" value="0" aria-label="整片帧号">
 <div class="row"><div><button id="play" class="primary">播放</button> <button id="back" aria-label="上一帧">−1 帧</button> <button id="next" aria-label="下一帧">+1 帧</button> <select id="rate" aria-label="倍速"><option>1×</option><option>0.5×</option><option>0.25×</option></select></div><div id="counter"></div></div>
-<div id="focus"></div>
+<div id="judgment"></div><div id="focus"></div>
 <p id="hint">按 ← → 逐帧，空格播放。灰线为原片切点，橙线标出切点差异，蓝线标出变化幅度差异。低分辨率静音预览仅供定位，最终请核对原速成片和声音。</p>
 </article>
 <aside>
 <div class="row"><h2>镜头顺序</h2><button id="jump">下个复看点</button></div>
 <div id="shots"></div>
-<p id="help" class="dim"></p>
+<div id="states"></div><p id="help" class="dim"></p>
 <div class="row"><h2 id="noteTitle">镜头备注</h2><button id="export">导出全部备注</button></div>
 <textarea id="note" placeholder="记录要保留的动作、商品变化或待修帧号"></textarea>
 <small>仅保留在本次页面。关闭前请导出，备注不能替代授权或成片验收。</small>
 </aside>
 </main>
 <script>
-const {plan,images}=/*__PASS__*/;
+const {plan,images,anchors}=/*__PASS__*/;
 const $=id=>document.getElementById(id), shots=plan.shots, pts=plan.times, last=pts.length-2;
+const proof=shots[0].action_evidence;
+const names={start:"起态",process:"过程",end:"终态",unknown:"待辨认"};
+const paths={keep:"暂留",recheck:"复看",recut:"改剪",redo:"返工"};
 const activity=s=>s.activity?(s.activity==="higher"?s.candidate:s.reference).peaks:[];
 const marks=shots.flatMap(s=>s.watch), picked=plan.pilot?.draft.id, notes=new Map();
 let frame=0, current=null, running=false, clock=0, origin=0, raf=0;
@@ -64,15 +72,54 @@ for(const i of [...plan.cuts,...marks,...shots.flatMap(activity)]){
  const tick=el("i","");tick.style.left=100*i/Math.max(1,last)+"%";
  if(marks.includes(i))tick.className="hit";else if(!plan.cuts.includes(i))tick.style.borderColor="#a7c7ff";$("ticks").append(tick);
 }
+if(proof){
+ const anchor=$("source").parentNode.cloneNode(true);
+ anchor.querySelector("img").id="anchor";anchor.querySelector("img").alt="所选状态参考";
+ anchor.querySelector("figcaption").id="caption";
+ $("images").prepend(anchor);$("source").previousElementSibling.textContent="实际输出";
+ document.querySelector("h2").textContent="动作顺序";
+ $("jump").textContent="下一处变化";
+ const reasons={no_visible_change:"缺少可见变化",insufficient_samples:"帧数不足",step_transition:"疑似停顿后跳步",possible_internal_cut:"镜内疑似切换",start_unconfirmed:"起态不稳定",process_unconfirmed:"缺少持续过程证据",end_not_held:"终态未保持",state_reversal:"出现反向状态",visibility_gap:"有一段无法判读"};
+ $("states").append(el("b","按参考状态定位"));
+ ["start","process","end"].forEach((name,index)=>{
+  const nearest=proof.nearest[name];
+  const b=btn(names[name]+"参考　·　最近 F"+nearest,()=>{choose(index);seek(nearest)});
+  $("states").append(b);
+ });
+ $("states").append(el("small","最近帧只是局部相似度最高的位置。灰色为无法判读的区间。"));
+ const bands=el("div","");bands.id="bands";
+ for(const span of proof.spans){
+  const bar=el("div","");bar.style.flexGrow=span.last-span.first+1;
+  bar.style.background=({start:"#76b4f5",process:"#ffc181",end:"#81ead2",unknown:"#58616a"})[span.state];
+  bar.title=names[span.state]+" F"+span.first+"–"+span.last;bands.append(bar);
+ }
+ $("states").append(bands);
+ $("judgment").append(el("b",proof.issues.length?"需复看　"+proof.issues.map(k=>reasons[k]).join(" · "):"顺序有证据，仍需检查接触和遮挡"));
+ if(proof.continuity?.available){
+  const c=proof.continuity;
+  $("judgment").append(el("div","低变化帧对占 "+Math.round(100*c.low_motion_ratio)+"%　变化最大的两步占总变化 "+Math.round(100*c.top_two_share)+"%"+(c.events.length?"　重点查看 "+c.events.map(i=>"F"+i).join("、"):"")));
+ }
+ $("judgment").append(el("div",proof.next_check));
+ choose(0);
+}
+function choose(index){
+ $("anchor").src="data:image/jpeg;base64,"+anchors[index];
+ $("caption").textContent=["起态参考","过程参考","终态参考"][index];
+ $("states").querySelectorAll("button").forEach((b,i)=>b.classList.toggle("active",i===index));
+}
 const cards=shots.map(s=>{
  const card=btn("",()=>seek(s.start_frame));
  const label=s.shot_id===picked?"先试":s.route==="transition"?"短转场":s.route==="still_check"?"核实静帧":s.recommended_short_shot_mode==="tail_hold"?"尾帧停留":"核对动作";
  const right=el("em",s.watch.length?label+" · "+s.watch.length:s.activity?(s.activity==="higher"?"变化偏大":"变化偏小"):label);
  if(s.watch.length)right.className="amber";else if(s.activity)right.style.color="#a7c7ff";
+ if(proof){right.textContent="待审";$("hint").textContent="左右方向键逐帧，空格播放。橙线为相似状态变化。图像相似无法证明动作正确。"}
+ if(s.observation){right.textContent=paths[s.observation.route];right.style.color=({keep:"#81ead2",recheck:"#c1cfde",recut:"#ffc181",redo:"#ffa59c"})[s.observation.route]}
  card.append(el("b",s.shot_id),el("small","F"+s.start_frame+"–"+(s.end_frame-1)),right);
  $("shots").append(card);return card;
 });
 $("help").textContent=(picked?picked+(plan.selection==="auto"?" 按原片变化幅度优先试拍。":" 已选为试拍镜头。"):"未选试拍镜头。")+(images.candidate?"镜内突变或缺失切点需复看，可能来自快速动作。":"先对照动作起点、过程和落点。");
+if(proof)$("help").textContent="左侧为你选中的状态图，右侧为真实生成帧。录入观察后再决定是否改剪或重做。";
+if(shots[0].observation)$("help").textContent="逐镜意见来自本片画面复核，点镜号可查看依据。自动提示只负责定位，暂留不代表正式验收。";
 function points(title,indices,warn=false){
  const row=el("div",""),label=el("small",title+"  ");row.append(label);
  for(const i of unique(indices)){
@@ -85,19 +132,25 @@ function paint(index){
  for(const key of Object.keys(images))$(key).src="data:image/jpeg;base64,"+images[key][frame];
  const s=shots.find(sh=>frame<sh.end_frame);
  $("counter").textContent=s.shot_id+"  /  F"+frame+"  /  "+pts[frame].toFixed(3)+" s";
+ if(proof)$("source").previousElementSibling.textContent="实际输出 · "+names[proof.spans.find(r=>r.last>=frame).state];
  if(current!==s){
   current=s;
   cards.forEach((card,i)=>card.classList.toggle("active",shots[i]===s));
   const card=cards[shots.indexOf(s)],panel=$("shots");
   if(card.offsetTop-panel.offsetTop<panel.scrollTop||card.offsetTop-panel.offsetTop+card.offsetHeight>panel.scrollTop+panel.clientHeight)panel.scrollTop=card.offsetTop-panel.offsetTop;
   $("focus").replaceChildren();
+  if(s.observation){
+   const obs=s.observation;
+   $("judgment").replaceChildren(el("b",paths[obs.route]+"　"+obs.intent),el("div",obs.seen));
+   points("判断依据",obs.frames);
+  }
   if(s.watch.length)points("待复看",s.watch.flatMap(i=>i===s.start_frame?[i]:[i-1,i]),true);
   if(s.activity){
    const msg=el("div","相邻帧亮度变化中位数　参考 "+s.reference.median_step.toFixed(1)+"　候选 "+s.candidate.median_step.toFixed(1)+"。复看动作幅度、镜头移动和光线。");
    msg.style.cssText="color:#a7c7ff;font-size:13px;margin:4px 0";
    $("focus").append(msg);
   }
-  points("参考动作",s.reference.inspect);
+  points(proof?"候选动作":"参考动作",s.reference.inspect);
   if(s.candidate)points("候选动作",s.candidate.inspect);
   $("noteTitle").textContent=s.shot_id+" 备注";$("note").value=notes.get(s.shot_id)||"";
  }

@@ -4,12 +4,13 @@
 
 这个 WorkBuddy 专家把任务分成整片规划、逐镜生成与成片复核。以穿衣演示为例，既要保留手穿过袖口和拉动拉链的先后顺序，也要检查参考衣服的帽耳有没有被带到新商品上。每次调整可以回到具体镜头、动作和输入帧，合格的片段可以继续用。
 
-**2.0.0-alpha.2 · 源码预览**　这个分支展示专家、离线测试和实验示例。安装包仍限内部审阅，未通过 WorkBuddy 原生导入和跨品类成片验收。生成视频需要用户授权的外部服务，下面的离线示例无需账号。
+**2.0.0-alpha.3 · 源码预览**　这个分支展示专家、离线测试和实验示例。安装包仍限内部审阅，未通过 WorkBuddy 原生导入和跨品类成片验收。生成视频需要用户授权的外部服务，下面的离线示例无需账号。
 
 | 想看什么 | 从这里开始 |
 | --- | --- |
 | 怎样自动找动作帧、生成单镜导引并对照整片 | [整片自动初检](lampstage-creative-expert/README.md#整片自动初检) · [本地入口](lampstage-creative-expert/scripts/vrd-customer/director_pass.py) |
 | 怎样先规划整条片，再挑最难的镜头试拍 | [创作流程](lampstage-creative-expert/skills/video-generation/SKILL.md) |
+| 怎样发现有起点和终点却没有连续动作的试片 | [动作过程复核](lampstage-creative-expert/README.md#动作过程复核) · [核对状态图与候选](lampstage-creative-expert/scripts/vrd-customer/action_evidence.py) |
 | 怎样把动作描述对应到输出帧 | [动作与帧映射](lampstage-creative-expert/scripts/vrd-customer/action_matrix.py) |
 | 怎样局部改剪并保留已经通过的片段 | [本地预剪](lampstage-creative-expert/scripts/vrd-customer/film_edit.py) |
 | 怎样处理结果未知的生成请求，减少重复扣费 | [任务恢复](lampstage-creative-expert/skills/video-generation/references/customer-recovery.md) |
@@ -25,6 +26,10 @@
 | 手移开后，胸标也跟着消失 | 保留全部 52 个源帧，把手挡住胸标时的 3 个重复帧移到手离开后 | 遮挡时间从 0.500 秒缩短到 0.375 秒。改后第 40 帧起胸标重新可见，但起始跳变和成人袖子消失仍在，未选进预剪。 |
 
 这些观察只能说明该商品的这几次输出。遮挡也可能丢失重要动作。换商品时需要重新标出目标区域和时间段，再检查身份、动作和剪接连续性。原始视频、客户图像和订单不随示例提交。
+
+## 一条需要返工的试片
+
+一条 24 fps 的穿袖试片里，开场和结束都接近对应参考图。逐帧查看发现第 32 和 55 帧直接切换姿势。72 对相邻帧中约 92% 变化很小，两次跳变就占了全片亮度变化的约 49%。过程证据不足，这条没有进入预剪。新工具会把这些帧交给专家复看，并按整片时间标出返工理由。阈值在此案例上调整过，尚未在其他商品上独立验证。
 
 ## 复现实验中的帧分配
 

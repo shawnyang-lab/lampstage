@@ -168,8 +168,34 @@ def analyze(path):
     return shots, boundaries, steps(frames)
 
 
+def write_review(folder, plan, pictures, anchors=None):
+    template = Path(__file__).with_name("director_review.html").read_text("utf-8")
+    payload = json.dumps({"plan": plan, "images": pictures, "anchors": anchors}, separators=(",", ":")).replace("<", "\\u003c")
+    (folder/"review.html").write_text(template.replace("/*__PASS__*/", payload), "utf-8")
+    (folder/"director.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2)+"\n", "utf-8")
+
+
+def include_observations(rows, hashes, notes):
+    """只接收同一对输入上的逐镜观察，不把旧片的结论贴在新片上。"""
+    if ("candidate" not in hashes or notes.get("schema") != "lampstage-shot-observations@1"
+            or notes.get("source_hashes") != hashes or not isinstance(notes.get("shots"), dict)
+            or set(notes["shots"]) != {row["shot_id"] for row in rows}):
+        raise ValueError("observation_context_mismatch")
+    for row in rows:
+        item = notes["shots"][row["shot_id"]]
+        if (not isinstance(item, dict) or set(item) != {"intent", "seen", "route", "frames"}
+                or item["route"] not in ("keep", "recheck", "recut", "redo")
+                or any(not isinstance(item[k], str) or not 1 <= len(item[k].strip()) <= 320
+                       for k in ("intent", "seen"))
+                or not isinstance(item["frames"], list) or not item["frames"]
+                or not all(type(i) is int and row["start_frame"] <= i < row["end_frame"]
+                           for i in item["frames"])):
+            raise ValueError("invalid_shot_observation")
+        row["observation"] = item
+
+
 def direct(reference: Path, out: Path, *, candidate: Path | None = None,
-           pilot="auto", avoid=None, recover=None, mask_top=None):
+           pilot="auto", avoid=None, recover=None, mask_top=None, observations=None):
     source, dest = rec.safe_absolute_path(reference), rec.safe_absolute_path(out)
     edit = rec.safe_absolute_path(candidate) if candidate is not None else None
     if dest.exists():
@@ -190,6 +216,8 @@ def direct(reference: Path, out: Path, *, candidate: Path | None = None,
         comparison, other_cuts, other = analyze(edit)
         align(shots, comparison)
     rows = review(shots, changes, other, other_cuts)
+    if observations is not None:
+        include_observations(rows, hashes, rec.read_json_object(rec.safe_absolute_path(observations)))
     selected = pick(rows, pilot)
     pts = timeline(shots)
     plan = {"schema": "lampstage-director-pass@1", "source_hashes": hashes,
@@ -205,10 +233,7 @@ def direct(reference: Path, out: Path, *, candidate: Path | None = None,
         for key, path in assets.items():
             if rec.sha256_file(path) != hashes[key]:
                 raise ValueError("input_changed")
-        template = Path(__file__).with_name("director_review.html").read_text("utf-8")
-        payload = json.dumps({"plan": plan, "images": pictures}, separators=(",", ":")).replace("<", "\\u003c")
-        (folder/"review.html").write_text(template.replace("/*__PASS__*/", payload), "utf-8")
-        (folder/"director.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2)+"\n", "utf-8")
+        write_review(folder, plan, pictures)
         if dest.exists():
             raise FileExistsError("director_output_exists")
         folder.rename(dest)
@@ -254,6 +279,7 @@ def main():
     mode.add_argument("--verify-project", type=Path, help="按已有工程计划复算原导引，不写回工程")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--candidate", type=Path, help="与参考片逐帧对齐的整片预剪")
+    parser.add_argument("--observations", type=Path, help="已核对本次两份输入的逐镜观察")
     parser.add_argument("--pilot", default="auto", help="auto、none 或明确的镜号")
     parser.add_argument("--avoid", type=int, nargs=2, help="遮挡区间，原片全局帧号，含首尾")
     parser.add_argument("--recover", type=int, nargs=2, help="恢复区间，原片全局帧号，含首尾")
@@ -263,7 +289,7 @@ def main():
         project = vars(args).pop("verify_project")
         if project is not None:
             if args.pilot != "auto" or any(x is not None for x in
-                    (args.out, args.candidate, args.avoid, args.recover, args.mask_top)):
+                    (args.out, args.candidate, args.avoid, args.recover, args.mask_top, args.observations)):
                 parser.error("--verify-project cannot override recorded inputs")
             result = verify_project(project)
             print(json.dumps(result))

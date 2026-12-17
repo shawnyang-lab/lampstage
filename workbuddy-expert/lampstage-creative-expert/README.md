@@ -2,7 +2,7 @@
 
 本候选先按[整片方案](skills/video-generation/SKILL.md#每条片先做整片方案)理解和改编，优先保留可用素材。可在本地尝试[整片预剪](#整片预剪)。专家包处于 2.0 试验期，尚未通过真实宿主和跨品类生成验收。
 
-版本 `2.0.0-alpha.2`，沿用 `lampstage-creative-expert` 身份。当前用途为 `private_review`，`non_distributable=true`，来源状态待逐项审阅，不能分发。实际候选内容以明确输入清单及旁置构建报告为准；历史资料不会自动进入候选。
+版本 `2.0.0-alpha.3`，沿用 `lampstage-creative-expert` 身份。当前用途为 `private_review`，`non_distributable=true`，来源状态待逐项审阅，不能分发。实际候选内容以明确输入清单及旁置构建报告为准；历史资料不会自动进入候选。
 
 ## 在 WorkBuddy 中试用
 
@@ -26,6 +26,24 @@ python scripts/vrd-customer/director_pass.py --verify-project path/to/project
 - 新的初检结果包含机器可读的 `director.json` 与可离线打开的 `review.html`。页面支持同步逐帧、变速、切镜和导出备注。单次最多 1800 帧。页面内含素材缩略帧，按原素材权限保管，默认仅本地使用。备注与导引均不代表成片通过。
 
 若能确定遮挡区和恢复区，可用 `--pilot S03 --avoid 75 81 --recover 84 92`。两个区间均为从零开始的全片帧号，包含两端。只转移重复曝光，保留每个源帧，仅适用于可慢放至 3 秒的等间隔短镜。若需屏蔽错误装饰，单独改用 `--pilot S03 --mask-top 20` 试遮上方 20%，上限 35%。数值仅作参数示例，先核实真实画面，两种调整不可同轮混用。
+
+## 动作过程复核
+
+在解压目录运行，使用已有工程和已完成的请求。用真实路径与请求号替换命令中的示例值。输出目录需在原工程外，且不存在。
+
+```bash
+python scripts/vrd-customer/action_evidence.py --project project --request-id demo --out action-review
+```
+
+工具先按工程、修订、计划及文件摘要核对候选和三张状态图。穿袖工程优先使用已绑定的过程图。其他固定机位动作可显式指定计划内已有的过程参考，例如 `--middle references/inside.png --area 7 25 93 50`。区域参数对应左、上、宽、高的百分比。已有绑定时禁止替换过程图。缺图、图像无法区分或结果未知时停止，仍需查看真实视频。
+
+打开 `action-review/review.html`，点击左侧状态图对应的定位按钮，右侧显示候选片最相近的一帧。最近帧不能证明动作发生。使用方向键核对变化前后，查看动作是否倒退、卡住或跳步。页面和逐镜数据只保存在本地。
+
+初筛仅比较 64 × 112 灰度采样中状态图之间有变化的区域。连续至少两帧、保持至少 80 毫秒才计为稳定状态，连续 250 毫秒无法归类会标出证据缺口。镜内至少 80% 的相邻帧对平均亮度差低于 1.5、最大的两步合计占变化量至少 40% 且峰值达到 8 时，提示检查停顿后跳步。这些是经验值，任何提示都需复看。此工具不识别手指数量，不做自动验收。
+
+### 把逐镜意见带回整片
+
+由专家在实际观看后编写 UTF-8 的 `review.obs`，内容为 JSON。顶层 `schema` 填 `lampstage-shot-observations@1`，`source_hashes` 沿用本次双片初检的输入摘要，`shots` 以每个镜号为键。每镜填写 `intent`（目的）、`seen`（实际画面）、`frames`（本镜内非空全片帧号数组）和 `route`（`keep` 暂留、`recheck` 复看、`recut` 改剪、`redo` 返工）。再次执行整片初检并加 `--candidate edit.mp4 --pilot none --observations review.obs`，使用新输出目录。变更任一输入、漏镜、引用其他镜的帧或填入验收通过都会被拒绝。
 
 ## 已有候选的本地修片
 ## 整片预剪
