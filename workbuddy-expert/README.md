@@ -4,10 +4,11 @@
 
 这个 WorkBuddy 专家把任务分成整片规划、逐镜生成与成片复核。以穿衣演示为例，既要保留手穿过袖口和拉动拉链的先后顺序，也要检查参考衣服的帽耳有没有被带到新商品上。每次调整可以回到具体镜头、动作和输入帧，合格的片段可以继续用。
 
-**2.0.0-alpha.1 · 源码预览**　这个分支展示专家、离线测试和实验示例。安装包仍限内部审阅，未通过 WorkBuddy 原生导入和跨品类成片验收。生成视频需要用户授权的外部服务，下面的离线示例无需账号。
+**2.0.0-alpha.2 · 源码预览**　这个分支展示专家、离线测试和实验示例。安装包仍限内部审阅，未通过 WorkBuddy 原生导入和跨品类成片验收。生成视频需要用户授权的外部服务，下面的离线示例无需账号。
 
 | 想看什么 | 从这里开始 |
 | --- | --- |
+| 怎样自动找动作帧、生成单镜导引并对照整片 | [整片自动初检](lampstage-creative-expert/README.md#整片自动初检) · [本地入口](lampstage-creative-expert/scripts/vrd-customer/director_pass.py) |
 | 怎样先规划整条片，再挑最难的镜头试拍 | [创作流程](lampstage-creative-expert/skills/video-generation/SKILL.md) |
 | 怎样把动作描述对应到输出帧 | [动作与帧映射](lampstage-creative-expert/scripts/vrd-customer/action_matrix.py) |
 | 怎样局部改剪并保留已经通过的片段 | [本地预剪](lampstage-creative-expert/scripts/vrd-customer/film_edit.py) |

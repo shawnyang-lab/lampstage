@@ -74,3 +74,34 @@ def recommend_timing(source_len, *, is_flash=False):
         "recommended_active_duration_s": active,
         "recommended_pad_hold_s": max(0.0, output - active) if output is not None else None,
     }
+
+
+def exposure_schedule(source: int, target: int, avoid: tuple[int, int] | None = None,
+             recover: tuple[int, int] | None = None) -> list[int]:
+    """Return display counts. Both intervals are inclusive source-frame indices."""
+    if type(source) is not int or type(target) is not int or not 1 <= source <= target <= 100_000:
+        raise ValueError("Expected 1 <= source <= target <= 100000")
+    # Map boundaries rather than individual frames. Ties round up.
+    edges = [(2 * i * target + source) // (2 * source) for i in range(source + 1)]
+    counts = [b - a for a, b in zip(edges, edges[1:])]
+    if avoid is None and recover is None:
+        return counts
+    if avoid is None or recover is None:
+        raise ValueError("Supply both --avoid and --recover")
+    if any(not isinstance(span, (list, tuple)) or len(span) != 2
+           or any(type(i) is not int for i in span) for span in (avoid, recover)):
+        raise ValueError("Expected integer frame pairs")
+    first, last = avoid
+    start, end = recover
+    if not 0 <= first <= last < start <= end < source:
+        raise ValueError("Expected ordered, disjoint in-bounds windows")
+    # Keep every unique frame. Only the repeated exposures may move.
+    extra = sum(counts[i] - 1 for i in range(first, last + 1))
+    slots = [i for i in range(start, end + 1) if counts[i] == 1]
+    if len(slots) < extra:
+        raise ValueError(f"Need {extra} single-exposure recovery slots, found {len(slots)}")
+    for i in range(first, last + 1):
+        counts[i] = 1
+    for i in slots[:extra]:
+        counts[i] += 1
+    return counts

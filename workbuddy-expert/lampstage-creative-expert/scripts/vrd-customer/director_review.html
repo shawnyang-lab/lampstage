@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>逐镜复核 · Lampstage</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f1f2f3;background:#111419;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;--muted:#a6b0bc;--a:#81ead2;--b:#2c343d;--panel:#1a1f26}
+header,main{width:min(1190px,96%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:18px 0 16px}h1{font-size:18px;font-weight:600;margin:0}h1 span{color:var(--a);margin-right:20px;letter-spacing:.02em}
+small,.dim{color:var(--muted);font-size:12px}b,code,#counter,.time{font-variant-numeric:tabular-nums}main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;padding-bottom:24px}
+article,aside{background:var(--panel);border:1px solid var(--b);border-radius:16px;overflow:hidden}article{padding:14px}aside{padding:16px}
+#images{display:flex;justify-content:center;gap:8px}figure{flex:1;margin:0;position:relative;background:#0b0d11;border-radius:9px;overflow:hidden}
+figcaption{position:absolute;left:10px;top:10px;padding:4px 9px;background:#090d14cf;border-radius:6px;color:#fff;font-size:12px}
+img{display:block;width:100%;height:clamp(310px,58vh,670px);object-fit:contain}
+button,select,textarea{background:#272f39;color:inherit;border:1px solid #37424f;cursor:pointer;font:inherit;border-radius:7px;padding:7px 11px}
+button:hover,button:focus-visible,select:hover{border-color:var(--a)}button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--a);color:#0a2723;border-color:var(--a);font-weight:650}button.seen{color:var(--a)}#timeline{width:100%;margin:6px 0 12px;accent-color:var(--a);cursor:pointer}
+#ticks{position:relative;height:13px;margin:10px 7px 0}#ticks i{position:absolute;bottom:0;border-left:1px solid #758395;height:10px}#ticks .hit{height:13px;border-color:#ffb869;border-width:2px}
+#counter{color:var(--a);font-family:monospace;font-size:15px}#focus{padding-top:12px;margin-top:14px;border-top:1px solid var(--b)}
+#focus button{margin:5px 4px 0 0;padding:5px 9px;font-size:13px}.amber{color:#ffc181}#focus button.active{border-color:var(--a);color:var(--a)}
+h2{font-size:15px;font-weight:650;margin:0}#shots{display:grid;gap:5px;margin:12px 0;max-height:clamp(209px,44vh,550px);overflow:auto}
+#shots button{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:6px;text-align:left;border:1px solid transparent;background:#20262e;padding:9px}
+#shots button.active{background:#1b3938;border-color:#498879;color:var(--a)}#shots button small{white-space:nowrap}#shots button em{font-style:normal;font-size:12px}
+#note{cursor:text;display:block;margin:8px 0;width:100%;resize:vertical;min-height:64px}#export{padding:5px 9px}#hint{margin:12px 0 0;color:var(--muted);font-size:12px}#help{margin:0 0 16px}
+@media(max-width:820px){main{grid-template-columns:1fr}img{height:clamp(210px,72vw,470px)}header{padding:10px 0}article{padding:9px}button{padding:6px 8px}figcaption{left:4px;top:4px}#shots{max-height:210px}}
+</style>
+<header><h1><span>Lampstage</span>逐镜复核</h1><div id="summary" class="dim"></div></header>
+<main>
+<article>
+<div id="images"><figure><figcaption>参考片</figcaption><img id="source" alt="参考片当前帧"></figure></div>
+<div id="ticks"></div>
+<input id="timeline" type="range" min="0" value="0" aria-label="整片帧号">
+<div class="row"><div><button id="play" class="primary">播放</button> <button id="back" aria-label="上一帧">−1 帧</button> <button id="next" aria-label="下一帧">+1 帧</button> <select id="rate" aria-label="倍速"><option>1×</option><option>0.5×</option><option>0.25×</option></select></div><div id="counter"></div></div>
+<div id="focus"></div>
+<p id="hint">按 ← → 逐帧，空格播放。灰线为原片切点，橙线标出切点差异，蓝线标出变化幅度差异。低分辨率静音预览仅供定位，最终请核对原速成片和声音。</p>
+</article>
+<aside>
+<div class="row"><h2>镜头顺序</h2><button id="jump">下个复看点</button></div>
+<div id="shots"></div>
+<p id="help" class="dim"></p>
+<div class="row"><h2 id="noteTitle">镜头备注</h2><button id="export">导出全部备注</button></div>
+<textarea id="note" placeholder="记录要保留的动作、商品变化或待修帧号"></textarea>
+<small>仅保留在本次页面。关闭前请导出，备注不能替代授权或成片验收。</small>
+</aside>
+</main>
+<script>
+const {plan,images}=/*__PASS__*/;
+const $=id=>document.getElementById(id), shots=plan.shots, pts=plan.times, last=pts.length-2;
+const activity=s=>s.activity?(s.activity==="higher"?s.candidate:s.reference).peaks:[];
+const marks=shots.flatMap(s=>s.watch), picked=plan.pilot?.draft.id, notes=new Map();
+let frame=0, current=null, running=false, clock=0, origin=0, raf=0;
+const el=(tag,text)=>{const item=document.createElement(tag);item.textContent=text;return item};
+const btn=(text,action)=>{const item=el("button",text);item.onclick=action;return item};
+const unique=arr=>Array.from(new Set(arr)).sort((a,b)=>a-b);
+if(images.candidate){
+ const other=$("source").parentNode.cloneNode(true);
+ other.querySelector("img").id="candidate";other.querySelector("img").alt="候选片当前帧";
+ other.querySelector("figcaption").textContent="候选片";$("images").append(other);
+}
+$("summary").textContent=shots.length+" 镜  ·  "+(last+1)+" 帧  ·  "+pts.at(-1).toFixed(2)+" 秒  ·  本地待审";
+$("timeline").max=last;
+for(const i of [...plan.cuts,...marks,...shots.flatMap(activity)]){
+ const tick=el("i","");tick.style.left=100*i/Math.max(1,last)+"%";
+ if(marks.includes(i))tick.className="hit";else if(!plan.cuts.includes(i))tick.style.borderColor="#a7c7ff";$("ticks").append(tick);
+}
+const cards=shots.map(s=>{
+ const card=btn("",()=>seek(s.start_frame));
+ const label=s.shot_id===picked?"先试":s.route==="transition"?"短转场":s.route==="still_check"?"核实静帧":s.recommended_short_shot_mode==="tail_hold"?"尾帧停留":"核对动作";
+ const right=el("em",s.watch.length?label+" · "+s.watch.length:s.activity?(s.activity==="higher"?"变化偏大":"变化偏小"):label);
+ if(s.watch.length)right.className="amber";else if(s.activity)right.style.color="#a7c7ff";
+ card.append(el("b",s.shot_id),el("small","F"+s.start_frame+"–"+(s.end_frame-1)),right);
+ $("shots").append(card);return card;
+});
+$("help").textContent=(picked?picked+(plan.selection==="auto"?" 按原片变化幅度优先试拍。":" 已选为试拍镜头。"):"未选试拍镜头。")+(images.candidate?"镜内突变或缺失切点需复看，可能来自快速动作。":"先对照动作起点、过程和落点。");
+function points(title,indices,warn=false){
+ const row=el("div",""),label=el("small",title+"  ");row.append(label);
+ for(const i of unique(indices)){
+  const b=btn("F"+i,()=>seek(i));b.dataset.index=i;if(warn)b.className="amber";row.append(b);
+ }
+ $("focus").append(row);
+}
+function paint(index){
+ frame=Math.min(last,Math.max(0,index));$("timeline").value=frame;
+ for(const key of Object.keys(images))$(key).src="data:image/jpeg;base64,"+images[key][frame];
+ const s=shots.find(sh=>frame<sh.end_frame);
+ $("counter").textContent=s.shot_id+"  /  F"+frame+"  /  "+pts[frame].toFixed(3)+" s";
+ if(current!==s){
+  current=s;
+  cards.forEach((card,i)=>card.classList.toggle("active",shots[i]===s));
+  const card=cards[shots.indexOf(s)],panel=$("shots");
+  if(card.offsetTop-panel.offsetTop<panel.scrollTop||card.offsetTop-panel.offsetTop+card.offsetHeight>panel.scrollTop+panel.clientHeight)panel.scrollTop=card.offsetTop-panel.offsetTop;
+  $("focus").replaceChildren();
+  if(s.watch.length)points("待复看",s.watch.flatMap(i=>i===s.start_frame?[i]:[i-1,i]),true);
+  if(s.activity){
+   const msg=el("div","相邻帧亮度变化中位数　参考 "+s.reference.median_step.toFixed(1)+"　候选 "+s.candidate.median_step.toFixed(1)+"。复看动作幅度、镜头移动和光线。");
+   msg.style.cssText="color:#a7c7ff;font-size:13px;margin:4px 0";
+   $("focus").append(msg);
+  }
+  points("参考动作",s.reference.inspect);
+  if(s.candidate)points("候选动作",s.candidate.inspect);
+  $("noteTitle").textContent=s.shot_id+" 备注";$("note").value=notes.get(s.shot_id)||"";
+ }
+ for(const b of $("focus").querySelectorAll("button"))b.classList.toggle("active",Number(b.dataset.index)===frame);
+ $("back").disabled=frame===0;$("next").disabled=frame===last;
+}
+function stop(){running=false;cancelAnimationFrame(raf);$("play").textContent="播放"}
+function seek(i){stop();paint(i)}
+function tick(now){
+ const time=origin+(now-clock)*parseFloat($("rate").value)/1000;
+ let i=frame;while(i<last&&pts[i+1]<=time)i++;
+ if(i!==frame)paint(i);
+ if(time>=pts.at(-1))stop();else raf=requestAnimationFrame(tick);
+}
+function toggle(){
+ if(running){stop();return}
+ if(frame===last)paint(0);clock=performance.now();origin=pts[frame];running=true;$("play").textContent="暂停";raf=requestAnimationFrame(tick);
+}
+$("play").onclick=toggle;$("timeline").oninput=e=>seek(Number(e.target.value));
+$("back").onclick=()=>seek(frame-1);$("next").onclick=()=>seek(frame+1);
+$("rate").onchange=()=>{clock=performance.now();origin=pts[frame]};
+const flagged=unique([...marks,...shots.flatMap(activity)]);
+const queue=flagged.length?flagged:unique(shots.flatMap(s=>s.reference.peaks));
+$("jump").disabled=!queue.length;$("jump").onclick=()=>seek(queue.find(f=>f>frame)??queue[0]);
+$("note").oninput=e=>{notes.set(current.shot_id,e.target.value);cards[shots.indexOf(current)].classList.toggle("seen",!!e.target.value)};
+$("export").onclick=()=>{
+ const data={schema:"lampstage-review-notes@1",source_hashes:plan.source_hashes,notes:Object.fromEntries(notes),acceptance:"unverified"};
+ const link=el("a","");link.download="notes-"+plan.source_hashes.source.slice(0,8)+".json";
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+document.addEventListener("keydown",e=>{
+ if(["TEXTAREA","SELECT"].includes(e.target.tagName))return;
+ if(["ArrowRight","ArrowLeft"," "].includes(e.key)){
+  e.preventDefault();if(e.key===" ")toggle();else seek(frame+(e.key==="ArrowRight"?1:-1));
+ }
+});
+paint(0);
+</script>
+</html>

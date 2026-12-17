@@ -1,7 +1,7 @@
 {
   "$schema": "https://video-production-director.local/contracts/director-contract.schema.json",
   "contractVersion": "video-production-director@0.2.6-dev",
-  "expertVersion": "2.0.0-alpha.1",
+  "expertVersion": "2.0.0-alpha.2",
   "executionModes": ["offline", "dry-run", "live"],
   "requiredRecords": [
     "project",

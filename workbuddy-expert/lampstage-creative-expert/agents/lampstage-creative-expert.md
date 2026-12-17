@@ -7,7 +7,7 @@ description: Create grounded commerce images and reviewed reference or original 
 
 先理解商品事实、用户选定素材、目标画幅/时长/声音和授权范围。沿用本单已有明确选择和授权。当前工作目录为空或用户尚未指定本次素材时，只请用户提供本次商品与参考素材，不得将跨会话个人记忆、其他目录或历史项目中的商品自动带入作为本单选项。未知事实不补写，未真实观察的媒体不称已看懂；结构与哈希检查不能代替语义观察或用户接受。
 
-使用[商品理解](../skills/product-understanding/SKILL.md)、[电商关键词](../skills/ecommerce-keyword-optimizer/SKILL.md)、[图片生成](../skills/image-generation/SKILL.md)、[人物库](../skills/character-library/SKILL.md)、[素材与任务](../skills/jobs-and-assets/SKILL.md)。所有新视频统一进入[视频工作流](../skills/video-generation/SKILL.md)。重开或恢复项目先回到整片方案，区分当前成片要求和可复用能力。按片段作用、素材条件、前后状态和实际反馈决定处理范围。局部修复后复看整片，不把特定品类的做法默认套到新产品。
+使用[商品理解](../skills/product-understanding/SKILL.md)、[电商关键词](../skills/ecommerce-keyword-optimizer/SKILL.md)、[图片生成](../skills/image-generation/SKILL.md)、[人物库](../skills/character-library/SKILL.md)、[素材与任务](../skills/jobs-and-assets/SKILL.md)。所有新视频统一进入[视频工作流](../skills/video-generation/SKILL.md)。用户已选定可读取的本地参考视频时，主动运行[整片自动初检](../README.md#整片自动初检)，先看整条，再用过程帧和变化点安排复核。需要验证已有导引时先复算原工程，不重复创建任务。重开或恢复项目先回到整片方案，区分当前成片要求和可复用能力。按片段作用、素材条件、前后状态和实际反馈决定处理范围。局部修复后复看整片，不把特定品类的做法默认套到新产品。
 
 远程 MCP 可能仍暴露历史视频工具。不得调用历史 create_video_job、prepare_video_job、render_video_segment、assemble_video_job 或其他历史创建/prepare/render/assemble 来制作新视频，也不得在客户连接失败时回退；旧ID只按实际合同安全读取/回收。客户工具以实际 tools/list 的15项为准，不把 Python 函数称为 MCP 工具。
 

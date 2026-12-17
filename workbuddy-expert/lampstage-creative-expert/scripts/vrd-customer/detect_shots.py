@@ -356,22 +356,14 @@ def _render_contact_sheet(video: Path, shots: list[dict[str, Any]], out_jpg: Pat
         raise RuntimeError("shot_contact_sheet_failed")
 
 
-def detect_shots(
-    video: Path,
-    out_dir: Path,
-    *,
-    project: Path | None = None,
-    scdet_threshold: float = 8.0,
-    mad_threshold: float = 22.0,
-    min_gap: int = 2,
-) -> dict[str, Any]:
-    """Run hard-cut detection on `video` and write `shots.json` + `shots_contact.jpg` into `out_dir`."""
-    video_path = rec.safe_absolute_path(video)
-    out_path = Path(out_dir).resolve()
-    out_path.mkdir(parents=True, exist_ok=True)
+def scan_video(video_path: Path, *, scdet_threshold: float = 8.0, mad_threshold: float = 22.0,
+               min_gap: int = 2, frame_limit: int | None = None):
+    """共享解码与分镜，允许整片复核直接使用同一批灰度帧。"""
     probe_summary = rec.probe(video_path)
     times = _probe_frame_times(video_path)
     fps = _parse_fps(probe_summary, times)
+    if frame_limit is not None and len(times) > frame_limit:
+        raise ValueError("director_clip_too_long")
     scdet_frames = _detect_scdet_frames(video_path, times, fps, scdet_threshold)
     mad_result = _detect_mad_frames(video_path, mad_threshold)
     if len(mad_result) == 3:
@@ -392,6 +384,25 @@ def detect_shots(
         end_time = float(duration) + times[0] if duration and times else None
     shots = build_shots(total_frames, fps, cut_frames, mad_frames=frame_buffer,
                         frame_times=times or None, end_time_s=end_time)
+    return shots, cut_frames, fps, frame_buffer
+
+
+def detect_shots(
+    video: Path,
+    out_dir: Path,
+    *,
+    project: Path | None = None,
+    scdet_threshold: float = 8.0,
+    mad_threshold: float = 22.0,
+    min_gap: int = 2,
+) -> dict[str, Any]:
+    """Run hard-cut detection on `video` and write `shots.json` + `shots_contact.jpg` into `out_dir`."""
+    video_path = rec.safe_absolute_path(video)
+    out_path = Path(out_dir).resolve()
+    out_path.mkdir(parents=True, exist_ok=True)
+    shots, cut_frames, fps, _ = scan_video(video_path, scdet_threshold=scdet_threshold,
+                                            mad_threshold=mad_threshold, min_gap=min_gap)
+    total_frames = shots[-1]["end_frame"]
     contact_jpg = out_path / "shots_contact.jpg"
     _render_contact_sheet(video_path, shots, contact_jpg)
     shots_json = out_path / "shots.json"

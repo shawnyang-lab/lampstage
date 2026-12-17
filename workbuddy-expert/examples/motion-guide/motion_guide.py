@@ -8,33 +8,8 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-
-def schedule(source: int, target: int, avoid: tuple[int, int] | None = None,
-             recover: tuple[int, int] | None = None) -> list[int]:
-    """Return display counts. Both intervals are inclusive source-frame indices."""
-    if not 1 <= source <= target <= 100_000:
-        raise ValueError("Expected 1 <= source <= target <= 100000")
-    # Map boundaries rather than individual frames. Ties round up.
-    edges = [(2 * i * target + source) // (2 * source) for i in range(source + 1)]
-    counts = [b - a for a, b in zip(edges, edges[1:])]
-    if avoid is None and recover is None:
-        return counts
-    if avoid is None or recover is None:
-        raise ValueError("Supply both --avoid and --recover")
-    first, last = avoid
-    start, end = recover
-    if not 0 <= first <= last < start <= end < source:
-        raise ValueError("Expected ordered, disjoint in-bounds windows")
-    # Keep every unique frame. Only the repeated exposures may move.
-    extra = sum(counts[i] - 1 for i in range(first, last + 1))
-    slots = [i for i in range(start, end + 1) if counts[i] == 1]
-    if len(slots) < extra:
-        raise ValueError(f"Need {extra} single-exposure recovery slots, found {len(slots)}")
-    for i in range(first, last + 1):
-        counts[i] = 1
-    for i in slots[:extra]:
-        counts[i] += 1
-    return counts
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lampstage-creative-expert/scripts/vrd-customer"))
+from shot_timing import exposure_schedule as schedule
 
 
 def probe(path: Path) -> tuple[int, int, int]:
