@@ -21,6 +21,20 @@ def shot(start=0, length=52):
 
 
 class DirectorTests(unittest.TestCase):
+    def test_sustained_motion_is_reviewed_without_splitting_a_shot(self):
+        # 连续平移、孤立切点、末尾强变、另有独立切镜证据的连续高变化。
+        frames = [bytes([v])*64 for v in (0, 27, 55, 82, 82, 171, 171, 142, 113, 84, 0)]
+        self.assertEqual(dp.cuts.sustained_motion([1, 2, 5, 8, 10], [], frames, 2), [2, 8])
+        self.assertEqual(dp.cuts.sustained_motion([2, 8], [9], frames, 2), [2])
+        self.assertEqual(dp.cuts.sustained_motion([2], [], None, 2), [])
+
+    def test_ambiguous_motion_is_visible_but_not_an_automatic_pilot(self):
+        row = dp.review([shot()], [(1, 3)]*52, motion_checks=[12, 20])[0]
+        self.assertEqual(row["motion_checks"], [12, 20])
+        self.assertTrue({11, 12, 19, 20} <= set(row["reference"]["inspect"]))
+        self.assertIsNone(dp.pick([row], "auto"))
+        self.assertIs(dp.pick([row], row["shot_id"]), row)
+
     def test_late_local_action_and_no_cut_leakage(self):
         frames = [bytes(64*112)] * 52
         event = bytearray(frames[0])

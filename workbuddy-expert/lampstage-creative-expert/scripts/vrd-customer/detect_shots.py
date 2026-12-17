@@ -356,8 +356,22 @@ def _render_contact_sheet(video: Path, shots: list[dict[str, Any]], out_jpg: Pat
         raise RuntimeError("shot_contact_sheet_failed")
 
 
+def sustained_motion(boundaries, scene_changes, frames, min_gap):
+    """双侧变化都接近当前变化，可能是连续移动。仅提示导演复看，保留独立切镜证据。"""
+    if not frames:
+        return []
+    uncertain = []
+    for i in boundaries:
+        if i < 2 or i + 1 >= len(frames) or any(abs(i-j) <= min_gap for j in scene_changes):
+            continue
+        before, peak, after = (_frame_mad(frames[j-1], frames[j]) for j in (i-1, i, i+1))
+        if peak > 0 and min(before, after) >= 0.75 * peak:
+            uncertain.append(i)
+    return uncertain
+
+
 def scan_video(video_path: Path, *, scdet_threshold: float = 8.0, mad_threshold: float = 22.0,
-               min_gap: int = 2, frame_limit: int | None = None):
+               min_gap: int = 2, frame_limit: int | None = None, motion_checks=None):
     """共享解码与分镜，允许整片复核直接使用同一批灰度帧。"""
     probe_summary = rec.probe(video_path)
     times = _probe_frame_times(video_path)
@@ -377,6 +391,11 @@ def scan_video(video_path: Path, *, scdet_threshold: float = 8.0, mad_threshold:
     if raw_total != len(times):
         raise ValueError("frame_timestamp_count_mismatch")
     cut_frames = merge_cut_candidates(scdet_frames, mad_frames, min_gap=min_gap)
+    # 仅初检请求合并。正式计划校验继续使用全部原始候选，避免自动跨镜生成。
+    if motion_checks is not None:
+        uncertain = sustained_motion(cut_frames, scdet_frames, frame_buffer, min_gap)
+        motion_checks.extend(uncertain)
+        cut_frames = [i for i in cut_frames if i not in uncertain]
     visual = next((s for s in probe_summary.get("streams", []) if s.get("codec_type") == "video"), {})
     duration = visual.get("duration") or probe_summary.get("format_duration")
     end_time = getattr(times, "end_time_s", None)

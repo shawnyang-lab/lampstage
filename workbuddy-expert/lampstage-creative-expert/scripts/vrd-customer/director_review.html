@@ -57,6 +57,7 @@ const names={start:"起态",process:"过程",end:"终态",unknown:"待辨认"};
 const paths={keep:"暂留",recheck:"复看",recut:"改剪",redo:"返工"};
 const activity=s=>s.activity?(s.activity==="higher"?s.candidate:s.reference).peaks:[];
 const marks=shots.flatMap(s=>s.watch), picked=plan.pilot?.draft.id, notes=new Map();
+const checks=shots.flatMap(s=>s.motion_checks??[]);
 let frame=0, current=null, running=false, clock=0, origin=0, raf=0;
 const el=(tag,text)=>{const item=document.createElement(tag);item.textContent=text;return item};
 const btn=(text,action)=>{const item=el("button",text);item.onclick=action;return item};
@@ -68,7 +69,8 @@ if(images.candidate){
 }
 $("summary").textContent=shots.length+" 镜  ·  "+(last+1)+" 帧  ·  "+pts.at(-1).toFixed(2)+" 秒  ·  本地待审";
 $("timeline").max=last;
-for(const i of [...plan.cuts,...marks,...shots.flatMap(activity)]){
+if(checks.length)$("summary").textContent+=" · "+checks.length+" 处疑似连续动作待复看";
+for(const i of [...plan.cuts,...marks,...checks,...shots.flatMap(activity)]){
  const tick=el("i","");tick.style.left=100*i/Math.max(1,last)+"%";
  if(marks.includes(i))tick.className="hit";else if(!plan.cuts.includes(i))tick.style.borderColor="#a7c7ff";$("ticks").append(tick);
 }
@@ -150,6 +152,7 @@ function paint(index){
    msg.style.cssText="color:#a7c7ff;font-size:13px;margin:4px 0";
    $("focus").append(msg);
   }
+  if(s.motion_checks?.length)points("可能连续，核对前后帧",s.motion_checks);
   points(proof?"候选动作":"参考动作",s.reference.inspect);
   if(s.candidate)points("候选动作",s.candidate.inspect);
   $("noteTitle").textContent=s.shot_id+" 备注";$("note").value=notes.get(s.shot_id)||"";
@@ -172,7 +175,7 @@ function toggle(){
 $("play").onclick=toggle;$("timeline").oninput=e=>seek(Number(e.target.value));
 $("back").onclick=()=>seek(frame-1);$("next").onclick=()=>seek(frame+1);
 $("rate").onchange=()=>{clock=performance.now();origin=pts[frame]};
-const flagged=unique([...marks,...shots.flatMap(activity)]);
+const flagged=unique([...marks,...checks,...shots.flatMap(activity)]);
 const queue=flagged.length?flagged:unique(shots.flatMap(s=>s.reference.peaks));
 $("jump").disabled=!queue.length;$("jump").onclick=()=>seek(queue.find(f=>f>frame)??queue[0]);
 $("note").oninput=e=>{notes.set(current.shot_id,e.target.value);cards[shots.indexOf(current)].classList.toggle("seen",!!e.target.value)};

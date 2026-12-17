@@ -131,6 +131,23 @@ class Film(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_edit(self.parent)
 
+    def test_media_library_is_input_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp).resolve()
+            spec = project/'cut.film'
+            spec.write_text(json.dumps(self.obj), encoding='utf8')
+            before = set(self.home.iterdir())
+            fe.execute(spec,project/'draft',media_root=self.home)
+            self.assertEqual(before,set(self.home.iterdir()))
+            info = fe.execute(spec, previous=project/'draft',media_root=self.home)
+            self.assertEqual(info['reuse'],['A','B','C'])
+            with self.assertRaisesRegex(ValueError,'parent_outside_project'):
+                fe.execute(spec,previous=self.parent,media_root=self.home)
+            self.obj['shots'][0]['file']='../local.mp4'
+            spec.write_text(json.dumps(self.obj),encoding='utf8')
+            with self.assertRaisesRegex(ValueError,'invalid_media_path'):
+                fe.execute(spec,media_root=self.home)
+
     def test_invalid_project(self):
         for field,value in [('file','../media.mp4'),('frames',[1,50]),('sha256','0'*64),('links',['C']),('id','B')]:
             with self.subTest(field=field):
@@ -149,6 +166,67 @@ class Film(unittest.TestCase):
         self.obj['audio']='source'
         with self.assertRaisesRegex(ValueError,'source_audio_short'):
             self.run_edit()
+
+    def narrated(self):
+        import wave
+        self.obj.update(format='lampstage-film@2', audio='speech')
+        def line(name, count):
+            target = self.home / (name+'.wav')
+            with wave.open(str(target),'wb') as writer:
+                writer.setparams((1,2,24000,0,'NONE',''))
+                writer.writeframes(b'\x00\x10'*count)
+            return dict(file=target.name, sha256=rec.sha256_file(target),
+                        text=name, lead_frames=1, tail_frames=1)
+        for row in self.obj['shots']:
+            row['speech'] = line(row['id'], 9999)
+            row['proof_frame'] = row['frames'][0]+7
+        return line('long', 12501)
+
+    def test_spoken_edit_moves_closing_and_reuses_media(self):
+        longer = self.narrated()
+        base = self.home/'spoken'
+        initial = self.run_edit(base)
+        self.assertEqual(initial['frames'], 36)
+        self.parent = base
+        self.obj['shots'][1]['speech'] = longer
+        draft = self.home/'new-spoken'
+        info = self.run_edit(draft)
+        self.assertEqual(info['prepare'], ['B'])
+        self.assertEqual(info['reuse'], ['A','C'])
+        self.assertEqual(info['moved'], ['C'])
+        self.assertEqual(info['shots'][2]['output_frames'], [27,39])
+        self.assertEqual(info['shots'][1]['proof_output_frame'], 19)
+        self.assertEqual(info['shots'][1]['source_frames'], [16,31])
+        self.assertIn('00:00:01,167', (draft/'speech.srt').read_text(encoding='utf8'))
+        self.assertFalse(info['generation_authorized'])
+        self.assertTrue(info['full_review_required'])
+
+    def test_speech_cannot_crop_proof_or_fake_extra_picture(self):
+        self.narrated()
+        row = self.obj['shots'][0]
+        row['proof_frame'] = 12
+        with self.assertRaisesRegex(ValueError,'proof_would_be_cut'):
+            self.run_edit()
+        row['proof_frame'] = 5
+        row['speech']['lead_frames'] = 10
+        with self.assertRaisesRegex(ValueError,'picture_too_short'):
+            self.run_edit()
+        row['speech']['sha256'] = 'a'*64
+        with self.assertRaisesRegex(ValueError,'speech_mismatch'):
+            self.run_edit()
+
+    def test_speech_requires_explicit_mode_and_valid_audio(self):
+        self.narrated()
+        self.obj['format']='lampstage-film@1'
+        with self.assertRaisesRegex(ValueError,'invalid_brief'):
+            self.run_edit()
+        self.obj['format']='lampstage-film@2'
+        voice=self.obj['shots'][0]['speech']
+        for key,value in [('file','../A.wav'),('text','bad\ncue'),('lead_frames',True),
+                          ('tail_frames',-1),('text',''),('text','next --> line')]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.obj['shots'][0]['speech']={**voice,key:value}
+                self.run_edit()
 
     def test_audio_retime(self):
         import array

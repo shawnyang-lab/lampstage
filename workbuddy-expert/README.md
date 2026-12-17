@@ -4,7 +4,7 @@
 
 这个 WorkBuddy 专家把任务分成整片规划、逐镜生成与成片复核。以穿衣演示为例，既要保留手穿过袖口和拉动拉链的先后顺序，也要检查参考衣服的帽耳有没有被带到新商品上。每次调整可以回到具体镜头、动作和输入帧，合格的片段可以继续用。
 
-**2.0.0-alpha.3.1 · 源码预览**　这个分支展示专家、离线测试和实验示例。安装包仍限内部审阅，未通过 WorkBuddy 原生导入和跨品类成片验收。生成视频需要用户授权的外部服务，下面的离线示例无需账号。
+**2.0.0-alpha.4 · 源码预览**　这个分支展示专家、离线测试和实验示例。安装包仍限内部审阅，未通过 WorkBuddy 原生导入和跨品类成片验收。生成视频需要用户授权的外部服务，下面的离线示例无需账号。
 
 | 想看什么 | 从这里开始 |
 | --- | --- |
@@ -15,6 +15,12 @@
 | 怎样局部改剪并保留已经通过的片段 | [本地预剪](lampstage-creative-expert/scripts/vrd-customer/film_edit.py) |
 | 怎样处理结果未知的生成请求，减少重复扣费 | [任务恢复](lampstage-creative-expert/skills/video-generation/references/customer-recovery.md) |
 | 怎样复现下面的输入处理 | [动作导引示例](examples/motion-guide/motion_guide.py) · [自动测试](examples/motion-guide/test_motion_guide.py) |
+
+## 换词之后，画面还能对上吗？
+
+[按口播剪辑](lampstage-creative-expert/README.md#按口播剪辑)把分句录音、商品画面和需要保留的证明帧放在一起。改长一句，后面的镜头跟着移。可用素材太短或口播缩短会切掉证明帧时，先停下找替代镜头。
+
+本版用相同的四段画面和录音做了两次本地剪辑对照。换掉第三段特写和录音后，两端输出均从 266 帧变成 288 帧，24 fps 下收尾从第 181 帧移到第 203 帧。专家复用了其余三段的中间文件。解码核对了帧数、接缝及口播时序。两端共用选材和分段决定，本轮只验证剪辑与复用。具体差距见[对照范围](lampstage-creative-expert/skills/video-generation/references/director-contract.md#对照范围)。
 
 ## 研发基准
 

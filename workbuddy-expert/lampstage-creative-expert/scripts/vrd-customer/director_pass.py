@@ -69,7 +69,7 @@ def align(shots, comparison):
         raise ValueError("timeline_mismatch: compare a conformed edit with matching frame timestamps")
 
 
-def review(shots, changes, other=None, other_cuts=()):
+def review(shots, changes, other=None, other_cuts=(), *, motion_checks=()):
     rows = []
     boundaries = [s["start_frame"] for s in shots[1:]]
     for sh in shots:
@@ -79,6 +79,10 @@ def review(shots, changes, other=None, other_cuts=()):
                                   "recommended_short_shot_mode", "recommended_request_duration_s",
                                   "recommended_guide_retime")}
         row["reference"] = ref
+        nearby = [i for i in motion_checks if lo < i < hi]
+        if nearby:
+            row["motion_checks"] = nearby
+            ref["inspect"] = sorted(set(ref["inspect"]).union(nearby, (i-1 for i in nearby)))
         row["route"] = ("transition" if sh["recommended_short_shot_mode"] == "skip_flash"
                         else "still_check" if sh["is_static_shot"] else "motion")
         row["watch"] = []
@@ -104,6 +108,7 @@ def pick(rows, choice):
     if choice == "none":
         return None
     if choice == "auto":
+        eligible = [s for s in eligible if not s.get("motion_checks")]
         return max(eligible, key=lambda s: sum(s["reference"]["peak_change"]), default=None)
     match = next((r for r in eligible if r["shot_id"] == choice), None)
     if match is None:
@@ -163,8 +168,8 @@ def thumbnails(path, count, folder):
         return [base64.b64encode(f.read_bytes()).decode("ascii") for f in files]
 
 
-def analyze(path):
-    shots, boundaries, _, frames = cuts.scan_video(path, frame_limit=MAX_FRAMES)
+def analyze(path, motion_checks=None):
+    shots, boundaries, _, frames = cuts.scan_video(path, frame_limit=MAX_FRAMES, motion_checks=motion_checks)
     return shots, boundaries, steps(frames)
 
 
@@ -210,12 +215,14 @@ def direct(reference: Path, out: Path, *, candidate: Path | None = None,
     hashes = {key: rec.sha256_file(path) for key, path in assets.items()}
     if edit and hashes["source"] == hashes["candidate"]:
         raise ValueError("same_clip")
-    shots, boundaries, changes = analyze(source)
+    checks = []
+    shots, boundaries, changes = analyze(source, checks)
     other, other_cuts = None, []
     if edit:
         comparison, other_cuts, other = analyze(edit)
         align(shots, comparison)
-    rows = review(shots, changes, other, other_cuts)
+    # 候选保留全部可疑变化，不用参考片的合并策略消除成片跳变警报。
+    rows = review(shots, changes, other, other_cuts, motion_checks=checks)
     if observations is not None:
         include_observations(rows, hashes, rec.read_json_object(rec.safe_absolute_path(observations)))
     selected = pick(rows, pilot)

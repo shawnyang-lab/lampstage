@@ -2,7 +2,7 @@
 
 本候选先按[整片方案](skills/video-generation/SKILL.md#每条片先做整片方案)理解和改编，优先保留可用素材。可在本地尝试[整片预剪](#整片预剪)。专家包处于 2.0 试验期，尚未通过真实宿主和跨品类生成验收。
 
-版本 `2.0.0-alpha.3.1`，沿用 `lampstage-creative-expert` 身份。当前用途为 `private_review`，`non_distributable=true`，来源状态待逐项审阅，不能分发。实际候选内容以明确输入清单及旁置构建报告为准；历史资料不会自动进入候选。
+版本 `2.0.0-alpha.4`，沿用 `lampstage-creative-expert` 身份。当前用途为 `private_review`，`non_distributable=true`，来源状态待逐项审阅，不能分发。实际候选内容以明确输入清单及旁置构建报告为准；历史资料不会自动进入候选。
 
 ## 在 WorkBuddy 中试用
 
@@ -44,6 +44,28 @@ python scripts/vrd-customer/action_evidence.py --project project --request-id de
 ### 把逐镜意见带回整片
 
 由专家在实际观看后编写 UTF-8 的 `review.obs`，内容为 JSON。顶层 `schema` 填 `lampstage-shot-observations@1`，`source_hashes` 沿用本次双片初检的输入摘要，`shots` 以每个镜号为键。每镜填写 `intent`（目的）、`seen`（实际画面）、`frames`（本镜内非空全片帧号数组）和 `route`（`keep` 暂留、`recheck` 复看、`recut` 改剪、`redo` 返工）。再次执行整片初检并加 `--candidate edit.mp4 --pilot none --observations review.obs`，使用新输出目录。变更任一输入、漏镜、引用其他镜的帧或填入验收通过都会被拒绝。
+
+## 按口播剪辑
+
+如果一段画面对应一句已确认的录音，先给出画面能使用的范围，再由录音决定段长。沿用下方预剪命令与镜头字段，顶层改为 `"format": "lampstage-film@2", "audio": "speech"`。每段增加以下两个字段，摘要替换为实际文件的 SHA-256。
+
+```json
+{
+  "proof_frame": 112,
+  "speech": {
+    "file": "lines/detail.wav",
+    "sha256": "<sha256>",
+    "text": "看这里，两侧可以分开。",
+    "lead_frames": 2,
+    "tail_frames": 5
+  }
+}
+```
+
+- `frames` 是源片帧区间，含起点、不含终点。`proof_frame` 是必须保留到的源片帧号。例如范围为 `[80,180]`，必须至少留下第 112 帧。选取看清动作结果且留足停顿的帧。程序检查帧仍在片中，动作方向和商品事实由看片确认。
+- 使用工程内 8–192 kHz 单声道或双声道 16 位 PCM WAV。段长等于前留白、按帧向上取整的录音长度和后留白之和。画面太短或会剪掉证明帧就停止。录音代替素材原声。仅按整句对齐，录音头尾的空白也会计时。
+- `--media-root` 可指定只读 MP4 素材目录。WAV、工程与预览留在工作目录。配合 `--reuse` 只重做有变化的片段。中间文件复用和出场时间改变可以同时发生。
+- `timeline.edit` 的 `source_frames` 是实际取帧，`proof_output_frame` 是证明帧在新片的位置，`moved` 列出起点变化的段落。`speech.srt` 按所填文字和录音时长另存，需核对断句，未烧入视频。没有自动识别语音、生成素材或确认成片。
 
 ## 已有候选的本地修片
 ## 整片预剪
