@@ -21,6 +21,61 @@ def shot(start=0, length=52):
 
 
 class DirectorTests(unittest.TestCase):
+    def test_product_change_blocks_original_motion_even_when_manually_picked(self):
+        rows = dp.review([shot()], [(2, 5)]*52)
+        context = {"source": "a"*64, "product": "b"*64}
+        spec = {"schema":"lampstage-adaptation@1", "inputs":context,
+                "features":{"pump":"absent","cap":"present"},
+                "shots":{"S12":{"frames":[0,52], "requires":["pump"],
+                                "intent":"展示取用方法","target":"演示开盖"}}}
+        dp.adapt(rows, context, spec)
+        self.assertEqual(rows[0]["adaptation"]["decision"], "redesign")
+        self.assertIsNone(dp.pick(rows, "auto"))
+        with self.assertRaisesRegex(ValueError, "pilot_not_motion_shot"):
+            dp.pick(rows, "S12")
+        spec["features"]["pump"] = "unknown"
+        dp.adapt(rows, context, spec)
+        self.assertEqual(rows[0]["adaptation"]["decision"], "verify")
+        self.assertIsNone(dp.pick(rows, "auto"))
+        spec["features"]["pump"] = "present"
+        dp.adapt(rows, context, spec)
+        self.assertIs(dp.pick(rows, "auto"),rows[0])
+        for wrong in [dict(context, product="c"*64), dict(context,source="c"*64)]:
+            with self.assertRaisesRegex(ValueError,"adaptation_inputs"):
+                dp.adapt(rows,wrong,spec)
+        for patch in [dict(frames=[1,52]),dict(requires=[]),dict(requires=["missing"]),
+                      dict(requires=["cap","cap"]),dict(intent=" "),dict(decision="retain")]:
+            bad = {**spec,"shots":{"S12":{**spec["shots"]["S12"],**patch}}}
+            with self.assertRaisesRegex(ValueError,"adaptation_shot"):
+                dp.adapt(rows,context,bad)
+
+    def test_adaptation_inputs_and_review_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src, product, spec = root/"ref.mp4", root/"photo.png", root/"shot.map"
+            subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i","testsrc2=s=160x256:r=30:d=1.8",
+                            "-c:v","libx264",str(src)],check=True)
+            subprocess.run(["ffmpeg","-v","error","-i",str(src),"-frames:v","1",str(product)],check=True)
+            with self.assertRaisesRegex(ValueError,"product_and_adaptation_required"):
+                dp.direct(src, root/"bad", product=product)
+            inputs = {"source":dp.rec.sha256_file(src),"product":dp.rec.sha256_file(product)}
+            spec.write_text(json.dumps({"schema":"lampstage-adaptation@1", "inputs":inputs,
+                "features":{"hinge":"absent"},
+                "shots":{"S01":{"frames":[0,54],"requires":["hinge"],"intent":"展示开合","target":"改拍滑盖"}}}), "utf-8")
+            plan = dp.direct(src,root/"review",product=product,adaptation=spec)
+            self.assertIsNone(plan["pilot"])
+            self.assertEqual(plan["adaptation_hashes"]["map"],dp.rec.sha256_file(spec))
+            self.assertEqual(plan["shots"][0]["adaptation"]["decision"],"redesign")
+            self.assertNotIn(str(root),(root/"review/review.html").read_text("utf-8"))
+            notes = {"schema":"lampstage-shot-observations@1",
+                     "source_hashes":{"source":inputs["source"],"candidate":"b"*64},
+                     "shots":{"S01":{"intent":"检查开合","seen":"滑动","frames":[4],"route":"keep"}},
+                     "adaptation_hashes":plan["adaptation_hashes"]}
+            dp.include_observations(plan["shots"],notes["source_hashes"],notes,plan["adaptation_hashes"])
+            for mismatch in (None,dict(plan["adaptation_hashes"],map="c"*64)):
+                with self.assertRaisesRegex(ValueError,"observation_context_mismatch"):
+                    dp.include_observations(plan["shots"],notes["source_hashes"],notes,mismatch)
+
     def test_sustained_motion_is_reviewed_without_splitting_a_shot(self):
         # 连续平移、孤立切点、末尾强变、另有独立切镜证据的连续高变化。
         frames = [bytes([v])*64 for v in (0, 27, 55, 82, 82, 171, 171, 142, 113, 84, 0)]

@@ -53,6 +53,7 @@ h2{font-size:15px;font-weight:650;margin:0}#shots{display:grid;gap:5px;margin:12
 const {plan,images,anchors}=/*__PASS__*/;
 const $=id=>document.getElementById(id), shots=plan.shots, pts=plan.times, last=pts.length-2;
 const proof=shots[0].action_evidence;
+const advice={redesign:"改拍",verify:"待核实",retain:"可沿用动作"};
 const names={start:"起态",process:"过程",end:"终态",unknown:"待辨认"};
 const paths={keep:"暂留",recheck:"复看",recut:"改剪",redo:"返工"};
 const activity=s=>s.activity?(s.activity==="higher"?s.candidate:s.reference).peaks:[];
@@ -114,6 +115,9 @@ const cards=shots.map(s=>{
  const label=s.shot_id===picked?"先试":s.route==="transition"?"短转场":s.route==="still_check"?"核实静帧":s.recommended_short_shot_mode==="tail_hold"?"尾帧停留":"核对动作";
  const right=el("em",s.watch.length?label+" · "+s.watch.length:s.activity?(s.activity==="higher"?"变化偏大":"变化偏小"):label);
  if(s.watch.length)right.className="amber";else if(s.activity)right.style.color="#a7c7ff";
+ if(s.adaptation && s.adaptation.decision!=="retain"){
+  right.textContent=advice[s.adaptation.decision];right.className="amber";
+ }
  if(proof){right.textContent="待审";$("hint").textContent="左右方向键逐帧，空格播放。橙线为相似状态变化。图像相似无法证明动作正确。"}
  if(s.observation){right.textContent=paths[s.observation.route];right.style.color=({keep:"#81ead2",recheck:"#c1cfde",recut:"#ffc181",redo:"#ffa59c"})[s.observation.route]}
  card.append(el("b",s.shot_id),el("small","F"+s.start_frame+"–"+(s.end_frame-1)),right);
@@ -141,6 +145,12 @@ function paint(index){
   const card=cards[shots.indexOf(s)],panel=$("shots");
   if(card.offsetTop-panel.offsetTop<panel.scrollTop||card.offsetTop-panel.offsetTop+card.offsetHeight>panel.scrollTop+panel.clientHeight)panel.scrollTop=card.offsetTop-panel.offsetTop;
   $("focus").replaceChildren();
+  if(s.adaptation){
+   const a=s.adaptation, facts={present:"有",absent:"无",unknown:"未确认"};
+   $("focus").append(el("b",advice[a.decision]+" · "+a.intent),
+     el("div",Object.entries(a.requires).map(([key,value])=>key+"（"+facts[value]+"）").join("、")),
+     el("div","换款方案　"+a.target));
+  }
   if(s.observation){
    const obs=s.observation;
    $("judgment").replaceChildren(el("b",paths[obs.route]+"　"+obs.intent),el("div",obs.seen));

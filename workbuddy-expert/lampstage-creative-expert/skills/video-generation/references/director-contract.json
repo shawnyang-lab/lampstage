@@ -1,17 +1,17 @@
 {
   "$schema": "https://video-production-director.local/contracts/director-contract.schema.json",
   "contractVersion": "video-production-director@0.2.6-dev",
-  "expertVersion": "2.0.0-alpha.4",
+  "expertVersion": "2.0.0-alpha.5",
   "research": {
     "objective": "跨品类电商带货视频复刻",
     "benchmark": "Hypit",
     "stage": {
-      "version": "2.0.0-alpha.4",
-      "capability": "editing",
-      "gap": "公开工作流覆盖从参考片到批量变体。本轮有同素材的双端剪辑实片，仍缺双方独立从商品资料到整片的生成对照。",
-      "question": "换一款商品，怎样保留证明动作，并让细节和收尾随新口播移动？",
-      "test": "对照同源原片切点，逐帧核对持续运动。只换一段口播和特写，比较实际音画、证明帧、可复用镜头和失败条件。新片只用于首测，调过之后转回归。",
-      "next": "用事先留出的独立参考片，在看结果前明确另一款商品的已核实事实和不可沿用的动作。双方独立交出整片，再看卖点是否成立、哪一步依赖人手。",
+      "version": "2.0.0-alpha.5",
+      "capability": "adaptation",
+      "gap": "同一原片和商品资料可以分别剪出整片，但生成输入和人工选镜仍有差异。尚缺从商品资料独立生成到验收的同条件对照。",
+      "question": "换款后没有原片使用的部件，能否保留原镜头的销售目的，避免生成不存在的结构和动作？",
+      "test": "事先留出原片并固定实物依据。逐镜列出原动作需要的部件，核验不存在或未确认部件能否阻止导引。再对照商品实物、动作过程、切点和整片声音。",
+      "next": "用已确认的另一品类做未调参的完整对照。重点检查动作受力、接触与松开，分别统计人工改写和真正可用的生成镜头。",
       "comparison": "public_workflow",
       "scope": "method"
     }

@@ -103,8 +103,45 @@ def review(shots, changes, other=None, other_cuts=(), *, motion_checks=()):
     return rows
 
 
+def adapt(rows, context, spec):
+    """换款先核动作依赖。商品事实由看过实物的人提供，不能从画面变化幅度推断。"""
+    def label(value):
+        return isinstance(value, str) and value == value.strip() and 0 < len(value) <= 320
+
+    if (not isinstance(spec, dict) or set(spec) != {"schema", "inputs", "features", "shots"}
+            or spec["schema"] != "lampstage-adaptation@1" or spec["inputs"] != context
+            or set(context) != {"source", "product"}):
+        raise ValueError("adaptation_inputs")
+    features, shots = spec["features"], spec["shots"]
+    if (not isinstance(features, dict) or not features
+            or any(not label(k) or v not in ("present", "absent", "unknown")
+                   for k, v in features.items())):
+        raise ValueError("adaptation_features")
+    if not isinstance(shots, dict) or set(shots) != {r["shot_id"] for r in rows}:
+        raise ValueError("adaptation_shots")
+    results = []
+    for row in rows:
+        item = shots[row["shot_id"]]
+        if (not isinstance(item, dict) or set(item) != {"frames", "requires", "intent", "target"}
+                or item["frames"] != [row["start_frame"], row["end_frame"]]
+                or not all(type(i) is int for i in item["frames"])
+                or not label(item["intent"]) or not label(item["target"])
+                or not isinstance(item["requires"], list) or not item["requires"]
+                or not all(label(k) and k in features for k in item["requires"])
+                or len(set(item["requires"])) != len(item["requires"])):
+            raise ValueError("adaptation_shot")
+        needs = {k: features[k] for k in item["requires"]}
+        decision = ("redesign" if "absent" in needs.values() else
+                    "verify" if "unknown" in needs.values() else "retain")
+        results.append({"intent": item["intent"], "target": item["target"],
+                        "requires": needs, "decision": decision})
+    for row, result in zip(rows, results):
+        row["adaptation"] = result
+
+
 def pick(rows, choice):
-    eligible = [s for s in rows if s["route"] == "motion"]
+    eligible = [s for s in rows if s["route"] == "motion" and
+                ("adaptation" not in s or s["adaptation"]["decision"] == "retain")]
     if choice == "none":
         return None
     if choice == "auto":
@@ -180,10 +217,11 @@ def write_review(folder, plan, pictures, anchors=None):
     (folder/"director.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2)+"\n", "utf-8")
 
 
-def include_observations(rows, hashes, notes):
+def include_observations(rows, hashes, notes, adaptation_hashes=None):
     """只接收同一对输入上的逐镜观察，不把旧片的结论贴在新片上。"""
     if ("candidate" not in hashes or notes.get("schema") != "lampstage-shot-observations@1"
-            or notes.get("source_hashes") != hashes or not isinstance(notes.get("shots"), dict)
+            or notes.get("source_hashes") != hashes or notes.get("adaptation_hashes") != adaptation_hashes
+            or not isinstance(notes.get("shots"), dict)
             or set(notes["shots"]) != {row["shot_id"] for row in rows}):
         raise ValueError("observation_context_mismatch")
     for row in rows:
@@ -200,11 +238,17 @@ def include_observations(rows, hashes, notes):
 
 
 def direct(reference: Path, out: Path, *, candidate: Path | None = None,
-           pilot="auto", avoid=None, recover=None, mask_top=None, observations=None):
+           pilot="auto", avoid=None, recover=None, mask_top=None, observations=None,
+           product=None, adaptation=None):
     source, dest = rec.safe_absolute_path(reference), rec.safe_absolute_path(out)
     edit = rec.safe_absolute_path(candidate) if candidate is not None else None
     if dest.exists():
         raise FileExistsError("director_output_exists")
+    if (product is None) != (adaptation is None):
+        raise ValueError("product_and_adaptation_required")
+    extra = {} if product is None else {"product": rec.safe_absolute_path(product),
+                                        "map": rec.safe_absolute_path(adaptation)}
+    binding = {key: rec.sha256_file(p) for key, p in extra.items()}
     if pilot in ("auto", "none") and any(x is not None for x in (avoid, recover, mask_top)):
         raise ValueError("choose_shot_before_adjustment")
     if edit and edit.samefile(source):
@@ -223,13 +267,19 @@ def direct(reference: Path, out: Path, *, candidate: Path | None = None,
         align(shots, comparison)
     # 候选保留全部可疑变化，不用参考片的合并策略消除成片跳变警报。
     rows = review(shots, changes, other, other_cuts, motion_checks=checks)
+    if extra:
+        adapt(rows, {"source": hashes["source"], "product": binding["product"]},
+              rec.read_json_object(extra["map"]))
     if observations is not None:
-        include_observations(rows, hashes, rec.read_json_object(rec.safe_absolute_path(observations)))
+        include_observations(rows, hashes, rec.read_json_object(rec.safe_absolute_path(observations)),
+                             binding or None)
     selected = pick(rows, pilot)
     pts = timeline(shots)
     plan = {"schema": "lampstage-director-pass@1", "source_hashes": hashes,
             "network": False, "paid_service": False, "acceptance": "unverified",
             "times": pts, "cuts": boundaries, "shots": rows, "pilot": None, "selection": pilot}
+    if extra:
+        plan["adaptation_hashes"] = binding
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".director-") as tmp:
         folder = Path(tmp)/"pass"
@@ -237,8 +287,8 @@ def direct(reference: Path, out: Path, *, candidate: Path | None = None,
         if selected:
             plan["pilot"] = render_pilot(source, selected, folder, avoid, recover, mask_top)
         pictures = {key: thumbnails(p, len(pts)-1, folder) for key, p in assets.items()}
-        for key, path in assets.items():
-            if rec.sha256_file(path) != hashes[key]:
+        for key, path in {**assets, **extra}.items():
+            if rec.sha256_file(path) != (binding if key in extra else hashes)[key]:
                 raise ValueError("input_changed")
         write_review(folder, plan, pictures)
         if dest.exists():
@@ -287,6 +337,8 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--candidate", type=Path, help="与参考片逐帧对齐的整片预剪")
     parser.add_argument("--observations", type=Path, help="已核对本次两份输入的逐镜观察")
+    parser.add_argument("--product", type=Path, help="换款时绑定目标实物图或商品资料")
+    parser.add_argument("--adaptation", type=Path, help="与实物和原片对应的动作依赖及改拍表")
     parser.add_argument("--pilot", default="auto", help="auto、none 或明确的镜号")
     parser.add_argument("--avoid", type=int, nargs=2, help="遮挡区间，原片全局帧号，含首尾")
     parser.add_argument("--recover", type=int, nargs=2, help="恢复区间，原片全局帧号，含首尾")
@@ -296,7 +348,8 @@ def main():
         project = vars(args).pop("verify_project")
         if project is not None:
             if args.pilot != "auto" or any(x is not None for x in
-                    (args.out, args.candidate, args.avoid, args.recover, args.mask_top, args.observations)):
+                    (args.out, args.candidate, args.avoid, args.recover, args.mask_top, args.observations,
+                     args.product, args.adaptation)):
                 parser.error("--verify-project cannot override recorded inputs")
             result = verify_project(project)
             print(json.dumps(result))
@@ -311,6 +364,8 @@ def main():
     print(json.dumps({"shots": len(plan["shots"]), "frames": len(plan["times"])-1,
                       "review": str(args.out/"review.html"),
                       "pilot": (plan["pilot"] or {}).get("file"),
+                      "adaptation": {s["shot_id"]: s["adaptation"]["decision"]
+                                     for s in plan["shots"] if "adaptation" in s},
                       "watch": {s["shot_id"]: s["watch"] for s in plan["shots"] if s["watch"]},
                       "activity": {s["shot_id"]: s["activity"] for s in plan["shots"] if "activity" in s},
                       "network": False, "paid_service": False, "acceptance": "unverified"},

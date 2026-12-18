@@ -2,7 +2,7 @@
 
 本候选先按[整片方案](skills/video-generation/SKILL.md#每条片先做整片方案)理解和改编，优先保留可用素材。可在本地尝试[整片预剪](#整片预剪)。专家包处于 2.0 试验期，尚未通过真实宿主和跨品类生成验收。
 
-版本 `2.0.0-alpha.4`，沿用 `lampstage-creative-expert` 身份。当前用途为 `private_review`，`non_distributable=true`，来源状态待逐项审阅，不能分发。实际候选内容以明确输入清单及旁置构建报告为准；历史资料不会自动进入候选。
+版本 `2.0.0-alpha.5`，沿用 `lampstage-creative-expert` 身份。当前用途为 `private_review`，`non_distributable=true`，来源状态待逐项审阅，不能分发。实际候选内容以明确输入清单及旁置构建报告为准；历史资料不会自动进入候选。
 
 ## 在 WorkBuddy 中试用
 
@@ -26,6 +26,31 @@ python scripts/vrd-customer/director_pass.py --verify-project path/to/project
 - 新的初检结果包含机器可读的 `director.json` 与可离线打开的 `review.html`。页面支持同步逐帧、变速、切镜和导出备注。单次最多 1800 帧。页面内含素材缩略帧，按原素材权限保管，默认仅本地使用。备注与导引均不代表成片通过。
 
 若能确定遮挡区和恢复区，可用 `--pilot S03 --avoid 75 81 --recover 84 92`。两个区间均为从零开始的全片帧号，包含两端。只转移重复曝光，保留每个源帧，仅适用于可慢放至 3 秒的等间隔短镜。若需屏蔽错误装饰，单独改用 `--pilot S03 --mask-top 20` 试遮上方 20%，上限 35%。数值仅作参数示例，先核实真实画面，两种调整不可同轮混用。
+
+## 换款动作核对
+
+首次拆片用 `--pilot none`。对照实物，逐镜说明原片要证明什么、动作依靠哪些部件，以及新款怎样拍。位置特写只能证明部件存在。需要证明开合时，必须看清接触、变化与结束状态。
+
+```bash
+python scripts/vrd-customer/director_pass.py --reference input.mp4 --product target.jpg --adaptation shots.map --out adapted
+```
+
+`shots.map` 是 UTF-8 JSON。下例仅含一个 54 帧镜头。把两项摘要换成原片和目标商品资料各自的 SHA-256 小写十六进制值，按初检结果填齐所有镜头。帧号从零开始，右端不含。
+
+```json
+{
+  "schema": "lampstage-adaptation@1",
+  "inputs": {"source": "原片摘要", "product": "实物资料摘要"},
+  "features": {"按压泵": "absent", "旋盖": "present"},
+  "shots": {
+    "S01": {"frames": [0, 54], "requires": ["按压泵"], "intent": "展示怎样取用", "target": "拍手指握住旋盖并拧开"}
+  }
+}
+```
+
+`requires` 列原动作的必要条件。全部 `present` 时可保留。有 `absent` 就改拍，其余含 `unknown` 的先核实。这两类都排除在自动和手动导引选择之外。专家负责核实商品事实、替代动作及其画面证据，脚本仅检查输入和决策条件。需要多张实物图时可用一份包含各图摘要和已核事实的商品资料作为 `--product`。
+
+整片复核继续传入这两个参数，并把本次 `director.json` 的 `adaptation_hashes` 原样加入逐镜意见顶层。改过商品或映射后重新观察，旧意见不能直接套用。
 
 ## 动作过程复核
 
